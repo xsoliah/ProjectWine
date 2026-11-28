@@ -299,3 +299,9 @@ Funktionalität: Herkunft der Weine (Länder und Regionen)
     Wenn ich die Region "Toskana" lösche
     Dann gibt es keine Region "Toskana"
     Und gibt es keine Region "Bolgheri"
+
+  Szenario: Ähnlich klingende andere Region wird nicht vorgeschlagen
+    Angenommen "Frankreich" hat die Region "Côtes du Rhône"
+    Wenn ich im Formular Land "Frankreich" und Region "Côte Rôtie" prüfe
+    Dann kündigt das Formular die neue Region "Côte Rôtie" an
+    Und schlägt das Formular keine Region vor

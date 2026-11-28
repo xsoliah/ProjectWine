@@ -213,6 +213,13 @@ public class OriginSteps(TestWorld world)
         Assert.Equal(region, _lastResolve!.RegionSuggestion?.Name);
     }
 
+    [Then(@"schlägt das Formular keine Region vor")]
+    public void ThenNoRegionSuggestion()
+    {
+        Assert.NotNull(_lastResolve);
+        Assert.Null(_lastResolve!.RegionSuggestion);
+    }
+
     [Then(@"es wurde noch nichts angelegt: keine Region ""([^""]*)""")]
     public async Task ThenNothingCreated(string region) => await ThenNoRegion(region);
 

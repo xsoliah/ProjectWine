@@ -35,9 +35,14 @@ Das System SHALL vor dem Anlegen prüfen, ob es im selben Land bereits eine Regi
 
 #### Scenario: Unsicherer Treffer wird vorgeschlagen
 - **GIVEN** „Frankreich“ hat die Region „Côtes du Rhône“
-- **WHEN** ich im Formular die Region „Côte Rôtie“ eingebe, die nur ähnlich klingt
+- **WHEN** ich im Formular die Region „Rhône“ eingebe, die nur ein Teil des vorhandenen Namens ist
 - **THEN** schlägt das Formular „Côtes du Rhône“ vor
-- **AND** „Côte Rôtie“ wird nur dann neu angelegt, wenn ich den Vorschlag nicht übernehme
+- **AND** „Rhône“ wird nur dann neu angelegt, wenn ich den Vorschlag nicht übernehme
+
+#### Scenario: Ähnlich klingende, andere Region wird nicht vorgeschlagen
+- **GIVEN** „Frankreich“ hat die Region „Côtes du Rhône“
+- **WHEN** ich im Formular die Region „Côte Rôtie“ eingebe
+- **THEN** wird „Côte Rôtie“ als neue Region angekündigt, ohne Vorschlag
 
 #### Scenario: Unterschiedliche Regionen bleiben getrennt
 - **GIVEN** „Italien“ hat die Region „Toskana“
@@ -107,8 +112,13 @@ Das System SHALL zu Ländern und Regionen alternative Namen (Aliase) führen. Be
 
 #### Scenario: Vorschlag übernehmen
 - **GIVEN** „Frankreich“ hat „Côtes du Rhône“
-- **WHEN** ich im Formular „Rhone-Tal“ eingebe und den Vorschlag „Côtes du Rhône“ übernehme
-- **THEN** ist „Rhone-Tal“ ein Alias von „Côtes du Rhône“
+- **WHEN** ich im Formular „Rhône“ eingebe und den Vorschlag „Côtes du Rhône“ übernehme
+- **THEN** ist „Rhône“ ein Alias von „Côtes du Rhône“
+
+#### Scenario: Alias von Hand hinzufügen
+- **GIVEN** „Frankreich“ hat „Côtes du Rhône“
+- **WHEN** ich „Rhone-Tal“ als Alias von „Côtes du Rhône“ hinzufüge
+- **THEN** verwendet ein Wein mit Region „Rhone-Tal“ die Region „Côtes du Rhône“
 
 ## MODIFIED Requirements
 

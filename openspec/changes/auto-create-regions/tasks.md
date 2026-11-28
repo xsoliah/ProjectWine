@@ -22,9 +22,9 @@
 
 ## 5. Frontend
 
-- [ ] 5.1 `models.ts`, `origins.ts`, `ApiService`: Baum, Aliase, `resolveOrigin`, `setRegionParent`, Namen im Speichern-Request. Prüfen: `ng build` ohne Fehler.
-- [ ] 5.2 `wine-form`: Blockieren und „anlegen“-Buttons entfernen, Hinweis „wird neu angelegt“, Vorschlagschip „Meinten Sie …?“ (Übernehmen speichert Alias), Regionsauswahl als Baum, Landwechsel leert Region. Prüfen: Komponententests für Hinweis, Vorschlag und Speichern mit unbekannter Region; Sichtprüfung im Browser inkl. schmaler Breite.
-- [ ] 5.3 Herkunftsverwaltung (Einstellungen): Baumansicht, Unterregion anlegen, Verschieben, Aliasliste je Eintrag, Zusammenführen mit Hinweis auf den entstehenden Alias. Prüfen: Sichtprüfung im Browser, `ng test` grün.
+- [x] 5.1 `models.ts`, `origins.ts`, `ApiService`: Baum, Aliase, `resolveOrigin`, `setRegionParent`, Namen im Speichern-Request. Prüfen: `ng build` ohne Fehler.
+- [x] 5.2 `wine-form`: Blockieren und „anlegen“-Buttons entfernen, Hinweis „wird neu angelegt“, Vorschlagschip „Meinten Sie …?“ (Übernehmen speichert Alias), Regionsauswahl als Baum, Landwechsel leert Region. Prüfen: Komponententests für Hinweis, Vorschlag und Speichern mit unbekannter Region; Sichtprüfung im Browser inkl. schmaler Breite.
+- [x] 5.3 Herkunftsverwaltung (Einstellungen): Baumansicht, Unterregion anlegen, Verschieben, Aliasliste je Eintrag, Zusammenführen mit Hinweis auf den entstehenden Alias. Prüfen: Sichtprüfung im Browser, `ng test` grün.
 
 ## 6. Abschluss
 

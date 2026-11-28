@@ -1985,6 +1985,43 @@ namespace WineCellar.Specs.Features
             await this.ScenarioCleanupAsync();
         }
         
+        [Xunit.SkippableFactAttribute(DisplayName="Ähnlich klingende andere Region wird nicht vorgeschlagen")]
+        [Xunit.TraitAttribute("FeatureTitle", "Herkunft der Weine (Länder und Regionen)")]
+        [Xunit.TraitAttribute("Description", "Ähnlich klingende andere Region wird nicht vorgeschlagen")]
+        public async global::System.Threading.Tasks.Task AhnlichKlingendeAndereRegionWirdNichtVorgeschlagen()
+        {
+            string[] tagsOfScenario = ((string[])(null));
+            global::System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new global::System.Collections.Specialized.OrderedDictionary();
+            global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Ähnlich klingende andere Region wird nicht vorgeschlagen", null, tagsOfScenario, argumentsOfScenario, featureTags);
+#line 303
+  this.ScenarioInitialize(scenarioInfo);
+#line hidden
+            if ((global::Reqnroll.TagHelper.ContainsIgnoreTag(scenarioInfo.CombinedTags) || global::Reqnroll.TagHelper.ContainsIgnoreTag(featureTags)))
+            {
+                testRunner.SkipScenario();
+            }
+            else
+            {
+                await this.ScenarioStartAsync();
+#line 6
+  await this.FeatureBackgroundAsync();
+#line hidden
+#line 304
+    await testRunner.GivenAsync("\"Frankreich\" hat die Region \"Côtes du Rhône\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Angenommen ");
+#line hidden
+#line 305
+    await testRunner.WhenAsync("ich im Formular Land \"Frankreich\" und Region \"Côte Rôtie\" prüfe", ((string)(null)), ((global::Reqnroll.Table)(null)), "Wenn ");
+#line hidden
+#line 306
+    await testRunner.ThenAsync("kündigt das Formular die neue Region \"Côte Rôtie\" an", ((string)(null)), ((global::Reqnroll.Table)(null)), "Dann ");
+#line hidden
+#line 307
+    await testRunner.AndAsync("schlägt das Formular keine Region vor", ((string)(null)), ((global::Reqnroll.Table)(null)), "Und ");
+#line hidden
+            }
+            await this.ScenarioCleanupAsync();
+        }
+        
         [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Reqnroll", "2.0.0.0")]
         [global::System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
         public class FixtureData : object, Xunit.IAsyncLifetime

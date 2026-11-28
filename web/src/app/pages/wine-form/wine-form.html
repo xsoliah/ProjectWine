@@ -46,32 +46,42 @@
           <option [value]="country.name"></option>
         }
       </datalist>
-      <span id="f-country-hint" class="hint origin-hint">
-        @if (newCountryName(); as name) {
-          <span>„{{ name }}“ ist noch nicht angelegt.</span>
-          <button type="button" class="btn btn-small" [disabled]="creatingOrigin()" (click)="createCountry()">
-            Als Land anlegen
-          </button>
+      <span id="f-country-hint" class="hint origin-hint" aria-live="polite">
+        @if (countryHint(); as hint) {
+          @if (hint.kind === 'new') {
+            <span>„{{ hint.name }}“ wird neu angelegt.</span>
+          } @else {
+            <span>Passt zu „{{ hint.name }}“.</span>
+          }
+        }
+        @if (resolved()?.countrySuggestion; as suggestion) {
+          <span>Meinten Sie „{{ suggestion.name }}“?</span>
+          <button type="button" class="btn btn-small" (click)="acceptCountrySuggestion()">Übernehmen</button>
         }
       </span>
     </div>
     <div class="field">
       <label for="f-region">Region<app-source-mark [source]="marks().region" /></label>
       <input id="f-region" formControlName="region" list="f-region-list" autocomplete="off"
-        [placeholder]="selectedCountry() ? 'Region wählen oder eingeben' : 'Zuerst ein Land wählen'"
-        [attr.aria-disabled]="!selectedCountry()" [readonly]="!selectedCountry()"
+        [placeholder]="countryText().trim() ? 'Region wählen oder eingeben' : 'Zuerst ein Land wählen'"
+        [attr.aria-disabled]="!countryText().trim()" [readonly]="!countryText().trim()"
         (input)="originError.set(null)" aria-describedby="f-region-hint" />
       <datalist id="f-region-list">
-        @for (region of regionOptions(); track region.id) {
-          <option [value]="region.name"></option>
+        @for (row of regionOptions(); track row.region.id) {
+          <option [value]="row.region.name">{{ row.path }}</option>
         }
       </datalist>
-      <span id="f-region-hint" class="hint origin-hint">
-        @if (newRegionName(); as name) {
-          <span>„{{ name }}“ gibt es in {{ selectedCountry()?.name }} noch nicht.</span>
-          <button type="button" class="btn btn-small" [disabled]="creatingOrigin()" (click)="createRegion()">
-            Als Region anlegen
-          </button>
+      <span id="f-region-hint" class="hint origin-hint" aria-live="polite">
+        @if (regionHint(); as hint) {
+          @if (hint.kind === 'new') {
+            <span>„{{ hint.name }}“ wird neu angelegt{{ hint.parent ? ' (unter „' + hint.parent + '“)' : '' }}.</span>
+          } @else {
+            <span>Passt zu „{{ hint.name }}“.</span>
+          }
+        }
+        @if (resolved()?.regionSuggestion; as suggestion) {
+          <span>Meinten Sie „{{ suggestion.name }}“?</span>
+          <button type="button" class="btn btn-small" (click)="acceptRegionSuggestion()">Übernehmen</button>
         }
       </span>
     </div>

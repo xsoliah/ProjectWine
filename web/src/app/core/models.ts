@@ -50,6 +50,9 @@ export type SaveWineRequest = Omit<Wine, 'id' | 'country' | 'region' | 'grapes' 
   countryId: string | null;
   regionId: string | null;
   grapes: WineGrapeRequest[];
+  /** Typed names without an id: the API reuses similar entries and creates what is missing. */
+  countryName?: string | null;
+  regionName?: string | null;
 };
 
 /** Initial values for the wine form: origin is given by name and resolved against the origin list. */
@@ -134,10 +137,20 @@ export interface OriginRef {
   name: string;
 }
 
+export interface Alias {
+  id: string;
+  name: string;
+}
+
 export interface Region {
   id: string;
   name: string;
+  /** Wines of this region including its sub-regions. */
   wineCount: number;
+  directWineCount: number;
+  /** Parent region in the same country; null = top level. */
+  parentRegionId: string | null;
+  aliases: Alias[];
 }
 
 export interface Country {
@@ -145,6 +158,7 @@ export interface Country {
   name: string;
   wineCount: number;
   regions: Region[];
+  aliases: Alias[];
 }
 
 export type StatisticsGrouping = 'Type' | 'Country' | 'Region' | 'Producer' | 'Grape';
@@ -396,4 +410,21 @@ export interface AcceptCaptureRequest {
   wineId?: string;
   addToWineId?: string;
   count?: number;
+}
+
+export interface OriginMatch {
+  id: string;
+  name: string;
+}
+
+/** What saving with typed names would do (nothing is created by asking). */
+export interface ResolvedOrigin {
+  country: OriginMatch | null;
+  newCountry: string | null;
+  countrySuggestion: OriginMatch | null;
+  region: OriginMatch | null;
+  newRegion: string | null;
+  /** Parent that is reused or created for a split name like "Bolgheri (Toskana)". */
+  newRegionParent: string | null;
+  regionSuggestion: OriginMatch | null;
 }

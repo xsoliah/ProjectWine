@@ -12,9 +12,11 @@ import {
   LabelPoint,
   ConsumeRequest,
   ConsumptionKind,
+  Alias,
   Country,
   GrapeVariety,
   OriginRef,
+  ResolvedOrigin,
   PlaceBottleTarget,
   PlacementSuggestion,
   Rack,
@@ -122,10 +124,34 @@ export class ApiService {
     );
   }
 
-  createRegion(countryId: string, name: string): Promise<OriginRef> {
+  createRegion(countryId: string, name: string, parentRegionId: string | null = null): Promise<OriginRef> {
     return firstValueFrom(
-      this.http.post<OriginRef>(`/api/origins/countries/${countryId}/regions`, { name }),
+      this.http.post<OriginRef>(`/api/origins/countries/${countryId}/regions`, { name, parentRegionId }),
     );
+  }
+
+  /** Moves a region below another region of the same country (null = top level). */
+  setRegionParent(id: string, parentRegionId: string | null): Promise<OriginRef> {
+    return firstValueFrom(
+      this.http.put<OriginRef>(`/api/origins/regions/${id}/parent`, { parentRegionId }),
+    );
+  }
+
+  /** What saving with these names would do: reuse, suggest or create. Creates nothing. */
+  resolveOrigin(request: { countryId?: string | null; country?: string | null; region?: string | null }): Promise<ResolvedOrigin> {
+    return firstValueFrom(this.http.post<ResolvedOrigin>('/api/origins/resolve', request));
+  }
+
+  addCountryAlias(id: string, name: string): Promise<Alias> {
+    return firstValueFrom(this.http.post<Alias>(`/api/origins/countries/${id}/aliases`, { name }));
+  }
+
+  addRegionAlias(id: string, name: string): Promise<Alias> {
+    return firstValueFrom(this.http.post<Alias>(`/api/origins/regions/${id}/aliases`, { name }));
+  }
+
+  deleteAlias(id: string): Promise<void> {
+    return firstValueFrom(this.http.delete<void>(`/api/origins/aliases/${id}`));
   }
 
   renameRegion(id: string, name: string): Promise<OriginRef> {

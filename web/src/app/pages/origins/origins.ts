@@ -5,15 +5,16 @@ import { ApiService } from '../../core/api.service';
 import { ConfirmService } from '../../core/confirm.service';
 import { errorMessage } from '../../core/errors';
 import { Country, Region } from '../../core/models';
+import { descendantIds, regionRows, RegionRow } from '../../core/origins';
 import { ToastService } from '../../core/toast.service';
 
 type Kind = 'country' | 'region';
 
-/** What is currently being edited inline: rename or merge of one country/region. */
+/** What is currently being edited inline for one country/region. */
 interface Editing {
   kind: Kind;
   id: string;
-  mode: 'rename' | 'merge';
+  mode: 'rename' | 'merge' | 'move' | 'alias' | 'child';
 }
 
 @Component({
@@ -40,9 +41,15 @@ export class Origins {
   protected readonly editing = signal<Editing | null>(null);
   protected readonly editText = signal('');
   protected readonly mergeTarget = signal('');
+  /** Target parent for "move": a region id or '' for the top level. */
+  protected readonly moveTarget = signal('');
 
   constructor() {
     void this.load();
+  }
+
+  protected rows(country: Country): RegionRow[] {
+    return regionRows(country);
   }
 
   protected isEditing(kind: Kind, id: string, mode: Editing['mode']): boolean {
@@ -60,6 +67,21 @@ export class Origins {
     this.mergeTarget.set('');
   }
 
+  protected startMove(region: Region): void {
+    this.editing.set({ kind: 'region', id: region.id, mode: 'move' });
+    this.moveTarget.set(region.parentRegionId ?? '');
+  }
+
+  protected startAlias(kind: Kind, id: string): void {
+    this.editing.set({ kind, id, mode: 'alias' });
+    this.editText.set('');
+  }
+
+  protected startChild(id: string): void {
+    this.editing.set({ kind: 'region', id, mode: 'child' });
+    this.editText.set('');
+  }
+
   protected cancelEdit(): void {
     this.editing.set(null);
   }
@@ -68,12 +90,23 @@ export class Origins {
     return this.countries().filter((c) => c.id !== id);
   }
 
-  protected otherRegions(country: Country, id: string): Region[] {
-    return country.regions.filter((r) => r.id !== id);
+  /** Merge targets: all other regions, except its own sub-regions (they would be merged into themselves). */
+  protected mergeTargets(country: Country, id: string): RegionRow[] {
+    const below = descendantIds(country, id);
+    return regionRows(country).filter((r) => !below.has(r.region.id));
+  }
+
+  /** New parents: every region except itself and the ones below it. */
+  protected parentOptions(country: Country, id: string): RegionRow[] {
+    return this.mergeTargets(country, id);
   }
 
   protected setNewRegion(countryId: string, text: string): void {
     this.newRegion.update((all) => ({ ...all, [countryId]: text }));
+  }
+
+  protected countryOf(regionId: string): Country | undefined {
+    return this.countries().find((c) => c.regions.some((r) => r.id === regionId));
   }
 
   protected async addCountry(): Promise<void> {
@@ -94,6 +127,12 @@ export class Origins {
     }, `„${name}“ angelegt.`);
   }
 
+  protected async saveChild(parent: Region, country: Country): Promise<void> {
+    const name = this.editText().trim();
+    if (!name) return;
+    await this.run(() => this.api.createRegion(country.id, name, parent.id), `„${name}“ unter „${parent.name}“ angelegt.`);
+  }
+
   protected async saveRename(): Promise<void> {
     const e = this.editing();
     const name = this.editText().trim();
@@ -102,6 +141,26 @@ export class Origins {
       () => (e.kind === 'country' ? this.api.renameCountry(e.id, name) : this.api.renameRegion(e.id, name)),
       'Umbenannt.',
     );
+  }
+
+  protected async saveMove(): Promise<void> {
+    const e = this.editing();
+    if (!e) return;
+    await this.run(() => this.api.setRegionParent(e.id, this.moveTarget() || null), 'Verschoben.');
+  }
+
+  protected async saveAlias(): Promise<void> {
+    const e = this.editing();
+    const name = this.editText().trim();
+    if (!e || !name) return;
+    await this.run(
+      () => (e.kind === 'country' ? this.api.addCountryAlias(e.id, name) : this.api.addRegionAlias(e.id, name)),
+      `„${name}“ als Alias gespeichert.`,
+    );
+  }
+
+  protected async removeAlias(alias: { id: string; name: string }): Promise<void> {
+    await this.run(() => this.api.deleteAlias(alias.id), `Alias „${alias.name}“ entfernt.`);
   }
 
   protected async saveMerge(sourceName: string): Promise<void> {
@@ -114,7 +173,9 @@ export class Origins {
         : this.countries().flatMap((c) => c.regions).find((r) => r.id === targetId)?.name;
     const confirmed = await this.confirm.ask({
       title: 'Zusammenführen?',
-      message: `Alle Weine von „${sourceName}“ werden „${target}“ zugeordnet, danach wird „${sourceName}“ gelöscht.`,
+      message:
+        `Alle Weine von „${sourceName}“ werden „${target}“ zugeordnet, ` +
+        `Unterregionen wandern mit, „${sourceName}“ bleibt als Alias von „${target}“ erhalten und wird dann gelöscht.`,
       confirmLabel: 'Zusammenführen',
     });
     if (!confirmed) return;
@@ -130,7 +191,7 @@ export class Origins {
       message:
         kind === 'country'
           ? `„${item.name}“ wird mit allen seinen Regionen gelöscht.`
-          : `„${item.name}“ wird gelöscht.`,
+          : `„${item.name}“ wird mit allen seinen Unterregionen gelöscht.`,
       confirmLabel: 'Löschen',
       danger: true,
     });
