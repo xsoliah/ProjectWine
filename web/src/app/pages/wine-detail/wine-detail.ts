@@ -20,6 +20,7 @@ import { ConsumeDialog } from '../../shared/consume-dialog';
 import { LabelCornerEditor } from '../../shared/label-corner-editor';
 import { AuthImage, ImageCache } from '../../core/images';
 import { preparePhoto } from '../../core/photo';
+import { DishSuggestion, PairingService } from '../../core/pairing';
 import { Icon } from '../../shared/icon';
 import { Modal } from '../../shared/modal';
 import { PlacementStep } from '../../shared/placement-step';
@@ -50,6 +51,13 @@ export class WineDetail {
     loader: async ({ params }) =>
       (await this.api.listArchive(null)).filter((entry) => entry.wineId === params),
   });
+
+  constructor() {
+    this.pairing.available().then(
+      (available) => this.pairingAvailable.set(available),
+      () => this.pairingAvailable.set(true), // unknown: let the user try; a real failure shows on the request
+    );
+  }
 
   protected readonly wine = computed(() => (this.wineResource.hasValue() ? this.wineResource.value() : null));
   protected readonly entries = computed(() =>
@@ -166,6 +174,31 @@ export class WineDetail {
       this.toast.error(errorMessage(error));
     } finally {
       this.bottleBusy.set(false);
+    }
+  }
+
+  // ----- Food pairing: dishes for this wine; flüchtig, nothing is stored -----
+
+  private readonly pairing = inject(PairingService);
+  /** null until the status is known; false replaces the button with a notice. */
+  protected readonly pairingAvailable = signal<boolean | null>(null);
+  /** Suggestions belong to one wine: they are dropped when another wine is shown. */
+  protected readonly dishes = linkedSignal<string, DishSuggestion[] | null>({ source: this.id, computation: () => null });
+  protected readonly dishesBusy = signal(false);
+  protected readonly dishesError = linkedSignal<string, string | null>({ source: this.id, computation: () => null });
+
+  protected async suggestDishes(): Promise<void> {
+    if (this.dishesBusy()) return;
+    const id = this.id();
+    this.dishesBusy.set(true);
+    this.dishesError.set(null);
+    try {
+      const result = await this.pairing.dishesForWine(id);
+      if (id === this.id()) this.dishes.set(result.items);
+    } catch (error) {
+      if (id === this.id()) this.dishesError.set(errorMessage(error));
+    } finally {
+      this.dishesBusy.set(false);
     }
   }
 

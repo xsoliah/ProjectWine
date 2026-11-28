@@ -40,6 +40,11 @@ public sealed class TestWorld : IDisposable
     public BottleAnalyzer Bottles { get; }
     public CaptureProcessor Processor { get; }
     public FakeResearchAgent Agent { get; } = new();
+    public FakePairingAgent PairingAgent { get; } = new();
+
+    /// <summary>False simulates a server without API key: the pairing service has no agent.</summary>
+    public bool PairingConfigured { get; set; } = true;
+    public PairingService Pairing => new(Db, User, PairingConfigured ? PairingAgent : null);
     public FakeCaptureAvailability Availability { get; } = new();
     public FakeCaptureQueue Queue { get; } = new();
     public PhotoCaptureOptions CaptureOptions { get; } = new() { RetryDelays = [TimeSpan.Zero, TimeSpan.Zero] };
@@ -112,7 +117,7 @@ public sealed class TestWorld : IDisposable
         {
             await action();
         }
-        catch (Exception ex) when (ex is DomainException or NotFoundException or ConflictException or QuotaExceededException or ServiceUnavailableException)
+        catch (Exception ex) when (ex is DomainException or NotFoundException or ConflictException or QuotaExceededException or ServiceUnavailableException or WineCellar.Application.Pairing.PairingUnavailableException)
         {
             LastError = ex;
         }

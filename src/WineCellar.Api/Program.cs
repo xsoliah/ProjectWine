@@ -78,6 +78,7 @@ app.MapStatisticsEndpoints();
 app.MapRackEndpoints();
 app.MapCellarRoomEndpoints();
 app.MapCaptureEndpoints();
+app.MapPairingEndpoints();
 
 // Angular client-side routing: everything that is not an API call falls back to index.html.
 app.MapFallbackToFile("{*path:regex(^(?!api/).*$)}", "index.html");

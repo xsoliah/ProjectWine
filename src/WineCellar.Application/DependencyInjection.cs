@@ -23,6 +23,7 @@ public static class DependencyInjection
         services.AddScoped<CaptureService>();
         services.AddScoped<BottleShapeService>();
         services.AddScoped<DrinkingCurveService>();
+        services.AddScoped<PairingService>();
         services.AddScoped<Capture.BottleAnalyzer>();
         services.AddScoped<Capture.CaptureProcessor>();
         return services;

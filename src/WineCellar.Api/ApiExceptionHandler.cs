@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
 using WineCellar.Application;
 using WineCellar.Application.Capture;
+using WineCellar.Application.Pairing;
 using WineCellar.Domain;
 
 namespace WineCellar.Api;
@@ -18,6 +19,7 @@ public class ApiExceptionHandler(IProblemDetailsService problemDetails) : IExcep
             ConflictException => (StatusCodes.Status409Conflict, "Konflikt"),
             QuotaExceededException => (StatusCodes.Status429TooManyRequests, "Tageslimit erreicht"),
             ServiceUnavailableException => (StatusCodes.Status503ServiceUnavailable, "Nicht verfügbar"),
+            PairingUnavailableException => (StatusCodes.Status502BadGateway, "KI-Dienst nicht verfügbar"),
             _ => (0, null)
         };
         if (status == 0) return false;

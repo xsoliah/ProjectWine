@@ -20,6 +20,11 @@
       <app-icon name="cube" />
       <span>Kellerraum</span>
     </a>
+    <a routerLink="/food" aria-label="Wein zum Essen" [attr.aria-current]="section() === 'food' ? 'page' : null">
+      <app-icon name="food" />
+      <span class="label-long" aria-hidden="true">Wein zum Essen</span>
+      <span class="label-short" aria-hidden="true">Essen</span>
+    </a>
     <a routerLink="/drafts" [attr.aria-current]="section() === 'drafts' ? 'page' : null"
       [class.mobile-hidden]="captureCounts.counts().total === 0 && section() !== 'drafts'"
       [attr.aria-label]="captureCounts.counts().ready > 0 ? 'Entwürfe, ' + captureCounts.counts().ready + ' fertig' : null">

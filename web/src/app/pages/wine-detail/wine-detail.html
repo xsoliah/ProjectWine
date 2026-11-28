@@ -150,6 +150,39 @@
       </div>
     </section>
 
+    <section class="panel" aria-labelledby="pairing-title">
+      <h2 id="pairing-title">Passendes Essen</h2>
+      @if (pairingAvailable() === false) {
+        <p class="muted hint" role="status">
+          Diese Funktion ist nicht eingerichtet: Auf dem Server ist kein Anthropic-API-Schlüssel hinterlegt.
+        </p>
+      } @else {
+        @if (dishes(); as list) {
+          @if (list.length > 0) {
+            <ul class="dishes">
+              @for (dish of list; track dish.title) {
+                <li><strong>{{ dish.title }}</strong><span class="muted"> – {{ dish.reason }}</span></li>
+              }
+            </ul>
+          } @else {
+            <p class="muted hint">Es wurde kein passendes Gericht gefunden.</p>
+          }
+        }
+        @if (dishesError(); as text) {
+          <p class="banner error" role="alert">{{ text }}</p>
+        }
+        <div class="row">
+          <button type="button" class="btn btn-small" [disabled]="dishesBusy() || pairingAvailable() === null"
+            (click)="suggestDishes()">
+            {{ dishesError() ? 'Erneut versuchen' : dishes() ? 'Neue Vorschläge' : 'Passendes Essen vorschlagen' }}
+          </button>
+          @if (dishesBusy()) {
+            <span class="muted hint" role="status">Der Sommelier überlegt …</span>
+          }
+        </div>
+      }
+    </section>
+
     <section class="panel" aria-label="Details">
       <dl>
         @if (w.region) { <dt>Region</dt><dd>{{ w.region.name }}</dd> }
