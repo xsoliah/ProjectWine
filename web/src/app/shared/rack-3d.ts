@@ -75,6 +75,7 @@ import {
   focusDistance,
   focusTarget,
   slidePose,
+  tapAction,
 } from './rack-3d-look';
 
 /** One slot is 1 x 1 unit; a Bordeaux bottle is about 4 times as long as it is wide. */
@@ -172,7 +173,7 @@ interface CameraPose {
     <button type="button" class="btn btn-small reset" (click)="resetView()">
       <app-icon name="reset" /> Ansicht zurücksetzen
     </button>
-    <p class="help muted" aria-hidden="true">Ziehen zum Drehen, Zwei-Finger-Geste oder Mausrad zum Zoomen, Tippen wählt eine Reihe.</p>
+    <p class="help muted" aria-hidden="true">Ziehen zum Drehen, Zwei-Finger-Geste oder Mausrad zum Zoomen, Tippen wählt eine Reihe, Tippen ins Leere fährt sie wieder ein.</p>
   `,
   styles: `
     :host {
@@ -216,6 +217,8 @@ export class Rack3d {
   readonly bottleTapped = output<RackSlot>();
   /** Tap on empty space, or on the selected row, while a bottle is focused. */
   readonly emptyTapped = output<void>();
+  /** Tap on empty space, or on a free slot of the selected row, in the row view: the row wants to slide back in. */
+  readonly rowDeselected = output<void>();
   /** Horizontal swipe while a bottle is focused: wants the previous/next bottle. */
   readonly swipe = output<'prev' | 'next'>();
   /** "Ansicht zurücksetzen" was used while a bottle is focused. */
@@ -545,13 +548,11 @@ export class Rack3d {
       return;
     }
     const hit = this.raycaster.intersectObject(this.built.hits, false)[0];
-    if (hit?.instanceId === undefined) {
-      if (this.focused) this.emptyTapped.emit();
-      return;
-    }
-    const row = cellFromIndex(hit.instanceId, this.rack().width).row;
-    if (this.focused && row === this.pullTarget) this.emptyTapped.emit();
-    else this.rowSelected.emit(row);
+    const row = hit?.instanceId === undefined ? null : cellFromIndex(hit.instanceId, this.rack().width).row;
+    const action = tapAction(row, this.pullTarget, this.focused);
+    if (action === 'empty') this.emptyTapped.emit();
+    else if (action === 'deselect') this.rowDeselected.emit();
+    else if (action === 'select' && row !== null) this.rowSelected.emit(row);
   };
 
   private resize(): void {

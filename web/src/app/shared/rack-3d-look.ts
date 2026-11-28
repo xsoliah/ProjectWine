@@ -149,3 +149,12 @@ export function rowPosition(slots: RackSlot[], current: RackSlot): { rank: numbe
   const row = slots.filter((s) => s.row === current.row).sort((a, b) => a.column - b.column);
   return { rank: row.findIndex((s) => s.id === current.id) + 1, count: row.length };
 }
+
+/** What a tap that hit no pulled-out bottle means: `row` is the tapped slot's row (null = no slot hit). */
+export type TapAction = 'select' | 'deselect' | 'empty' | 'none';
+
+export function tapAction(row: number | null, selectedRow: number | null, focused: boolean): TapAction {
+  if (row !== null && row !== selectedRow) return 'select';
+  if (focused) return 'empty';
+  return selectedRow !== null ? 'deselect' : 'none';
+}

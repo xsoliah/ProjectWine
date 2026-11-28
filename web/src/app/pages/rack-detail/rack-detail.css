@@ -364,3 +364,11 @@
   align-items: center;
   gap: var(--space-2);
 }
+
+/* Slides the selected row back in; the reset button of the 3D view sits top right. */
+.retract {
+  position: absolute;
+  top: var(--space-2);
+  left: var(--space-2);
+  z-index: 2;
+}
