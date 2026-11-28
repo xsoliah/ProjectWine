@@ -35,8 +35,25 @@ export function isClearGlass(type: WineType | null | undefined): boolean {
   return type === 'White';
 }
 
+/** Red wine glass is slightly see-through: darker than white, so its opacity is higher. */
+export function isTranslucentGlass(type: WineType | null | undefined): boolean {
+  return type === 'Red';
+}
+
+/** Glass material per wine type: `clear` (white), `translucent` (red) or `opaque` (all others). */
+export type GlassMaterial = 'opaque' | 'translucent' | 'clear';
+
+export function glassMaterial(type: WineType | null | undefined): GlassMaterial {
+  if (isClearGlass(type)) return 'clear';
+  if (isTranslucentGlass(type)) return 'translucent';
+  return 'opaque';
+}
+
 /** Settings of the see-through glass material, shared by the single view and the rack. */
 export const CLEAR_GLASS = { opacity: 0.4, roughness: 0.08, envMapIntensity: 1.6 } as const;
+
+/** Opacity of the slightly see-through red wine glass; kept higher than white so it stays dark. */
+export const RED_GLASS_OPACITY = 0.75;
 
 /** Foil capsule over the neck. */
 export const CAPSULE_BY_TYPE: Record<WineType, string> = {
