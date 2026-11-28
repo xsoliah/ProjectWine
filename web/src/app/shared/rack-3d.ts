@@ -54,6 +54,8 @@ import {
   standardShape,
 } from '../core/bottle';
 import { BottleForm } from '../core/models';
+import { GlassTint } from '../core/glass-tint';
+import { GlassTintService } from '../core/glass-tint.service';
 import { ImageCache } from '../core/images';
 import { Rack, RackSlot } from '../core/models';
 import { cellFromIndex, cellIndex } from '../core/racks';
@@ -65,7 +67,7 @@ import {
   FOCUS_DURATION_MS,
   FOCUS_INSET,
   CLEAR_GLASS,
-  GLASS_BY_TYPE,
+  glassColor,
   isClearGlass,
   LabelAtlas,
   NEIGHBOR_DURATION_MS,
@@ -253,6 +255,7 @@ export class Rack3d {
   private readonly corkMaterial = new MeshStandardMaterial({ color: '#c9a577', roughness: 0.9, metalness: 0 });
   private placements: Placement[] = [];
   private readonly images = inject(ImageCache);
+  private readonly glassTint = inject(GlassTintService);
   private readonly glass = new MeshStandardMaterial({ roughness: 0.12, metalness: 0, envMapIntensity: 1.3 });
   private readonly clearGlass = new MeshStandardMaterial({
     roughness: CLEAR_GLASS.roughness,
@@ -315,8 +318,9 @@ export class Rack3d {
     effect(() => {
       const rack = this.rack();
       const row = this.selectedRow();
+      const tint = this.glassTint.tint();
       if (!this.ready()) return;
-      this.sync(rack, row);
+      this.sync(rack, row, tint);
     });
 
     effect(() => {
@@ -597,7 +601,7 @@ export class Rack3d {
   }
 
   /** Rebuilds the frame when the size changed, then places bottles, labels and the row highlight. */
-  private sync(rack: Rack, selectedRow: number | null): void {
+  private sync(rack: Rack, selectedRow: number | null, tint: GlassTint): void {
     const key = `${rack.id}:${rack.height}x${rack.width}`;
     if (this.built?.key !== key) {
       this.build(rack, key);
@@ -625,7 +629,7 @@ export class Rack3d {
     rack.slots.forEach((slot, i) => {
       const { form, index } = this.placements[i];
       const meshes = built.forms.get(form)!;
-      color.set(GLASS_BY_TYPE[slot.wine.type] ?? GLASS_BY_TYPE.Other);
+      color.set(glassColor(slot.wine.type, tint));
       meshes.bottles.setColorAt(index, color);
       meshes.clear.setColorAt(index, color);
       color.set(CAPSULE_BY_TYPE[slot.wine.type] ?? CAPSULE_BY_TYPE.Other);

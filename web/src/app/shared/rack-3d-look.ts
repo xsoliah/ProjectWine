@@ -1,16 +1,34 @@
 import { BOTTLE_LENGTH } from '../core/bottle';
+import { GlassTint } from '../core/glass-tint';
 import { RackSlot, WineType } from '../core/models';
 
-/** Natural bottle glass colors (instead of the bright type badge colors). */
-export const GLASS_BY_TYPE: Record<WineType, string> = {
-  Red: '#101a0c',
-  White: '#d2e6cf',
-  Rose: '#d9b4b0',
-  Sparkling: '#1f2c17',
-  Dessert: '#9a6a24',
-  Fortified: '#24170d',
-  Other: '#34402f',
+/** Natural bottle glass colors (instead of the bright type badge colors), in two tints: classic bottle green or the former near-black. */
+export const GLASS_PALETTES: Record<GlassTint, Record<WineType, string>> = {
+  dark: {
+    Red: '#101a0c',
+    White: '#d2e6cf',
+    Rose: '#d9b4b0',
+    Sparkling: '#1f2c17',
+    Dessert: '#9a6a24',
+    Fortified: '#24170d',
+    Other: '#34402f',
+  },
+  green: {
+    Red: '#1f3a1c',
+    White: '#c4e0bd',
+    Rose: '#d9b4b0',
+    Sparkling: '#2c4a22',
+    Dessert: '#9a6a24',
+    Fortified: '#24170d',
+    Other: '#3f5a37',
+  },
 };
+
+/** Glass color of a wine type in the chosen tint; unknown types fall back to `Other`. */
+export function glassColor(type: WineType | null | undefined, tint: GlassTint): string {
+  const palette = GLASS_PALETTES[tint];
+  return (type && palette[type]) || palette.Other;
+}
 
 /** White wine glass is see-through (flint glass); every other type stays opaque. */
 export function isClearGlass(type: WineType | null | undefined): boolean {
