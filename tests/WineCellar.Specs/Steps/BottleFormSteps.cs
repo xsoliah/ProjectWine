@@ -22,6 +22,21 @@ public sealed class BottleFormSteps(TestWorld world)
     public async Task WhenSetForm(string wineName, string form) =>
         await world.TryAsync(() => SetFormAsync(wineName, Enum.Parse<BottleForm>(form)));
 
+    [When(@"ich den Flaschentyp von ""([^""]*)"" in der Ansicht auf ""([^""]*)"" stelle")]
+    public async Task WhenPickForm(string wineName, string form) =>
+        await world.TryAsync(async () =>
+            await world.Wines.SetBottleFormAsync((await world.FindWineAsync(wineName)).Id, new SetBottleFormRequest(Enum.Parse<BottleForm>(form))));
+
+    [When(@"ich den Flaschentyp von ""([^""]*)"" in der Ansicht auf automatisch stelle")]
+    public async Task WhenPickAutomatic(string wineName) =>
+        await world.TryAsync(async () =>
+            await world.Wines.SetBottleFormAsync((await world.FindWineAsync(wineName)).Id, new SetBottleFormRequest(null)));
+
+    [When(@"ich den Flaschentyp von ""([^""]*)"" in der Ansicht auf einen ungültigen Wert stelle")]
+    public async Task WhenPickInvalid(string wineName) =>
+        await world.TryAsync(async () =>
+            await world.Wines.SetBottleFormAsync((await world.FindWineAsync(wineName)).Id, new SetBottleFormRequest((BottleForm)99)));
+
     [When(@"ich die Flaschenform von ""([^""]*)"" auf automatisch setze")]
     public async Task WhenAutomatic(string wineName) => await world.TryAsync(() => SetFormAsync(wineName, null));
 

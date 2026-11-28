@@ -213,6 +213,9 @@ public record SlotLocationDto(Guid SlotId, Guid RackId, string RackName, int Row
 public record RackSummaryDto(Guid Id, string Name, int Height, int Width, int Capacity, int Occupied, int Free);
 
 /// <summary>Short info about the wine in a slot.</summary>
+/// <summary>Chooses the bottle form of a wine; null = automatic (follows the wine type).</summary>
+public record SetBottleFormRequest(BottleForm? BottleForm);
+
 public record RackWineDto(Guid Id, string Name, string? Producer, int? Vintage, WineType Type, Guid? LabelImageId = null, int BottleSizeMl = 750, BottleForm? BottleForm = null);
 
 public record RackSlotDto(Guid Id, int Row, int Column, RackWineDto Wine);

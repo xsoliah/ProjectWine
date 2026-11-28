@@ -17,7 +17,9 @@ public enum BottleForm
     Bordeaux,
     Burgundy,
     Champagne,
-    Flute
+    Flute,
+    Port,
+    Bocksbeutel
 }
 
 /// <summary>Why bottles left the cellar. Every kind ends up in the archive.</summary>

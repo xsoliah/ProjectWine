@@ -9,7 +9,7 @@ import {
   Vector3,
 } from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
-import { radiusAt } from '../core/bottle';
+import { smoothRadiusAt } from '../core/bottle';
 import { BottleForm, BottleShape } from '../core/models';
 
 /** Only the sparkling wine bottle has its own detailed model (punt, foil, wire cage, cork); every other form is a plain lathe. */
@@ -64,7 +64,7 @@ function bar(a: Vector3, b: Vector3, radius: number): BufferGeometry {
  * `lift` thickens the foil (so it does not flicker against the glass).
  */
 export function sparklingParts(shape: BottleShape, length: number, lift = 0): SparklingParts {
-  const r = (height: number) => radiusAt(shape, height) * length;
+  const r = (height: number) => smoothRadiusAt(shape, height) * length;
   const y = (height: number) => height * length - length / 2;
   const start = 0.76;
 

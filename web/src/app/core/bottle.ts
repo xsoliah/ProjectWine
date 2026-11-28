@@ -34,10 +34,24 @@ export const BOTTLE_FORM_SPECS: Record<BottleForm, FormSpec> = {
   },
   Champagne: {
     wall: [
-      [0.38, 0], [0.42, 0.04], [0.42, 1.45], [0.4, 1.6], [0.34, 1.85], [0.25, 2.1], [0.18, 2.3],
-      [0.14, 2.45], [0.13, 2.7], [0.148, 2.74], [0.148, 2.86], [0.115, 2.9],
+      [0.38, 0], [0.42, 0.04], [0.42, 1.45], [0.405, 1.6], [0.36, 1.78], [0.29, 1.98], [0.215, 2.18],
+      [0.165, 2.36], [0.14, 2.5], [0.13, 2.64], [0.133, 2.72], [0.148, 2.76], [0.148, 2.86], [0.115, 2.9],
     ],
     capsuleStart: 0.76,
+  },
+  Port: {
+    wall: [
+      [0.34, 0], [0.37, 0.03], [0.37, 1.7], [0.355, 1.82], [0.28, 1.98], [0.19, 2.1], [0.145, 2.2],
+      [0.14, 2.4], [0.17, 2.5], [0.165, 2.58], [0.13, 2.66], [0.12, 2.72], [0.135, 2.76], [0.135, 2.88], [0.1, 2.9],
+    ],
+    capsuleStart: 0.85,
+  },
+  Bocksbeutel: {
+    wall: [
+      [0.3, 0], [0.36, 0.06], [0.42, 0.4], [0.43, 0.9], [0.42, 1.4], [0.36, 1.85], [0.25, 2.1], [0.17, 2.3],
+      [0.12, 2.45], [0.115, 2.7], [0.13, 2.74], [0.13, 2.88], [0.095, 2.9],
+    ],
+    capsuleStart: 0.84,
   },
   Flute: {
     wall: [
@@ -63,6 +77,77 @@ export function capsuleDimensions(shape: BottleShape, form: BottleForm): { start
   const start = BOTTLE_FORM_SPECS[form].capsuleStart;
   const top = 0.99;
   return { start, top, bottomRadius: radiusAt(shape, start) * 1.06, topRadius: radiusAt(shape, top - 0.03) * 1.06 };
+}
+
+/**
+ * Slopes of a monotone cubic through the points (Fritsch-Butland): no overshoot between the points, and a flat
+ * tangent at every local extreme (so a bulge stays round instead of swinging out).
+ */
+function monotoneSlopes(xs: readonly number[], ys: readonly number[]): number[] {
+  const n = xs.length;
+  const h = xs.slice(1).map((x, i) => x - xs[i]);
+  const d = h.map((hi, i) => (ys[i + 1] - ys[i]) / hi);
+  const m = new Array<number>(n);
+  m[0] = d[0];
+  m[n - 1] = d[n - 2];
+  for (let i = 1; i < n - 1; i++) {
+    m[i] =
+      d[i - 1] * d[i] <= 0
+        ? 0
+        : (3 * (h[i - 1] + h[i])) / ((2 * h[i] + h[i - 1]) / d[i - 1] + (h[i] + 2 * h[i - 1]) / d[i]);
+  }
+  return m;
+}
+
+/** Hermite value between point i and i + 1 at t (0..1). */
+function hermite(xs: readonly number[], ys: readonly number[], m: readonly number[], i: number, t: number): number {
+  const h = xs[i + 1] - xs[i];
+  const t2 = t * t;
+  const t3 = t2 * t;
+  return (
+    (2 * t3 - 3 * t2 + 1) * ys[i] + (t3 - 2 * t2 + t) * h * m[i] + (-2 * t3 + 3 * t2) * ys[i + 1] + (t3 - t2) * h * m[i + 1]
+  );
+}
+
+/** Whether the heights ascend strictly (otherwise a wall cannot be smoothed and is used as it is). */
+function ascending(wall: Wall): boolean {
+  return wall.length >= 2 && wall.every((p, i) => i === 0 || p[1] > wall[i - 1][1]);
+}
+
+/**
+ * Rounds a wall: a monotone cubic through the points of [radius, height], sampled finely (about `samples` points in
+ * all, every original point included). The bottle then has no kinks between its points, e.g. a round neck instead of a cone.
+ */
+export function smoothWall(wall: Wall, samples = 56): [number, number][] {
+  if (!ascending(wall)) return wall.map(([r, y]) => [r, y]);
+  const ys = wall.map((p) => p[0]);
+  const xs = wall.map((p) => p[1]);
+  const m = monotoneSlopes(xs, ys);
+  const span = xs[xs.length - 1] - xs[0];
+  const out: [number, number][] = [];
+  for (let i = 0; i < xs.length - 1; i++) {
+    const steps = Math.max(1, Math.round(((xs[i + 1] - xs[i]) / span) * samples));
+    for (let k = 0; k < steps; k++) {
+      const t = k / steps;
+      out.push([hermite(xs, ys, m, i, t), xs[i] + (xs[i + 1] - xs[i]) * t]);
+    }
+  }
+  out.push([ys[ys.length - 1], xs[xs.length - 1]]);
+  return out;
+}
+
+/** Radius of the rounded wall at a height (0..1), as a share of the bottle length; the smooth counterpart of `radiusAt`. */
+export function smoothRadiusAt(shape: BottleShape, height: number): number {
+  const p = shape.profile;
+  const xs = p.map((q) => q.height);
+  if (p.length < 2 || !xs.every((x, i) => i === 0 || x > xs[i - 1])) return radiusAt(shape, height);
+  if (height <= xs[0]) return p[0].radius;
+  if (height >= xs[xs.length - 1]) return p[p.length - 1].radius;
+  const ys = p.map((q) => q.radius);
+  const m = monotoneSlopes(xs, ys);
+  let i = 0;
+  while (xs[i + 1] < height) i++;
+  return hermite(xs, ys, m, i, (height - xs[i]) / (xs[i + 1] - xs[i]));
 }
 
 /** Closes a wall profile on the axis (bottom and mouth) so a lathe makes a solid bottle. */

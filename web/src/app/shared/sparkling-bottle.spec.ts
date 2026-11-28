@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { BOTTLE_LENGTH, labelFrame, standardShape, wallPoints } from '../core/bottle';
+import { BOTTLE_LENGTH, labelFrame, smoothWall, standardShape, wallPoints } from '../core/bottle';
 import {
   CAGE_RING,
   CORK_BOTTOM,
@@ -49,6 +49,18 @@ describe('sparkling bottle model', () => {
     const cork = box(parts.cork);
     expect(cork.min.y).toBeCloseTo(CORK_BOTTOM * BOTTLE_LENGTH - half, 3);
     expect(cork.max.y).toBeGreaterThan(BOTTLE_LENGTH / 2);
+  });
+
+  it('lets the foil sit just over the rounded neck (never inside the glass)', () => {
+    const glass = smoothWall(wallPoints(shape, BOTTLE_LENGTH));
+    const half = BOTTLE_LENGTH / 2;
+    const foil = sparklingParts(shape, BOTTLE_LENGTH).foil.getAttribute('position');
+    for (let i = 0; i < foil.count; i++) {
+      const y = foil.getY(i) + half;
+      if (y < 0.78 * BOTTLE_LENGTH || y > 0.94 * BOTTLE_LENGTH) continue;
+      const above = glass.find(([, gy]) => gy >= y)!;
+      expect(Math.hypot(foil.getX(i), foil.getZ(i))).toBeGreaterThanOrEqual(above[0] * 0.97);
+    }
   });
 
   it('keeps the foil and the cage away from the label', () => {

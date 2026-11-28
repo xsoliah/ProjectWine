@@ -125,6 +125,20 @@ dd {
   width: min(100%, 22rem);
 }
 
+/* Quick switch for the bottle type under the 3D view. */
+.form-picker {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+  font-size: 0.875rem;
+}
+
+.form-picker select {
+  min-width: 0;
+  flex: 1;
+}
+
 /* The back label is shown whole and unedited: never cropped, never stretched. */
 .back-image {
   max-width: min(100%, 24rem);

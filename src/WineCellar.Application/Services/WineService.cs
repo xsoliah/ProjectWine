@@ -78,6 +78,14 @@ public class WineService(
         await db.SaveChangesAsync(ct);
     }
 
+    public async Task<WineDto> SetBottleFormAsync(Guid id, SetBottleFormRequest request, CancellationToken ct = default)
+    {
+        var wine = await FindOwnedAsync(id, track: true, ct);
+        wine.SetBottleForm(request.BottleForm);
+        await db.SaveChangesAsync(ct);
+        return wine.ToDto();
+    }
+
     public async Task<WineDto> AddBottlesAsync(Guid id, int count, CancellationToken ct = default)
     {
         var wine = await FindOwnedAsync(id, track: true, ct);

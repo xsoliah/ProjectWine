@@ -43,7 +43,8 @@ import {
   labelFrame,
   labelUvCrop,
   lathePoints,
-  radiusAt,
+  smoothRadiusAt,
+  smoothWall,
   stepView,
   wallPoints,
 } from '../core/bottle';
@@ -90,7 +91,7 @@ export function patchGeometry(
   for (let j = 0; j <= rows; j++) {
     const t = j / rows;
     const height = bottom + t * (top - bottom);
-    const radius = radiusAt(shape, height) * length + lift;
+    const radius = smoothRadiusAt(shape, height) * length + lift;
     for (let i = 0; i <= columns; i++) {
       const s = i / columns;
       const angle = frame.startAngle + s * frame.arc;
@@ -444,7 +445,7 @@ export class Bottle3d {
     this.foil.color.set(CAPSULE_BY_TYPE[type] ?? CAPSULE_BY_TYPE.Other);
 
     const sparkling = hasSparklingModel(form);
-    const wall = wallPoints(shape, length);
+    const wall = smoothWall(wallPoints(shape, length));
     const outline = sparkling ? sparklingGlassPoints(wall, length) : lathePoints(wall);
     const body = new LatheGeometry(outline.map(([r, y]) => new Vector2(r, y)), 48);
     body.translate(0, -length / 2, 0);

@@ -31,6 +31,15 @@
       } @else if (show3d()) {
         <app-bottle-3d class="bottle-view" [shape]="w.bottleShape" [type]="w.type" [form]="w.bottleForm" [sizeMl]="w.bottleSizeMl"
           [labelImageId]="w.labelImageId" [backImageId]="w.backImageId" [name]="w.name" (unavailable)="onWebglUnavailable()" />
+        <label class="form-picker">
+          <span>Flaschentyp</span>
+          <select [value]="w.bottleForm ?? ''" (change)="chooseForm($any($event.target).value)">
+            <option value="">Automatisch (nach Art)</option>
+            @for (f of bottleFormOptions; track f.value) {
+              <option [value]="f.value">{{ f.label }}</option>
+            }
+          </select>
+        </label>
       } @else if (view() === 'bottle' && w.bottleImageId) {
         <img class="bottle-image" [appAuthImage]="w.bottleImageId" [alt]="'Flasche ' + w.name" />
       } @else if (w.labelImageId) {

@@ -5,6 +5,8 @@ export const BOTTLE_FORM_OPTIONS: readonly { value: BottleForm; label: string }[
   { value: 'Burgundy', label: 'Burgunder' },
   { value: 'Champagne', label: 'Champagner / Schaumwein' },
   { value: 'Flute', label: 'Schlegel (Flöte)' },
+  { value: 'Port', label: 'Port' },
+  { value: 'Bocksbeutel', label: 'Bocksbeutel' },
 ];
 
 export function bottleFormLabel(form: BottleForm): string {
