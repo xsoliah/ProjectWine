@@ -10,6 +10,7 @@ import {
   sparklingGlassPoints,
   sparklingParts,
 } from './sparkling-bottle';
+import { wineGeometry, wineSurfaceHeight } from './wine-fill';
 
 const shape = standardShape('Sparkling', 'Champagne');
 
@@ -82,5 +83,17 @@ describe('sparkling bottle model', () => {
     const parts = sparklingParts(shape, BOTTLE_LENGTH);
     expect(box(parts.foil).min.y).toBeGreaterThan(labelTop);
     expect(box(parts.wire).min.y).toBeGreaterThan(labelTop);
+  });
+});
+
+describe('sparkling wine in the bottle', () => {
+  it('fills the punt-shaped glass with wine up to the same level as the other bottles', () => {
+    const glass = sparklingGlassPoints(wallPoints(shape, BOTTLE_LENGTH), BOTTLE_LENGTH);
+    const wine = wineGeometry(glass, BOTTLE_LENGTH, 24);
+    const bounds = box(wine);
+    expect(bounds.max.y).toBeCloseTo(wineSurfaceHeight(BOTTLE_LENGTH), 5);
+    // Inside the bottle from its base up; the punt keeps the wine from reaching the axis of the dent.
+    expect(bounds.min.y).toBeGreaterThanOrEqual(-BOTTLE_LENGTH / 2 - 1e-6);
+    wine.dispose();
   });
 });

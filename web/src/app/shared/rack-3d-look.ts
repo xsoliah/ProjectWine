@@ -30,13 +30,39 @@ export function glassColor(type: WineType | null | undefined, tint: GlassTint): 
   return (type && palette[type]) || palette.Other;
 }
 
-/** White wine glass is see-through (flint glass); every other type stays opaque. */
+/** White wine glass is the see-through flint glass; every other type is translucent too, so the wine shows (see TINTED_GLASS). */
 export function isClearGlass(type: WineType | null | undefined): boolean {
   return type === 'White';
 }
 
-/** Settings of the see-through glass material, shared by the single view and the rack. */
+/** Settings of the see-through glass material of white wine, shared by the single view and the rack. */
 export const CLEAR_GLASS = { opacity: 0.4, roughness: 0.08, envMapIntensity: 1.6 } as const;
+
+/** Settings of the translucent glass of all other types: dark glass lets the wine inside show (about 0.75). */
+export const TINTED_GLASS = { opacity: 0.75, roughness: 0.12, envMapIntensity: 1.3 } as const;
+
+// ----- Simulated wine in the bottle -----
+
+/** Fill level of the simulated wine as a share of the bottle length: the same for every bottle, in the shoulder so the neck stays empty. */
+export const FILL_LEVEL = 0.7;
+/** Glass thickness: the wine's wall lies this share of the glass radius inside the glass. */
+export const WINE_WALL_SHARE = 0.05;
+
+/** Colour of the simulated wine by type (the glass colour stays as it is). */
+export const WINE_COLORS: Record<WineType, string> = {
+  Red: '#5a0e1e',
+  White: '#e4d87c',
+  Rose: '#e8917f',
+  Sparkling: '#f2cf6a',
+  Dessert: '#b9762a',
+  Fortified: '#5e2a1a',
+  Other: '#9c9070',
+};
+
+/** Wine colour of a type; unknown types fall back to `Other`. */
+export function wineColor(type: WineType | null | undefined): string {
+  return (type && WINE_COLORS[type]) || WINE_COLORS.Other;
+}
 
 /** Foil capsule over the neck. */
 export const CAPSULE_BY_TYPE: Record<WineType, string> = {

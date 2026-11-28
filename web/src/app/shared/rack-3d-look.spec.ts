@@ -8,10 +8,14 @@ import {
   tapAction,
   CAPSULE_BY_TYPE,
   CLEAR_GLASS,
+  FILL_LEVEL,
   GLASS_PALETTES,
+  TINTED_GLASS,
+  WINE_COLORS,
   glassColor,
   isClearGlass,
   LabelAtlas,
+  wineColor,
   PULL_DISTANCE,
   PULL_PITCH,
   PULL_ROLL,
@@ -54,10 +58,16 @@ describe('glass palette', () => {
     expect(g).toBeGreaterThanOrEqual(r);
   });
 
-  it('makes only white wine glass see-through', () => {
+  it('makes only white wine glass the lightest see-through glass', () => {
     for (const type of TYPES) expect(isClearGlass(type)).toBe(type === 'White');
     expect(CLEAR_GLASS.opacity).toBeGreaterThan(0.2);
     expect(CLEAR_GLASS.opacity).toBeLessThan(0.6);
+  });
+
+  it('makes the glass of all other types translucent, about 0.75, so the wine shows', () => {
+    expect(TINTED_GLASS.opacity).toBeGreaterThan(0.7);
+    expect(TINTED_GLASS.opacity).toBeLessThan(0.8);
+    expect(TINTED_GLASS.opacity).toBeGreaterThan(CLEAR_GLASS.opacity);
   });
 
   it('keeps rose pinkish and dessert wine amber, both distinct from white', () => {
@@ -112,6 +122,39 @@ describe('glass tints', () => {
     expect(glassColor('Red', 'dark')).toBe(GLASS_PALETTES.dark.Red);
     expect(glassColor(null, 'green')).toBe(GLASS_PALETTES.green.Other);
     expect(glassColor('Unknown' as WineType, 'dark')).toBe(GLASS_PALETTES.dark.Other);
+  });
+});
+
+describe('simulated wine', () => {
+  it('fills every bottle to the same level, in the shoulder below the neck', () => {
+    expect(FILL_LEVEL).toBeGreaterThan(0.6);
+    expect(FILL_LEVEL).toBeLessThan(0.8);
+  });
+
+  it('has a wine colour for every wine type that differs from the glass colour', () => {
+    for (const type of TYPES) {
+      expect(WINE_COLORS[type]).toMatch(/^#[0-9a-f]{6}$/);
+      expect(WINE_COLORS[type]).not.toBe(GLASS_BY_TYPE[type]);
+    }
+  });
+
+  it('gives red wine a dark ruby, white wine a pale yellow, rose a salmon and sparkling a light gold', () => {
+    const [rr, rg, rb] = channels(WINE_COLORS.Red);
+    expect(rr).toBeGreaterThan(rg);
+    expect(rr).toBeGreaterThan(rb);
+    expect(Math.max(...channels(WINE_COLORS.Red))).toBeLessThan(0x80);
+    const [wr, wg, wb] = channels(WINE_COLORS.White);
+    expect(wb).toBeLessThan(Math.min(wr, wg) * 0.7);
+    const [pr, pg] = channels(WINE_COLORS.Rose);
+    expect(pr).toBeGreaterThan(pg);
+    const [sr, sg, sb] = channels(WINE_COLORS.Sparkling);
+    expect(sb).toBeLessThan(Math.min(sr, sg) * 0.7);
+  });
+
+  it('looks up the wine colour by type and falls back to Other', () => {
+    expect(wineColor('Red')).toBe(WINE_COLORS.Red);
+    expect(wineColor(null)).toBe(WINE_COLORS.Other);
+    expect(wineColor('Unknown' as WineType)).toBe(WINE_COLORS.Other);
   });
 });
 

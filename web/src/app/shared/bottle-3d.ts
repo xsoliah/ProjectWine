@@ -54,8 +54,9 @@ import { GlassTint } from '../core/glass-tint';
 import { BottleForm, BottleShape, WineType } from '../core/models';
 import { Icon } from './icon';
 import { GlassTintService } from '../core/glass-tint.service';
-import { CAPSULE_BY_TYPE, CLEAR_GLASS, glassColor, isClearGlass } from './rack-3d-look';
+import { CAPSULE_BY_TYPE, CLEAR_GLASS, TINTED_GLASS, glassColor, isClearGlass, wineColor } from './rack-3d-look';
 import { hasSparklingModel, sparklingGlassPoints, sparklingParts } from './sparkling-bottle';
+import { wineGeometry } from './wine-fill';
 
 /** The label floats slightly above the glass so the two surfaces do not flicker. */
 const LABEL_LIFT = 0.004;
@@ -222,7 +223,17 @@ export class Bottle3d {
   private startDistance = 8;
   private userMoved = false;
 
-  private readonly glass = new MeshStandardMaterial({ roughness: 0.12, metalness: 0, envMapIntensity: 1.3 });
+  /** Translucent glass of all types but white, so the simulated wine inside shows through it. */
+  private readonly glass = new MeshStandardMaterial({
+    roughness: TINTED_GLASS.roughness,
+    metalness: 0,
+    envMapIntensity: TINTED_GLASS.envMapIntensity,
+    transparent: true,
+    opacity: TINTED_GLASS.opacity,
+    depthWrite: false,
+    side: DoubleSide,
+  });
+  private readonly wine = new MeshStandardMaterial({ roughness: 0.25, metalness: 0 });
   private readonly clearGlass = new MeshStandardMaterial({
     roughness: CLEAR_GLASS.roughness,
     metalness: 0,
@@ -459,6 +470,7 @@ export class Bottle3d {
     const color = glassColor(type, tint);
     this.glass.color.set(color);
     this.clearGlass.color.set(color);
+    this.wine.color.set(wineColor(type));
     this.foil.color.set(CAPSULE_BY_TYPE[type] ?? CAPSULE_BY_TYPE.Other);
 
     const sparkling = hasSparklingModel(form);
@@ -466,7 +478,10 @@ export class Bottle3d {
     const outline = sparkling ? sparklingGlassPoints(wall, length) : lathePoints(wall);
     const body = new LatheGeometry(outline.map(([r, y]) => new Vector2(r, y)), 48);
     body.translate(0, -length / 2, 0);
-    this.geometries = [body];
+    const wineBody = wineGeometry(outline, length, 48);
+    this.geometries = [body, wineBody];
+    // The wine is opaque and drawn before the translucent glass around it.
+    this.group.add(new Mesh(wineBody, this.wine));
     const bodyMesh = new Mesh(body, isClearGlass(type) ? this.clearGlass : this.glass);
     bodyMesh.renderOrder = 1; // after the opaque parts, so the glass shows what is behind it
     this.group.add(bodyMesh);
@@ -591,7 +606,7 @@ export class Bottle3d {
     this.labelTexture?.dispose();
     this.backTexture?.dispose();
     this.stopAnimation();
-    for (const item of [this.glass, this.clearGlass, this.foil, this.wire, this.cork, this.labelMaterial, this.backMaterial]) item.dispose();
+    for (const item of [this.glass, this.clearGlass, this.wine, this.foil, this.wire, this.cork, this.labelMaterial, this.backMaterial]) item.dispose();
     this.environment?.dispose();
     this.renderer.dispose();
   }

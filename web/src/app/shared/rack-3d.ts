@@ -61,15 +61,18 @@ import { Rack, RackSlot } from '../core/models';
 import { cellFromIndex, cellIndex } from '../core/racks';
 import { Icon } from './icon';
 import { hasSparklingModel, sparklingGlassPoints, sparklingParts } from './sparkling-bottle';
+import { wineGeometry } from './wine-fill';
 import {
   ATLAS_SIZE,
   CAPSULE_BY_TYPE,
   FOCUS_DURATION_MS,
   FOCUS_INSET,
   CLEAR_GLASS,
+  TINTED_GLASS,
   glassColor,
   isClearGlass,
   LabelAtlas,
+  wineColor,
   NEIGHBOR_DURATION_MS,
   TILE_COUNT,
   PULL_DISTANCE,
@@ -106,10 +109,22 @@ const FORMS = Object.keys(BOTTLE_FORM_SPECS) as BottleForm[];
  * Built along +Y with the base at 0, then turned so the neck points to the viewer (+Z) and centred.
  */
 function bottleBody(form: BottleForm): BufferGeometry {
-  const wall = smoothWall(BOTTLE_FORM_SPECS[form].wall);
-  const outline = hasSparklingModel(form) ? sparklingGlassPoints(wall, BOTTLE_LENGTH) : lathePoints(wall);
+  const outline = glassOutline(form);
   const geometry = new LatheGeometry(outline.map(([r, y]) => new Vector2(r, y)), 20);
   geometry.translate(0, -BOTTLE_LENGTH / 2, 0);
+  geometry.rotateX(Math.PI / 2);
+  return geometry;
+}
+
+/** Outline of the glass of a form as [radius, height] pairs in rack units (sparkling wine with its punt). */
+function glassOutline(form: BottleForm): [number, number][] {
+  const wall = smoothWall(BOTTLE_FORM_SPECS[form].wall);
+  return hasSparklingModel(form) ? sparklingGlassPoints(wall, BOTTLE_LENGTH) : lathePoints(wall);
+}
+
+/** The simulated wine of a form, turned like the bottle body. */
+function wineBody(form: BottleForm): BufferGeometry {
+  const geometry = wineGeometry(glassOutline(form), BOTTLE_LENGTH, 20);
   geometry.rotateX(Math.PI / 2);
   return geometry;
 }
@@ -144,6 +159,8 @@ function labelPatch(form: BottleForm): BufferGeometry {
 
 /** Instanced meshes of one bottle form; the instances are the slots whose wine has this form. */
 interface FormMeshes {
+  /** The simulated wine inside each bottle, coloured by the wine type. */
+  wine: InstancedMesh;
   bottles: InstancedMesh;
   /** Same bottles in see-through glass (white wine): a slot is in exactly one of the two, the other gets an empty matrix. */
   clear: InstancedMesh;
@@ -245,10 +262,10 @@ export class Rack3d {
   private frame = 0;
   private startDistance = 10;
 
-  private readonly formGeometries = new Map<BottleForm, { bottle: BufferGeometry; capsule: BufferGeometry; label: BufferGeometry; wire?: BufferGeometry; cork?: BufferGeometry }>(
+  private readonly formGeometries = new Map<BottleForm, { bottle: BufferGeometry; wine: BufferGeometry; capsule: BufferGeometry; label: BufferGeometry; wire?: BufferGeometry; cork?: BufferGeometry }>(
     FORMS.map((form) => {
       const sparkling = sparklingRackParts(form);
-      return [form, { bottle: bottleBody(form), capsule: sparkling?.foil ?? capsule(form), label: labelPatch(form), wire: sparkling?.wire, cork: sparkling?.cork }];
+      return [form, { bottle: bottleBody(form), wine: wineBody(form), capsule: sparkling?.foil ?? capsule(form), label: labelPatch(form), wire: sparkling?.wire, cork: sparkling?.cork }];
     }),
   );
   private readonly wireMaterial = new MeshStandardMaterial({ color: '#b8a77a', roughness: 0.35, metalness: 0.8 });
@@ -256,7 +273,17 @@ export class Rack3d {
   private placements: Placement[] = [];
   private readonly images = inject(ImageCache);
   private readonly glassTint = inject(GlassTintService);
-  private readonly glass = new MeshStandardMaterial({ roughness: 0.12, metalness: 0, envMapIntensity: 1.3 });
+  /** Translucent glass of all types but white, so the simulated wine inside shows through it. */
+  private readonly glass = new MeshStandardMaterial({
+    roughness: TINTED_GLASS.roughness,
+    metalness: 0,
+    envMapIntensity: TINTED_GLASS.envMapIntensity,
+    transparent: true,
+    opacity: TINTED_GLASS.opacity,
+    depthWrite: false,
+    side: DoubleSide,
+  });
+  private readonly wineMaterial = new MeshStandardMaterial({ roughness: 0.25, metalness: 0 });
   private readonly clearGlass = new MeshStandardMaterial({
     roughness: CLEAR_GLASS.roughness,
     metalness: 0,
@@ -632,6 +659,7 @@ export class Rack3d {
       color.set(glassColor(slot.wine.type, tint));
       meshes.bottles.setColorAt(index, color);
       meshes.clear.setColorAt(index, color);
+      meshes.wine.setColorAt(index, color.set(wineColor(slot.wine.type)));
       color.set(CAPSULE_BY_TYPE[slot.wine.type] ?? CAPSULE_BY_TYPE.Other);
       meshes.capsules.setColorAt(index, color);
       const { tile, isNew } = this.atlas.assign(slot.wine.labelImageId);
@@ -640,11 +668,12 @@ export class Rack3d {
       this.placeSlot(rack, built, i, slot, this.pull.get(slot.row) ?? 0);
     });
     for (const [form, meshes] of built.forms) {
-      for (const mesh of [meshes.bottles, meshes.clear, meshes.capsules, meshes.labels, ...meshes.extras]) {
+      for (const mesh of [meshes.wine, meshes.bottles, meshes.clear, meshes.capsules, meshes.labels, ...meshes.extras]) {
         mesh.count = counts.get(form)!;
         mesh.instanceMatrix.needsUpdate = true;
       }
       meshes.labelRects.needsUpdate = true;
+      if (meshes.wine.instanceColor) meshes.wine.instanceColor.needsUpdate = true;
       if (meshes.bottles.instanceColor) meshes.bottles.instanceColor.needsUpdate = true;
       if (meshes.clear.instanceColor) meshes.clear.instanceColor.needsUpdate = true;
       if (meshes.capsules.instanceColor) meshes.capsules.instanceColor.needsUpdate = true;
@@ -674,6 +703,7 @@ export class Rack3d {
     this.matrix.compose(this.position, this.rotation, this.unit.setScalar(scale));
     const meshes = built.forms.get(form)!;
     const clear = isClearGlass(slot.wine.type);
+    meshes.wine.setMatrixAt(index, this.matrix);
     meshes.bottles.setMatrixAt(index, clear ? this.emptyMatrix : this.matrix);
     meshes.clear.setMatrixAt(index, clear ? this.matrix : this.emptyMatrix);
     meshes.capsules.setMatrixAt(index, this.matrix);
@@ -826,8 +856,11 @@ export class Rack3d {
     const bottleMeshes: Mesh[] = [];
     for (const form of FORMS) {
       const geometries = this.formGeometries.get(form)!;
+      const wine = new InstancedMesh(geometries.wine, this.wineMaterial, capacity);
+      wine.setColorAt(0, new Color('#ffffff'));
       const bottles = new InstancedMesh(geometries.bottle, this.glass, capacity);
       bottles.setColorAt(0, new Color('#ffffff'));
+      bottles.renderOrder = 1; // translucent glass: after the opaque wine inside it
       const clear = new InstancedMesh(geometries.bottle, this.clearGlass, capacity);
       clear.setColorAt(0, new Color('#ffffff'));
       clear.renderOrder = 1; // after the opaque meshes, so the glass shows what is behind it
@@ -840,12 +873,12 @@ export class Rack3d {
       const extras: InstancedMesh[] = [];
       if (geometries.wire) extras.push(new InstancedMesh(geometries.wire, this.wireMaterial, capacity));
       if (geometries.cork) extras.push(new InstancedMesh(geometries.cork, this.corkMaterial, capacity));
-      for (const mesh of [bottles, clear, capsules, labels, ...extras]) {
+      for (const mesh of [wine, bottles, clear, capsules, labels, ...extras]) {
         mesh.frustumCulled = false;
         mesh.count = 0;
       }
-      forms.set(form, { bottles, clear, capsules, labels, extras, labelRects });
-      bottleMeshes.push(bottles, clear, labels, capsules, ...extras);
+      forms.set(form, { wine, bottles, clear, capsules, labels, extras, labelRects });
+      bottleMeshes.push(wine, bottles, clear, labels, capsules, ...extras);
     }
 
     // Row highlight: a gold frame around the front of the row (does not tint the bottles).
@@ -904,12 +937,13 @@ export class Rack3d {
     this.clearBuilt();
     for (const geometries of this.formGeometries.values()) {
       geometries.bottle.dispose();
+      geometries.wine.dispose();
       geometries.capsule.dispose();
       geometries.label.dispose();
       geometries.wire?.dispose();
       geometries.cork?.dispose();
     }
-    for (const item of [this.glass, this.clearGlass, this.foil, this.wireMaterial, this.corkMaterial, this.labelMaterial, this.atlasTexture, this.wood, this.backWood, this.hitMaterial, this.highlightMaterial]) {
+    for (const item of [this.glass, this.clearGlass, this.wineMaterial, this.foil, this.wireMaterial, this.corkMaterial, this.labelMaterial, this.atlasTexture, this.wood, this.backWood, this.hitMaterial, this.highlightMaterial]) {
       item.dispose();
     }
     this.environment?.dispose();
