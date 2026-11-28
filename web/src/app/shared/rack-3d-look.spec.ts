@@ -10,9 +10,12 @@ import {
   CLEAR_GLASS,
   GLASS_PALETTES,
   glassColor,
+  glassMaterial,
   isClearGlass,
+  isTranslucentGlass,
   LabelAtlas,
   PULL_DISTANCE,
+  RED_GLASS_OPACITY,
   PULL_PITCH,
   PULL_ROLL,
   TILE_COUNT,
@@ -54,10 +57,24 @@ describe('glass palette', () => {
     expect(g).toBeGreaterThanOrEqual(r);
   });
 
-  it('makes only white wine glass see-through', () => {
+  it('makes only white wine glass fully see-through', () => {
     for (const type of TYPES) expect(isClearGlass(type)).toBe(type === 'White');
     expect(CLEAR_GLASS.opacity).toBeGreaterThan(0.2);
     expect(CLEAR_GLASS.opacity).toBeLessThan(0.6);
+  });
+
+  it('makes red wine glass slightly see-through, less than white', () => {
+    for (const type of TYPES) expect(isTranslucentGlass(type)).toBe(type === 'Red');
+    expect(RED_GLASS_OPACITY).toBeGreaterThan(CLEAR_GLASS.opacity);
+    expect(RED_GLASS_OPACITY).toBeLessThan(1);
+  });
+
+  it('assigns one glass material per wine type', () => {
+    for (const type of TYPES) {
+      const expected = type === 'White' ? 'clear' : type === 'Red' ? 'translucent' : 'opaque';
+      expect(glassMaterial(type)).toBe(expected);
+    }
+    expect(glassMaterial(null)).toBe('opaque');
   });
 
   it('keeps rose pinkish and dessert wine amber, both distinct from white', () => {
