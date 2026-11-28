@@ -1,5 +1,5 @@
 export type WineType = 'Red' | 'White' | 'Rose' | 'Sparkling' | 'Dessert' | 'Fortified' | 'Other';
-export type BottleForm = 'Bordeaux' | 'Burgundy' | 'Champagne' | 'Flute';
+export type BottleForm = 'Bordeaux' | 'Burgundy' | 'Champagne' | 'Flute' | 'Port' | 'Bocksbeutel';
 export type ConsumptionKind = 'Drunk' | 'Sold' | 'Gifted';
 export type LookupSource = 'Cellar' | 'External' | 'None';
 

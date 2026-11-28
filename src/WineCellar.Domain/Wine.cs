@@ -148,6 +148,12 @@ public class Wine
         return record;
     }
 
+    public void SetBottleForm(BottleForm? form)
+    {
+        if (form is { } f && !Enum.IsDefined(f)) throw new DomainException("Ungültige Flaschenform.");
+        BottleForm = form;
+    }
+
     public void EnsureValid(int currentYear)
     {
         if (string.IsNullOrWhiteSpace(Name)) throw new DomainException("Der Name des Weins darf nicht leer sein.");

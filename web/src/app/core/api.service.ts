@@ -5,6 +5,7 @@ import {
   AcceptCaptureRequest,
   ArchiveEntry,
   BarcodeLookupResult,
+  BottleForm,
   CaptureCounts,
   CaptureDetail,
   CaptureQuota,
@@ -354,6 +355,11 @@ export class ApiService {
   }
 
   /** Adjusts outline and/or label placement of a wine's bottle (no research, no quota). */
+  /** Chooses the bottle form of a wine (null = automatic). */
+  setBottleForm(wineId: string, bottleForm: BottleForm | null): Promise<Wine> {
+    return firstValueFrom(this.http.put<Wine>(`/api/wines/${wineId}/bottle-form`, { bottleForm }));
+  }
+
   setBottleShape(wineId: string, request: SetBottleShapeRequest): Promise<Wine> {
     return firstValueFrom(this.http.put<Wine>(`/api/wines/${wineId}/bottle-shape`, request));
   }

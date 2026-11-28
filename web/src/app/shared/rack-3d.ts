@@ -47,6 +47,7 @@ import {
   capsuleDimensions,
   formBodyRadius,
   lathePoints,
+  smoothWall,
   rackBottleScale,
   resolveForm,
   standardShape,
@@ -99,7 +100,7 @@ const FORMS = Object.keys(BOTTLE_FORM_SPECS) as BottleForm[];
  * Built along +Y with the base at 0, then turned so the neck points to the viewer (+Z) and centred.
  */
 function bottleBody(form: BottleForm): BufferGeometry {
-  const wall = BOTTLE_FORM_SPECS[form].wall;
+  const wall = smoothWall(BOTTLE_FORM_SPECS[form].wall);
   const outline = hasSparklingModel(form) ? sparklingGlassPoints(wall, BOTTLE_LENGTH) : lathePoints(wall);
   const geometry = new LatheGeometry(outline.map(([r, y]) => new Vector2(r, y)), 20);
   geometry.translate(0, -BOTTLE_LENGTH / 2, 0);

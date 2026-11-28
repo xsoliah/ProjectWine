@@ -6,9 +6,9 @@ import { drinkWindow } from '../../core/drink-window';
 import { curveOf } from '../../core/drinking-curve.logic';
 import { DrinkingCurveChart } from '../../shared/drinking-curve-chart';
 import { errorMessage } from '../../core/errors';
-import { bottleFormLabel } from '../../core/labels';
+import { BOTTLE_FORM_OPTIONS, bottleFormLabel } from '../../core/labels';
 import { formatPrice, wineTitle } from '../../core/format';
-import { LabelPoint, RackSummary, SetBottleShapeRequest, SlotLocation } from '../../core/models';
+import { BottleForm, LabelPoint, RackSummary, SetBottleShapeRequest, SlotLocation } from '../../core/models';
 import { hasWebGl } from '../../core/webgl';
 import { resolveView, viewOptions, WineView } from '../../core/wine-views';
 import { Bottle3d } from '../../shared/bottle-3d';
@@ -104,6 +104,23 @@ export class WineDetail {
   protected readonly backBusy = signal(false);
   protected readonly bottleEditor = signal<{ url: string } | null>(null);
   protected readonly bottleBusy = signal(false);
+
+  protected readonly bottleFormOptions = BOTTLE_FORM_OPTIONS;
+
+  /** Replaces the bottle type right away; the old type comes back when saving fails. */
+  protected async chooseForm(value: string): Promise<void> {
+    const wine = this.wine();
+    if (!wine) return;
+    const form = value === '' ? null : (value as BottleForm);
+    if ((wine.bottleForm ?? null) === form) return;
+    this.wineResource.set({ ...wine, bottleForm: form });
+    try {
+      this.wineResource.set(await this.api.setBottleForm(this.id(), form));
+    } catch (error) {
+      this.wineResource.set(wine);
+      this.toast.error(errorMessage(error));
+    }
+  }
 
   protected onWebglUnavailable(): void {
     this.webglFailed.set(true);

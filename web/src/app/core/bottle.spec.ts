@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
+  BOTTLE_FORM_SPECS,
   BOTTLE_LENGTH,
   LABEL_IMAGE_ASPECT,
   MAX_AZIMUTH,
@@ -19,6 +20,8 @@ import {
   rackBottleScale,
   radiusAt,
   resolveForm,
+  smoothRadiusAt,
+  smoothWall,
   standardShape,
   stepView,
   templateOutline,
@@ -180,8 +183,56 @@ describe('bottle size', () => {
   });
 });
 
+describe('rounded wall', () => {
+  const champagne = BOTTLE_FORM_SPECS.Champagne.wall;
+
+  it('passes through every original point and keeps base and mouth', () => {
+    const smooth = smoothWall(champagne);
+    for (const [r, y] of champagne) {
+      expect(smooth.some(([sr, sy]) => Math.abs(sy - y) < 1e-9 && Math.abs(sr - r) < 1e-9)).toBe(true);
+    }
+    expect(smooth[0]).toEqual([champagne[0][0], champagne[0][1]]);
+    expect(smooth[smooth.length - 1]).toEqual([champagne[champagne.length - 1][0], champagne[champagne.length - 1][1]]);
+  });
+
+  it('never swings outside the neighbouring points (no overshoot)', () => {
+    const smooth = smoothWall(champagne);
+    for (let i = 0; i < champagne.length - 1; i++) {
+      const [r0, y0] = champagne[i];
+      const [r1, y1] = champagne[i + 1];
+      for (const [r, y] of smooth) {
+        if (y < y0 || y > y1) continue;
+        expect(r).toBeGreaterThanOrEqual(Math.min(r0, r1) - 1e-9);
+        expect(r).toBeLessThanOrEqual(Math.max(r0, r1) + 1e-9);
+      }
+    }
+  });
+
+  it('has no kink at the neck: the slope of the shoulder-to-neck stretch changes in small steps', () => {
+    const smooth = smoothWall(champagne, 120).filter(([, y]) => y >= 1.78 && y <= 2.64);
+    const slopes = smooth.slice(1).map(([r, y], i) => (r - smooth[i][0]) / (y - smooth[i][1]));
+    const jumps = slopes.slice(1).map((s, i) => Math.abs(s - slopes[i]));
+    expect(Math.max(...jumps)).toBeLessThan(0.25);
+  });
+
+  it('leaves a wall with non-ascending heights as it is', () => {
+    const odd: [number, number][] = [[0.3, 0], [0.3, 1], [0.2, 1], [0.1, 2]];
+    expect(smoothWall(odd)).toEqual(odd);
+  });
+
+  it('smoothRadiusAt hits the profile points and stays between neighbours', () => {
+    const shape = standardShape('Red', 'Champagne');
+    for (const p of shape.profile) expect(smoothRadiusAt(shape, p.height)).toBeCloseTo(p.radius, 6);
+    const mid = (shape.profile[8].height + shape.profile[9].height) / 2;
+    const lo = Math.min(shape.profile[8].radius, shape.profile[9].radius);
+    const hi = Math.max(shape.profile[8].radius, shape.profile[9].radius);
+    expect(smoothRadiusAt(shape, mid)).toBeGreaterThanOrEqual(lo - 1e-9);
+    expect(smoothRadiusAt(shape, mid)).toBeLessThanOrEqual(hi + 1e-9);
+  });
+});
+
 describe('bottle forms', () => {
-  const forms = ['Bordeaux', 'Burgundy', 'Champagne', 'Flute'] as const;
+  const forms = ['Bordeaux', 'Burgundy', 'Champagne', 'Flute', 'Port', 'Bocksbeutel'] as const;
   const maxRadius = (form: (typeof forms)[number]) => Math.max(...standardShape('Red', form).profile.map((p) => p.radius));
 
   it('follows the wine type unless a form is chosen', () => {

@@ -29,6 +29,9 @@ public static class WineEndpoints
         group.MapPut("{id:guid}", async (Guid id, SaveWineRequest request, WineService wines, CancellationToken ct) =>
             TypedResults.Ok(await wines.UpdateAsync(id, request, ct)));
 
+        group.MapPut("{id:guid}/bottle-form", async (Guid id, SetBottleFormRequest request, WineService wines, CancellationToken ct) =>
+            TypedResults.Ok(await wines.SetBottleFormAsync(id, request, ct)));
+
         group.MapDelete("{id:guid}", async (Guid id, WineService wines, CancellationToken ct) =>
         {
             await wines.DeleteAsync(id, ct);

@@ -51,8 +51,20 @@ public sealed record BottleShape(
 
     private static readonly (double R, double Y)[] ChampagneWall =
     [
-        (0.38, 0), (0.42, 0.04), (0.42, 1.45), (0.4, 1.6), (0.34, 1.85), (0.25, 2.1), (0.18, 2.3),
-        (0.14, 2.45), (0.13, 2.7), (0.148, 2.74), (0.148, 2.86), (0.115, 2.9),
+        (0.38, 0), (0.42, 0.04), (0.42, 1.45), (0.405, 1.6), (0.36, 1.78), (0.29, 1.98), (0.215, 2.18),
+        (0.165, 2.36), (0.14, 2.5), (0.13, 2.64), (0.133, 2.72), (0.148, 2.76), (0.148, 2.86), (0.115, 2.9),
+    ];
+
+    private static readonly (double R, double Y)[] PortWall =
+    [
+        (0.34, 0), (0.37, 0.03), (0.37, 1.7), (0.355, 1.82), (0.28, 1.98), (0.19, 2.1), (0.145, 2.2),
+        (0.14, 2.4), (0.17, 2.5), (0.165, 2.58), (0.13, 2.66), (0.12, 2.72), (0.135, 2.76), (0.135, 2.88), (0.1, 2.9),
+    ];
+
+    private static readonly (double R, double Y)[] BocksbeutelWall =
+    [
+        (0.3, 0), (0.36, 0.06), (0.42, 0.4), (0.43, 0.9), (0.42, 1.4), (0.36, 1.85), (0.25, 2.1), (0.17, 2.3),
+        (0.12, 2.45), (0.115, 2.7), (0.13, 2.74), (0.13, 2.88), (0.095, 2.9),
     ];
 
     private static readonly (double R, double Y)[] FluteWall =
@@ -79,6 +91,8 @@ public sealed record BottleShape(
             BottleForm.Burgundy => BurgundyWall,
             BottleForm.Champagne => ChampagneWall,
             BottleForm.Flute => FluteWall,
+            BottleForm.Port => PortWall,
+            BottleForm.Bocksbeutel => BocksbeutelWall,
             _ => BordeauxWall,
         };
         var profile = wall

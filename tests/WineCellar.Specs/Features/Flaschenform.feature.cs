@@ -273,6 +273,152 @@ namespace WineCellar.Specs.Features
             await this.ScenarioCleanupAsync();
         }
         
+        [Xunit.SkippableFactAttribute(DisplayName="Port und Bocksbeutel wählen")]
+        [Xunit.TraitAttribute("FeatureTitle", "Flaschenform eines Weins")]
+        [Xunit.TraitAttribute("Description", "Port und Bocksbeutel wählen")]
+        public async global::System.Threading.Tasks.Task PortUndBocksbeutelWahlen()
+        {
+            string[] tagsOfScenario = ((string[])(null));
+            global::System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new global::System.Collections.Specialized.OrderedDictionary();
+            global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Port und Bocksbeutel wählen", null, tagsOfScenario, argumentsOfScenario, featureTags);
+#line 29
+  this.ScenarioInitialize(scenarioInfo);
+#line hidden
+            if ((global::Reqnroll.TagHelper.ContainsIgnoreTag(scenarioInfo.CombinedTags) || global::Reqnroll.TagHelper.ContainsIgnoreTag(featureTags)))
+            {
+                testRunner.SkipScenario();
+            }
+            else
+            {
+                await this.ScenarioStartAsync();
+#line 6
+  await this.FeatureBackgroundAsync();
+#line hidden
+#line 30
+    await testRunner.GivenAsync("mein Keller enthält 1 Flasche \"Vin Santo\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Angenommen ");
+#line hidden
+#line 31
+    await testRunner.WhenAsync("ich die Flaschenform von \"Vin Santo\" auf \"Port\" setze", ((string)(null)), ((global::Reqnroll.Table)(null)), "Wenn ");
+#line hidden
+#line 32
+    await testRunner.ThenAsync("hat \"Vin Santo\" die Flaschenform \"Port\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Dann ");
+#line hidden
+#line 33
+    await testRunner.WhenAsync("ich die Flaschenform von \"Vin Santo\" auf \"Bocksbeutel\" setze", ((string)(null)), ((global::Reqnroll.Table)(null)), "Wenn ");
+#line hidden
+#line 34
+    await testRunner.ThenAsync("hat \"Vin Santo\" die Flaschenform \"Bocksbeutel\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Dann ");
+#line hidden
+            }
+            await this.ScenarioCleanupAsync();
+        }
+        
+        [Xunit.SkippableFactAttribute(DisplayName="Flaschentyp in der 3D-Ansicht ersetzen")]
+        [Xunit.TraitAttribute("FeatureTitle", "Flaschenform eines Weins")]
+        [Xunit.TraitAttribute("Description", "Flaschentyp in der 3D-Ansicht ersetzen")]
+        public async global::System.Threading.Tasks.Task FlaschentypInDer3D_AnsichtErsetzen()
+        {
+            string[] tagsOfScenario = ((string[])(null));
+            global::System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new global::System.Collections.Specialized.OrderedDictionary();
+            global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Flaschentyp in der 3D-Ansicht ersetzen", null, tagsOfScenario, argumentsOfScenario, featureTags);
+#line 36
+  this.ScenarioInitialize(scenarioInfo);
+#line hidden
+            if ((global::Reqnroll.TagHelper.ContainsIgnoreTag(scenarioInfo.CombinedTags) || global::Reqnroll.TagHelper.ContainsIgnoreTag(featureTags)))
+            {
+                testRunner.SkipScenario();
+            }
+            else
+            {
+                await this.ScenarioStartAsync();
+#line 6
+  await this.FeatureBackgroundAsync();
+#line hidden
+#line 37
+    await testRunner.GivenAsync("mein Keller enthält 1 Flasche \"Crémant\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Angenommen ");
+#line hidden
+#line 38
+    await testRunner.WhenAsync("ich den Flaschentyp von \"Crémant\" in der Ansicht auf \"Burgundy\" stelle", ((string)(null)), ((global::Reqnroll.Table)(null)), "Wenn ");
+#line hidden
+#line 39
+    await testRunner.ThenAsync("hat \"Crémant\" die Flaschenform \"Burgundy\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Dann ");
+#line hidden
+            }
+            await this.ScenarioCleanupAsync();
+        }
+        
+        [Xunit.SkippableFactAttribute(DisplayName="Flaschentyp in der 3D-Ansicht zurück auf automatisch")]
+        [Xunit.TraitAttribute("FeatureTitle", "Flaschenform eines Weins")]
+        [Xunit.TraitAttribute("Description", "Flaschentyp in der 3D-Ansicht zurück auf automatisch")]
+        public async global::System.Threading.Tasks.Task FlaschentypInDer3D_AnsichtZuruckAufAutomatisch()
+        {
+            string[] tagsOfScenario = ((string[])(null));
+            global::System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new global::System.Collections.Specialized.OrderedDictionary();
+            global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Flaschentyp in der 3D-Ansicht zurück auf automatisch", null, tagsOfScenario, argumentsOfScenario, featureTags);
+#line 41
+  this.ScenarioInitialize(scenarioInfo);
+#line hidden
+            if ((global::Reqnroll.TagHelper.ContainsIgnoreTag(scenarioInfo.CombinedTags) || global::Reqnroll.TagHelper.ContainsIgnoreTag(featureTags)))
+            {
+                testRunner.SkipScenario();
+            }
+            else
+            {
+                await this.ScenarioStartAsync();
+#line 6
+  await this.FeatureBackgroundAsync();
+#line hidden
+#line 42
+    await testRunner.GivenAsync("mein Keller enthält 1 Flasche \"Crémant\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Angenommen ");
+#line hidden
+#line 43
+    await testRunner.AndAsync("ich setze die Flaschenform von \"Crémant\" auf \"Burgundy\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Und ");
+#line hidden
+#line 44
+    await testRunner.WhenAsync("ich den Flaschentyp von \"Crémant\" in der Ansicht auf automatisch stelle", ((string)(null)), ((global::Reqnroll.Table)(null)), "Wenn ");
+#line hidden
+#line 45
+    await testRunner.ThenAsync("hat \"Crémant\" keine gewählte Flaschenform", ((string)(null)), ((global::Reqnroll.Table)(null)), "Dann ");
+#line hidden
+            }
+            await this.ScenarioCleanupAsync();
+        }
+        
+        [Xunit.SkippableFactAttribute(DisplayName="Ungültiger Flaschentyp in der 3D-Ansicht")]
+        [Xunit.TraitAttribute("FeatureTitle", "Flaschenform eines Weins")]
+        [Xunit.TraitAttribute("Description", "Ungültiger Flaschentyp in der 3D-Ansicht")]
+        public async global::System.Threading.Tasks.Task UngultigerFlaschentypInDer3D_Ansicht()
+        {
+            string[] tagsOfScenario = ((string[])(null));
+            global::System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new global::System.Collections.Specialized.OrderedDictionary();
+            global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Ungültiger Flaschentyp in der 3D-Ansicht", null, tagsOfScenario, argumentsOfScenario, featureTags);
+#line 47
+  this.ScenarioInitialize(scenarioInfo);
+#line hidden
+            if ((global::Reqnroll.TagHelper.ContainsIgnoreTag(scenarioInfo.CombinedTags) || global::Reqnroll.TagHelper.ContainsIgnoreTag(featureTags)))
+            {
+                testRunner.SkipScenario();
+            }
+            else
+            {
+                await this.ScenarioStartAsync();
+#line 6
+  await this.FeatureBackgroundAsync();
+#line hidden
+#line 48
+    await testRunner.GivenAsync("mein Keller enthält 1 Flasche \"Sassicaia\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Angenommen ");
+#line hidden
+#line 49
+    await testRunner.WhenAsync("ich den Flaschentyp von \"Sassicaia\" in der Ansicht auf einen ungültigen Wert stel" +
+                        "le", ((string)(null)), ((global::Reqnroll.Table)(null)), "Wenn ");
+#line hidden
+#line 50
+    await testRunner.ThenAsync("wird die Aktion abgelehnt", ((string)(null)), ((global::Reqnroll.Table)(null)), "Dann ");
+#line hidden
+            }
+            await this.ScenarioCleanupAsync();
+        }
+        
         [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Reqnroll", "2.0.0.0")]
         [global::System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
         public class FixtureData : object, Xunit.IAsyncLifetime
