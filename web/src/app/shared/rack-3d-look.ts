@@ -4,13 +4,21 @@ import { RackSlot, WineType } from '../core/models';
 /** Natural bottle glass colors (instead of the bright type badge colors). */
 export const GLASS_BY_TYPE: Record<WineType, string> = {
   Red: '#101a0c',
-  White: '#dfe6cf',
+  White: '#d2e6cf',
   Rose: '#d9b4b0',
   Sparkling: '#1f2c17',
   Dessert: '#9a6a24',
   Fortified: '#24170d',
   Other: '#34402f',
 };
+
+/** White wine glass is see-through (flint glass); every other type stays opaque. */
+export function isClearGlass(type: WineType | null | undefined): boolean {
+  return type === 'White';
+}
+
+/** Settings of the see-through glass material, shared by the single view and the rack. */
+export const CLEAR_GLASS = { opacity: 0.4, roughness: 0.08, envMapIntensity: 1.6 } as const;
 
 /** Foil capsule over the neck. */
 export const CAPSULE_BY_TYPE: Record<WineType, string> = {

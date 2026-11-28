@@ -41,6 +41,27 @@ export function sparklingGlassPoints(wall: readonly (readonly [number, number])[
   return [...punt, ...wall.map(([r, y]) => [r, y] as [number, number]), [0, last[1]]];
 }
 
+/**
+ * Mushroom profile of the cork head as [radius, height above its foot]: a narrow stem in the mouth, a wider
+ * head above it and a rounded top, closed on the axis. The widest point is `radius`.
+ */
+export function corkProfile(radius: number, height: number): [number, number][] {
+  const stem = radius * 0.78;
+  const points: [number, number][] = [
+    [0, 0],
+    [stem, 0],
+    [stem, height * 0.3],
+    [radius * 0.9, height * 0.42],
+    [radius, height * 0.6],
+  ];
+  const cap = 5;
+  for (let i = 1; i <= cap; i++) {
+    const a = (i / cap) * (Math.PI / 2);
+    points.push([radius * Math.cos(a), height * 0.6 + height * 0.4 * Math.sin(a)]);
+  }
+  return points;
+}
+
 export interface SparklingParts {
   /** Foil over the neck. */
   foil: BufferGeometry;
@@ -100,10 +121,8 @@ export function sparklingParts(shape: BottleShape, length: number, lift = 0): Sp
   const wire = mergeGeometries(parts)!;
   for (const part of parts) part.dispose();
 
-  // Cork head: a short cylinder that stands out of the mouth.
-  const corkRadius = r(CORK_BOTTOM) * 0.95;
-  const cork = new CylinderGeometry(corkRadius, corkRadius * 0.92, (CORK_TOP - CORK_BOTTOM) * length, 16);
-  cork.translate(0, y((CORK_TOP + CORK_BOTTOM) / 2), 0);
+  const cork = new LatheGeometry(corkProfile(r(CORK_BOTTOM) * 0.95, (CORK_TOP - CORK_BOTTOM) * length).map(([x, h]) => new Vector2(x, h)), 20);
+  cork.translate(0, y(CORK_BOTTOM), 0);
 
   return { foil, wire, cork };
 }
