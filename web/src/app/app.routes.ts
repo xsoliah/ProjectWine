@@ -29,6 +29,11 @@ export const routes: Routes = [
         loadComponent: () => import('./pages/cellar/cellar').then((m) => m.Cellar),
       },
       {
+        path: 'food',
+        title: 'Wein zum Essen – Weinkeller',
+        loadComponent: () => import('./pages/food-search/food-search').then((m) => m.FoodSearch),
+      },
+      {
         path: 'grapes',
         title: 'Rebsorten – Weinkeller',
         loadComponent: () => import('./pages/grapes/grapes').then((m) => m.Grapes),

@@ -38,10 +38,29 @@
     display: none;
   }
 
-  /* Sieben Einträge teilen sich 375 px: Schrift etwas kleiner, damit "Einstellungen" nicht überläuft. */
+  /* Bis zu acht Einträge teilen sich 375 px: Schrift etwas kleiner, damit "Einstellungen" nicht überläuft. */
   .nav a {
     font-size: 0.625rem;
     letter-spacing: -0.04em;
+  }
+
+  /* "Wein zum Essen" does not fit in one line of a tab: phones show the short label. */
+  .nav .label-long {
+    display: none;
+  }
+  .nav a .label-short {
+    display: inline;
+  }
+}
+
+.nav .label-short {
+  display: none;
+}
+
+/* Very narrow phones: seven tabs share the width. */
+@media (max-width: 399px) {
+  .nav a {
+    font-size: 0.5625rem;
   }
 }
 

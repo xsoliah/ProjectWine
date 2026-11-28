@@ -29,6 +29,10 @@ public static class DependencyInjection
         if (!string.IsNullOrWhiteSpace(configuration[$"{Research.AnthropicOptions.Section}:ApiKey"]))
             services.AddHostedService<Research.CaptureWorker>();
 
+        // Food pairing: the agent exists only with an API key (without it the feature reports "not set up").
+        if (!string.IsNullOrWhiteSpace(configuration[$"{Research.AnthropicOptions.Section}:ApiKey"]))
+            services.AddSingleton<Application.Pairing.IFoodPairingAgent, Pairing.ClaudePairingAgent>();
+
         services.AddHttpClient<IBarcodeLookup, OpenFoodFactsBarcodeLookup>(client =>
         {
             client.BaseAddress = new Uri("https://world.openfoodfacts.org/");
