@@ -127,7 +127,7 @@
 
 @media (min-width: 900px) {
   .three.with-panel {
-    grid-template-columns: minmax(0, 1fr) 20rem;
+    grid-template-columns: minmax(0, 1fr) 22rem;
     align-items: start;
   }
 }

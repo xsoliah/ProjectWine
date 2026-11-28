@@ -119,7 +119,7 @@ interface Walls {
     :host {
       position: relative;
       display: block;
-      height: min(70dvh, 36rem);
+      height: var(--view3d-height);
       border: 1px solid var(--line);
       border-radius: var(--radius-m);
       background: radial-gradient(ellipse at 50% 40%, var(--surface), var(--surface-2));

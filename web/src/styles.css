@@ -43,6 +43,8 @@
   --radius-l: 18px;
   --shadow-lifted: 0 10px 30px rgb(40 12 20 / 0.28);
   --tabbar-height: calc(4rem + env(safe-area-inset-bottom));
+  /* Höhe der 3D-Ansichten; auf Laptops (ab 960 px) richtet sie sich nach der Fensterhöhe. */
+  --view3d-height: min(70dvh, 36rem);
 
   /* Chart categories (validated set, fixed order) and the neutral for "Ohne Angabe"/"Sonstige". */
   --chart-1: #2a78d6;
@@ -289,6 +291,17 @@ a {
   width: min(100%, 56rem);
   margin-inline: auto;
   padding: var(--space-5) var(--space-4) calc(var(--tabbar-height) + 6rem);
+}
+
+/* Übersichtsseiten mit Tabellen und 3D-Ansichten nutzen auf dem Laptop die Breite neben der Navigation. */
+@media (min-width: 960px) {
+  :root {
+    --view3d-height: clamp(28rem, 100dvh - 11rem, 60rem);
+  }
+
+  .page.page-wide {
+    width: min(100%, 100rem);
+  }
 }
 
 .page-head {

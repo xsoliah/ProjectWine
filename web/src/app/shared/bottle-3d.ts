@@ -151,7 +151,7 @@ export function patchGeometry(
     :host {
       position: relative;
       display: block;
-      height: min(65dvh, 30rem);
+      height: var(--view3d-height);
       border: 1px solid var(--line);
       border-radius: var(--radius-m);
       background: radial-gradient(ellipse at 50% 40%, var(--surface), var(--surface-2));

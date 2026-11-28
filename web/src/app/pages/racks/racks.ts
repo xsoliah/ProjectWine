@@ -35,7 +35,7 @@ const RACK_VIEWS: readonly ListView[] = ['tiles', 'table'];
   changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrl: './racks.css',
   template: `
-    <div class="page stack">
+    <div class="page page-wide stack">
       <div class="page-head">
         <h1>Regale</h1>
         <a class="btn" routerLink="/cellar-room"><app-icon name="cube" /> Kellerraum</a>

@@ -30,7 +30,7 @@ const FINE_STEP = 1;
   changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrl: './cellar-room.css',
   template: `
-    <div class="page stack">
+    <div class="page page-wide stack">
       <div class="page-head">
         <h1>Kellerraum</h1>
         <div class="segmented" role="group" aria-label="Modus">
