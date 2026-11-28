@@ -2,8 +2,6 @@ import { Injectable, inject, signal } from '@angular/core';
 import { StorageService } from './storage.service';
 import { THEME_STORAGE_KEY, ThemeId, Scheme, effectiveScheme, parseTheme, themeInfo } from './themes';
 
-/** Ereignis für Code außerhalb von Angular (z. B. das DevExtreme-Stylesheet), wenn sich Theme oder Schema ändern. */
-export const THEME_CHANGE_EVENT = 'app-themechange';
 
 /** Wählt das Theme, setzt `data-theme`/`data-scheme`/`theme-color` und merkt die Wahl auf dem Gerät. */
 @Injectable({ providedIn: 'root' })
@@ -45,6 +43,5 @@ export class ThemeService {
     document.querySelector('meta[name="theme-color"]')?.setAttribute('content', themeInfo(id).themeColor);
     this.theme.set(id);
     this.scheme.set(scheme);
-    window.dispatchEvent(new CustomEvent(THEME_CHANGE_EVENT));
   }
 }

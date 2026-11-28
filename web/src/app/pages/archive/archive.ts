@@ -5,7 +5,7 @@ import { distinctOptions } from '../../core/list-options';
 import { ListViewState } from '../../core/list-view-state';
 import { ArchiveEntry } from '../../core/models';
 import { ArchiveEntryItem } from '../../shared/archive-entry-item';
-import { DxDataGrid } from '../../shared/dx/dx-data-grid';
+import { ListTable } from '../../shared/list-table';
 import { ArchiveStats } from './archive-stats';
 import { ListFilter } from '../../shared/list-filter';
 import { ViewSwitch } from '../../shared/view-switch';
@@ -13,7 +13,7 @@ import { ARCHIVE_LEGACY, archiveFields } from './archive.views';
 
 @Component({
   selector: 'app-archive',
-  imports: [ArchiveEntryItem, ViewSwitch, ListFilter, DxDataGrid, ArchiveStats],
+  imports: [ArchiveEntryItem, ViewSwitch, ListFilter, ListTable, ArchiveStats],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="page stack">
@@ -66,7 +66,7 @@ import { ARCHIVE_LEGACY, archiveFields } from './archive.views';
         }
       } @else if (view.view() === 'table') {
         @defer {
-          <app-dx-data-grid [rows]="allEntries()" [fields]="fields" [filter]="view.activeFilter()" [link]="link"
+          <app-list-table [rows]="allEntries()" [fields]="fields" [filter]="view.activeFilter()" [link]="link"
             storageId="archive" label="Archiv" fileName="archiv.csv" (filterChange)="view.setFilter($event)" />
         } @placeholder {
           <p class="muted" role="status">Tabelle wird geladen …</p>

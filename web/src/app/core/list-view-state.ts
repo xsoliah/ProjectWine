@@ -4,8 +4,6 @@ import {
   FilterExpr,
   LegacyParam,
   andFilters,
-  ensureFilterEngine,
-  filterEngineReady,
   filterRecords,
   legacyFilter,
   parseFilter,
@@ -58,8 +56,6 @@ export class ListViewState<T> {
   readonly drilled = computed(() => this.state().drilled);
   readonly filtered = computed(() => this.activeFilter() !== null || this.state().search !== '');
 
-  private readonly engineReady = signal(filterEngineReady());
-
   /** Filter vor dem Aufschlüsseln, den „Zurück“ wiederherstellt. */
   private beforeDrill: { filter: FilterExpr | null; filterOn: boolean } | null = null;
 
@@ -75,12 +71,6 @@ export class ListViewState<T> {
       filter,
       filterOn: params['fo'] !== '0',
       drilled: params['dr'] === '1',
-    });
-    // Die Filter-Auswertung (DevExtreme) wird erst bei einem aktiven Filter oder einer Suche nachgeladen.
-    effect(() => {
-      if ((this.effective() !== null || this.searchExpr() !== null) && !this.engineReady()) {
-        void ensureFilterEngine().then(() => this.engineReady.set(true));
-      }
     });
     const urlHasView = parseView(params['view'], config.views) !== null;
     void this.restoreView(urlHasView);
@@ -182,14 +172,14 @@ export class ListViewState<T> {
   /** Wendet nur die Textsuche an (die Tabelle filtert selbst, damit ihre Spaltenfilter im Filter landen). */
   applySearch(rows: readonly T[]): T[] {
     const expr = this.searchExpr();
-    if (!expr || !this.engineReady()) return [...rows];
+    if (!expr) return [...rows];
     return filterRecords(toRecords(rows, this.config.fields), expr).map((r) => r.__row);
   }
 
   /** Wendet Suche und Filter auf die Zeilen an (mehrwertige Felder als Text). */
   apply(rows: readonly T[]): T[] {
     const expr = this.effective();
-    if (!expr || !this.engineReady()) return [...rows];
+    if (!expr) return [...rows];
     return filterRecords(toRecords(rows, this.config.fields), expr).map((r) => r.__row);
   }
 }
