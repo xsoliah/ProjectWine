@@ -61,7 +61,9 @@ import {
   snapPosition,
 } from '../core/cellar-room';
 import { Icon } from './icon';
-import { GLASS_BY_TYPE } from './rack-3d-look';
+import { GlassTint } from '../core/glass-tint';
+import { GlassTintService } from '../core/glass-tint.service';
+import { glassColor } from './rack-3d-look';
 
 /** Live state of a rack being dragged in the arrange mode. */
 export interface DragInfo {
@@ -163,6 +165,7 @@ export class CellarRoom3d {
 
   private readonly canvas = viewChild.required<ElementRef<HTMLCanvasElement>>('canvas');
   private readonly host = inject(ElementRef<HTMLElement>);
+  private readonly glassTint = inject(GlassTintService);
   private readonly ready = signal(false);
 
   private renderer!: WebGLRenderer;
@@ -210,9 +213,10 @@ export class CellarRoom3d {
     effect(() => {
       const room = this.room();
       const selected = this.selectedId();
+      const tint = this.glassTint.tint();
       this.arrange();
       if (!this.ready()) return;
-      untracked(() => this.sync(room, selected));
+      untracked(() => this.sync(room, selected, tint));
     });
 
     // Fly to a newly selected rack when just looking around (not while arranging).
@@ -314,7 +318,7 @@ export class CellarRoom3d {
 
   // ----- Scene building -----
 
-  private sync(room: CellarRoom, selectedId: string | null): void {
+  private sync(room: CellarRoom, selectedId: string | null, tint: GlassTint = this.glassTint.tint()): void {
     const sizeChanged =
       room.widthCm !== this.roomSize.widthCm || room.depthCm !== this.roomSize.depthCm || room.heightCm !== this.roomSize.heightCm;
     this.roomSize = { widthCm: room.widthCm, depthCm: room.depthCm, heightCm: room.heightCm };
@@ -324,11 +328,11 @@ export class CellarRoom3d {
     for (const rack of room.racks) {
       if (!rack.placement) continue;
       alive.add(rack.id);
-      const key = `${rack.height}x${rack.width}x${rack.placement.elevationCm ?? 0}|${rack.slots.map((s) => `${s.row},${s.column},${s.type}`).join(';')}`;
+      const key = `${tint}|${rack.height}x${rack.width}x${rack.placement.elevationCm ?? 0}|${rack.slots.map((s) => `${s.row},${s.column},${s.type}`).join(';')}`;
       let node = this.nodes.get(rack.id);
       if (node?.key !== key) {
         if (node) this.removeNode(rack.id);
-        node = this.buildNode(rack, key);
+        node = this.buildNode(rack, key, tint);
         this.nodes.set(rack.id, node);
         this.scene.add(node.group);
       }
@@ -435,7 +439,7 @@ export class CellarRoom3d {
     this.walls = null;
   }
 
-  private buildNode(rack: RoomRack, key: string): RackNode {
+  private buildNode(rack: RoomRack, key: string, tint: GlassTint): RackNode {
     const group = new Group();
     const w = rack.width * CELL;
     const h = rack.height * CELL;
@@ -471,7 +475,7 @@ export class CellarRoom3d {
         const y = (rack.height - slot.row + 0.5) * CELL + BOARD / 2;
         matrix.compose(position.set(x, y, d / 2 - BOTTLE_LENGTH / 2 - 0.015), IDENTITY, scale.set(1, 1, 1));
         bottles.setMatrixAt(i, matrix);
-        bottles.setColorAt(i, color.set(GLASS_BY_TYPE[slot.type] ?? GLASS_BY_TYPE.Other));
+        bottles.setColorAt(i, color.set(glassColor(slot.type, tint)));
       });
       instanced.push(bottles);
       group.add(bottles);

@@ -8,7 +8,8 @@ import {
   tapAction,
   CAPSULE_BY_TYPE,
   CLEAR_GLASS,
-  GLASS_BY_TYPE,
+  GLASS_PALETTES,
+  glassColor,
   isClearGlass,
   LabelAtlas,
   PULL_DISTANCE,
@@ -23,6 +24,8 @@ const TYPES: WineType[] = ['Red', 'White', 'Rose', 'Sparkling', 'Dessert', 'Fort
 function channels(hex: string): [number, number, number] {
   return [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16)) as [number, number, number];
 }
+
+const GLASS_BY_TYPE = GLASS_PALETTES.dark;
 
 describe('glass palette', () => {
   it('has a glass and capsule color for every wine type', () => {
@@ -67,6 +70,48 @@ describe('glass palette', () => {
   it('makes red wine glass very dark', () => {
     const [r, g, b] = channels(GLASS_BY_TYPE.Red);
     expect(Math.max(r, g, b)).toBeLessThan(0x30);
+  });
+});
+
+describe('glass tints', () => {
+  it('keeps "dark" at the former colors', () => {
+    expect(GLASS_PALETTES.dark).toEqual({
+      Red: '#101a0c',
+      White: '#d2e6cf',
+      Rose: '#d9b4b0',
+      Sparkling: '#1f2c17',
+      Dessert: '#9a6a24',
+      Fortified: '#24170d',
+      Other: '#34402f',
+    });
+  });
+
+  it('makes "green" visibly greener for red, sparkling, other and white wine', () => {
+    for (const type of ['Red', 'Sparkling', 'Other', 'White'] as WineType[]) {
+      const [dr, dg, db] = channels(GLASS_PALETTES.dark[type]);
+      const [r, g, b] = channels(GLASS_PALETTES.green[type]);
+      expect(g - Math.max(r, b)).toBeGreaterThan(dg - Math.max(dr, db));
+      expect(g).toBeGreaterThan(r);
+      expect(g).toBeGreaterThan(b);
+    }
+  });
+
+  it('keeps green red wine glass dark and green white wine glass light', () => {
+    expect(Math.max(...channels(GLASS_PALETTES.green.Red))).toBeLessThan(0x50);
+    expect(Math.min(...channels(GLASS_PALETTES.green.White))).toBeGreaterThanOrEqual(0xb0);
+  });
+
+  it('leaves rose, dessert and fortified wine glass unchanged', () => {
+    for (const type of ['Rose', 'Dessert', 'Fortified'] as WineType[]) {
+      expect(GLASS_PALETTES.green[type]).toBe(GLASS_PALETTES.dark[type]);
+    }
+  });
+
+  it('looks up the color by tint and falls back to Other', () => {
+    expect(glassColor('Red', 'green')).toBe(GLASS_PALETTES.green.Red);
+    expect(glassColor('Red', 'dark')).toBe(GLASS_PALETTES.dark.Red);
+    expect(glassColor(null, 'green')).toBe(GLASS_PALETTES.green.Other);
+    expect(glassColor('Unknown' as WineType, 'dark')).toBe(GLASS_PALETTES.dark.Other);
   });
 });
 

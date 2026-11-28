@@ -37,6 +37,19 @@
     </div>
   </fieldset>
 
+  <fieldset class="panel stack">
+    <legend><h2>Flaschenglas</h2></legend>
+    <p class="muted">Farbe des Glases in den 3D-Ansichten.</p>
+    <div class="row">
+      @for (g of glassTints; track g.id) {
+        <label class="row">
+          <input type="radio" name="glass-tint" [value]="g.id" [checked]="glassTint.tint() === g.id" (change)="pickGlass(g.id)" />
+          <span>{{ g.title }}</span>
+        </label>
+      }
+    </div>
+  </fieldset>
+
   @if (auth.isAuthenticated()) {
     <div class="panel stack">
       <h2>Stammdaten</h2>

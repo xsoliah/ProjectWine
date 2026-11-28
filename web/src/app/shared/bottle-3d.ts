@@ -50,9 +50,11 @@ import {
   wallPoints,
 } from '../core/bottle';
 import { ImageCache } from '../core/images';
+import { GlassTint } from '../core/glass-tint';
 import { BottleForm, BottleShape, WineType } from '../core/models';
 import { Icon } from './icon';
-import { CAPSULE_BY_TYPE, CLEAR_GLASS, GLASS_BY_TYPE, isClearGlass } from './rack-3d-look';
+import { GlassTintService } from '../core/glass-tint.service';
+import { CAPSULE_BY_TYPE, CLEAR_GLASS, glassColor, isClearGlass } from './rack-3d-look';
 import { hasSparklingModel, sparklingGlassPoints, sparklingParts } from './sparkling-bottle';
 
 /** The label floats slightly above the glass so the two surfaces do not flicker. */
@@ -206,6 +208,7 @@ export class Bottle3d {
   private readonly canvas = viewChild.required<ElementRef<HTMLCanvasElement>>('canvas');
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
   private readonly images = inject(ImageCache);
+  private readonly glassTint = inject(GlassTintService);
   private readonly ready = signal(false);
 
   private renderer!: WebGLRenderer;
@@ -258,8 +261,9 @@ export class Bottle3d {
       const scale = bottleScale(this.sizeMl());
       const labelId = this.labelImageId();
       const backId = this.backImageId();
+      const tint = this.glassTint.tint();
       if (!this.ready()) return;
-      this.build(shape, type, form, scale, labelId, backId);
+      this.build(shape, type, form, scale, labelId, backId, tint);
     });
 
     inject(DestroyRef).onDestroy(() => this.dispose());
@@ -445,15 +449,16 @@ export class Bottle3d {
     scale: number,
     labelId: string | null | undefined,
     backId: string | null | undefined,
+    tint: GlassTint,
   ): void {
     this.clearMeshes();
     const length = BOTTLE_LENGTH * scale;
     this.current = { shape, length };
     this.applyLimits(!!backId);
 
-    const glassColor = GLASS_BY_TYPE[type] ?? GLASS_BY_TYPE.Other;
-    this.glass.color.set(glassColor);
-    this.clearGlass.color.set(glassColor);
+    const color = glassColor(type, tint);
+    this.glass.color.set(color);
+    this.clearGlass.color.set(color);
     this.foil.color.set(CAPSULE_BY_TYPE[type] ?? CAPSULE_BY_TYPE.Other);
 
     const sparkling = hasSparklingModel(form);
