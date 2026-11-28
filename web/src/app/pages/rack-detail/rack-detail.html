@@ -88,8 +88,14 @@
           @defer (on immediate) {
             <div class="canvas-wrap">
               <app-rack-3d [rack]="r" [selectedRow]="selectedRow()" [focusedSlot]="focusedId()"
-                (rowSelected)="selectRow($event)" (bottleTapped)="focusSlot($event)" (emptyTapped)="clearFocus()"
+                (rowSelected)="selectRow($event)" (bottleTapped)="focusSlot($event)" (emptyTapped)="clearFocus()" (rowDeselected)="selectedRow.set(null)"
                 (swipe)="step($event)" (viewReset)="clearFocus()" (contextLost)="onContextLost()" />
+
+              @if (selectedRow() !== null && !focusedSlot()) {
+                <button type="button" class="btn btn-small retract" (click)="selectedRow.set(null)">
+                  <app-icon name="close" /> Reihe einfahren
+                </button>
+              }
 
               @if (focusedSlot(); as f) {
                 <button type="button" class="nav-btn prev" aria-label="Vorherige Flasche" [disabled]="!hasPrev()"

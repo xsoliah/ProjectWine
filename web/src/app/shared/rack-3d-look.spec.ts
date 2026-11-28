@@ -5,6 +5,7 @@ import {
   frameDistance,
   neighborSlot,
   rowPosition,
+  tapAction,
   CAPSULE_BY_TYPE,
   GLASS_BY_TYPE,
   LabelAtlas,
@@ -170,5 +171,27 @@ describe('navigating between bottles of a row', () => {
   it('reports the rank among the occupied slots of the row', () => {
     expect(rowPosition(slots, slots[2])).toEqual({ rank: 2, count: 3 });
     expect(rowPosition(slots, slots[3])).toEqual({ rank: 1, count: 1 });
+  });
+});
+
+describe('what a tap without a bottle does', () => {
+  it('slides the selected row back in on empty space or a free slot of that row', () => {
+    expect(tapAction(null, 2, false)).toBe('deselect');
+    expect(tapAction(2, 2, false)).toBe('deselect');
+  });
+
+  it('selects the row of a slot in another row, or when nothing is selected', () => {
+    expect(tapAction(4, 2, false)).toBe('select');
+    expect(tapAction(3, null, false)).toBe('select');
+    expect(tapAction(4, 2, true)).toBe('select');
+  });
+
+  it('does nothing on empty space without a selected row', () => {
+    expect(tapAction(null, null, false)).toBe('none');
+  });
+
+  it('goes back to the row view while a bottle is focused', () => {
+    expect(tapAction(null, 2, true)).toBe('empty');
+    expect(tapAction(2, 2, true)).toBe('empty');
   });
 });
