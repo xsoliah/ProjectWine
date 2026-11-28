@@ -44,7 +44,7 @@ export const TINTED_GLASS = { opacity: 0.75, roughness: 0.12, envMapIntensity: 1
 // ----- Simulated wine in the bottle -----
 
 /** Fill level of the simulated wine as a share of the bottle length: the same for every bottle, in the shoulder so the neck stays empty. */
-export const FILL_LEVEL = 0.7;
+export const FILL_LEVEL = 0.77;
 /** Glass thickness: the wine's wall lies this share of the glass radius inside the glass. */
 export const WINE_WALL_SHARE = 0.05;
 

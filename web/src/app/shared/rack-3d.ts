@@ -755,7 +755,7 @@ export class Rack3d {
       if (progress !== undefined) this.placeSlot(rack, built, i, slot, progress);
     });
     for (const meshes of built.forms.values()) {
-      for (const mesh of [meshes.bottles, meshes.clear, meshes.capsules, meshes.labels, ...meshes.extras]) mesh.instanceMatrix.needsUpdate = true;
+      for (const mesh of [meshes.wine, meshes.bottles, meshes.clear, meshes.capsules, meshes.labels, ...meshes.extras]) mesh.instanceMatrix.needsUpdate = true;
     }
     for (const [row, value] of this.pull) {
       if (value === 0 && row !== this.pullTarget) this.pull.delete(row);
