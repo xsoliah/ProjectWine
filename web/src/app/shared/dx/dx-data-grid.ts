@@ -54,7 +54,7 @@ const NARROW_PX = 600;
       margin-bottom: var(--space-2);
     }
   `,
-  host: { style: 'display: block; min-width: 0' },
+  host: { style: 'display: block; width: 100%; min-width: 0' },
 })
 export class DxDataGrid<T> {
   readonly rows = input.required<readonly T[]>();

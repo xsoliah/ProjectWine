@@ -16,7 +16,7 @@ import { ARCHIVE_LEGACY, archiveFields } from './archive.views';
   imports: [ArchiveEntryItem, ViewSwitch, ListFilter, DxDataGrid, ArchiveStats],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <div class="page stack">
+    <div class="page page-wide stack">
       <div class="page-head"><h1>Archiv</h1></div>
 
       <div class="view-tools">
