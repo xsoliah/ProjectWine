@@ -12,7 +12,7 @@ import { LAST_RACK_KEY, rackToOpen, webglAvailable } from '../../core/racks';
 import { StorageService } from '../../core/storage.service';
 import { ToastService } from '../../core/toast.service';
 import { AuthImage } from '../../core/images';
-import { DxDataGrid } from '../../shared/dx/dx-data-grid';
+import { ListTable } from '../../shared/list-table';
 
 import { Icon } from '../../shared/icon';
 import { ListFilter } from '../../shared/list-filter';
@@ -23,7 +23,7 @@ import { CELLAR_LEGACY, CELLAR_SEARCH_KEYS, cellarFields } from './cellar.views'
 
 @Component({
   selector: 'app-cellar',
-  imports: [FormsModule, RouterLink, Icon, TypeBadge, AuthImage, ViewSwitch, ListFilter, DxDataGrid, CellarStats],
+  imports: [FormsModule, RouterLink, Icon, TypeBadge, AuthImage, ViewSwitch, ListFilter, ListTable, CellarStats],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './cellar.html',
   styleUrl: './cellar.css',

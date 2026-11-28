@@ -1,69 +1,14 @@
 /**
- * Gemeinsamer Filterausdruck der Listen im DevExtreme-Format, beliebig verschachtelt:
+ * Gemeinsamer Filterausdruck der Listen, beliebig verschachtelt:
  * `[["type","=","Rot"],"and",[["country","=","Italien"],"or",["country","=","Spanien"]]]`, Negation `["!", ausdruck]`.
- * Wird von Kacheln, Tabelle (DataGrid) und Statistik gleichermaßen ausgewertet und steht kompakt als JSON in der Adresse.
+ * Wird von Kacheln, Tabelle und Statistik gleichermaßen ausgewertet (filter-eval.ts) und steht kompakt als JSON in der Adresse.
  */
 import { FieldType, ListField, formatDateValue, parseIsoDate, toIsoDate } from './list-model';
+import { compileFilter, groupParts, isCondition, isNegation } from './filter-eval';
 
 export type FilterExpr = unknown[];
 
-type QueryFn = typeof import('devextreme/data/query').default;
-let queryFn: QueryFn | null = null;
-
-/** Lädt die DevExtreme-Auswertung nach (erst bei einem aktiven Filter, damit die Kachelansicht ohne DevExtreme startet). */
-export async function ensureFilterEngine(): Promise<void> {
-  if (!queryFn) queryFn = (await import('devextreme/data/query')).default;
-}
-
-export function filterEngineReady(): boolean {
-  return queryFn !== null;
-}
-
-const COMPARE_OPS = ['=', '<>', '<', '>', '<=', '>=', 'contains', 'notcontains', 'startswith', 'endswith'];
-const LIST_OPS = ['between', 'anyof', 'noneof'];
 const BLANK_OPS = ['isblank', 'isnotblank'];
-const ALL_OPS = [...COMPARE_OPS, ...LIST_OPS, ...BLANK_OPS];
-const GROUP_OPS = ['and', 'or'];
-
-function isCondition(e: unknown): e is [string, string, unknown?] {
-  return (
-    Array.isArray(e) &&
-    typeof e[0] === 'string' &&
-    e[0] !== '!' &&
-    typeof e[1] === 'string' &&
-    ALL_OPS.includes(e[1]) &&
-    (e.length === 3 || (e.length === 2 && BLANK_OPS.includes(e[1])))
-  );
-}
-
-function isNegation(e: unknown): e is ['!', unknown] {
-  return Array.isArray(e) && e.length === 2 && e[0] === '!';
-}
-
-/** Elemente einer Gruppe ohne die Verknüpfungswörter; `null`, wenn die Form keine gültige Gruppe ist. */
-function groupParts(e: unknown): { items: unknown[]; op: 'and' | 'or' } | null {
-  if (!Array.isArray(e) || e.length === 0 || isCondition(e) || isNegation(e)) return null;
-  const items: unknown[] = [];
-  let op: 'and' | 'or' | null = null;
-  let expectItem = true;
-  for (const part of e) {
-    if (expectItem) {
-      if (typeof part === 'string' && GROUP_OPS.includes(part)) return null;
-      items.push(part);
-      expectItem = false;
-    } else if (typeof part === 'string' && GROUP_OPS.includes(part)) {
-      if (op !== null && op !== part) return null; // gemischte Verknüpfung ist mehrdeutig
-      op = part as 'and' | 'or';
-      expectItem = true;
-    } else {
-      // Implizites „und“ zwischen zwei Ausdrücken.
-      if (op === 'or') return null;
-      op = 'and';
-      items.push(part);
-    }
-  }
-  return expectItem ? null : { items, op: op ?? 'and' };
-}
 
 /** Ob der Ausdruck wohlgeformt ist und nur bekannte Felder verwendet. */
 export function isValidFilter(e: unknown, fieldKeys: ReadonlySet<string>): boolean {
@@ -71,37 +16,6 @@ export function isValidFilter(e: unknown, fieldKeys: ReadonlySet<string>): boole
   if (isNegation(e)) return isValidFilter(e[1], fieldKeys);
   const group = groupParts(e);
   return group !== null && group.items.every((i) => isValidFilter(i, fieldKeys));
-}
-
-/** Entfernt leere Gruppen und löst `between`, `anyof`, `noneof`, `isblank` auf, damit `query` sie auswerten kann. */
-export function normalizeFilter(e: unknown): unknown {
-  if (isCondition(e)) {
-    const [field, op, value] = e;
-    if (op === 'between' && Array.isArray(value) && value.length === 2) {
-      const lower = value[0] === null || value[0] === undefined || value[0] === '' ? null : [field, '>=', value[0]];
-      const upper = value[1] === null || value[1] === undefined || value[1] === '' ? null : [field, '<=', value[1]];
-      return lower && upper ? [lower, 'and', upper] : (lower ?? upper);
-    }
-    if (op === 'anyof' || op === 'noneof') {
-      const list = Array.isArray(value) ? value : [];
-      if (list.length === 0) return null;
-      const parts = list.map((v) => [field, op === 'anyof' ? '=' : '<>', v]);
-      return parts.reduce<unknown[]>((acc, p) => (acc.length === 0 ? [p] : [...acc, op === 'anyof' ? 'or' : 'and', p]), []);
-    }
-    if (op === 'isblank') return [field, '=', null];
-    if (op === 'isnotblank') return [field, '<>', null];
-    return e;
-  }
-  if (isNegation(e)) {
-    const inner = normalizeFilter(e[1]);
-    return inner === null ? null : ['!', inner];
-  }
-  const group = groupParts(e);
-  if (!group) return null;
-  const items = group.items.map(normalizeFilter).filter((i) => i !== null);
-  if (items.length === 0) return null;
-  if (items.length === 1) return items[0];
-  return items.reduce<unknown[]>((acc, i) => (acc.length === 0 ? [i] : [...acc, group.op, i]), []);
 }
 
 /** Verknüpft Ausdrücke mit „und“; `null`/leer entfallen. */
@@ -114,10 +28,9 @@ export function andFilters(...parts: (FilterExpr | null | undefined)[]): FilterE
 
 /** Ob die Datensätze durch den Ausdruck kommen (Ausdruck `null` = alle). */
 export function filterRecords<R>(records: readonly R[], expr: FilterExpr | null): R[] {
-  const normalized = expr ? normalizeFilter(expr) : null;
-  if (!normalized) return [...records];
-  if (!queryFn) throw new Error('Filter-Auswertung noch nicht geladen (ensureFilterEngine).');
-  return queryFn(records as R[]).filter(normalized as never).toArray() as R[];
+  const predicate = expr ? compileFilter(expr) : null;
+  if (!predicate) return [...records];
+  return records.filter((r) => predicate(r as Record<string, unknown>));
 }
 
 // ----- Adresse (JSON) -----

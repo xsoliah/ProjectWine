@@ -1,16 +1,16 @@
 import { ChangeDetectionStrategy, Component, computed, input, output, signal } from '@angular/core';
 import { FilterExpr, filterText } from '../core/filter-expr';
 import { ListField } from '../core/list-model';
-import { DxFilterEditor } from './dx/dx-filter-editor';
+import { ListFilterEditor } from './list-filter-editor';
 import { Modal } from './modal';
 
 /**
  * Filterfeld oberhalb der Liste: zeigt den aktiven Filter als lesbaren Text, schaltet ihn aus und ein, öffnet den
- * Filter-Editor und löscht ihn. Der Editor (DevExtreme) wird erst beim Öffnen geladen.
+ * Filter-Editor und löscht ihn. Der Editor wird erst beim Öffnen geladen.
  */
 @Component({
   selector: 'app-list-filter',
-  imports: [Modal, DxFilterEditor],
+  imports: [Modal, ListFilterEditor],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="filter-field" role="group" aria-label="Filter">
@@ -32,7 +32,7 @@ import { Modal } from './modal';
       <app-modal label="Filter bearbeiten" [wide]="true" (closed)="open.set(false)">
         <h2>Filter bearbeiten</h2>
         @defer {
-          <app-dx-filter-editor [fields]="fields()" [value]="filter()" [options]="options()"
+          <app-list-filter-editor [fields]="fields()" [value]="filter()" [options]="options()"
             (apply)="apply($event)" (cancel)="open.set(false)" />
         } @placeholder {
           <p class="muted" role="status">Editor wird geladen …</p>

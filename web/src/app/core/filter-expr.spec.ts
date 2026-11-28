@@ -1,5 +1,5 @@
-import { beforeAll, describe, expect, it } from 'vitest';
-import { FilterExpr, andFilters, ensureFilterEngine, filterRecords, filterText, legacyFilter, parseFilter, serializeFilter } from './filter-expr';
+import { describe, expect, it } from 'vitest';
+import { FilterExpr, andFilters, filterRecords, filterText, legacyFilter, parseFilter, serializeFilter } from './filter-expr';
 import { ListField, toRecords } from './list-model';
 
 interface Wine {
@@ -31,8 +31,6 @@ const wines: Wine[] = [
   { type: 'Weiß', country: 'Italien', vintage: 2021, grapes: [], bought: null },
   { type: 'Rosé', country: null, vintage: null, grapes: ['Merlot'], bought: '2025-12-31T00:00:00' },
 ];
-
-beforeAll(() => ensureFilterEngine());
 
 const run = (expr: FilterExpr | null) => filterRecords(toRecords(wines, fields), expr).map((r) => r.__row);
 

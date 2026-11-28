@@ -76,7 +76,7 @@
     }
   } @else if (view.view() === 'table') {
     @defer {
-      <app-dx-data-grid [rows]="searched()" [fields]="fields" [filter]="view.activeFilter()" [link]="link" storageId="cellar"
+      <app-list-table [rows]="searched()" [fields]="fields" [filter]="view.activeFilter()" [link]="link" storageId="cellar"
         label="Weine im Keller" fileName="keller.csv" (filterChange)="view.setFilter($event)" />
     } @placeholder {
       <p class="muted" role="status">Tabelle wird geladen …</p>

@@ -130,9 +130,7 @@ npx cap open android
 
 Keller und Archiv lassen sich über den Umschalter „Ansicht“ als **Kacheln** (Standard), **Tabelle** oder **Statistik**
 anzeigen, die Regale als Kacheln oder Tabelle; die Wahl wird je Liste im Gerät gemerkt (eine früher gemerkte Ansicht „Pivot“
-öffnet als „Statistik“). Die Tabelle ist eine [DevExtreme](https://js.devexpress.com/)-Komponente (`DataGrid`,
-`FilterBuilder`); sie und das Theme werden erst beim Wechsel in die Ansicht bzw. beim Öffnen des Filter-Editors geladen,
-Kacheln, Statistik und der App-Start laden sie nicht.
+öffnet als „Statistik“). Die Tabelle und der Filter-Editor sind eigene Komponenten (ohne Drittanbieter-Bibliothek); sie werden erst beim Wechsel in die Ansicht bzw. beim Öffnen des Filter-Editors geladen.
 
 - **Statistik** (ohne Diagramme, folgt den Filtern): Im Keller Kennzahlkacheln (Flaschen, Weine, geschätzter Wert), je Regal
   (und „Ohne Fach“) eine Karte mit Flaschen, Weinarten, Regionen und Wert sowie Listen nach Weinart, Land › Region und
@@ -150,18 +148,6 @@ Kacheln, Statistik und der App-Start laden sie nicht.
   „enthält“ gefiltert.
 - Die Tabelle lässt sich als CSV exportieren (UTF-8 mit BOM, Semikolon). Sortieren und Filtern laufen im Frontend, das Backend
   ist unverändert.
-- Größe (Produktions-Build, unkomprimiert): Start der App unverändert klein (Initial 347 kB); die Tabelle lädt beim ersten Aufruf
-  ca. 1,8 MB (DataGrid) plus Theme-CSS (ca. 0,6 MB), der Filter-Editor ca. 20 kB.
-
-### DevExtreme-Lizenzschlüssel
-
-`devextreme` ist kommerzielle Software. Ohne Lizenzschlüssel läuft alles, DevExtreme zeigt aber einen Testhinweis und
-Warnungen in der Konsole. Der Schlüssel wird **nicht** eingecheckt: `npm run dx:license` (läuft automatisch vor `npm start`,
-`build`, `test`, also auch über `dev.ps1` und `publish.ps1`) erzeugt daraus die ignorierte Datei
-`web/src/.devextreme/license-key.ts`. Das Werkzeug liest den Schlüssel aus der Umgebungsvariable `DevExpress_License`, aus
-der Datei, auf die `DevExpress_LicensePath` zeigt, oder aus `DevExpress_License.txt` im Benutzerprofil (Windows:
-`%AppData%\DevExpress\`; siehe die [DevExpress-Anleitung](https://docs.devexpress.com/GeneralInformation/405646)). Auf dem
-Rechner, der `publish.ps1` ausführt, muss der Schlüssel entsprechend hinterlegt sein.
 
 ## Einlagerungsvorschlag
 

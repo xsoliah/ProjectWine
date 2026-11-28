@@ -9,7 +9,7 @@ import { ListView } from '../../core/list-model';
 import { ListViewState } from '../../core/list-view-state';
 import { Rack, RackSummary } from '../../core/models';
 import { ToastService } from '../../core/toast.service';
-import { DxDataGrid } from '../../shared/dx/dx-data-grid';
+import { ListTable } from '../../shared/list-table';
 import { Icon } from '../../shared/icon';
 import { ListFilter } from '../../shared/list-filter';
 import { Modal } from '../../shared/modal';
@@ -31,7 +31,7 @@ const RACK_VIEWS: readonly ListView[] = ['tiles', 'table'];
 /** The user's wine racks: capacity, occupied and free slots; create, edit and delete. */
 @Component({
   selector: 'app-racks',
-  imports: [FormsModule, RouterLink, Icon, Modal, ViewSwitch, ListFilter, DxDataGrid],
+  imports: [FormsModule, RouterLink, Icon, Modal, ViewSwitch, ListFilter, ListTable],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrl: './racks.css',
   template: `
@@ -67,7 +67,7 @@ const RACK_VIEWS: readonly ListView[] = ['tiles', 'table'];
           <p class="muted" role="status">Belegung der Regale wird geladen …</p>
         }
         @defer {
-          <app-dx-data-grid [rows]="rackRowsAll()" [fields]="fields" [filter]="view.activeFilter()" [link]="link"
+          <app-list-table [rows]="rackRowsAll()" [fields]="fields" [filter]="view.activeFilter()" [link]="link"
             storageId="racks" label="Regale" fileName="regale.csv" (filterChange)="view.setFilter($event)" />
         } @placeholder {
           <p class="muted" role="status">Tabelle wird geladen …</p>
