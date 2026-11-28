@@ -16,7 +16,7 @@
       <app-icon name="rack" />
       <span>Regale</span>
     </a>
-    <a routerLink="/cellar-room" [class.mobile-hidden]="section() !== 'cellar-room'" [attr.aria-current]="section() === 'cellar-room' ? 'page' : null">
+    <a routerLink="/cellar-room" [attr.aria-current]="section() === 'cellar-room' ? 'page' : null">
       <app-icon name="cube" />
       <span>Kellerraum</span>
     </a>
