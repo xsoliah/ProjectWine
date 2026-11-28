@@ -38,9 +38,10 @@
     display: none;
   }
 
+  /* Sieben Einträge teilen sich 375 px: Schrift etwas kleiner, damit "Einstellungen" nicht überläuft. */
   .nav a {
-    font-size: 0.6875rem;
-    letter-spacing: -0.01em;
+    font-size: 0.625rem;
+    letter-spacing: -0.04em;
   }
 }
 
