@@ -381,6 +381,41 @@ namespace WineCellar.Infrastructure.Migrations
                     b.ToTable("grape_varieties", (string)null);
                 });
 
+            modelBuilder.Entity("WineCellar.Domain.OriginAlias", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("CountryId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<string>("NormalizedName")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<string>("OwnerId")
+                        .IsRequired()
+                        .HasMaxLength(450)
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<Guid?>("RegionId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("RegionId");
+
+                    b.HasIndex("CountryId", "NormalizedName");
+
+                    b.ToTable("origin_aliases", (string)null);
+                });
+
             modelBuilder.Entity("WineCellar.Domain.Rack", b =>
                 {
                     b.Property<Guid>("Id")
@@ -484,7 +519,12 @@ namespace WineCellar.Infrastructure.Migrations
                         .HasMaxLength(450)
                         .HasColumnType("nvarchar(450)");
 
+                    b.Property<Guid?>("ParentRegionId")
+                        .HasColumnType("uniqueidentifier");
+
                     b.HasKey("Id");
+
+                    b.HasIndex("ParentRegionId");
 
                     b.HasIndex("CountryId", "NormalizedName")
                         .IsUnique();
@@ -828,6 +868,20 @@ namespace WineCellar.Infrastructure.Migrations
                         .IsRequired();
                 });
 
+            modelBuilder.Entity("WineCellar.Domain.OriginAlias", b =>
+                {
+                    b.HasOne("WineCellar.Domain.Country", null)
+                        .WithMany()
+                        .HasForeignKey("CountryId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("WineCellar.Domain.Region", null)
+                        .WithMany()
+                        .HasForeignKey("RegionId")
+                        .OnDelete(DeleteBehavior.Restrict);
+                });
+
             modelBuilder.Entity("WineCellar.Domain.Rack", b =>
                 {
                     b.HasOne("WineCellar.Infrastructure.AppUser", null)
@@ -864,7 +918,14 @@ namespace WineCellar.Infrastructure.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
+                    b.HasOne("WineCellar.Domain.Region", "Parent")
+                        .WithMany()
+                        .HasForeignKey("ParentRegionId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
                     b.Navigation("Country");
+
+                    b.Navigation("Parent");
                 });
 
             modelBuilder.Entity("WineCellar.Domain.StoredImage", b =>

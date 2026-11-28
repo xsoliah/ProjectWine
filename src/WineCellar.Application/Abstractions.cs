@@ -15,6 +15,7 @@ public interface IAppDbContext
     DbSet<ConsumptionRecord> ConsumptionRecords { get; }
     DbSet<Country> Countries { get; }
     DbSet<Region> Regions { get; }
+    DbSet<OriginAlias> OriginAliases { get; }
     DbSet<GrapeVariety> GrapeVarieties { get; }
     DbSet<WineGrape> WineGrapes { get; }
     DbSet<Rack> Racks { get; }

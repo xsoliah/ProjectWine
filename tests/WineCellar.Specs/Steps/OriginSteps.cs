@@ -114,8 +114,12 @@ public class OriginSteps(TestWorld world)
     public async Task ThenWineOrigin(string wine, string expected)
     {
         var dto = await world.FindWineAsync(wine);
-        var origin = string.Join(", ", new[] { dto.Region?.Name, dto.Country?.Name }.Where(x => x is not null));
-        Assert.Equal(expected, origin);
+        // Region, its parent regions, country.
+        var regions = (await world.Origins.ListAsync()).SelectMany(c => c.Regions).ToDictionary(r => r.Id);
+        var parts = new List<string>();
+        for (var id = dto.Region?.Id; id is { } rid; id = regions[rid].ParentRegionId) parts.Add(regions[rid].Name);
+        if (dto.Country is not null) parts.Add(dto.Country.Name);
+        Assert.Equal(expected, string.Join(", ", parts));
     }
 
     [Then(@"ist im Vorschlag das Land ""([^""]*)"" ausgewählt")]
@@ -132,6 +136,98 @@ public class OriginSteps(TestWorld world)
         Assert.Null(world.LastLookup!.DraftCountryId);
         Assert.Equal(country, world.LastLookup.Draft!.Country);
         await ThenNoCountry(country); // nothing is created without confirmation
+    }
+
+    // ----- Hierarchy, auto-create, aliases -----
+
+    private ResolvedOriginDto? _lastResolve;
+
+    [Given(@"^""([^""]*)"" liegt in ""([^""]*)"" in ""([^""]*)""$")]
+    public async Task GivenNested(string child, string parent, string country)
+    {
+        var parentId = await EnsureRegionAsync(country, parent);
+        var countryId = await EnsureCountryAsync(country);
+        var existing = (await world.Origins.ListAsync()).SelectMany(c => c.Regions)
+            .FirstOrDefault(r => r.Name.Equals(child, StringComparison.OrdinalIgnoreCase));
+        if (existing is null)
+            Remember(world.KnownRegions, await world.Origins.CreateRegionAsync(countryId, new SaveOriginRequest(child), parentId));
+        else
+            await world.Origins.SetParentAsync(existing.Id, parentId);
+    }
+
+    [When(@"ich den Wein ""([^""]*)"" mit Land ""([^""]*)"" und Region ""([^""]*)"" als Text speichere")]
+    public async Task WhenSaveByText(string wine, string country, string region) =>
+        await world.TryAsync(async () => await world.Wines.CreateAsync(new SaveWineRequest(
+            Barcode: null, Name: wine, CountryName: country, RegionName: region)));
+
+    [When(@"ich im Formular Land ""([^""]*)"" und Region ""([^""]*)"" prüfe")]
+    public async Task WhenResolve(string country, string region) =>
+        _lastResolve = await world.Origins.ResolveAsync(new ResolveOriginRequest(null, country, region));
+
+    [When(@"ich unter ""([^""]*)"" die Unterregion ""([^""]*)"" anlege")]
+    public async Task WhenCreateSubRegion(string parent, string name) =>
+        await world.TryAsync(async () =>
+        {
+            var parentRegion = (await world.Origins.ListAsync()).SelectMany(c => c.Regions.Select(r => (Country: c, Region: r)))
+                .First(x => x.Region.Name == parent);
+            Remember(world.KnownRegions,
+                await world.Origins.CreateRegionAsync(parentRegion.Country.Id, new SaveOriginRequest(name), parentRegion.Region.Id));
+        });
+
+    [When(@"ich ""([^""]*)"" unter ""([^""]*)"" einordne")]
+    public async Task WhenSetParent(string child, string parent) =>
+        await world.TryAsync(async () =>
+            await world.Origins.SetParentAsync(await RegionIdAsync(child), await RegionIdAsync(parent)));
+
+    [When(@"ich der Region ""([^""]*)"" den Alias ""([^""]*)"" hinzufüge")]
+    public async Task WhenAddAlias(string region, string alias) =>
+        await world.TryAsync(async () =>
+            await world.Origins.AddRegionAliasAsync(await RegionIdAsync(region), new SaveOriginRequest(alias)));
+
+    [Then(@"hat ""([^""]*)"" die Unterregion ""([^""]*)"" auf oberster Ebene")]
+    public async Task ThenTopLevel(string country, string region)
+    {
+        var c = (await world.Origins.ListAsync()).Single(x => x.Name == country);
+        Assert.Null(c.Regions.Single(r => r.Name == region).ParentRegionId);
+    }
+
+    [Then(@"hat ""([^""]*)"" die Elternregion ""([^""]*)""")]
+    public async Task ThenParent(string child, string parent)
+    {
+        var regions = (await world.Origins.ListAsync()).SelectMany(c => c.Regions).ToList();
+        var parentId = regions.Single(r => r.Name == parent).Id;
+        Assert.Equal(parentId, regions.Single(r => r.Name == child).ParentRegionId);
+    }
+
+    [Then(@"kündigt das Formular die neue Region ""([^""]*)"" an")]
+    public void ThenAnnouncesNewRegion(string region)
+    {
+        Assert.NotNull(_lastResolve);
+        Assert.Equal(region, _lastResolve!.NewRegion);
+    }
+
+    [Then(@"schlägt das Formular die Region ""([^""]*)"" vor")]
+    public void ThenSuggestsRegion(string region)
+    {
+        Assert.NotNull(_lastResolve);
+        Assert.Equal(region, _lastResolve!.RegionSuggestion?.Name);
+    }
+
+    [Then(@"es wurde noch nichts angelegt: keine Region ""([^""]*)""")]
+    public async Task ThenNothingCreated(string region) => await ThenNoRegion(region);
+
+    [Then(@"zeigt die Region ""([^""]*)"" (\d+) Weine, davon (\d+) direkt")]
+    public async Task ThenCounts(string region, int total, int direct)
+    {
+        var r = (await world.Origins.ListAsync()).SelectMany(c => c.Regions).Single(x => x.Name == region);
+        Assert.Equal((total, direct), (r.WineCount, r.DirectWineCount));
+    }
+
+    [Then(@"ist ""([^""]*)"" ein Alias der Region ""([^""]*)""")]
+    public async Task ThenAlias(string alias, string region)
+    {
+        var r = (await world.Origins.ListAsync()).SelectMany(c => c.Regions).Single(x => x.Name == region);
+        Assert.Contains(r.Aliases!, a => a.Name == alias);
     }
 
     // ----- Helpers (also used by the statistics steps) -----

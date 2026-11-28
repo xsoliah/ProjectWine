@@ -44,7 +44,7 @@ public class WineService(
 
         var wine = new Wine { OwnerId = user.UserId };
         Apply(wine, request, barcode);
-        await ApplyOriginAsync(wine, request.CountryId, request.RegionId, ct);
+        await ApplyOriginAsync(wine, request, ct);
         await ApplyGrapesAsync(wine, request.Grapes, ct);
         db.Wines.Add(wine);
         await db.SaveChangesAsync(ct);
@@ -62,7 +62,7 @@ public class WineService(
                 "Bitte zuerst Flaschen aus den Fächern nehmen, bevor du die Anzahl verringerst.");
 
         Apply(wine, request, barcode);
-        await ApplyOriginAsync(wine, request.CountryId, request.RegionId, ct);
+        await ApplyOriginAsync(wine, request, ct);
         await ApplyGrapesAsync(wine, request.Grapes, ct);
         await db.SaveChangesAsync(ct);
         return wine.ToDto();
@@ -135,11 +135,8 @@ public class WineService(
         Guid? draftCountryId = null;
         if (!string.IsNullOrWhiteSpace(draft.Country))
         {
-            var normalized = OriginName.Normalize(draft.Country);
-            draftCountryId = await db.Countries
-                .Where(c => c.OwnerId == user.UserId && c.NormalizedName == normalized)
-                .Select(c => (Guid?)c.Id)
-                .FirstOrDefaultAsync(ct);
+            var resolved = await new OriginResolver(db, user).ResolveAsync(null, draft.Country, null, create: false, ct);
+            draftCountryId = resolved.Country?.Id;
         }
         IReadOnlyList<DraftGrapeDto>? draftGrapes = null;
         var grapeNames = GrapeText.Split(draft.Grapes);
@@ -176,8 +173,26 @@ public class WineService(
     }
 
     /// <summary>Country and region are optional, must be the user's own, and the region must belong to the country.</summary>
-    private async Task ApplyOriginAsync(Wine wine, Guid? countryId, Guid? regionId, CancellationToken ct)
+    private async Task ApplyOriginAsync(Wine wine, SaveWineRequest request, CancellationToken ct)
     {
+        var (countryId, regionId) = (request.CountryId, request.RegionId);
+
+        // Names instead of ids: reuse similar entries, create what is missing (no manual set-up needed).
+        var countryByName = countryId is null && !string.IsNullOrWhiteSpace(request.CountryName);
+        var regionByName = regionId is null && !string.IsNullOrWhiteSpace(request.RegionName);
+        if (countryByName || regionByName)
+        {
+            if (regionId is not null)
+                throw new DomainException("Region bitte entweder als Auswahl oder als Name angeben.");
+            var resolved = await new OriginResolver(db, user).ResolveAsync(
+                countryId, request.CountryName, request.RegionName, create: true, ct);
+            wine.CountryId = resolved.Country?.Id;
+            wine.Country = resolved.Country;
+            wine.RegionId = resolved.Region?.Id;
+            wine.Region = resolved.Region;
+            return;
+        }
+
         if (regionId is not null && countryId is null)
             throw new DomainException("Eine Region kann nur zusammen mit einem Land angegeben werden.");
 

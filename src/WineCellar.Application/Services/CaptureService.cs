@@ -99,16 +99,11 @@ public class CaptureService(
             ? []
             : JsonSerializer.Deserialize<List<WebSource>>(draft.SourcesJson, LabelCornersJson.Options) ?? [];
 
-        Guid? countryId = null, regionId = null;
-        if (result?.Country?.Value is { } countryName)
-        {
-            var normalized = OriginName.Normalize(countryName);
-            var country = await db.Countries.Include(c => c.Regions)
-                .FirstOrDefaultAsync(c => c.OwnerId == user.UserId && c.NormalizedName == normalized, ct);
-            countryId = country?.Id;
-            if (country is not null && result.Region?.Value is { } regionName)
-                regionId = country.Regions.FirstOrDefault(r => r.NormalizedName == OriginName.Normalize(regionName))?.Id;
-        }
+        // Matches by name, alias, language variant and small spelling differences; nothing is created here
+        // (what is missing is created when the draft becomes a wine).
+        var resolved = await new OriginResolver(db, user).ResolveAsync(
+            null, result?.Country?.Value, result?.Country?.Value is null ? null : result.Region?.Value, create: false, ct);
+        Guid? countryId = resolved.Country?.Id, regionId = resolved.Region?.Id;
 
         var ownGrapes = await db.GrapeVarieties.Where(g => g.OwnerId == user.UserId)
             .Select(g => new { g.Id, g.NormalizedName }).ToListAsync(ct);
