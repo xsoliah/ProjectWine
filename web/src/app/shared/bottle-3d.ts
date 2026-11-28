@@ -16,6 +16,7 @@ import {
   CylinderGeometry,
   DirectionalLight,
   Float32BufferAttribute,
+  DoubleSide,
   Group,
   HemisphereLight,
   LatheGeometry,
@@ -51,7 +52,7 @@ import {
 import { ImageCache } from '../core/images';
 import { BottleForm, BottleShape, WineType } from '../core/models';
 import { Icon } from './icon';
-import { CAPSULE_BY_TYPE, GLASS_BY_TYPE } from './rack-3d-look';
+import { CAPSULE_BY_TYPE, CLEAR_GLASS, GLASS_BY_TYPE, isClearGlass } from './rack-3d-look';
 import { hasSparklingModel, sparklingGlassPoints, sparklingParts } from './sparkling-bottle';
 
 /** The label floats slightly above the glass so the two surfaces do not flicker. */
@@ -219,6 +220,15 @@ export class Bottle3d {
   private userMoved = false;
 
   private readonly glass = new MeshStandardMaterial({ roughness: 0.12, metalness: 0, envMapIntensity: 1.3 });
+  private readonly clearGlass = new MeshStandardMaterial({
+    roughness: CLEAR_GLASS.roughness,
+    metalness: 0,
+    envMapIntensity: CLEAR_GLASS.envMapIntensity,
+    transparent: true,
+    opacity: CLEAR_GLASS.opacity,
+    depthWrite: false,
+    side: DoubleSide,
+  });
   private readonly foil = new MeshStandardMaterial({ roughness: 0.4, metalness: 0.6 });
   private readonly wire = new MeshStandardMaterial({ color: '#b8a77a', roughness: 0.35, metalness: 0.8 });
   private readonly cork = new MeshStandardMaterial({ color: '#c9a577', roughness: 0.9, metalness: 0 });
@@ -441,7 +451,9 @@ export class Bottle3d {
     this.current = { shape, length };
     this.applyLimits(!!backId);
 
-    this.glass.color.set(GLASS_BY_TYPE[type] ?? GLASS_BY_TYPE.Other);
+    const glassColor = GLASS_BY_TYPE[type] ?? GLASS_BY_TYPE.Other;
+    this.glass.color.set(glassColor);
+    this.clearGlass.color.set(glassColor);
     this.foil.color.set(CAPSULE_BY_TYPE[type] ?? CAPSULE_BY_TYPE.Other);
 
     const sparkling = hasSparklingModel(form);
@@ -450,7 +462,9 @@ export class Bottle3d {
     const body = new LatheGeometry(outline.map(([r, y]) => new Vector2(r, y)), 48);
     body.translate(0, -length / 2, 0);
     this.geometries = [body];
-    this.group.add(new Mesh(body, this.glass));
+    const bodyMesh = new Mesh(body, isClearGlass(type) ? this.clearGlass : this.glass);
+    bodyMesh.renderOrder = 1; // after the opaque parts, so the glass shows what is behind it
+    this.group.add(bodyMesh);
 
     const lift = LABEL_LIFT * scale;
     if (sparkling) {
@@ -572,7 +586,7 @@ export class Bottle3d {
     this.labelTexture?.dispose();
     this.backTexture?.dispose();
     this.stopAnimation();
-    for (const item of [this.glass, this.foil, this.wire, this.cork, this.labelMaterial, this.backMaterial]) item.dispose();
+    for (const item of [this.glass, this.clearGlass, this.foil, this.wire, this.cork, this.labelMaterial, this.backMaterial]) item.dispose();
     this.environment?.dispose();
     this.renderer.dispose();
   }

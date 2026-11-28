@@ -159,6 +159,8 @@ public class BottleShapeTests
     {
         Assert.Equal(BottleForm.Champagne, BottleShape.ResolveForm(WineType.Sparkling, null));
         Assert.Equal(BottleForm.Bordeaux, BottleShape.ResolveForm(WineType.Red, null));
+        Assert.Equal(BottleForm.Burgundy, BottleShape.ResolveForm(WineType.White, null));
+        Assert.Equal(BottleForm.Bordeaux, BottleShape.ResolveForm(WineType.White, BottleForm.Bordeaux));
         Assert.Equal(BottleForm.Burgundy, BottleShape.ResolveForm(WineType.Sparkling, BottleForm.Burgundy));
         Assert.Equal(BottleShape.Standard(WineType.Sparkling).Profile, BottleShape.Standard(WineType.Red, BottleForm.Champagne).Profile);
     }

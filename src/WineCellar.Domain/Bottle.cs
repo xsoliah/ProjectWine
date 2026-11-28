@@ -76,9 +76,14 @@ public sealed record BottleShape(
     /// <summary>The label of a standard bottle sits in the lower third, centred.</summary>
     public static BottleLabelPlacement StandardLabel { get; } = new(0.5, 0.155, 0.96, 0);
 
-    /// <summary>The chosen form; without one sparkling wine uses Champagne, everything else Bordeaux.</summary>
+    /// <summary>The chosen form; without one sparkling wine uses Champagne, white wine Burgundy, everything else Bordeaux.</summary>
     public static BottleForm ResolveForm(WineType type, BottleForm? form) =>
-        form ?? (type == WineType.Sparkling ? BottleForm.Champagne : BottleForm.Bordeaux);
+        form ?? type switch
+        {
+            WineType.Sparkling => BottleForm.Champagne,
+            WineType.White => BottleForm.Burgundy,
+            _ => BottleForm.Bordeaux,
+        };
 
     /// <summary>
     /// Standard bottle for a wine type and bottle form (automatic when null). The size in ml only scales the absolute

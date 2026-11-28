@@ -238,6 +238,8 @@ describe('bottle forms', () => {
   it('follows the wine type unless a form is chosen', () => {
     expect(resolveForm(null, 'Sparkling')).toBe('Champagne');
     expect(resolveForm(undefined, 'Red')).toBe('Bordeaux');
+    expect(resolveForm(null, 'White')).toBe('Burgundy');
+    expect(resolveForm('Bordeaux', 'White')).toBe('Bordeaux');
     expect(resolveForm('Burgundy', 'Sparkling')).toBe('Burgundy');
     expect(standardShape('Sparkling').profile).toEqual(standardShape('Red', 'Champagne').profile);
   });

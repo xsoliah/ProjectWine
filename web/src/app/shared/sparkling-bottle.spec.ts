@@ -5,6 +5,7 @@ import {
   CORK_BOTTOM,
   FOIL_END,
   PLATE_HEIGHT,
+  corkProfile,
   hasSparklingModel,
   sparklingGlassPoints,
   sparklingParts,
@@ -49,6 +50,19 @@ describe('sparkling bottle model', () => {
     const cork = box(parts.cork);
     expect(cork.min.y).toBeCloseTo(CORK_BOTTOM * BOTTLE_LENGTH - half, 3);
     expect(cork.max.y).toBeGreaterThan(BOTTLE_LENGTH / 2);
+  });
+
+  it('shapes the cork head like a mushroom: wider head over a narrower stem, rounded top', () => {
+    const points = corkProfile(1, 1);
+    const widest = Math.max(...points.map(([r]) => r));
+    expect(widest).toBeCloseTo(1, 5);
+    expect(points[1][0]).toBeLessThan(widest * 0.85); // stem
+    const top = points.slice(-3);
+    expect(top[0][0]).toBeGreaterThan(top[1][0]);
+    expect(top[1][0]).toBeGreaterThan(top[2][0]); // radius shrinks towards the crown
+    expect(top[2][1]).toBeGreaterThan(top[0][1]);
+    expect(points[points.length - 1][1]).toBeCloseTo(1, 5);
+    expect(points[points.length - 1][0]).toBeLessThan(0.01); // closed on the axis
   });
 
   it('lets the foil sit just over the rounded neck (never inside the glass)', () => {

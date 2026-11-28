@@ -7,7 +7,9 @@ import {
   rowPosition,
   tapAction,
   CAPSULE_BY_TYPE,
+  CLEAR_GLASS,
   GLASS_BY_TYPE,
+  isClearGlass,
   LabelAtlas,
   PULL_DISTANCE,
   PULL_PITCH,
@@ -47,6 +49,12 @@ describe('glass palette', () => {
     expect(max).toBeGreaterThanOrEqual(0xd0);
     expect((max - Math.min(r, g, b)) / max).toBeLessThan(0.15);
     expect(g).toBeGreaterThanOrEqual(r);
+  });
+
+  it('makes only white wine glass see-through', () => {
+    for (const type of TYPES) expect(isClearGlass(type)).toBe(type === 'White');
+    expect(CLEAR_GLASS.opacity).toBeGreaterThan(0.2);
+    expect(CLEAR_GLASS.opacity).toBeLessThan(0.6);
   });
 
   it('keeps rose pinkish and dessert wine amber, both distinct from white', () => {

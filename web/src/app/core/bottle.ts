@@ -62,9 +62,9 @@ export const BOTTLE_FORM_SPECS: Record<BottleForm, FormSpec> = {
   },
 };
 
-/** The chosen form; without one sparkling wine uses Champagne, everything else Bordeaux. */
+/** The chosen form; without one sparkling wine uses Champagne, white wine Burgundy, everything else Bordeaux. */
 export function resolveForm(form: BottleForm | null | undefined, type: WineType | null | undefined): BottleForm {
-  return form ?? (type === 'Sparkling' ? 'Champagne' : 'Bordeaux');
+  return form ?? (type === 'Sparkling' ? 'Champagne' : type === 'White' ? 'Burgundy' : 'Bordeaux');
 }
 
 /** Widest radius of a form's wall in rack units. */
