@@ -9,9 +9,13 @@ public static class OriginEndpoints
     {
         var group = app.MapGroup("/api/origins").RequireAuthorization().WithTags("Origins");
 
-        // Countries with their regions and how many wines use them.
+        // Countries with their regions (flat, with parent links), aliases and how many wines use them.
         group.MapGet("", async (OriginService origins, CancellationToken ct) =>
             TypedResults.Ok(await origins.ListAsync(ct)));
+
+        // What saving a wine with these names would do (reuse / suggest / create). Creates nothing.
+        group.MapPost("resolve", async (ResolveOriginRequest request, OriginService origins, CancellationToken ct) =>
+            TypedResults.Ok(await origins.ResolveAsync(request, ct)));
 
         group.MapPost("countries", async (SaveOriginRequest request, OriginService origins, CancellationToken ct) =>
         {
@@ -32,14 +36,21 @@ public static class OriginEndpoints
         group.MapPost("countries/{id:guid}/merge-into/{targetId:guid}", async (Guid id, Guid targetId, OriginService origins, CancellationToken ct) =>
             TypedResults.Ok(await origins.MergeCountryAsync(id, targetId, ct)));
 
-        group.MapPost("countries/{countryId:guid}/regions", async (Guid countryId, SaveOriginRequest request, OriginService origins, CancellationToken ct) =>
+        group.MapPost("countries/{id:guid}/aliases", async (Guid id, SaveOriginRequest request, OriginService origins, CancellationToken ct) =>
+            TypedResults.Ok(await origins.AddCountryAliasAsync(id, request, ct)));
+
+        group.MapPost("countries/{countryId:guid}/regions", async (Guid countryId, SaveRegionRequest request, OriginService origins, CancellationToken ct) =>
         {
-            var region = await origins.CreateRegionAsync(countryId, request, ct);
+            var region = await origins.CreateRegionAsync(countryId, new SaveOriginRequest(request.Name), request.ParentRegionId, ct);
             return TypedResults.Created($"/api/origins/regions/{region.Id}", region);
         });
 
         group.MapPut("regions/{id:guid}", async (Guid id, SaveOriginRequest request, OriginService origins, CancellationToken ct) =>
             TypedResults.Ok(await origins.RenameRegionAsync(id, request, ct)));
+
+        // Moves the region below another region of the same country (null = top level).
+        group.MapPut("regions/{id:guid}/parent", async (Guid id, SetParentRequest request, OriginService origins, CancellationToken ct) =>
+            TypedResults.Ok(await origins.SetParentAsync(id, request.ParentRegionId, ct)));
 
         group.MapDelete("regions/{id:guid}", async (Guid id, OriginService origins, CancellationToken ct) =>
         {
@@ -49,6 +60,15 @@ public static class OriginEndpoints
 
         group.MapPost("regions/{id:guid}/merge-into/{targetId:guid}", async (Guid id, Guid targetId, OriginService origins, CancellationToken ct) =>
             TypedResults.Ok(await origins.MergeRegionAsync(id, targetId, ct)));
+
+        group.MapPost("regions/{id:guid}/aliases", async (Guid id, SaveOriginRequest request, OriginService origins, CancellationToken ct) =>
+            TypedResults.Ok(await origins.AddRegionAliasAsync(id, request, ct)));
+
+        group.MapDelete("aliases/{id:guid}", async (Guid id, OriginService origins, CancellationToken ct) =>
+        {
+            await origins.DeleteAliasAsync(id, ct);
+            return TypedResults.NoContent();
+        });
 
         return app;
     }

@@ -53,6 +53,7 @@ public static class DependencyInjection
         if (db.Database.GetMigrations().Any())
         {
             await db.Database.MigrateAsync();
+            await OriginRenormalizer.RunAsync(db);
         }
         else
         {

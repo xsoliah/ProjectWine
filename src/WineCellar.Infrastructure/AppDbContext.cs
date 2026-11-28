@@ -12,6 +12,7 @@ public class AppDbContext(DbContextOptions<AppDbContext> options)
     public DbSet<ConsumptionRecord> ConsumptionRecords => Set<ConsumptionRecord>();
     public DbSet<Country> Countries => Set<Country>();
     public DbSet<Region> Regions => Set<Region>();
+    public DbSet<OriginAlias> OriginAliases => Set<OriginAlias>();
     public DbSet<GrapeVariety> GrapeVarieties => Set<GrapeVariety>();
     public DbSet<WineGrape> WineGrapes => Set<WineGrape>();
     public DbSet<Rack> Racks => Set<Rack>();
@@ -109,6 +110,23 @@ public class AppDbContext(DbContextOptions<AppDbContext> options)
             e.Property(x => x.Name).IsRequired().HasMaxLength(Region.MaxNameLength);
             e.Property(x => x.NormalizedName).IsRequired().HasMaxLength(Region.MaxNameLength);
             e.HasIndex(x => new { x.CountryId, x.NormalizedName }).IsUnique();
+            // A parent cannot be deleted while children exist (the service deletes bottom-up).
+            e.HasOne(x => x.Parent).WithMany().HasForeignKey(x => x.ParentRegionId).OnDelete(DeleteBehavior.Restrict);
+        });
+
+        builder.Entity<OriginAlias>(e =>
+        {
+            e.ToTable("origin_aliases");
+            e.HasKey(x => x.Id);
+            e.Property(x => x.Id).ValueGeneratedNever();
+            e.Property(x => x.OwnerId).IsRequired().HasMaxLength(450);
+            e.Property(x => x.Name).IsRequired().HasMaxLength(Region.MaxNameLength);
+            e.Property(x => x.NormalizedName).IsRequired().HasMaxLength(Region.MaxNameLength);
+            e.HasIndex(x => new { x.CountryId, x.NormalizedName });
+            // Uniqueness is checked by the service. Region aliases are removed together with their region by the
+            // service (no cascade: SQL Server would see two cascade paths via the country).
+            e.HasOne<Country>().WithMany().HasForeignKey(x => x.CountryId).OnDelete(DeleteBehavior.Cascade);
+            e.HasOne<Region>().WithMany().HasForeignKey(x => x.RegionId).OnDelete(DeleteBehavior.Restrict);
         });
 
         builder.Entity<Rack>(e =>

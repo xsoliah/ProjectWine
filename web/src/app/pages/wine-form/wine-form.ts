@@ -8,14 +8,15 @@ import {
   output,
   signal,
 } from '@angular/core';
-import { toSignal } from '@angular/core/rxjs-interop';
+import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
+import { debounceTime, merge } from 'rxjs';
 import { FormControl, NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ApiService } from '../../core/api.service';
 import { ConfirmService } from '../../core/confirm.service';
 import { errorMessage } from '../../core/errors';
 import { BOTTLE_FORM_OPTIONS, WINE_TYPES } from '../../core/labels';
-import { BottleForm, Country, GrapeEntry, GrapeVariety, SaveWineRequest, WineFormInitial, WineType } from '../../core/models';
-import { findCountry, findRegion } from '../../core/origins';
+import { BottleForm, Country, GrapeEntry, GrapeVariety, ResolvedOrigin, SaveWineRequest, WineFormInitial, WineType } from '../../core/models';
+import { findCountry, findRegion, regionRows } from '../../core/origins';
 import { ToastService } from '../../core/toast.service';
 import { GrapePicker } from '../../shared/grape-picker';
 import { SourceMark } from '../../shared/source-mark';
@@ -69,7 +70,6 @@ export class WineForm implements OnInit {
 
   /** The user's countries with their regions (origin master data). */
   protected readonly countries = signal<Country[]>([]);
-  protected readonly creatingOrigin = signal(false);
 
   /** The user's grape varieties and the wine's grapes (by name, in order). */
   protected readonly varieties = signal<GrapeVariety[]>([]);
@@ -94,21 +94,39 @@ export class WineForm implements OnInit {
 
   protected readonly selectedCountry = computed(() => findCountry(this.countries(), this.countryText()));
   protected readonly selectedRegion = computed(() => findRegion(this.selectedCountry(), this.regionText()));
-  /** Typed country name that does not exist yet (offered for creation). */
-  protected readonly newCountryName = computed(() =>
-    this.countryText().trim() && !this.selectedCountry() ? this.countryText().trim() : null,
-  );
-  protected readonly newRegionName = computed(() =>
-    this.selectedCountry() && this.regionText().trim() && !this.selectedRegion()
-      ? this.regionText().trim()
-      : null,
-  );
-  protected readonly regionOptions = computed(() => this.selectedCountry()?.regions ?? []);
+  /** Regions of the chosen country in tree order (children below their parent, with the full path as label). */
+  protected readonly regionOptions = computed(() => regionRows(this.selectedCountry()));
 
-  /** Set on submit when a typed country/region has not been created yet. */
+  /** What saving would do with the typed names (reuse, suggest or create); refreshed while typing. */
+  protected readonly resolved = signal<ResolvedOrigin | null>(null);
+  private resolveRun = 0;
+
+  /** Hint under the country field: recognized as an existing one or announced as new. */
+  protected readonly countryHint = computed(() => {
+    const r = this.resolved();
+    if (!r || this.selectedCountry()) return null;
+    if (r.country) return { kind: 'match' as const, name: r.country.name };
+    if (r.newCountry) return { kind: 'new' as const, name: r.newCountry };
+    return null;
+  });
+  protected readonly regionHint = computed(() => {
+    const r = this.resolved();
+    if (!r || this.selectedRegion()) return null;
+    if (r.region) return { kind: 'match' as const, name: r.region.name, parent: null };
+    if (r.newRegion) return { kind: 'new' as const, name: r.newRegion, parent: r.newRegionParent };
+    return null;
+  });
+
+  /** Set on submit when the form is not valid for reasons other than the field validators. */
   protected readonly originError = signal<string | null>(null);
 
   private lastCountryId: string | null = null;
+
+  constructor() {
+    merge(this.form.controls.country.valueChanges, this.form.controls.region.valueChanges)
+      .pipe(debounceTime(300), takeUntilDestroyed())
+      .subscribe(() => void this.refreshResolved());
+  }
 
   ngOnInit(): void {
     const { barcode, producer, region, country, grapes, notes, ...rest } =
@@ -129,6 +147,7 @@ export class WineForm implements OnInit {
     this.form.controls.quantity.updateValueAndValidity();
     void this.loadOrigins();
     void this.loadGrapes();
+    void this.refreshResolved();
   }
 
   /** A region only belongs to one country: switching to another country clears it. */
@@ -141,24 +160,37 @@ export class WineForm implements OnInit {
     this.lastCountryId = id;
   }
 
-  protected async createCountry(): Promise<void> {
-    const name = this.newCountryName();
-    if (!name) return;
-    await this.createOrigin(async () => {
-      const created = await this.api.createCountry(name);
-      this.form.controls.country.setValue(created.name);
-    });
-    this.lastCountryId = this.selectedCountry()?.id ?? null;
+  /** Takes the suggested country and remembers the typed name as its alias, so it matches next time. */
+  protected async acceptCountrySuggestion(): Promise<void> {
+    const suggestion = this.resolved()?.countrySuggestion;
+    const typed = this.countryText().trim();
+    if (!suggestion) return;
+    await this.acceptSuggestion(suggestion.name, typed, this.form.controls.country, (alias) =>
+      this.api.addCountryAlias(suggestion.id, alias));
   }
 
-  protected async createRegion(): Promise<void> {
-    const country = this.selectedCountry();
-    const name = this.newRegionName();
-    if (!country || !name) return;
-    await this.createOrigin(async () => {
-      const created = await this.api.createRegion(country.id, name);
-      this.form.controls.region.setValue(created.name);
-    });
+  protected async acceptRegionSuggestion(): Promise<void> {
+    const suggestion = this.resolved()?.regionSuggestion;
+    const typed = this.resolved()?.newRegion ?? this.regionText().trim();
+    if (!suggestion) return;
+    await this.acceptSuggestion(suggestion.name, typed, this.form.controls.region, (alias) =>
+      this.api.addRegionAlias(suggestion.id, alias));
+  }
+
+  private async acceptSuggestion(
+    name: string,
+    typed: string,
+    control: { setValue(value: string): void },
+    addAlias: (alias: string) => Promise<unknown>,
+  ): Promise<void> {
+    control.setValue(name);
+    try {
+      if (typed && typed.toLowerCase() !== name.toLowerCase()) await addAlias(typed);
+      await this.loadOrigins();
+    } catch (error) {
+      this.toast.error(errorMessage(error));
+    }
+    await this.refreshResolved();
   }
 
   protected invalid(name: keyof typeof this.form.controls): boolean {
@@ -184,16 +216,8 @@ export class WineForm implements OnInit {
       this.originError.set('Trinkzeitpunkt und Streuung müssen gemeinsam angegeben werden.');
       return;
     }
-    if (this.newCountryName()) {
-      this.originError.set(`Das Land „${this.newCountryName()}“ gibt es noch nicht – bitte anlegen oder auswählen.`);
-      return;
-    }
-    if (this.regionText().trim() && !this.selectedCountry()) {
+    if (this.regionText().trim() && !this.countryText().trim()) {
       this.originError.set('Eine Region kann nur zusammen mit einem Land angegeben werden.');
-      return;
-    }
-    if (this.newRegionName()) {
-      this.originError.set(`Die Region „${this.newRegionName()}“ gibt es noch nicht – bitte anlegen oder auswählen.`);
       return;
     }
     if (sumPercent(this.grapes()) > 100) {
@@ -230,8 +254,11 @@ export class WineForm implements OnInit {
       producer: blankToNull(v.producer),
       vintage: v.vintage,
       type: v.type,
+      // Known entries by id; typed names go to the API, which reuses similar entries and creates the rest.
       countryId: this.selectedCountry()?.id ?? null,
       regionId: this.selectedRegion()?.id ?? null,
+      countryName: this.selectedCountry() ? null : blankToNull(v.country),
+      regionName: this.selectedRegion() ? null : blankToNull(v.region),
       grapes: toRequests(this.grapes(), this.varieties()),
       bottleSizeMl: v.bottleSizeMl,
       bottleForm: v.bottleForm,
@@ -254,16 +281,22 @@ export class WineForm implements OnInit {
     }
   }
 
-  private async createOrigin(create: () => Promise<void>): Promise<void> {
-    this.creatingOrigin.set(true);
+  private async refreshResolved(): Promise<void> {
+    const run = ++this.resolveRun;
+    const country = this.countryText().trim();
+    if (!country) {
+      this.resolved.set(null);
+      return;
+    }
     try {
-      // Reload first so the new entry is in the list before the text field points to it.
-      await create().then(() => this.loadOrigins());
-      this.originError.set(null);
-    } catch (error) {
-      this.toast.error(errorMessage(error));
-    } finally {
-      this.creatingOrigin.set(false);
+      const result = await this.api.resolveOrigin({
+        countryId: this.selectedCountry()?.id ?? null,
+        country,
+        region: this.regionText().trim() || null,
+      });
+      if (run === this.resolveRun) this.resolved.set(result);
+    } catch {
+      if (run === this.resolveRun) this.resolved.set(null); // the hint is optional; saving still works
     }
   }
 }

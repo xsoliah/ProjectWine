@@ -31,7 +31,9 @@ public record WineDto(
     Guid? BackSourceImageId = null,
     IReadOnlyList<LabelPointDto>? BackCorners = null,
     int? DrinkPeak = null,
-    double? DrinkSpread = null);
+    double? DrinkSpread = null,
+    string? CountryName = null,
+    string? RegionName = null);
 
 /// <summary>Used for create and update (update replaces all fields, including the bottle count).</summary>
 public record SaveWineRequest(
@@ -51,7 +53,9 @@ public record SaveWineRequest(
     string? Notes = null,
     BottleForm? BottleForm = null,
     int? DrinkPeak = null,
-    double? DrinkSpread = null);
+    double? DrinkSpread = null,
+    string? CountryName = null,
+    string? RegionName = null);
 
 public record WineQuery(string? Search = null, WineType? Type = null, bool InCellarOnly = true);
 
@@ -123,12 +127,36 @@ public record BarcodeLookupResult(
 
 public record OriginRefDto(Guid Id, string Name);
 
-public record RegionDto(Guid Id, string Name, int WineCount);
+/// <param name="WineCount">Wines of this region including its sub-regions.</param>
+/// <param name="ParentRegionId">Parent region (same country) or null at the top level.</param>
+/// <param name="DirectWineCount">Wines that reference exactly this region.</param>
+public record RegionDto(
+    Guid Id, string Name, int WineCount, Guid? ParentRegionId = null, int DirectWineCount = 0,
+    IReadOnlyList<AliasDto>? Aliases = null);
+
+public record AliasDto(Guid Id, string Name);
 
 /// <summary>A country with its regions (both sorted by name) and how many wines use them (including archived ones).</summary>
-public record CountryDto(Guid Id, string Name, int WineCount, IReadOnlyList<RegionDto> Regions);
+public record CountryDto(Guid Id, string Name, int WineCount, IReadOnlyList<RegionDto> Regions, IReadOnlyList<AliasDto>? Aliases = null);
 
 public record SaveOriginRequest(string Name);
+
+public record SetParentRequest(Guid? ParentRegionId);
+
+public record SaveRegionRequest(string Name, Guid? ParentRegionId = null);
+
+/// <summary>Typed names to look up (nothing is created).</summary>
+public record ResolveOriginRequest(Guid? CountryId, string? Country, string? Region);
+
+public record OriginMatchDto(Guid Id, string Name);
+
+/// <summary>
+/// What saving a wine with these names would do: reuse (Country/Region), create (New...), and what is similar (Suggestion).
+/// <c>NewRegionParent</c> is the parent that would be created or reused for a split name like "Bolgheri (Toskana)".
+/// </summary>
+public record ResolvedOriginDto(
+    OriginMatchDto? Country, string? NewCountry, OriginMatchDto? CountrySuggestion,
+    OriginMatchDto? Region, string? NewRegion, string? NewRegionParent, OriginMatchDto? RegionSuggestion);
 
 // ----- Statistics -----
 

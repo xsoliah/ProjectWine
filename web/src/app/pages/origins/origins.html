@@ -5,7 +5,9 @@
   </div>
 
   <p class="muted">
-    Jede Region gehört zu genau einem Land. Doppelte Einträge wie „Italy“ und „Italien“ kannst du zusammenführen.
+    Regionen legst du beim Erfassen eines Weins automatisch an; ähnliche Namen wie „Toscana“ und „Toskana“ werden dabei
+    erkannt. Regionen lassen sich verschachteln (z. B. Bolgheri unter Toskana). Doppelte Einträge kannst du zusammenführen,
+    der alte Name bleibt als Alias erhalten.
   </p>
 
   <form class="panel row" (ngSubmit)="addCountry()">
@@ -41,6 +43,14 @@
                 <button type="submit" class="btn btn-small btn-primary" [disabled]="busy()">Speichern</button>
                 <button type="button" class="btn btn-small" (click)="cancelEdit()">Abbrechen</button>
               </form>
+            } @else if (isEditing('country', country.id, 'alias')) {
+              <form class="inline" (ngSubmit)="saveAlias()">
+                <label [for]="'al-' + country.id">Alias für „{{ country.name }}“</label>
+                <input [id]="'al-' + country.id" name="alias" autocomplete="off" placeholder="z. B. Italy"
+                  [ngModel]="editText()" (ngModelChange)="editText.set($event)" />
+                <button type="submit" class="btn btn-small btn-primary" [disabled]="busy() || !editText().trim()">Speichern</button>
+                <button type="button" class="btn btn-small" (click)="cancelEdit()">Abbrechen</button>
+              </form>
             } @else if (isEditing('country', country.id, 'merge')) {
               <form class="inline" (ngSubmit)="saveMerge(country.name)">
                 <label [for]="'mg-' + country.id">„{{ country.name }}“ zusammenführen in</label>
@@ -58,6 +68,7 @@
               <span class="muted count">{{ country.wineCount }} {{ country.wineCount === 1 ? 'Wein' : 'Weine' }}</span>
               <div class="tools">
                 <button type="button" class="btn btn-small" (click)="startRename('country', country)">Umbenennen</button>
+                <button type="button" class="btn btn-small" (click)="startAlias('country', country.id)">Alias</button>
                 <button type="button" class="btn btn-small" [disabled]="otherCountries(country.id).length === 0"
                   (click)="startMerge('country', country.id)">Zusammenführen</button>
                 <button type="button" class="btn btn-small" [disabled]="busy() || country.wineCount > 0"
@@ -66,11 +77,23 @@
               </div>
             }
           </div>
+          @if (country.aliases.length > 0) {
+            <ul class="aliases" [attr.aria-label]="'Aliase von ' + country.name">
+              @for (alias of country.aliases; track alias.id) {
+                <li class="alias">
+                  {{ alias.name }}
+                  <button type="button" class="alias-remove" [attr.aria-label]="'Alias ' + alias.name + ' entfernen'"
+                    [disabled]="busy()" (click)="removeAlias(alias)">×</button>
+                </li>
+              }
+            </ul>
+          }
 
-          <!-- Regions -->
+          <!-- Regions (tree order, children indented) -->
           <ul class="regions" [attr.aria-label]="'Regionen in ' + country.name">
-            @for (region of country.regions; track region.id) {
-              <li class="item">
+            @for (row of rows(country); track row.region.id) {
+              @let region = row.region;
+              <li class="item region" [style.margin-left.rem]="row.depth * 1.25">
                 @if (isEditing('region', region.id, 'rename')) {
                   <form class="inline" (ngSubmit)="saveRename()">
                     <label class="sr-only" [for]="'rn-' + region.id">Neuer Name für {{ region.name }}</label>
@@ -78,13 +101,41 @@
                     <button type="submit" class="btn btn-small btn-primary" [disabled]="busy()">Speichern</button>
                     <button type="button" class="btn btn-small" (click)="cancelEdit()">Abbrechen</button>
                   </form>
+                } @else if (isEditing('region', region.id, 'alias')) {
+                  <form class="inline" (ngSubmit)="saveAlias()">
+                    <label [for]="'al-' + region.id">Alias für „{{ region.name }}“</label>
+                    <input [id]="'al-' + region.id" name="alias" autocomplete="off" placeholder="z. B. Tuscany"
+                      [ngModel]="editText()" (ngModelChange)="editText.set($event)" />
+                    <button type="submit" class="btn btn-small btn-primary" [disabled]="busy() || !editText().trim()">Speichern</button>
+                    <button type="button" class="btn btn-small" (click)="cancelEdit()">Abbrechen</button>
+                  </form>
+                } @else if (isEditing('region', region.id, 'child')) {
+                  <form class="inline" (ngSubmit)="saveChild(region, country)">
+                    <label [for]="'ch-' + region.id">Neue Unterregion in „{{ region.name }}“</label>
+                    <input [id]="'ch-' + region.id" name="child" autocomplete="off"
+                      [ngModel]="editText()" (ngModelChange)="editText.set($event)" />
+                    <button type="submit" class="btn btn-small btn-primary" [disabled]="busy() || !editText().trim()">Anlegen</button>
+                    <button type="button" class="btn btn-small" (click)="cancelEdit()">Abbrechen</button>
+                  </form>
+                } @else if (isEditing('region', region.id, 'move')) {
+                  <form class="inline" (ngSubmit)="saveMove()">
+                    <label [for]="'mv-' + region.id">„{{ region.name }}“ einordnen unter</label>
+                    <select [id]="'mv-' + region.id" name="parent" [ngModel]="moveTarget()" (ngModelChange)="moveTarget.set($event)">
+                      <option value="">(oberste Ebene)</option>
+                      @for (option of parentOptions(country, region.id); track option.region.id) {
+                        <option [value]="option.region.id">{{ option.path }}</option>
+                      }
+                    </select>
+                    <button type="submit" class="btn btn-small btn-primary" [disabled]="busy()">Verschieben</button>
+                    <button type="button" class="btn btn-small" (click)="cancelEdit()">Abbrechen</button>
+                  </form>
                 } @else if (isEditing('region', region.id, 'merge')) {
                   <form class="inline" (ngSubmit)="saveMerge(region.name)">
                     <label [for]="'mg-' + region.id">„{{ region.name }}“ zusammenführen in</label>
                     <select [id]="'mg-' + region.id" name="target" [ngModel]="mergeTarget()" (ngModelChange)="mergeTarget.set($event)">
                       <option value="" disabled>Region wählen</option>
-                      @for (other of otherRegions(country, region.id); track other.id) {
-                        <option [value]="other.id">{{ other.name }}</option>
+                      @for (option of mergeTargets(country, region.id); track option.region.id) {
+                        <option [value]="option.region.id">{{ option.path }}</option>
                       }
                     </select>
                     <button type="submit" class="btn btn-small btn-primary" [disabled]="busy() || !mergeTarget()">Zusammenführen</button>
@@ -92,10 +143,23 @@
                   </form>
                 } @else {
                   <span class="name">{{ region.name }}</span>
-                  <span class="muted count">{{ region.wineCount }} {{ region.wineCount === 1 ? 'Wein' : 'Weine' }}</span>
+                  <span class="muted count">
+                    {{ region.wineCount }} {{ region.wineCount === 1 ? 'Wein' : 'Weine' }}
+                    @if (region.wineCount !== region.directWineCount) { (davon {{ region.directWineCount }} direkt) }
+                  </span>
+                  @for (alias of region.aliases; track alias.id) {
+                    <span class="alias">
+                      {{ alias.name }}
+                      <button type="button" class="alias-remove" [attr.aria-label]="'Alias ' + alias.name + ' entfernen'"
+                        [disabled]="busy()" (click)="removeAlias(alias)">×</button>
+                    </span>
+                  }
                   <div class="tools">
+                    <button type="button" class="btn btn-small" (click)="startChild(region.id)">Unterregion</button>
                     <button type="button" class="btn btn-small" (click)="startRename('region', region)">Umbenennen</button>
-                    <button type="button" class="btn btn-small" [disabled]="otherRegions(country, region.id).length === 0"
+                    <button type="button" class="btn btn-small" (click)="startMove(region)">Einordnen</button>
+                    <button type="button" class="btn btn-small" (click)="startAlias('region', region.id)">Alias</button>
+                    <button type="button" class="btn btn-small" [disabled]="mergeTargets(country, region.id).length <= 1"
                       (click)="startMerge('region', region.id)">Zusammenführen</button>
                     <button type="button" class="btn btn-small" [disabled]="busy() || region.wineCount > 0"
                       [attr.title]="region.wineCount > 0 ? 'Wird noch von Weinen verwendet' : null"
