@@ -2,22 +2,22 @@
 
 ## 1. Domäne und Datenbank
 
-- [ ] 1.1 Bewertungsprüfung (0,5–5 in Halbschritten, Top, Hammer) aus `ConsumptionRecord` in einen gemeinsamen Helfer ziehen; `dotnet test` für `Bewertungen.feature` bleibt grün
-- [ ] 1.2 Entität `Tasting` (+ `TastingGrape`) mit Validierung (Weingut oder Name Pflicht, Alkohol 0–25 mit einer Nachkommastelle, Jahrgang 1800–laufendes Jahr, Notiz ≤ 500, Zeitpunkt nicht in der Zukunft) anlegen; Unit-Tests für jede Regel grün
-- [ ] 1.3 `CaptureDraft.Target` (`Cellar` Standard | `Tasting`) ergänzen, `AppDbContext` konfigurieren und Migration `AddTastings` erzeugen; Migration läuft gegen eine bestehende DB, vorhandene Entwürfe haben `Cellar`
+- [x] 1.1 Bewertungsprüfung (0,5–5 in Halbschritten, Top, Hammer) aus `ConsumptionRecord` in einen gemeinsamen Helfer ziehen; `dotnet test` für `Bewertungen.feature` bleibt grün
+- [x] 1.2 Entität `Tasting` (+ `TastingGrape`) mit Validierung (Weingut oder Name Pflicht, Alkohol 0–25 mit einer Nachkommastelle, Jahrgang 1800–laufendes Jahr, Notiz ≤ 500, Zeitpunkt nicht in der Zukunft) anlegen; Unit-Tests für jede Regel grün
+- [x] 1.3 `CaptureDraft.Target` (`Cellar` Standard | `Tasting`) ergänzen, `AppDbContext` konfigurieren und Migration `AddTastings` erzeugen; Migration läuft gegen eine bestehende DB, vorhandene Entwürfe haben `Cellar`
 
 ## 2. Verkostungs-Service und API
 
-- [ ] 2.1 `TastingService` mit Anlegen, Ändern, Löschen, Liste (neueste zuerst) und Rebsorten-Zuordnung (nur eigene Stammdaten); `OwnerId`-Prüfung, fremde IDs → NotFound; Feature `Verkostungsbuch.feature` (Anlegen, Pflichtfelder, ungültiger Alkohol, Zeitstempel/Zukunft, Bearbeiten, Löschen, fremder Eintrag) grün
-- [ ] 2.2 Endpunkte `/api/tastings` (GET Liste, POST, PUT `{id}`, DELETE `{id}`) und DTOs in `Contracts`; Aufruf ohne Login → 401, manueller Aufruf der Endpunkte liefert erwartete Antworten
-- [ ] 2.3 Reine Klasse für die unscharfe Suche (Normalisierung, Token-Abgleich mit Levenshtein, Bewertung, Duplikatzusammenführung) in `WineCellar.Application`; Unit-Tests für „sasicaia“, „tenuta san guid“, „smaragd gruner“ (Umlaut/Reihenfolge), Kein-Treffer und Duplikate grün
-- [ ] 2.4 `GET /api/tastings/suggestions?q=` über Keller, Archiv und frühere Verkostungen des Benutzers (max. 8 Treffer, Quelle und vorbefüllbare Felder je Vorschlag); Feature-Szenarien „Tippfehler“, „Vorschlag übernehmen“ und „Nur eigene Daten“ grün
+- [x] 2.1 `TastingService` mit Anlegen, Ändern, Löschen, Liste (neueste zuerst) und Rebsorten-Zuordnung (nur eigene Stammdaten); `OwnerId`-Prüfung, fremde IDs → NotFound; Feature `Verkostungsbuch.feature` (Anlegen, Pflichtfelder, ungültiger Alkohol, Zeitstempel/Zukunft, Bearbeiten, Löschen, fremder Eintrag) grün
+- [x] 2.2 Endpunkte `/api/tastings` (GET Liste, POST, PUT `{id}`, DELETE `{id}`) und DTOs in `Contracts`; Aufruf ohne Login → 401, manueller Aufruf der Endpunkte liefert erwartete Antworten
+- [x] 2.3 Reine Klasse für die unscharfe Suche (Normalisierung, Token-Abgleich mit Levenshtein, Bewertung, Duplikatzusammenführung) in `WineCellar.Application`; Unit-Tests für „sasicaia“, „tenuta san guid“, „smaragd gruner“ (Umlaut/Reihenfolge), Kein-Treffer und Duplikate grün
+- [x] 2.4 `GET /api/tastings/suggestions?q=` über Keller, Archiv und frühere Verkostungen des Benutzers (max. 8 Treffer, Quelle und vorbefüllbare Felder je Vorschlag); Feature-Szenarien „Tippfehler“, „Vorschlag übernehmen“ und „Nur eigene Daten“ grün
 
 ## 3. Foto-Erfassung für Verkostungen
 
-- [ ] 3.1 `WineResearchResult` um `AlcoholPercent` erweitern; Research-Prompt und `ResearchResponseReader` anpassen (Plausibilität 0–25, Altentwürfe ohne Feld lesbar); Reader-Tests inkl. „135 %“ → leer grün
-- [ ] 3.2 `CaptureService.CreateAsync`/Endpunkt `POST /api/captures` um `target` erweitern (Standard `Cellar`, bei `Tasting` Flaschenanzahl ignoriert), Entwurfs-DTOs liefern `Target`; Feature „Entwurf für Verkostung“ in `FotoErfassung.feature` grün, bestehende Szenarien unverändert grün
-- [ ] 3.3 `POST /api/tastings` mit `fromCaptureId`: legt Verkostung an und markiert den Entwurf in derselben Transaktion als übernommen (nur eigener, fertiger Entwurf mit Ziel `Tasting`); Szenarien „Entwurf übernehmen als Verkostung“ (kein neuer Wein) und „Abbrechen“ grün
+- [x] 3.1 `WineResearchResult` um `AlcoholPercent` erweitern; Research-Prompt und `ResearchResponseReader` anpassen (Plausibilität 0–25, Altentwürfe ohne Feld lesbar); Reader-Tests inkl. „135 %“ → leer grün
+- [x] 3.2 `CaptureService.CreateAsync`/Endpunkt `POST /api/captures` um `target` erweitern (Standard `Cellar`, bei `Tasting` Flaschenanzahl ignoriert), Entwurfs-DTOs liefern `Target`; Feature „Entwurf für Verkostung“ in `FotoErfassung.feature` grün, bestehende Szenarien unverändert grün
+- [x] 3.3 `POST /api/tastings` mit `fromCaptureId`: legt Verkostung an und markiert den Entwurf in derselben Transaktion als übernommen (nur eigener, fertiger Entwurf mit Ziel `Tasting`); Szenarien „Entwurf übernehmen als Verkostung“ (kein neuer Wein) und „Abbrechen“ grün
 
 ## 4. Frontend: Erfassen und Liste
 

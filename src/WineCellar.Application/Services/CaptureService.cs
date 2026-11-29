@@ -31,11 +31,11 @@ public class CaptureService(
     }
 
     /// <summary>Stores the photos and a waiting draft; the research runs in the background.</summary>
-    public async Task<CaptureSummaryDto> CreateAsync(byte[]? front, byte[]? back, int bottleCount, string? note, string? barcode = null, CancellationToken ct = default)
+    public async Task<CaptureSummaryDto> CreateAsync(byte[]? front, byte[]? back, int bottleCount, string? note, string? barcode = null, CaptureTarget target = CaptureTarget.Cellar, CancellationToken ct = default)
     {
         EnsureEnabled();
         if (front is null || front.Length == 0) throw new DomainException("Bitte ein Foto des Etiketts aufnehmen.");
-        if (bottleCount is < 1 or > 999) throw new DomainException("Die Anzahl der Flaschen muss zwischen 1 und 999 liegen.");
+        if (target == CaptureTarget.Cellar && bottleCount is < 1 or > 999) throw new DomainException("Die Anzahl der Flaschen muss zwischen 1 und 999 liegen.");
         var cleanNote = Mapping.Clean(note);
         if (cleanNote?.Length > CaptureDraft.MaxNoteLength)
             throw new DomainException($"Die Notiz darf höchstens {CaptureDraft.MaxNoteLength} Zeichen lang sein.");
@@ -56,7 +56,8 @@ public class CaptureService(
             OwnerId = user.UserId,
             FrontImageId = frontImage.Id,
             BackImageId = backImage?.Id,
-            BottleCount = bottleCount,
+            Target = target,
+            BottleCount = target == CaptureTarget.Tasting ? 1 : bottleCount,
             UserNote = cleanNote,
             Barcode = cleanBarcode,
             CreatedAt = time.GetUtcNow().UtcDateTime
@@ -128,7 +129,7 @@ public class CaptureService(
             F(result?.Region), F(result?.BottleSizeMl), F(result?.DrinkFrom), F(result?.DrinkUntil), F(result?.DrinkPeak), F(result?.DrinkSpread),
             F(result?.Barcode), F(result?.Notes),
             grapes, sources, countryId, regionId, existing?.ToDto(),
-            draft.BottleImageId, BottleShapeJson.Deserialize(draft.BottleShapeJson));
+            draft.BottleImageId, BottleShapeJson.Deserialize(draft.BottleShapeJson), F(result?.AlcoholPercent));
     }
 
     /// <summary>Researches the draft again (failed or finished); counts towards the daily limit.</summary>
@@ -214,6 +215,8 @@ public class CaptureService(
         var draft = await FindAsync(id, ct);
         if (draft.Status != CaptureStatus.Ready)
             throw new ConflictException("Nur fertig recherchierte Entwürfe können übernommen werden.");
+        if (draft.Target == CaptureTarget.Tasting)
+            throw new ConflictException("Dieser Entwurf ist für eine Verkostung bestimmt und wird über das Verkostungsbuch übernommen.");
         if ((request.WineId is null) == (request.AddToWineId is null))
             throw new DomainException("Bitte entweder den neuen Wein oder den Wein angeben, zu dem Flaschen hinzukommen.");
 
@@ -353,7 +356,7 @@ public class CaptureService(
         new FieldSource?[]
             {
                 r.Name?.Source, r.Producer?.Source, r.Vintage?.Source, r.Type?.Source, r.Country?.Source,
-                r.Region?.Source, r.BottleSizeMl?.Source, r.DrinkFrom?.Source, r.DrinkUntil?.Source, r.DrinkPeak?.Source, r.DrinkSpread?.Source,
+                r.Region?.Source, r.BottleSizeMl?.Source, r.DrinkFrom?.Source, r.DrinkUntil?.Source, r.DrinkPeak?.Source, r.DrinkSpread?.Source, r.AlcoholPercent?.Source,
                 r.Barcode?.Source, r.Notes?.Source
             }
             .OfType<FieldSource>()
@@ -363,5 +366,5 @@ public class CaptureService(
 
     private static CaptureSummaryDto ToSummary(CaptureDraft d, WineResearchResult? r) => new(
         d.Id, d.Status, d.FrontImageId, d.LabelPreviewImageId, r?.Name?.Value, r?.Vintage?.Value, d.BottleCount,
-        d.Error, d.CreatedAt);
+        d.Error, d.CreatedAt, d.Target);
 }

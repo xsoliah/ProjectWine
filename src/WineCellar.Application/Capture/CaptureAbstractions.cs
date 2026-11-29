@@ -101,6 +101,9 @@ public sealed record WineResearchResult
     public Researched<int>? DrinkUntil { get; init; }
     public Researched<int>? DrinkPeak { get; init; }
     public Researched<double>? DrinkSpread { get; init; }
+
+    /// <summary>Alcohol by volume in percent (0 to 25); only used for tastings.</summary>
+    public Researched<double>? AlcoholPercent { get; init; }
     public Researched<string>? Barcode { get; init; }
     public Researched<string>? Notes { get; init; }
     public IReadOnlyList<ResearchedGrape> Grapes { get; init; } = [];

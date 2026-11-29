@@ -24,6 +24,8 @@ public sealed class TestWorld : IDisposable
     public FakeBarcodeLookup ExternalBarcodes { get; } = new();
     public WineService Wines { get; }
     public ArchiveService Archive { get; }
+    public TastingService Tastings { get; }
+    public IReadOnlyList<TastingSuggestionDto> LastSuggestions { get; set; } = [];
     public OriginService Origins { get; }
     public GrapeService Grapes { get; }
     public StatisticsService Statistics { get; }
@@ -97,6 +99,7 @@ public sealed class TestWorld : IDisposable
         BottleShapes = new BottleShapeService(Db, User, Images, Bottles, Agent, Captures);
         DrinkingCurves = new DrinkingCurveService(Db, User, Agent, Captures, TimeProvider.System);
         Processor = new CaptureProcessor(Db, Agent, Extractor, Bottles, captureOptions, TimeProvider.System);
+        Tastings = new TastingService(Db, User, Images, TimeProvider.System);
     }
 
     public async Task LoginAsync(string name)

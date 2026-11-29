@@ -103,13 +103,28 @@ public class GrapeService(IAppDbContext db, ICurrentUser user)
             wine.SetGrapes(merged);
         }
 
+        var tastings = await db.Tastings
+            .Where(t => t.OwnerId == user.UserId && t.Grapes.Any(g => g.GrapeVarietyId == sourceId))
+            .ToListAsync(ct);
+        foreach (var tasting in tastings)
+        {
+            var ids = tasting.Grapes.OrderBy(g => g.Position)
+                .Select(g => g.GrapeVarietyId == sourceId ? targetId : g.GrapeVarietyId)
+                .Distinct()
+                .ToList();
+            tasting.SetGrapes(ids);
+            foreach (var entry in tasting.Grapes.Where(g => g.GrapeVarietyId == targetId)) entry.GrapeVariety = target;
+        }
+
         db.GrapeVarieties.Remove(source);
         await db.SaveChangesAsync(ct);
         return new GrapeVarietyDto(target.Id, target.Name, await CountUsageAsync(targetId, ct));
     }
 
-    private Task<int> CountUsageAsync(Guid id, CancellationToken ct) =>
-        db.WineGrapes.CountAsync(wg => wg.GrapeVarietyId == id, ct);
+    /// <summary>Wines and tastings that still reference the grape.</summary>
+    private async Task<int> CountUsageAsync(Guid id, CancellationToken ct) =>
+        await db.WineGrapes.CountAsync(wg => wg.GrapeVarietyId == id, ct)
+        + await db.TastingGrapes.CountAsync(tg => tg.GrapeVarietyId == id, ct);
 
     private async Task<GrapeVariety> FindAsync(Guid id, CancellationToken ct) =>
         await db.GrapeVarieties.FirstOrDefaultAsync(g => g.Id == id && g.OwnerId == user.UserId, ct)

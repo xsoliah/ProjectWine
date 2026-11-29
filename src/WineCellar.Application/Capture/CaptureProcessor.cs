@@ -251,6 +251,7 @@ public class CaptureProcessor(
             DrinkUntil = drinkUntil,
             DrinkPeak = peak,
             DrinkSpread = spread,
+            AlcoholPercent = r.AlcoholPercent is { } alc && alc.Value >= 0 && alc.Value <= 25 ? alc with { Value = Math.Round(alc.Value, 1) } : null,
             Barcode = barcode,
             Notes = Text(r.Notes, MaxNoteLength),
             Grapes = grapes,

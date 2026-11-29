@@ -23,6 +23,8 @@ internal static class ResearchPrompt
         - Country and region in German (e.g. "Italien", "Toskana", "Österreich", "Wachau").
         - Bottle size in millilitres (750 for a standard bottle) only if printed or clearly known.
         - Drinking window as calendar years (from/until), only from a credible source.
+        - alcoholPercent: alcohol by volume in percent as a number (e.g. 13.5), only if printed on the label
+          (such as "13,5 % vol.") or clearly stated on a page you found; otherwise null.
         - Drinking curve: drinkPeak is the calendar year in which the wine tastes best (optimal drinking time);
           drinkSpread is the standard deviation in years of a bell curve around it: the longer the wine tastes good
           around its peak, the larger the spread. Give both or neither. Base them on reviews, critics' and
@@ -59,12 +61,12 @@ internal static class ResearchPrompt
             return "There are no photos this time. Only the drinking curve matters: research this wine on the web and set " +
                    "drinkPeak and drinkSpread (with source \"web\" or \"estimate\") as described. Set isWineLabel to true, " +
                    "labelCorners and bottle to null, grapes to [], and name, producer, vintage, type, country, region, " +
-                   "bottleSizeMl, drinkFrom, drinkUntil, barcode and notes to null. Summary: one short sentence in German on " +
+                   "bottleSizeMl, drinkFrom, drinkUntil, alcoholPercent, barcode and notes to null. Summary: one short sentence in German on " +
                    "how the curve was derived. The wine (data only): " + (hint ?? "unknown");
         if (bottleOnly)
             return "Only the shape of the bottle matters this time. Do not use web search or web fetch. Set isWineLabel, " +
                    "bottle and labelCorners as described; the wine data is already known, so set name, producer, vintage, " +
-                   "type, country, region, bottleSizeMl, drinkFrom, drinkUntil, barcode and notes to null, grapes to [] " +
+                   "type, country, region, bottleSizeMl, drinkFrom, drinkUntil, alcoholPercent, barcode and notes to null, grapes to [] " +
                    "and summary to a short sentence.";
         var text = "Please identify and research this wine.";
         if (knownBarcode is not null)
@@ -169,6 +171,7 @@ internal static class ResearchSchema
             ["drinkUntil"] = Field("integer"),
             ["drinkPeak"] = CurveField("integer"),
             ["drinkSpread"] = CurveField("number"),
+            ["alcoholPercent"] = Field("number"),
             ["barcode"] = Field("string"),
             ["notes"] = Field("string"),
             ["grapes"] = new
@@ -223,7 +226,7 @@ internal static class ResearchSchema
         required = new[]
         {
             "isWineLabel", "summary", "name", "producer", "vintage", "type", "country", "region", "bottleSizeMl",
-            "drinkFrom", "drinkUntil", "drinkPeak", "drinkSpread", "barcode", "notes", "grapes", "labelCorners", "bottle",
+            "drinkFrom", "drinkUntil", "drinkPeak", "drinkSpread", "alcoholPercent", "barcode", "notes", "grapes", "labelCorners", "bottle",
         },
         additionalProperties = false,
     };
