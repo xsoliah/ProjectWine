@@ -21,6 +21,8 @@ public class AppDbContext(DbContextOptions<AppDbContext> options)
     public DbSet<StoredImage> StoredImages => Set<StoredImage>();
     public DbSet<CaptureDraft> CaptureDrafts => Set<CaptureDraft>();
     public DbSet<CaptureUsage> CaptureUsages => Set<CaptureUsage>();
+    public DbSet<Tasting> Tastings => Set<Tasting>();
+    public DbSet<TastingGrape> TastingGrapes => Set<TastingGrape>();
 
     /// <summary>Profile (up to 64 points) and outline (up to 100 points) as JSON.</summary>
     private const int BottleShapeJsonMaxLength = 8000;
@@ -186,6 +188,7 @@ public class AppDbContext(DbContextOptions<AppDbContext> options)
             e.Property(x => x.Id).ValueGeneratedNever();
             e.Property(x => x.OwnerId).IsRequired().HasMaxLength(450);
             e.Property(x => x.Status).HasConversion<string>().HasMaxLength(20);
+            e.Property(x => x.Target).HasConversion<string>().HasMaxLength(20).HasDefaultValue(CaptureTarget.Cellar);
             e.Property(x => x.UserNote).HasMaxLength(CaptureDraft.MaxNoteLength);
             e.Property(x => x.Barcode).HasMaxLength(14);
             e.Property(x => x.LabelCornersJson).HasMaxLength(1000);
@@ -205,6 +208,31 @@ public class AppDbContext(DbContextOptions<AppDbContext> options)
             e.Property(x => x.OwnerId).HasMaxLength(450);
             e.Property(x => x.Count).IsConcurrencyToken();
             e.HasOne<AppUser>().WithMany().HasForeignKey(x => x.OwnerId).OnDelete(DeleteBehavior.Cascade);
+        });
+
+        builder.Entity<Tasting>(e =>
+        {
+            e.ToTable("tastings");
+            e.HasKey(x => x.Id);
+            e.Property(x => x.Id).ValueGeneratedNever();
+            e.Property(x => x.OwnerId).IsRequired().HasMaxLength(450);
+            e.Property(x => x.Producer).HasMaxLength(Tasting.MaxTextLength);
+            e.Property(x => x.Name).HasMaxLength(Tasting.MaxTextLength);
+            e.Property(x => x.AlcoholPercent).HasPrecision(4, 1);
+            e.Property(x => x.Type).HasConversion<string>().HasMaxLength(20);
+            e.Property(x => x.Note).HasMaxLength(Tasting.MaxNoteLength);
+            e.HasIndex(x => new { x.OwnerId, x.TastedAt });
+            e.HasOne<AppUser>().WithMany().HasForeignKey(x => x.OwnerId).OnDelete(DeleteBehavior.Cascade);
+            e.HasMany(x => x.Grapes).WithOne().HasForeignKey(x => x.TastingId).OnDelete(DeleteBehavior.Cascade);
+            e.Navigation(x => x.Grapes).AutoInclude();
+        });
+
+        builder.Entity<TastingGrape>(e =>
+        {
+            e.ToTable("tasting_grapes");
+            e.HasKey(x => new { x.TastingId, x.GrapeVarietyId });
+            e.HasOne(x => x.GrapeVariety).WithMany().HasForeignKey(x => x.GrapeVarietyId).OnDelete(DeleteBehavior.Restrict);
+            e.Navigation(x => x.GrapeVariety).AutoInclude();
         });
 
         builder.Entity<ConsumptionRecord>(e =>

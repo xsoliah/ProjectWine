@@ -3,7 +3,8 @@ import { ApiService } from '../core/api.service';
 import { errorMessage } from '../core/errors';
 import { GrapeEntry, GrapeVariety } from '../core/models';
 import { ToastService } from '../core/toast.service';
-import { classify, findGrape, hasEntry, moveEntry, sumPercent } from './grape-picker.logic';
+import { STANDARD_GRAPES } from '../core/grape-names';
+import { GrapeSuggestion, classify, findGrape, hasEntry, moveEntry, sumPercent, suggestGrapes } from './grape-picker.logic';
 
 /**
  * Ordered list of grape varieties with optional shares. Varieties come from the user's list; a typed
@@ -20,18 +21,20 @@ import { classify, findGrape, hasEntry, moveEntry, sumPercent } from './grape-pi
       @if (entries().length > 0) {
         <ol class="entries">
           @for (entry of entries(); track entry.name; let i = $index, first = $first, last = $last) {
-            <li>
+            <li [class.no-pct]="!showPercent()">
               <span class="pos" aria-hidden="true">{{ i + 1 }}.</span>
               <span class="name">
                 {{ entry.name }}
                 @if (!isKnown(entry.name)) { <span class="new">neu</span> }
               </span>
+              @if (showPercent()) {
               <label class="sr-only" [for]="idPrefix() + '-pct-' + i">Anteil {{ entry.name }} in Prozent</label>
               <span class="pct">
                 <input [id]="idPrefix() + '-pct-' + i" type="number" inputmode="numeric" min="1" max="100"
                   placeholder="–" [value]="entry.percent ?? ''" (input)="setPercent(i, $any($event.target).value)" />
                 <span aria-hidden="true">%</span>
               </span>
+              }
               <span class="tools">
                 <button type="button" class="btn btn-icon btn-small" [disabled]="first" (click)="move(i, -1)"
                   [attr.aria-label]="entry.name + ' nach oben'">↑</button>
@@ -47,18 +50,26 @@ import { classify, findGrape, hasEntry, moveEntry, sumPercent } from './grape-pi
 
       <div class="add">
         <label class="sr-only" [for]="idPrefix() + '-add'">Rebsorte hinzufügen</label>
-        <input [id]="idPrefix() + '-add'" [attr.list]="idPrefix() + '-list'" autocomplete="off"
-          placeholder="Rebsorte wählen oder eingeben" [value]="text()"
-          (input)="text.set($any($event.target).value)" (keydown.enter)="$event.preventDefault(); add()" />
-        <datalist [id]="idPrefix() + '-list'">
-          @for (v of available(); track v.id) {
-            <option [value]="v.name"></option>
-          }
-        </datalist>
+        <input [id]="idPrefix() + '-add'" autocomplete="off" role="combobox" aria-autocomplete="list"
+          [attr.aria-expanded]="open()" [attr.aria-controls]="idPrefix() + '-list'"
+          [attr.aria-activedescendant]="open() ? idPrefix() + '-opt-' + active() : null"
+          placeholder="Rebsorte eingeben, z. B. Grüner Veltliner" [value]="text()"
+          (input)="typed($any($event.target).value)" (keydown)="onKey($event)" (blur)="closeSoon()" />
         <button type="button" class="btn btn-small" [disabled]="!canAdd() || busy()" (click)="add()">
           @if (typedIsNew()) { „{{ text().trim() }}“ als Rebsorte anlegen } @else { Hinzufügen }
         </button>
       </div>
+      @if (open()) {
+        <ul class="suggest" role="listbox" [id]="idPrefix() + '-list'" aria-label="Rebsorten-Vorschläge">
+          @for (s of suggestions(); track s.name; let i = $index) {
+            <li role="option" [id]="idPrefix() + '-opt-' + i" [class.active]="i === active()" [attr.aria-selected]="i === active()"
+              (mousedown)="$event.preventDefault()" (click)="pick(s)">
+              <span>{{ s.name }}</span>
+              @if (!s.known) { <span class="new">neu anlegen</span> }
+            </li>
+          }
+        </ul>
+      }
 
       <p class="hint summary" aria-live="polite">
         @if (kind(); as k) { <span class="badge">{{ k }}</span> }
@@ -76,6 +87,11 @@ import { classify, findGrape, hasEntry, moveEntry, sumPercent } from './grape-pi
       display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; align-items: center; gap: var(--space-2);
       padding: var(--space-1) var(--space-2); border: 1px solid var(--line); border-radius: var(--radius-s); background: var(--surface);
     }
+    .suggest { margin: 0; padding: 0; list-style: none; border: 1px solid var(--line); border-radius: var(--radius-m); background: var(--surface); overflow: hidden; }
+    .suggest li { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); min-height: 2.5rem; padding: var(--space-1) var(--space-3); cursor: pointer; }
+    .suggest li + li { border-top: 1px solid var(--line); }
+    .suggest li:hover, .suggest li.active { background: color-mix(in srgb, var(--accent) 10%, transparent); }
+    .entries li.no-pct { grid-template-columns: auto minmax(0, 1fr) auto; }
     .pos { color: var(--ink-soft); font-variant-numeric: tabular-nums; }
     .name { overflow: hidden; text-overflow: ellipsis; }
     .new { margin-left: var(--space-1); padding: 0 0.4rem; border: 1px solid var(--gold); border-radius: 999px; font-size: 0.75rem; }
@@ -84,7 +100,11 @@ import { classify, findGrape, hasEntry, moveEntry, sumPercent } from './grape-pi
     .tools { display: inline-flex; gap: 2px; }
     .btn-icon.btn-small { width: 2.25rem; padding: 0; }
     .add { display: flex; flex-wrap: wrap; gap: var(--space-2); }
-    .add input { flex: 1 1 12rem; }
+    .add input {
+      flex: 1 1 12rem; min-height: 2.75rem; padding: 0.55rem 0.75rem; border: 1px solid var(--line);
+      border-radius: var(--radius-s); background: var(--surface); color: var(--ink); font: inherit;
+    }
+    .add input:hover { border-color: var(--gold); }
     .summary { display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center; margin: 0; min-height: 1.5rem; }
     .badge { padding: 0 0.5rem; border-radius: 999px; background: var(--surface-2); color: var(--ink); font-size: 0.8125rem; font-weight: 600; }
     .over { color: var(--danger); font-weight: 600; }
@@ -101,15 +121,21 @@ export class GrapePicker {
   readonly entries = model<GrapeEntry[]>([]);
   readonly varieties = input<GrapeVariety[]>([]);
   readonly idPrefix = input('grapes');
+  /** Anteile in Prozent anbieten (nicht bei Verkostungen). */
+  readonly showPercent = input(true);
   /** Emitted after a variety was created here, so the owner can reload the list. */
   readonly created = output<GrapeVariety>();
 
   protected readonly text = signal('');
   protected readonly busy = signal(false);
 
-  protected readonly available = computed(() =>
-    this.varieties().filter((v) => !hasEntry(this.entries(), v.name)),
+  /** Typo-tolerant suggestions: own varieties first, then common ones that can be created with one click. */
+  protected readonly suggestions = computed(() =>
+    suggestGrapes(this.text(), this.varieties(), this.entries(), STANDARD_GRAPES),
   );
+  protected readonly active = signal(0);
+  private readonly dismissed = signal(false);
+  protected readonly open = computed(() => !this.dismissed() && this.suggestions().length > 0);
   protected readonly typedIsNew = computed(() => !!this.text().trim() && !findGrape(this.varieties(), this.text()));
   protected readonly canAdd = computed(() => !!this.text().trim() && !hasEntry(this.entries(), this.text()));
   protected readonly sum = computed(() => sumPercent(this.entries()));
@@ -117,6 +143,49 @@ export class GrapePicker {
 
   protected isKnown(name: string): boolean {
     return !!findGrape(this.varieties(), name);
+  }
+
+  protected typed(value: string): void {
+    this.text.set(value);
+    this.active.set(0);
+    this.dismissed.set(false);
+  }
+
+  /** Arrow keys move through the suggestions, Enter takes the highlighted one (or the typed text without suggestions). */
+  protected onKey(event: KeyboardEvent): void {
+    const count = this.suggestions().length;
+    switch (event.key) {
+      case 'ArrowDown':
+        if (this.open()) {
+          event.preventDefault();
+          this.active.update((i) => (i + 1) % count);
+        }
+        break;
+      case 'ArrowUp':
+        if (this.open()) {
+          event.preventDefault();
+          this.active.update((i) => (i - 1 + count) % count);
+        }
+        break;
+      case 'Escape':
+        this.dismissed.set(true);
+        break;
+      case 'Enter':
+        event.preventDefault();
+        if (this.open()) this.pick(this.suggestions()[this.active()]);
+        else void this.add();
+        break;
+    }
+  }
+
+  protected pick(suggestion: GrapeSuggestion): void {
+    this.text.set(suggestion.name);
+    void this.add();
+  }
+
+  /** Delayed so a click on a suggestion still arrives before the list disappears. */
+  protected closeSoon(): void {
+    setTimeout(() => this.dismissed.set(true), 120);
   }
 
   protected async add(): Promise<void> {

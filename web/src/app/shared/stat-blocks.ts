@@ -173,6 +173,8 @@ export class StatList {
   readonly title = input.required<string>();
   readonly rows = input.required<readonly StatRow[]>();
   readonly showValue = input(false);
+  /** Was gezählt wird (Vorlesetext der Zeilen), z. B. „Verkostungen“. */
+  readonly unit = input('Flaschen');
   /** Bedingung der angetippten Zeile; die Seite öffnet damit die Tabelle. */
   readonly open = output<FilterExpr | null>();
 
@@ -186,6 +188,6 @@ export class StatList {
 
   protected ariaLabel(row: StatRow, parent?: StatRow): string {
     const name = parent ? `${parent.label}, ${row.label}` : row.label;
-    return `${name}: ${row.bottles} Flaschen, ${row.share} Prozent. In der Tabelle anzeigen`;
+    return `${name}: ${row.bottles} ${this.unit()}, ${row.share} Prozent. In der Tabelle anzeigen`;
   }
 }

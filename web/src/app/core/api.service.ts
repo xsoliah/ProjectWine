@@ -10,6 +10,7 @@ import {
   CaptureDetail,
   CaptureQuota,
   CaptureSummary,
+  CaptureTarget,
   LabelPoint,
   ConsumeRequest,
   ConsumptionKind,
@@ -24,9 +25,13 @@ import {
   RackSummary,
   SaveRackRequest,
   SlotLocation,
+  SaveTastingRequest,
   SaveWineRequest,
   SetBottleShapeRequest,
   Statistics,
+  Tasting,
+  TastingLookup,
+  TastingSuggestion,
   StatisticsGrouping,
   UpdateArchiveEntryRequest,
   Wine,
@@ -258,6 +263,38 @@ export class ApiService {
     return firstValueFrom(this.http.post<ArchiveEntry>(`/api/racks/slots/${slotId}/consume`, request));
   }
 
+  // ----- Tasting book -----
+
+  listTastings(): Promise<Tasting[]> {
+    return firstValueFrom(this.http.get<Tasting[]>('/api/tastings'));
+  }
+
+  getTasting(id: string): Promise<Tasting> {
+    return firstValueFrom(this.http.get<Tasting>(`/api/tastings/${id}`));
+  }
+
+  createTasting(request: SaveTastingRequest): Promise<Tasting> {
+    return firstValueFrom(this.http.post<Tasting>('/api/tastings', request));
+  }
+
+  updateTasting(id: string, request: SaveTastingRequest): Promise<Tasting> {
+    return firstValueFrom(this.http.put<Tasting>(`/api/tastings/${id}`, request));
+  }
+
+  deleteTasting(id: string): Promise<void> {
+    return firstValueFrom(this.http.delete<void>(`/api/tastings/${id}`));
+  }
+
+  /** Identifies the wine behind typed text on the web (AI); counts towards the daily research limit. */
+  lookupTasting(text: string): Promise<TastingLookup> {
+    return firstValueFrom(this.http.post<TastingLookup>('/api/tastings/lookup', { text }));
+  }
+
+  /** Typo-tolerant suggestions from own tastings, cellar and archive. */
+  suggestTastings(q: string): Promise<TastingSuggestion[]> {
+    return firstValueFrom(this.http.get<TastingSuggestion[]>('/api/tastings/suggestions', { params: { q } }));
+  }
+
   // ----- Photo capture -----
 
   getCaptureQuota(): Promise<CaptureQuota> {
@@ -275,12 +312,14 @@ export class ApiService {
     bottleCount: number,
     note: string | null,
     barcode: string | null = null,
+    target: CaptureTarget = 'Cellar',
   ): Promise<CaptureSummary> {
     const form = new FormData();
     if (barcode) form.append('barcode', barcode);
     form.append('front', front, 'front.jpg');
     if (back) form.append('back', back, 'back.jpg');
     form.append('bottleCount', String(bottleCount));
+    form.append('target', target);
     if (note) form.append('note', note);
     return firstValueFrom(this.http.post<CaptureSummary>('/api/captures', form));
   }

@@ -53,13 +53,18 @@ const REFRESH_MS = 5000;
                 </span>
                 <span class="status">
                   @if (running(d)) { <span class="spinner" aria-hidden="true"></span> }
-                  {{ label(d) }} · {{ d.bottleCount }} {{ d.bottleCount === 1 ? 'Flasche' : 'Flaschen' }}
+                  {{ label(d) }} ·
+                  @if (d.target === 'Tasting') { Verkostung } @else { {{ d.bottleCount }} {{ d.bottleCount === 1 ? 'Flasche' : 'Flaschen' }} }
                 </span>
                 @if (d.error) { <span class="err">{{ d.error }}</span> }
               </div>
               <div class="tools">
                 @if (d.status === 'Ready') {
-                  <a class="btn btn-small btn-primary" [routerLink]="['/drafts', d.id]">Prüfen</a>
+                  @if (d.target === 'Tasting') {
+                    <a class="btn btn-small btn-primary" routerLink="/tastings/new" [queryParams]="{ draft: d.id }">Prüfen</a>
+                  } @else {
+                    <a class="btn btn-small btn-primary" [routerLink]="['/drafts', d.id]">Prüfen</a>
+                  }
                 }
                 @if (d.status === 'Failed' || d.status === 'Ready') {
                   <button type="button" class="btn btn-small" [disabled]="busy()" (click)="retry(d)">Erneut recherchieren</button>

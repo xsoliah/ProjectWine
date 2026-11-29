@@ -62,6 +62,7 @@ public static class ResearchResponseReader
             DrinkUntil = Field(root, "drinkUntil", e => e.GetInt32()),
             DrinkPeak = Field(root, "drinkPeak", e => e.GetInt32()),
             DrinkSpread = Field(root, "drinkSpread", e => e.GetDouble()),
+            AlcoholPercent = Field(root, "alcoholPercent", e => e.GetDouble()),
             Barcode = Field(root, "barcode", e => e.ValueKind == JsonValueKind.Number ? e.GetRawText() : e.GetString()!),
             Notes = Field(root, "notes", e => e.GetString()!),
             Grapes = Grapes(root),

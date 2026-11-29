@@ -88,6 +88,26 @@ export const routes: Routes = [
         title: 'Archiv – Weinkeller',
         loadComponent: () => import('./pages/archive/archive').then((m) => m.Archive),
       },
+      {
+        path: 'tastings',
+        title: 'Verkostungen – Weinkeller',
+        loadComponent: () => import('./pages/tastings/tastings').then((m) => m.Tastings),
+      },
+      {
+        path: 'tastings/new',
+        title: 'Verkostung erfassen – Weinkeller',
+        loadComponent: () => import('./pages/tastings/tasting-edit').then((m) => m.TastingEdit),
+      },
+      {
+        path: 'tastings/photo',
+        title: 'Verkostung per Foto – Weinkeller',
+        loadComponent: () => import('./pages/tastings/tasting-photo').then((m) => m.TastingPhoto),
+      },
+      {
+        path: 'tastings/:id/edit',
+        title: 'Verkostung bearbeiten – Weinkeller',
+        loadComponent: () => import('./pages/tastings/tasting-edit').then((m) => m.TastingEdit),
+      },
     ],
   },
   { path: '**', redirectTo: '' },

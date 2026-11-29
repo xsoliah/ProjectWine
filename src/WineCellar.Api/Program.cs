@@ -72,6 +72,7 @@ app.MapGet("/health", () => Results.Ok(new { status = "ok" }));
 app.MapGroup("/api/auth").MapIdentityApi<AppUser>().WithTags("Auth");
 app.MapWineEndpoints();
 app.MapArchiveEndpoints();
+app.MapTastingEndpoints();
 app.MapOriginEndpoints();
 app.MapGrapeEndpoints();
 app.MapStatisticsEndpoints();

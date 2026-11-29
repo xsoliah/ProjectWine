@@ -12,6 +12,16 @@ public class StoredImage
     public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
 }
 
+/// <summary>What a photo capture becomes once accepted.</summary>
+public enum CaptureTarget
+{
+    /// <summary>A wine in the cellar (default).</summary>
+    Cellar,
+
+    /// <summary>An entry in the tasting book; no wine is created.</summary>
+    Tasting
+}
+
 public enum CaptureStatus
 {
     /// <summary>Waiting for the background research.</summary>
@@ -29,6 +39,7 @@ public class CaptureDraft
     public Guid Id { get; set; } = Guid.NewGuid();
     public string OwnerId { get; set; } = string.Empty;
     public CaptureStatus Status { get; set; } = CaptureStatus.Pending;
+    public CaptureTarget Target { get; set; } = CaptureTarget.Cellar;
     public Guid FrontImageId { get; set; }
     public Guid? BackImageId { get; set; }
     public int BottleCount { get; set; } = 1;

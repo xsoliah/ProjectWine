@@ -275,7 +275,8 @@ public record CaptureSummaryDto(
     int? Vintage,
     int BottleCount,
     string? Error,
-    DateTime CreatedAt);
+    DateTime CreatedAt,
+    CaptureTarget Target = CaptureTarget.Cellar);
 
 public record FieldDto<T>(T Value, Capture.FieldSource Source);
 
@@ -309,7 +310,8 @@ public record CaptureDetailDto(
     Guid? RegionId,
     WineDto? ExistingWine,
     Guid? BottleImageId = null,
-    BottleShape? BottleShape = null);
+    BottleShape? BottleShape = null,
+    FieldDto<double>? AlcoholPercent = null);
 
 /// <summary>
 /// Adjusts the bottle: a new <c>Outline</c> on the original photo (optional; the profile follows it) and the
@@ -346,3 +348,65 @@ public record SaveCellarRoomRequest(int WidthCm, int DepthCm, int HeightCm);
 public record PlaceRackRequest(int X, int Z, int Rotation, int ElevationCm = 0);
 
 public record SetDoorRequest(int Wall, int OffsetCm);
+
+// ----- Tasting book -----
+
+public record TastingGrapeDto(Guid Id, string Name, int? Percent = null);
+
+public record TastingDto(
+    Guid Id,
+    string? Producer,
+    string? Name,
+    int? Vintage,
+    decimal? AlcoholPercent,
+    WineType? Type,
+    IReadOnlyList<TastingGrapeDto> Grapes,
+    double? Rating,
+    string? Note,
+    DateTime TastedAt,
+    DateTime CreatedAt);
+
+/// <summary>
+/// Create and update (update replaces all fields). <c>TastedAt</c> is a UTC instant, null = now.
+/// <c>FromCaptureId</c> (create only) takes over a finished photo draft with the target "tasting".
+/// </summary>
+public record SaveTastingRequest(
+    string? Producer = null,
+    string? Name = null,
+    int? Vintage = null,
+    decimal? AlcoholPercent = null,
+    WineType? Type = null,
+    IReadOnlyList<WineGrapeRequest>? Grapes = null,
+    double? Rating = null,
+    string? Note = null,
+    DateTime? TastedAt = null,
+    Guid? FromCaptureId = null);
+
+public enum TastingSuggestionSource { Tasting, Cellar, Archive }
+
+/// <summary>A known wine matching the typed text; the fields prefill the tasting form.</summary>
+public record TastingSuggestionDto(
+    string? Producer,
+    string? Name,
+    int? Vintage,
+    decimal? AlcoholPercent,
+    WineType? Type,
+    IReadOnlyList<TastingGrapeDto> Grapes,
+    TastingSuggestionSource Source,
+    double Score);
+
+/// <summary>A grape named by the AI search, with its share when known.</summary>
+public record TastingLookupGrape(string Name, int? Percent);
+
+/// <summary>The typed wine text of "search with AI".</summary>
+public record TastingLookupRequest(string? Text);
+
+/// <summary>A wine identified from typed text by the research agent; grapes by name (matched to own varieties when saved).</summary>
+public record TastingLookupDto(
+    string? Producer,
+    string? Name,
+    int? Vintage,
+    decimal? AlcoholPercent,
+    WineType? Type,
+    IReadOnlyList<TastingLookupGrape> Grapes,
+    string? Summary);

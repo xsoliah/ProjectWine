@@ -11,6 +11,7 @@ public static class DependencyInjection
         services.TryAddSingleton(TimeProvider.System);
         services.AddScoped<WineService>();
         services.AddScoped<ArchiveService>();
+        services.AddScoped<TastingService>();
         services.AddScoped<OriginService>();
         services.AddScoped<GrapeService>();
         services.AddScoped<StatisticsService>();

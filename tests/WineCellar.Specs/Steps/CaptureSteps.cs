@@ -44,6 +44,7 @@ public class CaptureSteps(TestWorld world)
                 "Land" => r with { Country = new(value, source) },
                 "Region" => r with { Region = new(value, source) },
                 "Barcode" => r with { Barcode = new(value, source) },
+                "Alkohol" => r with { AlcoholPercent = new(double.Parse(value.Replace(',', '.'), System.Globalization.CultureInfo.InvariantCulture), source) },
                 "Trinkreif" => r with
                 {
                     DrinkFrom = new(int.Parse(value.Split('-')[0]), source),

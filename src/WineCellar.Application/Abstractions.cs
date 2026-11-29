@@ -24,6 +24,8 @@ public interface IAppDbContext
     DbSet<StoredImage> StoredImages { get; }
     DbSet<CaptureDraft> CaptureDrafts { get; }
     DbSet<CaptureUsage> CaptureUsages { get; }
+    DbSet<Tasting> Tastings { get; }
+    DbSet<TastingGrape> TastingGrapes { get; }
     Task<int> SaveChangesAsync(CancellationToken cancellationToken = default);
 }
 

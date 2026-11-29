@@ -219,6 +219,13 @@ namespace WineCellar.Infrastructure.Migrations
                         .HasMaxLength(20)
                         .HasColumnType("nvarchar(20)");
 
+                    b.Property<string>("Target")
+                        .IsRequired()
+                        .ValueGeneratedOnAdd()
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)")
+                        .HasDefaultValue("Cellar");
+
                     b.Property<string>("UserNote")
                         .HasMaxLength(500)
                         .HasColumnType("nvarchar(500)");
@@ -568,6 +575,76 @@ namespace WineCellar.Infrastructure.Migrations
                     b.HasIndex("OwnerId");
 
                     b.ToTable("stored_images", (string)null);
+                });
+
+            modelBuilder.Entity("WineCellar.Domain.Tasting", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<decimal?>("AlcoholPercent")
+                        .HasPrecision(4, 1)
+                        .HasColumnType("decimal(4,1)");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Name")
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<string>("Note")
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<string>("OwnerId")
+                        .IsRequired()
+                        .HasMaxLength(450)
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<string>("Producer")
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<double?>("Rating")
+                        .HasColumnType("float");
+
+                    b.Property<DateTime>("TastedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Type")
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
+
+                    b.Property<int?>("Vintage")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("OwnerId", "TastedAt");
+
+                    b.ToTable("tastings", (string)null);
+                });
+
+            modelBuilder.Entity("WineCellar.Domain.TastingGrape", b =>
+                {
+                    b.Property<Guid>("TastingId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("GrapeVarietyId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<int?>("Percent")
+                        .HasColumnType("int");
+
+                    b.Property<int>("Position")
+                        .HasColumnType("int");
+
+                    b.HasKey("TastingId", "GrapeVarietyId");
+
+                    b.HasIndex("GrapeVarietyId");
+
+                    b.ToTable("tasting_grapes", (string)null);
                 });
 
             modelBuilder.Entity("WineCellar.Domain.Wine", b =>
@@ -946,6 +1023,32 @@ namespace WineCellar.Infrastructure.Migrations
                         .IsRequired();
                 });
 
+            modelBuilder.Entity("WineCellar.Domain.Tasting", b =>
+                {
+                    b.HasOne("WineCellar.Infrastructure.AppUser", null)
+                        .WithMany()
+                        .HasForeignKey("OwnerId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("WineCellar.Domain.TastingGrape", b =>
+                {
+                    b.HasOne("WineCellar.Domain.GrapeVariety", "GrapeVariety")
+                        .WithMany()
+                        .HasForeignKey("GrapeVarietyId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("WineCellar.Domain.Tasting", null)
+                        .WithMany("Grapes")
+                        .HasForeignKey("TastingId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("GrapeVariety");
+                });
+
             modelBuilder.Entity("WineCellar.Domain.Wine", b =>
                 {
                     b.HasOne("WineCellar.Domain.Country", "Country")
@@ -994,6 +1097,11 @@ namespace WineCellar.Infrastructure.Migrations
             modelBuilder.Entity("WineCellar.Domain.Rack", b =>
                 {
                     b.Navigation("Slots");
+                });
+
+            modelBuilder.Entity("WineCellar.Domain.Tasting", b =>
+                {
+                    b.Navigation("Grapes");
                 });
 
             modelBuilder.Entity("WineCellar.Domain.Wine", b =>
