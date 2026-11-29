@@ -76,7 +76,14 @@ if ($Lan) {
     }
 }
 
-if (-not (Test-Path (Join-Path $webDir "node_modules"))) {
+# node_modules gilt als unvollständig, wenn die Angular-CLI fehlt (z. B. nach abgebrochenem npm ci)
+$nodeModules = Join-Path $webDir "node_modules"
+$ngCli = Join-Path $nodeModules ".bin\ng.cmd"
+if (-not (Test-Path $ngCli)) {
+    if (Test-Path $nodeModules) {
+        Write-Host "==> node_modules ist unvollständig, wird neu installiert" -ForegroundColor Yellow
+        Remove-Item -Recurse -Force $nodeModules
+    }
     Write-Host "==> npm ci (node_modules fehlt)" -ForegroundColor Cyan
     Push-Location $webDir
     try {

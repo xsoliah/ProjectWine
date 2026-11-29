@@ -158,28 +158,28 @@ namespace WineCellar.Specs.Features
 #line 6
   await this.FeatureBackgroundAsync();
 #line hidden
-                global::Reqnroll.Table table27 = new global::Reqnroll.Table(new string[] {
+                global::Reqnroll.Table table36 = new global::Reqnroll.Table(new string[] {
                             "Wein",
                             "Flaschen",
                             "Preis"});
-                table27.AddRow(new string[] {
+                table36.AddRow(new string[] {
                             "Zweigelt",
                             "6",
                             "12,00"});
-                table27.AddRow(new string[] {
+                table36.AddRow(new string[] {
                             "Sassicaia",
                             "2",
                             "250,00"});
-                table27.AddRow(new string[] {
+                table36.AddRow(new string[] {
                             "Hauswein",
                             "3",
                             ""});
-                table27.AddRow(new string[] {
+                table36.AddRow(new string[] {
                             "Merlot",
                             "0",
                             "9,00"});
 #line 10
-    await testRunner.GivenAsync("mein Keller enthält folgende Weine:", ((string)(null)), table27, "Angenommen ");
+    await testRunner.GivenAsync("mein Keller enthält folgende Weine:", ((string)(null)), table36, "Angenommen ");
 #line hidden
 #line 16
     await testRunner.WhenAsync("ich die Übersicht öffne", ((string)(null)), ((global::Reqnroll.Table)(null)), "Wenn ");
@@ -215,14 +215,14 @@ namespace WineCellar.Specs.Features
 #line 6
   await this.FeatureBackgroundAsync();
 #line hidden
-                global::Reqnroll.Table table28 = new global::Reqnroll.Table(new string[] {
+                global::Reqnroll.Table table37 = new global::Reqnroll.Table(new string[] {
                             "Wein",
                             "Flaschen"});
-                table28.AddRow(new string[] {
+                table37.AddRow(new string[] {
                             "Zweigelt",
                             "3"});
 #line 21
-    await testRunner.GivenAsync("mein Keller enthält folgende Weine:", ((string)(null)), table28, "Angenommen ");
+    await testRunner.GivenAsync("mein Keller enthält folgende Weine:", ((string)(null)), table37, "Angenommen ");
 #line hidden
 #line 24
     await testRunner.WhenAsync("ich 2 Flaschen \"Zweigelt\" trinke", ((string)(null)), ((global::Reqnroll.Table)(null)), "Wenn ");
@@ -258,26 +258,26 @@ namespace WineCellar.Specs.Features
 #line 6
   await this.FeatureBackgroundAsync();
 #line hidden
-                global::Reqnroll.Table table29 = new global::Reqnroll.Table(new string[] {
+                global::Reqnroll.Table table38 = new global::Reqnroll.Table(new string[] {
                             "Wein",
                             "Flaschen"});
-                table29.AddRow(new string[] {
+                table38.AddRow(new string[] {
                             "Zweigelt",
                             "5"});
 #line 29
-    await testRunner.GivenAsync("mein Keller enthält folgende Weine:", ((string)(null)), table29, "Angenommen ");
+    await testRunner.GivenAsync("mein Keller enthält folgende Weine:", ((string)(null)), table38, "Angenommen ");
 #line hidden
 #line 32
     await testRunner.AndAsync("ich bin als \"ben\" angemeldet", ((string)(null)), ((global::Reqnroll.Table)(null)), "Und ");
 #line hidden
-                global::Reqnroll.Table table30 = new global::Reqnroll.Table(new string[] {
+                global::Reqnroll.Table table39 = new global::Reqnroll.Table(new string[] {
                             "Wein",
                             "Flaschen"});
-                table30.AddRow(new string[] {
+                table39.AddRow(new string[] {
                             "Merlot",
                             "2"});
 #line 33
-    await testRunner.AndAsync("mein Keller enthält folgende Weine:", ((string)(null)), table30, "Und ");
+    await testRunner.AndAsync("mein Keller enthält folgende Weine:", ((string)(null)), table39, "Und ");
 #line hidden
 #line 36
     await testRunner.WhenAsync("er die Übersicht öffnet", ((string)(null)), ((global::Reqnroll.Table)(null)), "Wenn ");
@@ -310,46 +310,46 @@ namespace WineCellar.Specs.Features
 #line 6
   await this.FeatureBackgroundAsync();
 #line hidden
-                global::Reqnroll.Table table31 = new global::Reqnroll.Table(new string[] {
+                global::Reqnroll.Table table40 = new global::Reqnroll.Table(new string[] {
                             "Wein",
                             "Flaschen",
                             "Typ"});
-                table31.AddRow(new string[] {
+                table40.AddRow(new string[] {
                             "Zweigelt",
                             "6",
                             "Rotwein"});
-                table31.AddRow(new string[] {
+                table40.AddRow(new string[] {
                             "Riesling",
                             "3",
                             "Weißwein"});
-                table31.AddRow(new string[] {
+                table40.AddRow(new string[] {
                             "Sekt Brut",
                             "1",
                             "Schaumwein"});
 #line 40
-    await testRunner.GivenAsync("mein Keller enthält folgende Weine:", ((string)(null)), table31, "Angenommen ");
+    await testRunner.GivenAsync("mein Keller enthält folgende Weine:", ((string)(null)), table40, "Angenommen ");
 #line hidden
 #line 45
     await testRunner.WhenAsync("ich die Übersicht öffne", ((string)(null)), ((global::Reqnroll.Table)(null)), "Wenn ");
 #line hidden
-                global::Reqnroll.Table table32 = new global::Reqnroll.Table(new string[] {
+                global::Reqnroll.Table table41 = new global::Reqnroll.Table(new string[] {
                             "Segment",
                             "Flaschen",
                             "Prozent"});
-                table32.AddRow(new string[] {
+                table41.AddRow(new string[] {
                             "Rotwein",
                             "6",
                             "60"});
-                table32.AddRow(new string[] {
+                table41.AddRow(new string[] {
                             "Weißwein",
                             "3",
                             "30"});
-                table32.AddRow(new string[] {
+                table41.AddRow(new string[] {
                             "Schaumwein",
                             "1",
                             "10"});
 #line 46
-    await testRunner.ThenAsync("zeigt das Diagramm:", ((string)(null)), table32, "Dann ");
+    await testRunner.ThenAsync("zeigt das Diagramm:", ((string)(null)), table41, "Dann ");
 #line hidden
             }
             await this.ScenarioCleanupAsync();
@@ -376,35 +376,35 @@ namespace WineCellar.Specs.Features
 #line 6
   await this.FeatureBackgroundAsync();
 #line hidden
-                global::Reqnroll.Table table33 = new global::Reqnroll.Table(new string[] {
+                global::Reqnroll.Table table42 = new global::Reqnroll.Table(new string[] {
                             "Wein",
                             "Flaschen",
                             "Land"});
-                table33.AddRow(new string[] {
+                table42.AddRow(new string[] {
                             "Chianti",
                             "5",
                             "Italien"});
-                table33.AddRow(new string[] {
+                table42.AddRow(new string[] {
                             "Zweigelt",
                             "3",
                             "Österreich"});
 #line 53
-    await testRunner.GivenAsync("mein Keller enthält folgende Weine:", ((string)(null)), table33, "Angenommen ");
+    await testRunner.GivenAsync("mein Keller enthält folgende Weine:", ((string)(null)), table42, "Angenommen ");
 #line hidden
 #line 57
     await testRunner.WhenAsync("ich die Gruppierung \"Land\" wähle", ((string)(null)), ((global::Reqnroll.Table)(null)), "Wenn ");
 #line hidden
-                global::Reqnroll.Table table34 = new global::Reqnroll.Table(new string[] {
+                global::Reqnroll.Table table43 = new global::Reqnroll.Table(new string[] {
                             "Segment",
                             "Flaschen"});
-                table34.AddRow(new string[] {
+                table43.AddRow(new string[] {
                             "Italien",
                             "5"});
-                table34.AddRow(new string[] {
+                table43.AddRow(new string[] {
                             "Österreich",
                             "3"});
 #line 58
-    await testRunner.ThenAsync("zeigt das Diagramm:", ((string)(null)), table34, "Dann ");
+    await testRunner.ThenAsync("zeigt das Diagramm:", ((string)(null)), table43, "Dann ");
 #line hidden
             }
             await this.ScenarioCleanupAsync();
@@ -431,46 +431,46 @@ namespace WineCellar.Specs.Features
 #line 6
   await this.FeatureBackgroundAsync();
 #line hidden
-                global::Reqnroll.Table table35 = new global::Reqnroll.Table(new string[] {
+                global::Reqnroll.Table table44 = new global::Reqnroll.Table(new string[] {
                             "Wein",
                             "Flaschen",
                             "Land",
                             "Region"});
-                table35.AddRow(new string[] {
+                table44.AddRow(new string[] {
                             "Chianti",
                             "4",
                             "Italien",
                             "Toskana"});
-                table35.AddRow(new string[] {
+                table44.AddRow(new string[] {
                             "Barolo",
                             "1",
                             "Italien",
                             "Piemont"});
-                table35.AddRow(new string[] {
+                table44.AddRow(new string[] {
                             "Grüner Veltliner",
                             "3",
                             "Österreich",
                             "Wachau"});
 #line 64
-    await testRunner.GivenAsync("mein Keller enthält folgende Weine:", ((string)(null)), table35, "Angenommen ");
+    await testRunner.GivenAsync("mein Keller enthält folgende Weine:", ((string)(null)), table44, "Angenommen ");
 #line hidden
 #line 69
     await testRunner.WhenAsync("ich die Gruppierung \"Region\" wähle", ((string)(null)), ((global::Reqnroll.Table)(null)), "Wenn ");
 #line hidden
-                global::Reqnroll.Table table36 = new global::Reqnroll.Table(new string[] {
+                global::Reqnroll.Table table45 = new global::Reqnroll.Table(new string[] {
                             "Segment",
                             "Flaschen"});
-                table36.AddRow(new string[] {
+                table45.AddRow(new string[] {
                             "Toskana (Italien)",
                             "4"});
-                table36.AddRow(new string[] {
+                table45.AddRow(new string[] {
                             "Wachau (Österreich)",
                             "3"});
-                table36.AddRow(new string[] {
+                table45.AddRow(new string[] {
                             "Piemont (Italien)",
                             "1"});
 #line 70
-    await testRunner.ThenAsync("zeigt das Diagramm:", ((string)(null)), table36, "Dann ");
+    await testRunner.ThenAsync("zeigt das Diagramm:", ((string)(null)), table45, "Dann ");
 #line hidden
             }
             await this.ScenarioCleanupAsync();
@@ -497,39 +497,39 @@ namespace WineCellar.Specs.Features
 #line 6
   await this.FeatureBackgroundAsync();
 #line hidden
-                global::Reqnroll.Table table37 = new global::Reqnroll.Table(new string[] {
+                global::Reqnroll.Table table46 = new global::Reqnroll.Table(new string[] {
                             "Wein",
                             "Flaschen",
                             "Winzer"});
-                table37.AddRow(new string[] {
+                table46.AddRow(new string[] {
                             "Sassicaia",
                             "2",
                             "Tenuta San Guido"});
-                table37.AddRow(new string[] {
+                table46.AddRow(new string[] {
                             "Guidalberto",
                             "3",
                             "tenuta san guido"});
-                table37.AddRow(new string[] {
+                table46.AddRow(new string[] {
                             "Riesling",
                             "1",
                             "Weingut Bründlmayer"});
 #line 77
-    await testRunner.GivenAsync("mein Keller enthält folgende Weine:", ((string)(null)), table37, "Angenommen ");
+    await testRunner.GivenAsync("mein Keller enthält folgende Weine:", ((string)(null)), table46, "Angenommen ");
 #line hidden
 #line 82
     await testRunner.WhenAsync("ich die Gruppierung \"Winzer\" wähle", ((string)(null)), ((global::Reqnroll.Table)(null)), "Wenn ");
 #line hidden
-                global::Reqnroll.Table table38 = new global::Reqnroll.Table(new string[] {
+                global::Reqnroll.Table table47 = new global::Reqnroll.Table(new string[] {
                             "Segment",
                             "Flaschen"});
-                table38.AddRow(new string[] {
+                table47.AddRow(new string[] {
                             "Tenuta San Guido",
                             "5"});
-                table38.AddRow(new string[] {
+                table47.AddRow(new string[] {
                             "Weingut Bründlmayer",
                             "1"});
 #line 83
-    await testRunner.ThenAsync("zeigt das Diagramm:", ((string)(null)), table38, "Dann ");
+    await testRunner.ThenAsync("zeigt das Diagramm:", ((string)(null)), table47, "Dann ");
 #line hidden
             }
             await this.ScenarioCleanupAsync();
@@ -556,35 +556,35 @@ namespace WineCellar.Specs.Features
 #line 6
   await this.FeatureBackgroundAsync();
 #line hidden
-                global::Reqnroll.Table table39 = new global::Reqnroll.Table(new string[] {
+                global::Reqnroll.Table table48 = new global::Reqnroll.Table(new string[] {
                             "Wein",
                             "Flaschen",
                             "Land"});
-                table39.AddRow(new string[] {
+                table48.AddRow(new string[] {
                             "Hauswein",
                             "2",
                             ""});
-                table39.AddRow(new string[] {
+                table48.AddRow(new string[] {
                             "Chianti",
                             "1",
                             "Italien"});
 #line 89
-    await testRunner.GivenAsync("mein Keller enthält folgende Weine:", ((string)(null)), table39, "Angenommen ");
+    await testRunner.GivenAsync("mein Keller enthält folgende Weine:", ((string)(null)), table48, "Angenommen ");
 #line hidden
 #line 93
     await testRunner.WhenAsync("ich die Gruppierung \"Land\" wähle", ((string)(null)), ((global::Reqnroll.Table)(null)), "Wenn ");
 #line hidden
-                global::Reqnroll.Table table40 = new global::Reqnroll.Table(new string[] {
+                global::Reqnroll.Table table49 = new global::Reqnroll.Table(new string[] {
                             "Segment",
                             "Flaschen"});
-                table40.AddRow(new string[] {
+                table49.AddRow(new string[] {
                             "Italien",
                             "1"});
-                table40.AddRow(new string[] {
+                table49.AddRow(new string[] {
                             "Ohne Angabe",
                             "2"});
 #line 94
-    await testRunner.ThenAsync("zeigt das Diagramm:", ((string)(null)), table40, "Dann ");
+    await testRunner.ThenAsync("zeigt das Diagramm:", ((string)(null)), table49, "Dann ");
 #line hidden
             }
             await this.ScenarioCleanupAsync();
@@ -611,38 +611,38 @@ namespace WineCellar.Specs.Features
 #line 6
   await this.FeatureBackgroundAsync();
 #line hidden
-                global::Reqnroll.Table table41 = new global::Reqnroll.Table(new string[] {
+                global::Reqnroll.Table table50 = new global::Reqnroll.Table(new string[] {
                             "Wein",
                             "Flaschen",
                             "Land",
                             "Region"});
-                table41.AddRow(new string[] {
+                table50.AddRow(new string[] {
                             "Chianti",
                             "2",
                             "Italien",
                             ""});
-                table41.AddRow(new string[] {
+                table50.AddRow(new string[] {
                             "Brunello",
                             "1",
                             "Italien",
                             "Toskana"});
 #line 100
-    await testRunner.GivenAsync("mein Keller enthält folgende Weine:", ((string)(null)), table41, "Angenommen ");
+    await testRunner.GivenAsync("mein Keller enthält folgende Weine:", ((string)(null)), table50, "Angenommen ");
 #line hidden
 #line 104
     await testRunner.WhenAsync("ich die Gruppierung \"Region\" wähle", ((string)(null)), ((global::Reqnroll.Table)(null)), "Wenn ");
 #line hidden
-                global::Reqnroll.Table table42 = new global::Reqnroll.Table(new string[] {
+                global::Reqnroll.Table table51 = new global::Reqnroll.Table(new string[] {
                             "Segment",
                             "Flaschen"});
-                table42.AddRow(new string[] {
+                table51.AddRow(new string[] {
                             "Ohne Region (Italien)",
                             "2"});
-                table42.AddRow(new string[] {
+                table51.AddRow(new string[] {
                             "Toskana (Italien)",
                             "1"});
 #line 105
-    await testRunner.ThenAsync("zeigt das Diagramm:", ((string)(null)), table42, "Dann ");
+    await testRunner.ThenAsync("zeigt das Diagramm:", ((string)(null)), table51, "Dann ");
 #line hidden
             }
             await this.ScenarioCleanupAsync();
@@ -675,35 +675,35 @@ namespace WineCellar.Specs.Features
 #line 112
     await testRunner.WhenAsync("ich die Gruppierung \"Winzer\" wähle", ((string)(null)), ((global::Reqnroll.Table)(null)), "Wenn ");
 #line hidden
-                global::Reqnroll.Table table43 = new global::Reqnroll.Table(new string[] {
+                global::Reqnroll.Table table52 = new global::Reqnroll.Table(new string[] {
                             "Segment",
                             "Flaschen"});
-                table43.AddRow(new string[] {
+                table52.AddRow(new string[] {
                             "Winzer 01",
                             "12"});
-                table43.AddRow(new string[] {
+                table52.AddRow(new string[] {
                             "Winzer 02",
                             "11"});
-                table43.AddRow(new string[] {
+                table52.AddRow(new string[] {
                             "Winzer 03",
                             "10"});
-                table43.AddRow(new string[] {
+                table52.AddRow(new string[] {
                             "Winzer 04",
                             "9"});
-                table43.AddRow(new string[] {
+                table52.AddRow(new string[] {
                             "Winzer 05",
                             "8"});
-                table43.AddRow(new string[] {
+                table52.AddRow(new string[] {
                             "Winzer 06",
                             "7"});
-                table43.AddRow(new string[] {
+                table52.AddRow(new string[] {
                             "Winzer 07",
                             "6"});
-                table43.AddRow(new string[] {
+                table52.AddRow(new string[] {
                             "Sonstige",
                             "15"});
 #line 113
-    await testRunner.ThenAsync("zeigt das Diagramm:", ((string)(null)), table43, "Dann ");
+    await testRunner.ThenAsync("zeigt das Diagramm:", ((string)(null)), table52, "Dann ");
 #line hidden
 #line 123
     await testRunner.AndAsync("fasst \"Sonstige\" 5 Winzer mit zusammen 15 Flaschen zusammen", ((string)(null)), ((global::Reqnroll.Table)(null)), "Und ");
@@ -733,28 +733,28 @@ namespace WineCellar.Specs.Features
 #line 6
   await this.FeatureBackgroundAsync();
 #line hidden
-                global::Reqnroll.Table table44 = new global::Reqnroll.Table(new string[] {
+                global::Reqnroll.Table table53 = new global::Reqnroll.Table(new string[] {
                             "Wein",
                             "Flaschen",
                             "Land",
                             "Region"});
-                table44.AddRow(new string[] {
+                table53.AddRow(new string[] {
                             "Chianti",
                             "4",
                             "Italien",
                             "Toskana"});
-                table44.AddRow(new string[] {
+                table53.AddRow(new string[] {
                             "Hauswein",
                             "1",
                             "Italien",
                             ""});
-                table44.AddRow(new string[] {
+                table53.AddRow(new string[] {
                             "Zweigelt",
                             "3",
                             "Österreich",
                             ""});
 #line 126
-    await testRunner.GivenAsync("mein Keller enthält folgende Weine:", ((string)(null)), table44, "Angenommen ");
+    await testRunner.GivenAsync("mein Keller enthält folgende Weine:", ((string)(null)), table53, "Angenommen ");
 #line hidden
 #line 131
     await testRunner.WhenAsync("ich in der Gruppierung \"Land\" auf \"Italien\" tippe", ((string)(null)), ((global::Reqnroll.Table)(null)), "Wenn ");
@@ -762,20 +762,20 @@ namespace WineCellar.Specs.Features
 #line 132
     await testRunner.ThenAsync("lautet die Überschrift \"Italien\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Dann ");
 #line hidden
-                global::Reqnroll.Table table45 = new global::Reqnroll.Table(new string[] {
+                global::Reqnroll.Table table54 = new global::Reqnroll.Table(new string[] {
                             "Segment",
                             "Flaschen",
                             "Prozent"});
-                table45.AddRow(new string[] {
+                table54.AddRow(new string[] {
                             "Toskana",
                             "4",
                             "80"});
-                table45.AddRow(new string[] {
+                table54.AddRow(new string[] {
                             "Ohne Region",
                             "1",
                             "20"});
 #line 133
-    await testRunner.AndAsync("zeigt das Diagramm:", ((string)(null)), table45, "Und ");
+    await testRunner.AndAsync("zeigt das Diagramm:", ((string)(null)), table54, "Und ");
 #line hidden
             }
             await this.ScenarioCleanupAsync();
@@ -833,50 +833,50 @@ namespace WineCellar.Specs.Features
 #line 6
   await this.FeatureBackgroundAsync();
 #line hidden
-                global::Reqnroll.Table table46 = new global::Reqnroll.Table(new string[] {
+                global::Reqnroll.Table table55 = new global::Reqnroll.Table(new string[] {
                             "Wein",
                             "Flaschen",
                             "Rebsorten"});
-                table46.AddRow(new string[] {
+                table55.AddRow(new string[] {
                             "Riesling",
                             "5",
                             "\"Riesling\""});
-                table46.AddRow(new string[] {
+                table55.AddRow(new string[] {
                             "Pinot",
                             "1",
                             "\"Pinot Noir\""});
-                table46.AddRow(new string[] {
+                table55.AddRow(new string[] {
                             "Bordeaux",
                             "3",
                             "\"Cabernet Sauvignon\" und \"Merlot\""});
-                table46.AddRow(new string[] {
+                table55.AddRow(new string[] {
                             "Hauscuvée",
                             "1",
                             "\"Zweigelt\" und \"Blaufränkisch\""});
 #line 143
-    await testRunner.GivenAsync("mein Keller enthält folgende Weine:", ((string)(null)), table46, "Angenommen ");
+    await testRunner.GivenAsync("mein Keller enthält folgende Weine:", ((string)(null)), table55, "Angenommen ");
 #line hidden
 #line 149
     await testRunner.WhenAsync("ich die Gruppierung \"Rebsorte\" wähle", ((string)(null)), ((global::Reqnroll.Table)(null)), "Wenn ");
 #line hidden
-                global::Reqnroll.Table table47 = new global::Reqnroll.Table(new string[] {
+                global::Reqnroll.Table table56 = new global::Reqnroll.Table(new string[] {
                             "Segment",
                             "Flaschen",
                             "Prozent"});
-                table47.AddRow(new string[] {
+                table56.AddRow(new string[] {
                             "Riesling",
                             "5",
                             "50"});
-                table47.AddRow(new string[] {
+                table56.AddRow(new string[] {
                             "Cuvée",
                             "4",
                             "40"});
-                table47.AddRow(new string[] {
+                table56.AddRow(new string[] {
                             "Pinot Noir",
                             "1",
                             "10"});
 #line 150
-    await testRunner.ThenAsync("zeigt das Diagramm:", ((string)(null)), table47, "Dann ");
+    await testRunner.ThenAsync("zeigt das Diagramm:", ((string)(null)), table56, "Dann ");
 #line hidden
             }
             await this.ScenarioCleanupAsync();
@@ -903,35 +903,35 @@ namespace WineCellar.Specs.Features
 #line 6
   await this.FeatureBackgroundAsync();
 #line hidden
-                global::Reqnroll.Table table48 = new global::Reqnroll.Table(new string[] {
+                global::Reqnroll.Table table57 = new global::Reqnroll.Table(new string[] {
                             "Wein",
                             "Flaschen",
                             "Rebsorten"});
-                table48.AddRow(new string[] {
+                table57.AddRow(new string[] {
                             "Riesling",
                             "3",
                             "\"Riesling\""});
-                table48.AddRow(new string[] {
+                table57.AddRow(new string[] {
                             "Hauswein",
                             "1",
                             ""});
 #line 157
-    await testRunner.GivenAsync("mein Keller enthält folgende Weine:", ((string)(null)), table48, "Angenommen ");
+    await testRunner.GivenAsync("mein Keller enthält folgende Weine:", ((string)(null)), table57, "Angenommen ");
 #line hidden
 #line 161
     await testRunner.WhenAsync("ich die Gruppierung \"Rebsorte\" wähle", ((string)(null)), ((global::Reqnroll.Table)(null)), "Wenn ");
 #line hidden
-                global::Reqnroll.Table table49 = new global::Reqnroll.Table(new string[] {
+                global::Reqnroll.Table table58 = new global::Reqnroll.Table(new string[] {
                             "Segment",
                             "Flaschen"});
-                table49.AddRow(new string[] {
+                table58.AddRow(new string[] {
                             "Riesling",
                             "3"});
-                table49.AddRow(new string[] {
+                table58.AddRow(new string[] {
                             "Ohne Angabe",
                             "1"});
 #line 162
-    await testRunner.ThenAsync("zeigt das Diagramm:", ((string)(null)), table49, "Dann ");
+    await testRunner.ThenAsync("zeigt das Diagramm:", ((string)(null)), table58, "Dann ");
 #line hidden
             }
             await this.ScenarioCleanupAsync();
@@ -958,35 +958,35 @@ namespace WineCellar.Specs.Features
 #line 6
   await this.FeatureBackgroundAsync();
 #line hidden
-                global::Reqnroll.Table table50 = new global::Reqnroll.Table(new string[] {
+                global::Reqnroll.Table table59 = new global::Reqnroll.Table(new string[] {
                             "Wein",
                             "Flaschen",
                             "Rebsorten"});
-                table50.AddRow(new string[] {
+                table59.AddRow(new string[] {
                             "Merlot",
                             "2",
                             "\"Merlot\""});
-                table50.AddRow(new string[] {
+                table59.AddRow(new string[] {
                             "Bordeaux",
                             "5",
                             "\"Merlot\" und \"Cabernet Franc\""});
 #line 168
-    await testRunner.GivenAsync("mein Keller enthält folgende Weine:", ((string)(null)), table50, "Angenommen ");
+    await testRunner.GivenAsync("mein Keller enthält folgende Weine:", ((string)(null)), table59, "Angenommen ");
 #line hidden
 #line 172
     await testRunner.WhenAsync("ich die Gruppierung \"Rebsorte\" wähle", ((string)(null)), ((global::Reqnroll.Table)(null)), "Wenn ");
 #line hidden
-                global::Reqnroll.Table table51 = new global::Reqnroll.Table(new string[] {
+                global::Reqnroll.Table table60 = new global::Reqnroll.Table(new string[] {
                             "Segment",
                             "Flaschen"});
-                table51.AddRow(new string[] {
+                table60.AddRow(new string[] {
                             "Cuvée",
                             "5"});
-                table51.AddRow(new string[] {
+                table60.AddRow(new string[] {
                             "Merlot",
                             "2"});
 #line 173
-    await testRunner.ThenAsync("zeigt das Diagramm:", ((string)(null)), table51, "Dann ");
+    await testRunner.ThenAsync("zeigt das Diagramm:", ((string)(null)), table60, "Dann ");
 #line hidden
             }
             await this.ScenarioCleanupAsync();
@@ -1013,28 +1013,28 @@ namespace WineCellar.Specs.Features
 #line 6
   await this.FeatureBackgroundAsync();
 #line hidden
-                global::Reqnroll.Table table52 = new global::Reqnroll.Table(new string[] {
+                global::Reqnroll.Table table61 = new global::Reqnroll.Table(new string[] {
                             "Wein",
                             "Flaschen",
                             "Rebsorten"});
-                table52.AddRow(new string[] {
+                table61.AddRow(new string[] {
                             "Sassicaia",
                             "3",
                             "\"Cabernet Sauvignon\" 85 % und \"Cabernet Franc\" 15 %"});
-                table52.AddRow(new string[] {
+                table61.AddRow(new string[] {
                             "Bolgheri",
                             "2",
                             "\"Cabernet Franc\" und \"Cabernet Sauvignon\""});
-                table52.AddRow(new string[] {
+                table61.AddRow(new string[] {
                             "Hauscuvée",
                             "1",
                             "\"Zweigelt\" und \"Blaufränkisch\""});
-                table52.AddRow(new string[] {
+                table61.AddRow(new string[] {
                             "Riesling",
                             "4",
                             "\"Riesling\""});
 #line 179
-    await testRunner.GivenAsync("mein Keller enthält folgende Weine:", ((string)(null)), table52, "Angenommen ");
+    await testRunner.GivenAsync("mein Keller enthält folgende Weine:", ((string)(null)), table61, "Angenommen ");
 #line hidden
 #line 185
     await testRunner.WhenAsync("ich in der Gruppierung \"Rebsorte\" auf \"Cuvée\" tippe", ((string)(null)), ((global::Reqnroll.Table)(null)), "Wenn ");
@@ -1042,20 +1042,20 @@ namespace WineCellar.Specs.Features
 #line 186
     await testRunner.ThenAsync("lautet die Überschrift \"Cuvées\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Dann ");
 #line hidden
-                global::Reqnroll.Table table53 = new global::Reqnroll.Table(new string[] {
+                global::Reqnroll.Table table62 = new global::Reqnroll.Table(new string[] {
                             "Segment",
                             "Flaschen",
                             "Prozent"});
-                table53.AddRow(new string[] {
+                table62.AddRow(new string[] {
                             "Cabernet Franc, Cabernet Sauvignon",
                             "5",
                             "83"});
-                table53.AddRow(new string[] {
+                table62.AddRow(new string[] {
                             "Blaufränkisch, Zweigelt",
                             "1",
                             "17"});
 #line 187
-    await testRunner.AndAsync("zeigt das Diagramm:", ((string)(null)), table53, "Und ");
+    await testRunner.AndAsync("zeigt das Diagramm:", ((string)(null)), table62, "Und ");
 #line hidden
             }
             await this.ScenarioCleanupAsync();
@@ -1088,35 +1088,35 @@ namespace WineCellar.Specs.Features
 #line 194
     await testRunner.WhenAsync("ich auf \"Cuvée\" tippe", ((string)(null)), ((global::Reqnroll.Table)(null)), "Wenn ");
 #line hidden
-                global::Reqnroll.Table table54 = new global::Reqnroll.Table(new string[] {
+                global::Reqnroll.Table table63 = new global::Reqnroll.Table(new string[] {
                             "Segment",
                             "Flaschen"});
-                table54.AddRow(new string[] {
+                table63.AddRow(new string[] {
                             "Basis, Partner 01",
                             "10"});
-                table54.AddRow(new string[] {
+                table63.AddRow(new string[] {
                             "Basis, Partner 02",
                             "9"});
-                table54.AddRow(new string[] {
+                table63.AddRow(new string[] {
                             "Basis, Partner 03",
                             "8"});
-                table54.AddRow(new string[] {
+                table63.AddRow(new string[] {
                             "Basis, Partner 04",
                             "7"});
-                table54.AddRow(new string[] {
+                table63.AddRow(new string[] {
                             "Basis, Partner 05",
                             "6"});
-                table54.AddRow(new string[] {
+                table63.AddRow(new string[] {
                             "Basis, Partner 06",
                             "5"});
-                table54.AddRow(new string[] {
+                table63.AddRow(new string[] {
                             "Basis, Partner 07",
                             "4"});
-                table54.AddRow(new string[] {
+                table63.AddRow(new string[] {
                             "Sonstige",
                             "6"});
 #line 195
-    await testRunner.ThenAsync("zeigt das Diagramm:", ((string)(null)), table54, "Dann ");
+    await testRunner.ThenAsync("zeigt das Diagramm:", ((string)(null)), table63, "Dann ");
 #line hidden
             }
             await this.ScenarioCleanupAsync();
