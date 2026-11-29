@@ -100,7 +100,11 @@ import { GrapeSuggestion, classify, findGrape, hasEntry, moveEntry, sumPercent, 
     .tools { display: inline-flex; gap: 2px; }
     .btn-icon.btn-small { width: 2.25rem; padding: 0; }
     .add { display: flex; flex-wrap: wrap; gap: var(--space-2); }
-    .add input { flex: 1 1 12rem; }
+    .add input {
+      flex: 1 1 12rem; min-height: 2.75rem; padding: 0.55rem 0.75rem; border: 1px solid var(--line);
+      border-radius: var(--radius-s); background: var(--surface); color: var(--ink); font: inherit;
+    }
+    .add input:hover { border-color: var(--gold); }
     .summary { display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center; margin: 0; min-height: 1.5rem; }
     .badge { padding: 0 0.5rem; border-radius: 999px; background: var(--surface-2); color: var(--ink); font-size: 0.8125rem; font-weight: 600; }
     .over { color: var(--danger); font-weight: 600; }
