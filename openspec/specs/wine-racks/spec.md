@@ -58,7 +58,7 @@ Das System SHALL ein Regal beim Öffnen als zweidimensionales Raster aus Reihen 
 - **AND** alle anderen Fächer werden als frei angezeigt
 
 ### Requirement: 3D-Ansicht des Regals
-Als zusätzliche, optionale Ansicht SHALL das System ein Regal als dreidimensionales Modell mit Höhe × Breite Fächern zeigen, wenn der Benutzer die 3D-Ansicht wählt. In jedem belegten Fach MUST eine liegende Flasche mit dem Hals zum Betrachter liegen, freie Fächer MUST leer sein. Alle Weine MUST dasselbe Modell einer Bordeaux-Flasche verwenden, dessen Glasfarbe sich nach dem Weintyp richtet und natürlichen Flaschenfarben entspricht (keine leuchtenden Farben). Auf jeder Flasche MUST das Etikett ihres Weins zu sehen sein, sofern der Wein ein Etikettenbild hat, sonst ein neutrales Etikett.
+Als zusätzliche, optionale Ansicht SHALL das System ein Regal als dreidimensionales Modell mit Höhe × Breite Fächern zeigen, wenn der Benutzer die 3D-Ansicht wählt. In jedem belegten Fach MUST eine liegende Flasche mit dem Hals zum Betrachter liegen, freie Fächer MUST leer sein. Jede Flasche MUST die Form ihres Weins verwenden (siehe `bottle-forms`; ohne Angabe die Bordeaux-Flasche), deren Glasfarbe sich nach dem Weintyp richtet und natürlichen Flaschenfarben entspricht (keine leuchtenden Farben). Auf jeder Flasche MUST das Etikett ihres Weins zu sehen sein, sofern der Wein ein Etikettenbild hat, sonst ein neutrales Etikett.
 
 #### Scenario: Regal in 3D öffnen
 - **GIVEN** ein Regal mit Höhe 5 und Breite 6, in dem 4 Flaschen liegen
