@@ -1,0 +1,40 @@
+# Tasks
+
+## 1. Domäne und Datenbank
+
+- [ ] 1.1 Bewertungsprüfung (0,5–5 in Halbschritten, Top, Hammer) aus `ConsumptionRecord` in einen gemeinsamen Helfer ziehen; `dotnet test` für `Bewertungen.feature` bleibt grün
+- [ ] 1.2 Entität `Tasting` (+ `TastingGrape`) mit Validierung (Weingut oder Name Pflicht, Alkohol 0–25 mit einer Nachkommastelle, Jahrgang 1800–laufendes Jahr, Notiz ≤ 500, Zeitpunkt nicht in der Zukunft) anlegen; Unit-Tests für jede Regel grün
+- [ ] 1.3 `CaptureDraft.Target` (`Cellar` Standard | `Tasting`) ergänzen, `AppDbContext` konfigurieren und Migration `AddTastings` erzeugen; Migration läuft gegen eine bestehende DB, vorhandene Entwürfe haben `Cellar`
+
+## 2. Verkostungs-Service und API
+
+- [ ] 2.1 `TastingService` mit Anlegen, Ändern, Löschen, Liste (neueste zuerst) und Rebsorten-Zuordnung (nur eigene Stammdaten); `OwnerId`-Prüfung, fremde IDs → NotFound; Feature `Verkostungsbuch.feature` (Anlegen, Pflichtfelder, ungültiger Alkohol, Zeitstempel/Zukunft, Bearbeiten, Löschen, fremder Eintrag) grün
+- [ ] 2.2 Endpunkte `/api/tastings` (GET Liste, POST, PUT `{id}`, DELETE `{id}`) und DTOs in `Contracts`; Aufruf ohne Login → 401, manueller Aufruf der Endpunkte liefert erwartete Antworten
+- [ ] 2.3 Reine Klasse für die unscharfe Suche (Normalisierung, Token-Abgleich mit Levenshtein, Bewertung, Duplikatzusammenführung) in `WineCellar.Application`; Unit-Tests für „sasicaia“, „tenuta san guid“, „smaragd gruner“ (Umlaut/Reihenfolge), Kein-Treffer und Duplikate grün
+- [ ] 2.4 `GET /api/tastings/suggestions?q=` über Keller, Archiv und frühere Verkostungen des Benutzers (max. 8 Treffer, Quelle und vorbefüllbare Felder je Vorschlag); Feature-Szenarien „Tippfehler“, „Vorschlag übernehmen“ und „Nur eigene Daten“ grün
+
+## 3. Foto-Erfassung für Verkostungen
+
+- [ ] 3.1 `WineResearchResult` um `AlcoholPercent` erweitern; Research-Prompt und `ResearchResponseReader` anpassen (Plausibilität 0–25, Altentwürfe ohne Feld lesbar); Reader-Tests inkl. „135 %“ → leer grün
+- [ ] 3.2 `CaptureService.CreateAsync`/Endpunkt `POST /api/captures` um `target` erweitern (Standard `Cellar`, bei `Tasting` Flaschenanzahl ignoriert), Entwurfs-DTOs liefern `Target`; Feature „Entwurf für Verkostung“ in `FotoErfassung.feature` grün, bestehende Szenarien unverändert grün
+- [ ] 3.3 `POST /api/tastings` mit `fromCaptureId`: legt Verkostung an und markiert den Entwurf in derselben Transaktion als übernommen (nur eigener, fertiger Entwurf mit Ziel `Tasting`); Szenarien „Entwurf übernehmen als Verkostung“ (kein neuer Wein) und „Abbrechen“ grün
+
+## 4. Frontend: Erfassen und Liste
+
+- [ ] 4.1 Modelle und `ApiService`-Methoden für Verkostungen, Vorschläge und `target` bei Captures; Vitest-Specs für die Abbildung grün
+- [ ] 4.2 Maske `tasting-form` (Weingut, Bezeichnung mit Vorschlagsliste und Debounce, Rebsorten via `grape-picker`, Jahrgang, Alkohol mit Komma, `star-rating`, Weinart, Zeitpunkt `datetime-local` mit „jetzt“ als Standard, Notiz); Vorschlag wählen füllt vor; im Browser mit `preview_start` geprüft (Tastatur, mobile Breite)
+- [ ] 4.3 Routen `tastings`, `tastings/new`, `tastings/:id/edit`; Seite `tastings` mit Liste, Leerzustand mit Aktionen „Von Hand“ / „Per Foto“, Filter (`list-filter`), Bearbeiten und Löschen mit Bestätigung; Menüpunkt „Verkostungen“ in `app.html` (auch mobil); Klick-Test im Browser
+- [ ] 4.4 Foto-Einstieg: `photo-capture` mit Ziel `Tasting` (ohne Flaschenanzahl, nicht angeboten ohne Foto-Erfassung); Entwurfsliste kennzeichnet „Verkostung“; `draft-review` verzweigt bei `Target = Tasting` zur vorbefüllten Maske mit „vom Etikett/aus dem Web“-Markern und Alkoholgehalt; Ende-zu-Ende mit Testentwurf im Browser geprüft
+
+## 5. Statistik
+
+- [ ] 5.1 `tastings.stats.ts` mit Kennzahlen (Anzahl, Ø Bewertung, Ø Alkohol) und Aufteilungen Jahr, Weinart, Rebsorte, Bewertung inkl. „Ohne Bewertung“/„Ohne Angabe“; Vitest-Specs (Beispiele der Spec: Ø 4,5 / Ø 12,5 %, Jahre 67 %/33 %) grün
+- [ ] 5.2 Ansicht „Statistik“ auf der Seite `tastings` (`ViewSwitch`, Wiederverwendung der Archiv-Statistik-Bausteine) mit Zeilen-Tipp → gefilterte Liste und Banner „Zurück zur Statistik“; im Browser geprüft, inkl. leerem Buch
+
+## 6. Abschluss
+
+- [ ] 6.1 README um Verkostungsbuch ergänzen (Funktion, Foto-Kontingent geteilt); `dotnet test` und `npm test`/`ng build` in `web` laufen vollständig grün
+
+## Workflow follow-up
+
+- Nach Umsetzung Change archivieren (`/openspec-archive-change`), damit `tasting-book` und die Ergänzungen in `photo-capture` in die Haupt-Specs übergehen.
