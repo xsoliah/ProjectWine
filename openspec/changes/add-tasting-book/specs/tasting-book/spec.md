@@ -71,6 +71,29 @@ Beim Eingeben von Weingut und Weinbezeichnung SHALL das System Vorschläge aus d
 - **WHEN** Benutzer „ben“ „Sassicaia“ sucht
 - **THEN** erhält er diesen Wein nicht als Vorschlag
 
+### Requirement: Wein mit KI suchen
+Das Verkostungsbuch SHALL anbieten, den gemeinten Wein mit KI zu suchen (nur bei eingerichteter KI-Recherche). Die KI MUST aus dem getippten Text per Web die richtige Schreibweise sowie, soweit auffindbar, Jahrgang, Weinart, Rebsorten und Alkohol liefern. Die Antwort erscheint als Vorschlag und wird erst auf Wahl übernommen. Die Suche zählt zum Tageslimit der Foto-Recherche; es wird nichts gespeichert.
+
+#### Scenario: Wein mit KI finden
+- **GIVEN** mein Keller und mein Verkostungsbuch kennen „Bela Rex“ nicht
+- **WHEN** ich „bela rex gesellman“ eintippe und „Mit KI suchen“ wähle
+- **THEN** erscheint ein Vorschlag „Bela Rex“ von „Gesellmann“ mit den gefundenen Angaben, gekennzeichnet als „Aus dem Web (KI)“
+- **AND** eine Recherche ist verbraucht, und es wurde noch nichts gespeichert
+
+#### Scenario: Nichts gefunden
+- **WHEN** die KI keinen passenden Wein findet
+- **THEN** sehe ich die Meldung, dass kein passender Wein gefunden wurde, und kann meine Eingabe unverändert verwenden
+- **AND** die Recherche zählt trotzdem
+
+#### Scenario: Nicht verfügbar
+- **GIVEN** die KI-Recherche ist nicht eingerichtet oder das Tageslimit ist erreicht
+- **WHEN** ich nach Weingut oder Bezeichnung suche
+- **THEN** wird „Mit KI suchen“ nicht angeboten bzw. mit einem Hinweis auf das Tageslimit abgelehnt, ohne die KI zu befragen
+
+#### Scenario: Zu kurzer Text
+- **WHEN** weniger als drei Zeichen gesucht werden
+- **THEN** wird die KI nicht befragt
+
 ### Requirement: Eintrag per Foto erfassen
 Das System SHALL das Erfassen einer Verkostung per Foto des Etiketts anbieten (siehe `photo-capture`). Nach der Erkennung MUST die Verkostungsmaske mit den erkannten Angaben (Weingut, Bezeichnung, Jahrgang, Rebsorten, Alkoholgehalt, Weinart) vorbefüllt werden. Erst das Speichern legt den Eintrag an; es entsteht kein Wein im Keller. Ohne verfügbare Foto-Erfassung bleibt die manuelle Erfassung vollständig nutzbar.
 

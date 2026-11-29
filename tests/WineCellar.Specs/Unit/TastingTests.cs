@@ -36,6 +36,16 @@ public class FuzzyWineMatcherTests
     }
 
     [Theory]
+    [InlineData("bela rex gesellman")]
+    [InlineData("gesellman bela rex")]
+    [InlineData("bela rex")]
+    public void Finds_bela_rex_despite_two_typos(string typed)
+    {
+        Assert.NotEmpty(FuzzyWineMatcher.Search(typed, [Wine("Gesellmann", "Bela Rex", 2019)]));
+        Assert.NotEmpty(FuzzyWineMatcher.Search(typed, [Wine("Gesellmann", "Bella Rex", 2019)]));
+    }
+
+    [Theory]
     [InlineData("Zweigelt Rubin Carnuntum")]
     [InlineData("xyz")]
     [InlineData("")]

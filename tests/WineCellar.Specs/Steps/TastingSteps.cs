@@ -56,6 +56,41 @@ public class TastingSteps(TestWorld world)
     [When(@"ich nach ""([^""]*)"" suche")]
     public async Task WhenSearch(string text) => world.LastSuggestions = await world.Tastings.SuggestAsync(text);
 
+    [When(@"ich mit KI nach ""([^""]*)"" suche")]
+    public async Task WhenAiSearch(string text)
+    {
+        world.LastAiLookup = null;
+        await world.TryAsync(async () => world.LastAiLookup = await world.Tastings.LookupAsync(text));
+    }
+
+    [Then(@"erkennt die KI Weingut ""([^""]*)"", Bezeichnung ""([^""]*)"" und Alkohol ([\d,]+)")]
+    public void ThenAiFound(string producer, string name, string alcohol)
+    {
+        Assert.Null(world.LastError);
+        Assert.NotNull(world.LastAiLookup);
+        Assert.Equal(producer, world.LastAiLookup!.Producer);
+        Assert.Equal(name, world.LastAiLookup.Name);
+        Assert.Equal(CommonSteps.ParseMoney(alcohol), world.LastAiLookup.AlcoholPercent);
+    }
+
+    [Then(@"erkennt die KI die Rebsorte ""([^""]*)""")]
+    public void ThenAiGrape(string grape) => Assert.Contains(grape, world.LastAiLookup!.Grapes);
+
+    [Then(@"die KI wurde ohne Foto mit dem Text ""([^""]*)"" befragt")]
+    public void ThenAiAsked(string text)
+    {
+        Assert.Equal(1, world.Agent.LookupCalls);
+        Assert.Equal(0, world.Agent.LookupImages);
+        Assert.Equal(text, world.Agent.LastHint);
+    }
+
+    [Then(@"die KI wurde nicht befragt")]
+    public void ThenAiNotAsked() => Assert.Equal(0, world.Agent.Calls);
+
+    [Given(@"der Agent erkennt keinen Wein")]
+    public void GivenAgentFindsNothing() =>
+        world.Agent.Result = world.Agent.Result with { IsWineLabel = false, Name = null, Producer = null };
+
     [Given(@"ich habe ein Foto des Etiketts für eine Verkostung aufgenommen")]
     [When(@"ich ein Foto des Etiketts für eine Verkostung aufnehme")]
     public async Task CaptureForTasting()

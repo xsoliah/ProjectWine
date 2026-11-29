@@ -394,3 +394,16 @@ public record TastingSuggestionDto(
     IReadOnlyList<TastingGrapeDto> Grapes,
     TastingSuggestionSource Source,
     double Score);
+
+/// <summary>The typed wine text of "search with AI".</summary>
+public record TastingLookupRequest(string? Text);
+
+/// <summary>A wine identified from typed text by the research agent; grapes by name (matched to own varieties when saved).</summary>
+public record TastingLookupDto(
+    string? Producer,
+    string? Name,
+    int? Vintage,
+    decimal? AlcoholPercent,
+    WineType? Type,
+    IReadOnlyList<string> Grapes,
+    string? Summary);

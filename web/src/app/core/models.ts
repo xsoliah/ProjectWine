@@ -468,7 +468,18 @@ export interface SaveTastingRequest {
   fromCaptureId?: string | null;
 }
 
-export type TastingSuggestionSource = 'Tasting' | 'Cellar' | 'Archive';
+export type TastingSuggestionSource = 'Tasting' | 'Cellar' | 'Archive' | 'Web';
+
+/** A wine identified from typed text by the AI search (grapes by name). */
+export interface TastingLookup {
+  producer: string | null;
+  name: string | null;
+  vintage: number | null;
+  alcoholPercent: number | null;
+  type: WineType | null;
+  grapes: string[];
+  summary: string | null;
+}
 
 export interface TastingSuggestion {
   producer: string | null;

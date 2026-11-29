@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, DestroyRef, effect, inject, input, signal, untracked } from '@angular/core';
+import { ChangeDetectionStrategy, Component, DestroyRef, computed, effect, inject, input, signal, untracked } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { ApiService } from '../../core/api.service';
@@ -7,13 +7,14 @@ import { ConfirmService } from '../../core/confirm.service';
 import { errorMessage } from '../../core/errors';
 import { AuthImage } from '../../core/images';
 import { WINE_TYPES } from '../../core/labels';
-import { CaptureDetail, GrapeEntry, GrapeVariety, TastingSuggestion, WineType } from '../../core/models';
+import { CaptureDetail, CaptureQuota, GrapeEntry, GrapeVariety, TastingSuggestion, WineType } from '../../core/models';
 import {
   SUGGESTION_SOURCE_LABELS,
   TastingInitial,
   captureOrigins,
   captureToTastingInitial,
   fromLocalInput,
+  lookupToSuggestion,
   parseAlcohol,
   suggestionLabel,
   suggestionToInitial,
@@ -44,6 +45,8 @@ const FUTURE_TOLERANCE_MS = 5 * 60_000;
     .suggestions button { display: grid; gap: 2px; width: 100%; min-height: 2.75rem; padding: var(--space-2) var(--space-4); border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
     .suggestions button:hover, .suggestions button:focus-visible { background: color-mix(in srgb, var(--accent) 8%, transparent); }
     .suggestions .meta { color: var(--ink-soft); font-size: 0.8125rem; }
+    .ai { display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center; margin-top: var(--space-2); }
+    .ai .meta { color: var(--ink-soft); font-size: 0.8125rem; }
     .sug-title { font-size: 0.9375rem; font-weight: 600; margin: 0 0 var(--space-1); }
     .photo { display: flex; gap: var(--space-3); align-items: center; }
     .photo img { width: 5rem; height: 6.5rem; object-fit: contain; border-radius: var(--radius-s); background: var(--surface-2); }
@@ -88,9 +91,9 @@ const FUTURE_TOLERANCE_MS = 5 * 60_000;
             </div>
           </div>
 
-          @if (suggestions().length > 0) {
+          @if (suggestions().length > 0 || canAskAi()) {
             <section aria-label="Vorschläge" aria-live="polite">
-              <p class="sug-title">Meintest du …?</p>
+              @if (suggestions().length > 0) { <p class="sug-title">Meintest du …?</p> }
               <ul class="suggestions">
                 @for (s of suggestions(); track $index) {
                   <li>
@@ -101,6 +104,15 @@ const FUTURE_TOLERANCE_MS = 5 * 60_000;
                   </li>
                 }
               </ul>
+              @if (canAskAi()) {
+                <div class="ai">
+                  <button type="button" class="btn btn-small" [disabled]="aiBusy() || quota()?.remaining === 0" (click)="askAi()">
+                    @if (aiBusy()) { <span class="spinner" aria-hidden="true"></span> Wird gesucht … } @else { Nichts Passendes? Mit KI suchen }
+                  </button>
+                  <span class="meta">Zählt zum Tageslimit@if (quota(); as q) { – heute noch {{ q.remaining }} }.</span>
+                </div>
+              }
+              @if (aiError(); as text) { <p class="hint" role="alert">{{ text }}</p> }
             </section>
           }
 
@@ -201,10 +213,18 @@ export class TastingEdit {
   protected readonly varieties = signal<GrapeVariety[]>([]);
   protected readonly suggestions = signal<TastingSuggestion[]>([]);
 
+  protected readonly quota = signal<CaptureQuota | null>(null);
+  protected readonly aiBusy = signal(false);
+  protected readonly aiError = signal<string | null>(null);
+  private readonly query = computed(() => `${this.producer()} ${this.name()}`.trim());
+  /** The AI search is offered once something is typed and the server has an AI key. */
+  protected readonly canAskAi = computed(() => this.quota()?.enabled === true && this.query().length >= 3);
+
   private timer: ReturnType<typeof setTimeout> | null = null;
   private searchId = 0;
 
   constructor() {
+    this.api.getCaptureQuota().then((q) => this.quota.set(q)).catch(() => this.quota.set(null));
     inject(DestroyRef).onDestroy(() => this.timer && clearTimeout(this.timer));
     effect(() => {
       const id = this.id();
@@ -236,7 +256,8 @@ export class TastingEdit {
   /** Called on every keystroke in producer or name: asks for suggestions after a short pause. */
   protected typed(): void {
     if (this.timer) clearTimeout(this.timer);
-    const query = `${this.producer()} ${this.name()}`.trim();
+    this.aiError.set(null);
+    const query = this.query();
     const mine = ++this.searchId;
     if (query.length < MIN_QUERY_LENGTH) {
       this.suggestions.set([]);
@@ -250,6 +271,23 @@ export class TastingEdit {
         if (mine === this.searchId) this.suggestions.set([]);
       }
     }, SUGGEST_DELAY_MS);
+  }
+
+  /** Asks the AI which wine is meant; the answer is shown as a suggestion the user can accept. */
+  protected async askAi(): Promise<void> {
+    const text = this.query();
+    if (text.length < 3 || this.aiBusy()) return;
+    this.aiError.set(null);
+    this.aiBusy.set(true);
+    try {
+      const found = lookupToSuggestion(await this.api.lookupTasting(text));
+      this.suggestions.update((list) => [found, ...list]);
+    } catch (error) {
+      this.aiError.set(errorMessage(error));
+    } finally {
+      this.aiBusy.set(false);
+      this.api.getCaptureQuota().then((q) => this.quota.set(q)).catch(() => undefined);
+    }
   }
 
   protected pick(s: TastingSuggestion): void {

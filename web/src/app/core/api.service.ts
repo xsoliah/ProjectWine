@@ -30,6 +30,7 @@ import {
   SetBottleShapeRequest,
   Statistics,
   Tasting,
+  TastingLookup,
   TastingSuggestion,
   StatisticsGrouping,
   UpdateArchiveEntryRequest,
@@ -282,6 +283,11 @@ export class ApiService {
 
   deleteTasting(id: string): Promise<void> {
     return firstValueFrom(this.http.delete<void>(`/api/tastings/${id}`));
+  }
+
+  /** Identifies the wine behind typed text on the web (AI); counts towards the daily research limit. */
+  lookupTasting(text: string): Promise<TastingLookup> {
+    return firstValueFrom(this.http.post<TastingLookup>('/api/tastings/lookup', { text }));
   }
 
   /** Typo-tolerant suggestions from own tastings, cellar and archive. */

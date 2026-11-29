@@ -1,4 +1,4 @@
-import { CaptureDetail, Field, GrapeEntry, Tasting, TastingSuggestion, WineType } from './models';
+import { CaptureDetail, Field, GrapeEntry, Tasting, TastingLookup, TastingSuggestion, WineType } from './models';
 
 /** Values of the tasting form as the form holds them. */
 export interface TastingInitial {
@@ -61,6 +61,7 @@ export const SUGGESTION_SOURCE_LABELS: Record<TastingSuggestion['source'], strin
   Tasting: 'Verkostung',
   Cellar: 'Keller',
   Archive: 'Archiv',
+  Web: 'Aus dem Web (KI)',
 };
 
 /** Prefill of the form from a suggestion. */
@@ -115,5 +116,19 @@ export function tastingToInitial(t: Tasting): TastingInitial {
     alcohol: alcoholText(t.alcoholPercent),
     type: t.type,
     grapes: t.grapes.map((g) => ({ name: g.name, percent: null })),
+  };
+}
+
+/** The AI search result as a suggestion, so it is shown and applied like the local ones. */
+export function lookupToSuggestion(l: TastingLookup): TastingSuggestion {
+  return {
+    producer: l.producer,
+    name: l.name,
+    vintage: l.vintage,
+    alcoholPercent: l.alcoholPercent,
+    type: l.type,
+    grapes: l.grapes.map((name) => ({ id: '', name })),
+    source: 'Web',
+    score: 1,
   };
 }

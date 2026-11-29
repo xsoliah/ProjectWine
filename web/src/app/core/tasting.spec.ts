@@ -5,6 +5,7 @@ import {
   captureOrigins,
   captureToTastingInitial,
   fromLocalInput,
+  lookupToSuggestion,
   parseAlcohol,
   suggestionLabel,
   suggestionToInitial,
@@ -75,6 +76,28 @@ describe('suggestions', () => {
       alcohol: '13,5',
       type: 'White',
       grapes: [{ name: 'Grüner Veltliner', percent: null }],
+    });
+  });
+});
+
+describe('AI search result', () => {
+  it('is shown and applied like a local suggestion', () => {
+    const s = lookupToSuggestion({
+      producer: 'Gesellmann',
+      name: 'Bela Rex',
+      vintage: null,
+      alcoholPercent: 14,
+      type: 'Red',
+      grapes: ['Blaufränkisch', 'Zweigelt'],
+      summary: 'Cuvée aus dem Burgenland.',
+    });
+    expect(s.source).toBe('Web');
+    expect(suggestionLabel(s)).toBe('Bela Rex · Gesellmann');
+    expect(suggestionToInitial(s)).toMatchObject({
+      producer: 'Gesellmann',
+      name: 'Bela Rex',
+      alcohol: '14',
+      grapes: [{ name: 'Blaufränkisch', percent: null }, { name: 'Zweigelt', percent: null }],
     });
   });
 });

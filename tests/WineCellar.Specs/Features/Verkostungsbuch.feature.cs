@@ -1425,6 +1425,220 @@ namespace WineCellar.Specs.Features
             await this.ScenarioCleanupAsync();
         }
         
+        [Xunit.SkippableFactAttribute(DisplayName="Wein mit KI finden")]
+        [Xunit.TraitAttribute("FeatureTitle", "Verkostungsbuch")]
+        [Xunit.TraitAttribute("Description", "Wein mit KI finden")]
+        public async global::System.Threading.Tasks.Task WeinMitKIFinden()
+        {
+            string[] tagsOfScenario = ((string[])(null));
+            global::System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new global::System.Collections.Specialized.OrderedDictionary();
+            global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Wein mit KI finden", null, tagsOfScenario, argumentsOfScenario, featureTags);
+#line 272
+  this.ScenarioInitialize(scenarioInfo);
+#line hidden
+            if ((global::Reqnroll.TagHelper.ContainsIgnoreTag(scenarioInfo.CombinedTags) || global::Reqnroll.TagHelper.ContainsIgnoreTag(featureTags)))
+            {
+                testRunner.SkipScenario();
+            }
+            else
+            {
+                await this.ScenarioStartAsync();
+#line 6
+  await this.FeatureBackgroundAsync();
+#line hidden
+                global::Reqnroll.Table table91 = new global::Reqnroll.Table(new string[] {
+                            "Feld",
+                            "Wert",
+                            "Herkunft"});
+                table91.AddRow(new string[] {
+                            "Weingut",
+                            "Gesellmann",
+                            "Web"});
+                table91.AddRow(new string[] {
+                            "Name",
+                            "Bela Rex",
+                            "Web"});
+                table91.AddRow(new string[] {
+                            "Alkohol",
+                            "14",
+                            "Web"});
+                table91.AddRow(new string[] {
+                            "Rebsorten",
+                            "Blaufränkisch",
+                            "Web"});
+#line 273
+    await testRunner.GivenAsync("der Agent erkennt:", ((string)(null)), table91, "Angenommen ");
+#line hidden
+#line 279
+    await testRunner.WhenAsync("ich mit KI nach \"bela rex gesellman\" suche", ((string)(null)), ((global::Reqnroll.Table)(null)), "Wenn ");
+#line hidden
+#line 280
+    await testRunner.ThenAsync("erkennt die KI Weingut \"Gesellmann\", Bezeichnung \"Bela Rex\" und Alkohol 14", ((string)(null)), ((global::Reqnroll.Table)(null)), "Dann ");
+#line hidden
+#line 281
+    await testRunner.AndAsync("erkennt die KI die Rebsorte \"Blaufränkisch\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Und ");
+#line hidden
+#line 282
+    await testRunner.AndAsync("die KI wurde ohne Foto mit dem Text \"bela rex gesellman\" befragt", ((string)(null)), ((global::Reqnroll.Table)(null)), "Und ");
+#line hidden
+#line 283
+    await testRunner.AndAsync("ich habe heute 1 Recherchen verbraucht", ((string)(null)), ((global::Reqnroll.Table)(null)), "Und ");
+#line hidden
+#line 284
+    await testRunner.AndAsync("enthält mein Verkostungsbuch 0 Einträge", ((string)(null)), ((global::Reqnroll.Table)(null)), "Und ");
+#line hidden
+            }
+            await this.ScenarioCleanupAsync();
+        }
+        
+        [Xunit.SkippableFactAttribute(DisplayName="KI findet keinen Wein")]
+        [Xunit.TraitAttribute("FeatureTitle", "Verkostungsbuch")]
+        [Xunit.TraitAttribute("Description", "KI findet keinen Wein")]
+        public async global::System.Threading.Tasks.Task KIFindetKeinenWein()
+        {
+            string[] tagsOfScenario = ((string[])(null));
+            global::System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new global::System.Collections.Specialized.OrderedDictionary();
+            global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("KI findet keinen Wein", null, tagsOfScenario, argumentsOfScenario, featureTags);
+#line 286
+  this.ScenarioInitialize(scenarioInfo);
+#line hidden
+            if ((global::Reqnroll.TagHelper.ContainsIgnoreTag(scenarioInfo.CombinedTags) || global::Reqnroll.TagHelper.ContainsIgnoreTag(featureTags)))
+            {
+                testRunner.SkipScenario();
+            }
+            else
+            {
+                await this.ScenarioStartAsync();
+#line 6
+  await this.FeatureBackgroundAsync();
+#line hidden
+#line 287
+    await testRunner.GivenAsync("der Agent erkennt keinen Wein", ((string)(null)), ((global::Reqnroll.Table)(null)), "Angenommen ");
+#line hidden
+#line 288
+    await testRunner.WhenAsync("ich mit KI nach \"asdfgh\" suche", ((string)(null)), ((global::Reqnroll.Table)(null)), "Wenn ");
+#line hidden
+#line 289
+    await testRunner.ThenAsync("wird die Aktion abgelehnt mit \"kein passender Wein\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Dann ");
+#line hidden
+#line 290
+    await testRunner.AndAsync("ich habe heute 1 Recherchen verbraucht", ((string)(null)), ((global::Reqnroll.Table)(null)), "Und ");
+#line hidden
+            }
+            await this.ScenarioCleanupAsync();
+        }
+        
+        [Xunit.SkippableFactAttribute(DisplayName="Zu kurzer Suchtext")]
+        [Xunit.TraitAttribute("FeatureTitle", "Verkostungsbuch")]
+        [Xunit.TraitAttribute("Description", "Zu kurzer Suchtext")]
+        public async global::System.Threading.Tasks.Task ZuKurzerSuchtext()
+        {
+            string[] tagsOfScenario = ((string[])(null));
+            global::System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new global::System.Collections.Specialized.OrderedDictionary();
+            global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Zu kurzer Suchtext", null, tagsOfScenario, argumentsOfScenario, featureTags);
+#line 292
+  this.ScenarioInitialize(scenarioInfo);
+#line hidden
+            if ((global::Reqnroll.TagHelper.ContainsIgnoreTag(scenarioInfo.CombinedTags) || global::Reqnroll.TagHelper.ContainsIgnoreTag(featureTags)))
+            {
+                testRunner.SkipScenario();
+            }
+            else
+            {
+                await this.ScenarioStartAsync();
+#line 6
+  await this.FeatureBackgroundAsync();
+#line hidden
+#line 293
+    await testRunner.WhenAsync("ich mit KI nach \"ab\" suche", ((string)(null)), ((global::Reqnroll.Table)(null)), "Wenn ");
+#line hidden
+#line 294
+    await testRunner.ThenAsync("wird die Aktion abgelehnt mit \"drei Zeichen\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Dann ");
+#line hidden
+#line 295
+    await testRunner.AndAsync("die KI wurde nicht befragt", ((string)(null)), ((global::Reqnroll.Table)(null)), "Und ");
+#line hidden
+#line 296
+    await testRunner.AndAsync("ich habe heute 0 Recherchen verbraucht", ((string)(null)), ((global::Reqnroll.Table)(null)), "Und ");
+#line hidden
+            }
+            await this.ScenarioCleanupAsync();
+        }
+        
+        [Xunit.SkippableFactAttribute(DisplayName="Tageslimit erreicht")]
+        [Xunit.TraitAttribute("FeatureTitle", "Verkostungsbuch")]
+        [Xunit.TraitAttribute("Description", "Tageslimit erreicht")]
+        public async global::System.Threading.Tasks.Task TageslimitErreicht()
+        {
+            string[] tagsOfScenario = ((string[])(null));
+            global::System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new global::System.Collections.Specialized.OrderedDictionary();
+            global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Tageslimit erreicht", null, tagsOfScenario, argumentsOfScenario, featureTags);
+#line 298
+  this.ScenarioInitialize(scenarioInfo);
+#line hidden
+            if ((global::Reqnroll.TagHelper.ContainsIgnoreTag(scenarioInfo.CombinedTags) || global::Reqnroll.TagHelper.ContainsIgnoreTag(featureTags)))
+            {
+                testRunner.SkipScenario();
+            }
+            else
+            {
+                await this.ScenarioStartAsync();
+#line 6
+  await this.FeatureBackgroundAsync();
+#line hidden
+#line 299
+    await testRunner.GivenAsync("das Tageslimit ist 2 und ich habe heute 2 Recherchen gestartet", ((string)(null)), ((global::Reqnroll.Table)(null)), "Angenommen ");
+#line hidden
+#line 300
+    await testRunner.WhenAsync("ich mit KI nach \"bela rex\" suche", ((string)(null)), ((global::Reqnroll.Table)(null)), "Wenn ");
+#line hidden
+#line 301
+    await testRunner.ThenAsync("wird die Aktion abgelehnt mit \"Tageslimit\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Dann ");
+#line hidden
+#line 302
+    await testRunner.AndAsync("die KI wurde nicht befragt", ((string)(null)), ((global::Reqnroll.Table)(null)), "Und ");
+#line hidden
+            }
+            await this.ScenarioCleanupAsync();
+        }
+        
+        [Xunit.SkippableFactAttribute(DisplayName="Ohne API-Schlüssel")]
+        [Xunit.TraitAttribute("FeatureTitle", "Verkostungsbuch")]
+        [Xunit.TraitAttribute("Description", "Ohne API-Schlüssel")]
+        public async global::System.Threading.Tasks.Task OhneAPI_Schlussel()
+        {
+            string[] tagsOfScenario = ((string[])(null));
+            global::System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new global::System.Collections.Specialized.OrderedDictionary();
+            global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Ohne API-Schlüssel", null, tagsOfScenario, argumentsOfScenario, featureTags);
+#line 304
+  this.ScenarioInitialize(scenarioInfo);
+#line hidden
+            if ((global::Reqnroll.TagHelper.ContainsIgnoreTag(scenarioInfo.CombinedTags) || global::Reqnroll.TagHelper.ContainsIgnoreTag(featureTags)))
+            {
+                testRunner.SkipScenario();
+            }
+            else
+            {
+                await this.ScenarioStartAsync();
+#line 6
+  await this.FeatureBackgroundAsync();
+#line hidden
+#line 305
+    await testRunner.GivenAsync("der Server hat keinen API-Schlüssel für den KI-Dienst", ((string)(null)), ((global::Reqnroll.Table)(null)), "Angenommen ");
+#line hidden
+#line 306
+    await testRunner.WhenAsync("ich mit KI nach \"bela rex\" suche", ((string)(null)), ((global::Reqnroll.Table)(null)), "Wenn ");
+#line hidden
+#line 307
+    await testRunner.ThenAsync("wird die Aktion abgelehnt mit \"nicht verfügbar\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Dann ");
+#line hidden
+#line 308
+    await testRunner.AndAsync("die KI wurde nicht befragt", ((string)(null)), ((global::Reqnroll.Table)(null)), "Und ");
+#line hidden
+            }
+            await this.ScenarioCleanupAsync();
+        }
+        
         [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Reqnroll", "2.0.0.0")]
         [global::System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
         public class FixtureData : object, Xunit.IAsyncLifetime

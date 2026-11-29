@@ -161,6 +161,10 @@ Weinbezeichnung (eines von beiden genügt), Rebsorten, Jahrgang, Alkohol in %, B
   Teilwörter und andere Wortreihenfolge („smaragd gruner“ findet „Grüner Veltliner Smaragd“); ein Vorschlag füllt Weingut,
   Bezeichnung, Jahrgang, Rebsorten, Alkohol und Weinart vor. Die Suche läuft rein auf dem Server (`FuzzyWineMatcher`), ohne KI
   und ohne Kontingent; es werden nur eigene Daten vorgeschlagen.
+- **Mit KI suchen:** Kennt die lokale Suche den Wein nicht (z. B. weil du ihn zum ersten Mal probierst), bietet die Maske
+  „Mit KI suchen“ an: Die KI bestimmt per Websuche aus dem getippten Text den gemeinten Wein und liefert korrekte Schreibweise,
+  Jahrgang, Rebsorten und Alkohol als Vorschlag (`POST /api/tastings/lookup`). Zählt zum Tageslimit der Foto-Erfassung; erscheint
+  nur, wenn die KI eingerichtet ist.
 - **Per Foto:** „Per Foto“ liest das Etikett mit der Foto-Erfassung (Ziel „Verkostung“, gleiches Tageslimit, siehe unten) und öffnet
   die Maske vorbefüllt – inklusive Alkoholgehalt, den die Recherche jetzt ebenfalls liefert. Erst das Speichern legt den Eintrag an;
   es entsteht kein Wein. Der Entwurf erscheint auch unter „Entwürfe“ (als „Verkostung“).

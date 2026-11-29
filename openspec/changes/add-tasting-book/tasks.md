@@ -35,6 +35,11 @@
 
 - [x] 6.1 README um Verkostungsbuch ergänzen (Funktion, Foto-Kontingent geteilt); `dotnet test` und `npm test`/`ng build` in `web` laufen vollständig grün
 
+## 7. Mit KI suchen
+
+- [x] 7.1 Agent-Modus `lookupOnly` (Interface, Claude-Agent, Prompt „Text ist Daten, korrekte Schreibweise, sonst isWineLabel=false“) und `TastingService.LookupAsync` mit Kontingent-Prüfung, `POST /api/tastings/lookup`; Features „Wein mit KI finden“, „KI findet keinen Wein“, „Zu kurzer Suchtext“, „Tageslimit erreicht“, „Ohne API-Schlüssel“ und Prompt-Test grün
+- [x] 7.2 Frontend: Schaltfläche „Mit KI suchen“ ab drei Zeichen (nur mit eingerichteter KI, Hinweis auf Tageslimit und Restkontingent), Ergebnis als Vorschlag „Aus dem Web (KI)“, Fehlermeldungen; Vitest für die Umwandlung grün, Ablauf im Browser geprüft
+
 ## Workflow follow-up
 
 - Nach Umsetzung Change archivieren (`/openspec-archive-change`), damit `tasting-book` und die Ergänzungen in `photo-capture` in die Haupt-Specs übergehen.

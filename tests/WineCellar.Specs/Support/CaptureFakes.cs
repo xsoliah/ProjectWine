@@ -21,6 +21,10 @@ public sealed class FakeResearchAgent : IWineResearchAgent
 
     public string? LastHint { get; private set; }
 
+    /// <summary>Text-only calls that identified a wine from typed text, and how many photos they carried.</summary>
+    public int LookupCalls { get; private set; }
+    public int LookupImages { get; private set; }
+
     /// <summary>Runs during the research, e.g. to discard the draft in the meantime.</summary>
     public Func<Task>? During { get; set; }
 
@@ -31,10 +35,12 @@ public sealed class FakeResearchAgent : IWineResearchAgent
                 transient ? "Der KI-Dienst ist gerade überlastet." : "Die Anfrage wurde abgelehnt.", transient));
     }
 
-    public async Task<WineResearchResult> ResearchAsync(IReadOnlyList<ResearchImage> images, string? hint, string? knownBarcode, CancellationToken ct, bool bottleOnly = false, bool curveOnly = false)
+    public async Task<WineResearchResult> ResearchAsync(IReadOnlyList<ResearchImage> images, string? hint, string? knownBarcode, CancellationToken ct, bool bottleOnly = false, bool curveOnly = false, bool lookupOnly = false)
     {
         Calls++;
-        if (bottleOnly) BottleOnlyCalls++;        if (curveOnly) { CurveCalls++; LastHint = hint; }
+        if (bottleOnly) BottleOnlyCalls++;
+        if (curveOnly) { CurveCalls++; LastHint = hint; }
+        if (lookupOnly) { LookupCalls++; LastHint = hint; LookupImages = images.Count; }
         KnownBarcode = knownBarcode;
         if (During is { } during) await during();
         if (_failures.TryDequeue(out var failure)) throw failure;

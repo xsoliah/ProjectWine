@@ -19,6 +19,10 @@ public static class TastingEndpoints
         group.MapGet("suggestions", async ([FromQuery] string? q, TastingService service, CancellationToken ct) =>
             TypedResults.Ok(await service.SuggestAsync(q, ct)));
 
+        // "Search with AI": identifies the wine behind typed text on the web; counts towards the daily research limit.
+        group.MapPost("lookup", async (TastingLookupRequest request, TastingService service, CancellationToken ct) =>
+            TypedResults.Ok(await service.LookupAsync(request.Text, ct)));
+
         group.MapGet("{id:guid}", async (Guid id, TastingService service, CancellationToken ct) =>
             TypedResults.Ok(await service.GetAsync(id, ct)));
 

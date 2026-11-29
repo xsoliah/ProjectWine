@@ -47,6 +47,8 @@ Die Logik liegt als reine Klasse in `WineCellar.Application` (testbar ohne DB); 
 
 **7. Unbekannte Rebsorten.** Wie bei Fotos/Barcode: erkannte Rebsorten werden bestehenden Stammdaten zugeordnet oder als „neu“ vorgeschlagen; angelegt wird erst nach Bestätigung beim Speichern.
 
+**8. „Mit KI suchen“ für Weine, die der Benutzer noch nie hatte.** Die lokale Suche (Entscheidung 3) kennt nur eigene Daten und hilft beim ersten Mal nicht. Ergänzend `POST /api/tastings/lookup { text }`: `IWineResearchAgent.ResearchAsync` bekommt den Modus `lookupOnly` (keine Fotos, wie `curveOnly`), der Prompt behandelt den Text als Daten, lässt die KI per Websuche den gemeinten Wein bestimmen und die korrekte Schreibweise liefern; unauffindbar → `isWineLabel = false`. Das Ergebnis läuft durch `CaptureProcessor.Sanitize` und kommt als `TastingLookupDto` (Rebsorten als Namen) zurück; nichts wird gespeichert. Kontingent wie bei `DrinkingCurveService`: Prüfung vorher (`EnsureEnabled`, `EnsureQuotaAvailableAsync`), Verbrauch nach dem Lauf, auch ohne Fund. Das Frontend zeigt das Ergebnis als Vorschlag „Aus dem Web (KI)“, gleich wie lokale Vorschläge; Rebsorten, die nicht in den Stammdaten stehen, erscheinen als „neu“ und werden erst beim Speichern angelegt (Entscheidung 7). Die Schaltfläche erscheint ab drei getippten Zeichen und nur, wenn die KI eingerichtet ist (`quota.enabled`). Alternative eingebaute Weinliste verworfen (nie vollständig, Pflegeaufwand).
+
 ## Risks / Trade-offs
 
 - [Unscharfe Suche liefert unpassende Vorschläge] → Mindestscore, Tests mit realen Beispielen (Tippfehler, Umlaute, Reihenfolge), Vorschlag ist nur Vorbefüllung, nie Pflicht.

@@ -266,3 +266,43 @@ Funktionalität: Verkostungsbuch
     Und ich habe ein Foto des Etiketts aufgenommen
     Wenn der Agent die Recherche abschließt
     Dann hat der Entwurf keinen Alkoholgehalt
+
+  # ----- Mit KI suchen -----
+
+  Szenario: Wein mit KI finden
+    Angenommen der Agent erkennt:
+      | Feld      | Wert              | Herkunft |
+      | Weingut   | Gesellmann        | Web      |
+      | Name      | Bela Rex          | Web      |
+      | Alkohol   | 14                | Web      |
+      | Rebsorten | Blaufränkisch     | Web      |
+    Wenn ich mit KI nach "bela rex gesellman" suche
+    Dann erkennt die KI Weingut "Gesellmann", Bezeichnung "Bela Rex" und Alkohol 14
+    Und erkennt die KI die Rebsorte "Blaufränkisch"
+    Und die KI wurde ohne Foto mit dem Text "bela rex gesellman" befragt
+    Und ich habe heute 1 Recherchen verbraucht
+    Und enthält mein Verkostungsbuch 0 Einträge
+
+  Szenario: KI findet keinen Wein
+    Angenommen der Agent erkennt keinen Wein
+    Wenn ich mit KI nach "asdfgh" suche
+    Dann wird die Aktion abgelehnt mit "kein passender Wein"
+    Und ich habe heute 1 Recherchen verbraucht
+
+  Szenario: Zu kurzer Suchtext
+    Wenn ich mit KI nach "ab" suche
+    Dann wird die Aktion abgelehnt mit "drei Zeichen"
+    Und die KI wurde nicht befragt
+    Und ich habe heute 0 Recherchen verbraucht
+
+  Szenario: Tageslimit erreicht
+    Angenommen das Tageslimit ist 2 und ich habe heute 2 Recherchen gestartet
+    Wenn ich mit KI nach "bela rex" suche
+    Dann wird die Aktion abgelehnt mit "Tageslimit"
+    Und die KI wurde nicht befragt
+
+  Szenario: Ohne API-Schlüssel
+    Angenommen der Server hat keinen API-Schlüssel für den KI-Dienst
+    Wenn ich mit KI nach "bela rex" suche
+    Dann wird die Aktion abgelehnt mit "nicht verfügbar"
+    Und die KI wurde nicht befragt

@@ -12,8 +12,9 @@ public interface IWineResearchAgent
     /// <exception cref="WineResearchException">The research failed; <see cref="WineResearchException.IsTransient"/> tells whether a retry may help.</exception>
     /// <param name="knownBarcode">Barcode already known from the user's device (valid check digit), or null.</param>
     /// <param name="bottleOnly">Only the bottle outline and label corners matter (detecting the bottle of an existing wine): no web research.</param>
+    /// <param name="lookupOnly">No photos: identify the wine meant by the (possibly misspelled) text in <paramref name="hint"/> and return its correct names and data.</param>
     /// <param name="curveOnly">No photos: only estimate the drinking curve (peak year and spread) from the wine data in <paramref name="hint"/>.</param>
-    Task<WineResearchResult> ResearchAsync(IReadOnlyList<ResearchImage> images, string? hint, string? knownBarcode, CancellationToken ct, bool bottleOnly = false, bool curveOnly = false);
+    Task<WineResearchResult> ResearchAsync(IReadOnlyList<ResearchImage> images, string? hint, string? knownBarcode, CancellationToken ct, bool bottleOnly = false, bool curveOnly = false, bool lookupOnly = false);
 }
 
 public class WineResearchException(string message, bool isTransient, Exception? inner = null) : Exception(message, inner)

@@ -1,10 +1,17 @@
 using Microsoft.EntityFrameworkCore;
+using WineCellar.Application.Capture;
 using WineCellar.Domain;
 
 namespace WineCellar.Application.Services;
 
 /// <summary>The tasting book of the current user: entries, typo-tolerant suggestions and taking over photo drafts.</summary>
-public class TastingService(IAppDbContext db, ICurrentUser user, ImageService images, TimeProvider time)
+public class TastingService(
+    IAppDbContext db,
+    ICurrentUser user,
+    ImageService images,
+    CaptureService captures,
+    IWineResearchAgent agent,
+    TimeProvider time)
 {
     public async Task<IReadOnlyList<TastingDto>> ListAsync(CancellationToken ct = default)
     {
@@ -68,6 +75,50 @@ public class TastingService(IAppDbContext db, ICurrentUser user, ImageService im
                 ToGrapes(t), TastingSuggestionSource.Tasting, t.TastedAt)));
 
         return FuzzyWineMatcher.Search(query, candidates);
+    }
+
+    public const int MaxLookupLength = 200;
+
+    /// <summary>
+    /// "Search with AI": identifies the wine behind the typed (possibly misspelled) text on the web. Costs one research
+    /// of the daily limit, like a photo; nothing is saved.
+    /// </summary>
+    public async Task<TastingLookupDto> LookupAsync(string? text, CancellationToken ct = default)
+    {
+        text = text?.Trim();
+        if (string.IsNullOrEmpty(text) || text.Length < 3)
+            throw new DomainException("Bitte mindestens drei Zeichen zum Suchen eingeben.");
+        if (text.Length > MaxLookupLength)
+            throw new DomainException($"Der Suchtext darf höchstens {MaxLookupLength} Zeichen lang sein.");
+
+        captures.EnsureEnabled();
+        await captures.EnsureQuotaAvailableAsync(ct);
+
+        WineResearchResult result;
+        try
+        {
+            result = await agent.ResearchAsync([], text, null, ct, lookupOnly: true);
+        }
+        catch (WineResearchException ex)
+        {
+            throw new ServiceUnavailableException(ex.Message);
+        }
+
+        // The research ran, so it counts, even when it found nothing.
+        await captures.ConsumeQuotaAndSaveAsync(ct);
+
+        var clean = CaptureProcessor.Sanitize(result, time.GetUtcNow().Year);
+        if (!clean.IsWineLabel || (clean.Name is null && clean.Producer is null))
+            throw new DomainException("Dazu konnte kein passender Wein gefunden werden.");
+
+        return new TastingLookupDto(
+            clean.Producer?.Value,
+            clean.Name?.Value,
+            clean.Vintage?.Value,
+            clean.AlcoholPercent is { } a ? (decimal)a.Value : null,
+            clean.Type?.Value,
+            clean.Grapes.Select(g => g.Name).ToList(),
+            clean.Summary);
     }
 
     private async Task ApplyAsync(Tasting tasting, SaveTastingRequest request, DateTime now, CancellationToken ct)
