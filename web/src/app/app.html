@@ -40,6 +40,11 @@
       <app-icon name="archive" />
       <span>Archiv</span>
     </a>
+    <a routerLink="/tastings" aria-label="Verkostungen" [attr.aria-current]="section() === 'tastings' ? 'page' : null">
+      <app-icon name="glass" />
+      <span class="label-long" aria-hidden="true">Verkostungen</span>
+      <span class="label-short" aria-hidden="true">Proben</span>
+    </a>
     <a routerLink="/settings" [attr.aria-current]="section() === 'settings' ? 'page' : null">
       <app-icon name="gear" />
       <span>Einstellungen</span>

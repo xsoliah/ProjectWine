@@ -333,6 +333,7 @@ export interface SetBottleShapeRequest {
 }
 
 export type CaptureStatus ='Pending' | 'Researching' | 'Ready' | 'Failed';
+export type CaptureTarget = 'Cellar' | 'Tasting';
 export type FieldSource = 'Label' | 'Web' | 'Estimate' | 'Derived';
 
 export interface CaptureQuota {
@@ -357,6 +358,7 @@ export interface CaptureSummary {
   bottleCount: number;
   error: string | null;
   createdAt: string;
+  target?: CaptureTarget;
 }
 
 export interface Field<T> {
@@ -404,6 +406,7 @@ export interface CaptureDetail {
   existingWine: Wine | null;
   bottleImageId?: string | null;
   bottleShape?: BottleShape | null;
+  alcoholPercent?: Field<number> | null;
 }
 
 export interface AcceptCaptureRequest {
@@ -427,4 +430,53 @@ export interface ResolvedOrigin {
   /** Parent that is reused or created for a split name like "Bolgheri (Toskana)". */
   newRegionParent: string | null;
   regionSuggestion: OriginMatch | null;
+}
+
+// ----- Tasting book -----
+
+export interface TastingGrape {
+  id: string;
+  name: string;
+}
+
+export interface Tasting {
+  id: string;
+  producer: string | null;
+  name: string | null;
+  vintage: number | null;
+  alcoholPercent: number | null;
+  type: WineType | null;
+  grapes: TastingGrape[];
+  rating: number | null;
+  note: string | null;
+  /** UTC instant of the tasting (ISO). */
+  tastedAt: string;
+  createdAt: string;
+}
+
+export interface SaveTastingRequest {
+  producer: string | null;
+  name: string | null;
+  vintage: number | null;
+  alcoholPercent: number | null;
+  type: WineType | null;
+  grapeIds: string[];
+  rating: number | null;
+  note: string | null;
+  /** UTC instant (ISO); null = now. */
+  tastedAt: string | null;
+  fromCaptureId?: string | null;
+}
+
+export type TastingSuggestionSource = 'Tasting' | 'Cellar' | 'Archive';
+
+export interface TastingSuggestion {
+  producer: string | null;
+  name: string | null;
+  vintage: number | null;
+  alcoholPercent: number | null;
+  type: WineType | null;
+  grapes: TastingGrape[];
+  source: TastingSuggestionSource;
+  score: number;
 }

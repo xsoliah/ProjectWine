@@ -149,6 +149,24 @@ anzeigen, die Regale als Kacheln oder Tabelle; die Wahl wird je Liste im Gerät 
 - Die Tabelle lässt sich als CSV exportieren (UTF-8 mit BOM, Semikolon). Sortieren und Filtern laufen im Frontend, das Backend
   ist unverändert.
 
+## Verkostungsbuch
+
+Unter **Verkostungen** (mobil „Proben“) hältst du Weine fest, die du auf Verkostungen probierst – wie im Papier-Verkostungsbuch,
+aber ohne Keller und Archiv zu berühren (es gibt keine Flasche, die den Bestand verlässt). Ein Eintrag hat Weingut,
+Weinbezeichnung (eines von beiden genügt), Rebsorten, Jahrgang, Alkohol in %, Bewertung (dieselbe Skala wie im Archiv, bis
+„Hammer“), optional Weinart und Notiz sowie einen **Zeitpunkt** (Standard „jetzt“, nachträglich änderbar, nicht in der Zukunft).
+
+- **Smarte Suche:** Beim Tippen von Weingut oder Bezeichnung schlägt die App passende Weine aus deinem Keller, dem Archiv und
+  früheren Verkostungen vor (`GET /api/tastings/suggestions?q=`). Sie verträgt Tippfehler, Groß-/Kleinschreibung, Umlaute,
+  Teilwörter und andere Wortreihenfolge („smaragd gruner“ findet „Grüner Veltliner Smaragd“); ein Vorschlag füllt Weingut,
+  Bezeichnung, Jahrgang, Rebsorten, Alkohol und Weinart vor. Die Suche läuft rein auf dem Server (`FuzzyWineMatcher`), ohne KI
+  und ohne Kontingent; es werden nur eigene Daten vorgeschlagen.
+- **Per Foto:** „Per Foto“ liest das Etikett mit der Foto-Erfassung (Ziel „Verkostung“, gleiches Tageslimit, siehe unten) und öffnet
+  die Maske vorbefüllt – inklusive Alkoholgehalt, den die Recherche jetzt ebenfalls liefert. Erst das Speichern legt den Eintrag an;
+  es entsteht kein Wein. Der Entwurf erscheint auch unter „Entwürfe“ (als „Verkostung“).
+- **Statistik:** Wie im Archiv Liste · Tabelle · Statistik (Anzahl, Ø Bewertung, Ø Alkohol; Aufteilung nach Jahr, Weinart,
+  Rebsorte und Bewertung; Antippen filtert die Liste). Berechnet im Frontend aus der geladenen Liste.
+
 ## Einlagerungsvorschlag
 
 Nach dem Anlegen eines Weins (Barcode, Foto oder von Hand) und nach „Flaschen hinzufügen“ bietet die App den Schritt

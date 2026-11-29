@@ -21,19 +21,19 @@
 
 ## 4. Frontend: Erfassen und Liste
 
-- [ ] 4.1 Modelle und `ApiService`-Methoden für Verkostungen, Vorschläge und `target` bei Captures; Vitest-Specs für die Abbildung grün
-- [ ] 4.2 Maske `tasting-form` (Weingut, Bezeichnung mit Vorschlagsliste und Debounce, Rebsorten via `grape-picker`, Jahrgang, Alkohol mit Komma, `star-rating`, Weinart, Zeitpunkt `datetime-local` mit „jetzt“ als Standard, Notiz); Vorschlag wählen füllt vor; im Browser mit `preview_start` geprüft (Tastatur, mobile Breite)
-- [ ] 4.3 Routen `tastings`, `tastings/new`, `tastings/:id/edit`; Seite `tastings` mit Liste, Leerzustand mit Aktionen „Von Hand“ / „Per Foto“, Filter (`list-filter`), Bearbeiten und Löschen mit Bestätigung; Menüpunkt „Verkostungen“ in `app.html` (auch mobil); Klick-Test im Browser
-- [ ] 4.4 Foto-Einstieg: `photo-capture` mit Ziel `Tasting` (ohne Flaschenanzahl, nicht angeboten ohne Foto-Erfassung); Entwurfsliste kennzeichnet „Verkostung“; `draft-review` verzweigt bei `Target = Tasting` zur vorbefüllten Maske mit „vom Etikett/aus dem Web“-Markern und Alkoholgehalt; Ende-zu-Ende mit Testentwurf im Browser geprüft
+- [x] 4.1 Modelle und `ApiService`-Methoden für Verkostungen, Vorschläge und `target` bei Captures; Vitest-Specs für die Abbildung grün
+- [x] 4.2 Maske `tasting-form` (Weingut, Bezeichnung mit Vorschlagsliste und Debounce, Rebsorten via `grape-picker`, Jahrgang, Alkohol mit Komma, `star-rating`, Weinart, Zeitpunkt `datetime-local` mit „jetzt“ als Standard, Notiz); Vorschlag wählen füllt vor; im Browser mit `preview_start` geprüft (Tastatur, mobile Breite)
+- [x] 4.3 Routen `tastings`, `tastings/new`, `tastings/:id/edit`; Seite `tastings` mit Liste, Leerzustand mit Aktionen „Von Hand“ / „Per Foto“, Filter (`list-filter`), Bearbeiten und Löschen mit Bestätigung; Menüpunkt „Verkostungen“ in `app.html` (auch mobil); Klick-Test im Browser
+- [x] 4.4 Foto-Einstieg: `photo-capture` mit Ziel `Tasting` (ohne Flaschenanzahl, nicht angeboten ohne Foto-Erfassung); Entwurfsliste kennzeichnet „Verkostung“; `draft-review` verzweigt bei `Target = Tasting` zur vorbefüllten Maske mit „vom Etikett/aus dem Web“-Markern und Alkoholgehalt; Ende-zu-Ende mit Testentwurf im Browser geprüft
 
 ## 5. Statistik
 
-- [ ] 5.1 `tastings.stats.ts` mit Kennzahlen (Anzahl, Ø Bewertung, Ø Alkohol) und Aufteilungen Jahr, Weinart, Rebsorte, Bewertung inkl. „Ohne Bewertung“/„Ohne Angabe“; Vitest-Specs (Beispiele der Spec: Ø 4,5 / Ø 12,5 %, Jahre 67 %/33 %) grün
-- [ ] 5.2 Ansicht „Statistik“ auf der Seite `tastings` (`ViewSwitch`, Wiederverwendung der Archiv-Statistik-Bausteine) mit Zeilen-Tipp → gefilterte Liste und Banner „Zurück zur Statistik“; im Browser geprüft, inkl. leerem Buch
+- [x] 5.1 `tastings.stats.ts` mit Kennzahlen (Anzahl, Ø Bewertung, Ø Alkohol) und Aufteilungen Jahr, Weinart, Rebsorte, Bewertung inkl. „Ohne Bewertung“/„Ohne Angabe“; Vitest-Specs (Beispiele der Spec: Ø 4,5 / Ø 12,5 %, Jahre 67 %/33 %) grün
+- [x] 5.2 Ansicht „Statistik“ auf der Seite `tastings` (`ViewSwitch`, Wiederverwendung der Archiv-Statistik-Bausteine) mit Zeilen-Tipp → gefilterte Liste und Banner „Zurück zur Statistik“; im Browser geprüft, inkl. leerem Buch
 
 ## 6. Abschluss
 
-- [ ] 6.1 README um Verkostungsbuch ergänzen (Funktion, Foto-Kontingent geteilt); `dotnet test` und `npm test`/`ng build` in `web` laufen vollständig grün
+- [x] 6.1 README um Verkostungsbuch ergänzen (Funktion, Foto-Kontingent geteilt); `dotnet test` und `npm test`/`ng build` in `web` laufen vollständig grün
 
 ## Workflow follow-up
 

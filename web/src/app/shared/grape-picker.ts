@@ -20,18 +20,20 @@ import { classify, findGrape, hasEntry, moveEntry, sumPercent } from './grape-pi
       @if (entries().length > 0) {
         <ol class="entries">
           @for (entry of entries(); track entry.name; let i = $index, first = $first, last = $last) {
-            <li>
+            <li [class.no-pct]="!showPercent()">
               <span class="pos" aria-hidden="true">{{ i + 1 }}.</span>
               <span class="name">
                 {{ entry.name }}
                 @if (!isKnown(entry.name)) { <span class="new">neu</span> }
               </span>
+              @if (showPercent()) {
               <label class="sr-only" [for]="idPrefix() + '-pct-' + i">Anteil {{ entry.name }} in Prozent</label>
               <span class="pct">
                 <input [id]="idPrefix() + '-pct-' + i" type="number" inputmode="numeric" min="1" max="100"
                   placeholder="–" [value]="entry.percent ?? ''" (input)="setPercent(i, $any($event.target).value)" />
                 <span aria-hidden="true">%</span>
               </span>
+              }
               <span class="tools">
                 <button type="button" class="btn btn-icon btn-small" [disabled]="first" (click)="move(i, -1)"
                   [attr.aria-label]="entry.name + ' nach oben'">↑</button>
@@ -76,6 +78,7 @@ import { classify, findGrape, hasEntry, moveEntry, sumPercent } from './grape-pi
       display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; align-items: center; gap: var(--space-2);
       padding: var(--space-1) var(--space-2); border: 1px solid var(--line); border-radius: var(--radius-s); background: var(--surface);
     }
+    .entries li.no-pct { grid-template-columns: auto minmax(0, 1fr) auto; }
     .pos { color: var(--ink-soft); font-variant-numeric: tabular-nums; }
     .name { overflow: hidden; text-overflow: ellipsis; }
     .new { margin-left: var(--space-1); padding: 0 0.4rem; border: 1px solid var(--gold); border-radius: 999px; font-size: 0.75rem; }
@@ -101,6 +104,8 @@ export class GrapePicker {
   readonly entries = model<GrapeEntry[]>([]);
   readonly varieties = input<GrapeVariety[]>([]);
   readonly idPrefix = input('grapes');
+  /** Anteile in Prozent anbieten (nicht bei Verkostungen). */
+  readonly showPercent = input(true);
   /** Emitted after a variety was created here, so the owner can reload the list. */
   readonly created = output<GrapeVariety>();
 

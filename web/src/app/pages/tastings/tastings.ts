@@ -1,0 +1,171 @@
+import { ChangeDetectionStrategy, Component, computed, inject, resource, signal } from '@angular/core';
+import { RouterLink } from '@angular/router';
+import { ApiService } from '../../core/api.service';
+import { errorMessage } from '../../core/errors';
+import { distinctOptions } from '../../core/list-options';
+import { ListViewState } from '../../core/list-view-state';
+import { Tasting } from '../../core/models';
+import { alcoholText, formatTastedAt, tastingTitle } from '../../core/tasting';
+import { Icon } from '../../shared/icon';
+import { ListFilter } from '../../shared/list-filter';
+import { ListTable } from '../../shared/list-table';
+import { StarRating } from '../../shared/star-rating';
+import { ViewSwitch } from '../../shared/view-switch';
+import { tastingFields } from './tastings.views';
+import { TastingsStats } from './tastings-stats';
+
+/** Das Verkostungsbuch: Liste (Kacheln oder Tabelle) und Statistik der verkosteten Weine. */
+@Component({
+  selector: 'app-tastings',
+  imports: [RouterLink, Icon, ViewSwitch, ListFilter, ListTable, TastingsStats, StarRating],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  styles: `
+    .tastings { display: grid; gap: var(--space-3); margin: 0; padding: 0; list-style: none; }
+    .tasting { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-2) var(--space-4); align-items: start; }
+    .tasting h2 { margin: 0; font-size: 1.125rem; }
+    .meta { margin: 0; color: var(--ink-soft); font-size: 0.9375rem; }
+    .when { color: var(--ink-soft); font-size: 0.8125rem; font-variant-numeric: tabular-nums; }
+    .note { grid-column: 1 / -1; margin: 0; }
+    .side { display: grid; justify-items: end; gap: var(--space-2); }
+    .head-actions { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+  `,
+  template: `
+    <div class="page page-wide stack">
+      <div class="page-head">
+        <h1>Verkostungen</h1>
+        <div class="head-actions">
+          @if (photoEnabled()) {
+            <a class="btn" routerLink="/tastings/photo"><app-icon name="camera" /> Per Foto</a>
+          }
+          <a class="btn btn-primary" routerLink="/tastings/new"><app-icon name="plus" /> Verkostung erfassen</a>
+        </div>
+      </div>
+
+      <div class="view-tools">
+        <app-view-switch [view]="view.view()" (changed)="view.setView($event)" />
+      </div>
+
+      <app-list-filter [fields]="fields" [filter]="view.filter()" [on]="view.filterOn()" [options]="options()"
+        (filterChange)="view.setFilter($event)" (toggle)="view.toggleFilter()" />
+
+      @if (view.drilled() && view.view() !== 'stats') {
+        <div class="banner" role="status">
+          Aufgeschlüsselt: Einträge der angetippten Statistikzeile
+          <button type="button" class="btn-link" (click)="view.endDrill()">Zurück zur Statistik</button>
+        </div>
+      }
+
+      @if (error(); as text) {
+        <div class="banner error" role="alert">
+          {{ text }} <button type="button" class="btn-link" (click)="list.reload()">Erneut laden</button>
+        </div>
+      }
+
+      @if (loading()) {
+        <p class="muted" role="status">Verkostungsbuch wird geladen …</p>
+      } @else if (allEntries().length === 0 && !error()) {
+        <div class="empty">
+          <app-icon name="glass" />
+          <h2>Noch keine Verkostung</h2>
+          <p>Halte hier die Weine fest, die du auf Verkostungen probierst – mit Bewertung und Zeitpunkt.</p>
+          <div class="head-actions">
+            @if (photoEnabled()) {
+              <a class="btn" routerLink="/tastings/photo"><app-icon name="camera" /> Per Foto</a>
+            }
+            <a class="btn btn-primary" routerLink="/tastings/new">Von Hand erfassen</a>
+          </div>
+        </div>
+      } @else if (view.view() === 'stats') {
+        @if (entries().length === 0 && view.filtered()) {
+          <div class="empty">
+            <h2>Keine passenden Einträge</h2>
+            <p>Ändere die Filter.</p>
+            <button type="button" class="btn" (click)="view.reset()">Filter zurücksetzen</button>
+          </div>
+        } @else {
+          <app-tastings-stats [tastings]="entries()" (drill)="view.drill($event)" />
+        }
+      } @else if (view.view() === 'table') {
+        @defer {
+          <app-list-table [rows]="allEntries()" [fields]="fields" [filter]="view.activeFilter()" [link]="link"
+            storageId="tastings" label="Verkostungen" fileName="verkostungen.csv" (filterChange)="view.setFilter($event)" />
+        } @placeholder {
+          <p class="muted" role="status">Tabelle wird geladen …</p>
+        }
+      } @else if (entries().length === 0) {
+        <div class="empty">
+          <h2>Keine passenden Einträge</h2>
+          <p>Ändere die Filter.</p>
+          <button type="button" class="btn" (click)="view.reset()">Filter zurücksetzen</button>
+        </div>
+      } @else {
+        <ul class="tastings">
+          @for (t of entries(); track t.id) {
+            <li class="panel tasting">
+              <div>
+                <h2>{{ title(t) }}</h2>
+                <p class="meta">{{ meta(t) }}</p>
+                @if (t.grapes.length > 0) { <p class="meta">{{ grapeNames(t) }}</p> }
+              </div>
+              <div class="side">
+                <app-star-rating [value]="t.rating" [readonly]="true" />
+                <span class="when">{{ when(t) }}</span>
+                <a class="btn btn-small" [routerLink]="['/tastings', t.id, 'edit']" [attr.aria-label]="title(t) + ' bearbeiten'">
+                  <app-icon name="edit" /> Bearbeiten
+                </a>
+              </div>
+              @if (t.note) { <p class="note">{{ t.note }}</p> }
+            </li>
+          }
+        </ul>
+      }
+    </div>
+  `,
+})
+export class Tastings {
+  private readonly api = inject(ApiService);
+
+  protected readonly fields = tastingFields();
+
+  protected readonly view = new ListViewState<Tasting>({
+    id: 'tastings',
+    fields: this.fields,
+  });
+
+  protected readonly list = resource({ loader: () => this.api.listTastings() });
+  protected readonly photoEnabled = signal(false);
+
+  protected readonly allEntries = computed(() => (this.list.hasValue() ? this.list.value() : []));
+  protected readonly entries = computed(() => this.view.apply(this.allEntries()));
+  protected readonly options = computed(() => distinctOptions(this.fields, this.allEntries()));
+  protected readonly loading = computed(() => this.list.isLoading() && !this.list.hasValue());
+  protected readonly error = computed(() => {
+    const error = this.list.error();
+    return error ? errorMessage(error) : null;
+  });
+
+  constructor() {
+    this.api.getCaptureQuota().then((q) => this.photoEnabled.set(q.enabled)).catch(() => this.photoEnabled.set(false));
+  }
+
+  protected link = (t: Tasting): unknown[] => ['/tastings', t.id, 'edit'];
+
+  protected title(t: Tasting): string {
+    return tastingTitle(t);
+  }
+
+  /** „Tenuta San Guido · 2021 · 13,5 % vol.“ (Weingut nur, wenn es nicht schon der Titel ist). */
+  protected meta(t: Tasting): string {
+    return [t.name ? t.producer : null, t.vintage, t.alcoholPercent === null ? null : `${alcoholText(t.alcoholPercent)} % vol.`]
+      .filter((p) => p !== null && p !== '')
+      .join(' · ');
+  }
+
+  protected grapeNames(t: Tasting): string {
+    return t.grapes.map((g) => g.name).join(', ');
+  }
+
+  protected when(t: Tasting): string {
+    return formatTastedAt(t.tastedAt);
+  }
+}

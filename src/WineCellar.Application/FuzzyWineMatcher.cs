@@ -96,13 +96,13 @@ public static class FuzzyWineMatcher
         if (allowed == 0) return 0;
 
         var d = Distance(q, t, allowed);
-        if (d <= allowed) return 0.8 - 0.1 * d;
+        if (d <= allowed) return 0.85 - 0.1 * d;
 
         // Typo in a word that is still being typed: compare with the beginning of the word.
         if (t.Length > q.Length)
         {
             var dp = Distance(q, t[..q.Length], allowed);
-            if (dp <= allowed) return 0.75 - 0.1 * dp;
+            if (dp <= allowed) return 0.8 - 0.1 * dp;
         }
         return 0;
     }
