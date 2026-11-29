@@ -9,6 +9,7 @@ import { AuthImage } from '../../core/images';
 import { WINE_TYPES } from '../../core/labels';
 import { CaptureDetail, CaptureQuota, GrapeEntry, GrapeVariety, TastingSuggestion, WineGrapeRequest, WineType } from '../../core/models';
 import {
+  EMPTY_TASTING,
   SUGGESTION_SOURCE_LABELS,
   TastingInitial,
   captureOrigins,
@@ -79,20 +80,30 @@ const FUTURE_TOLERANCE_MS = 5 * 60_000;
         }
 
         <form class="stack" (ngSubmit)="save()" novalidate>
-          <div class="field-grid">
-            <div class="field">
-              <label for="t-producer">Weingut</label>
-              <input id="t-producer" name="producer" autocomplete="off" maxlength="200" [ngModel]="producer()"
-                (ngModelChange)="producer.set($event); typed()" />
+          @if (showFields()) {
+            <div class="field-grid">
+              <div class="field">
+                <label for="t-producer">Weingut</label>
+                <input id="t-producer" name="producer" autocomplete="off" maxlength="200" [ngModel]="producer()"
+                  (ngModelChange)="producer.set($event)" />
+              </div>
+              <div class="field">
+                <label for="t-name">Weinbezeichnung</label>
+                <input id="t-name" name="name" autocomplete="off" maxlength="200" [ngModel]="name()"
+                  (ngModelChange)="name.set($event)" />
+              </div>
             </div>
+            <div><button type="button" class="btn-link" (click)="searchAgain()">Anderen Wein suchen</button></div>
+          } @else {
             <div class="field">
-              <label for="t-name">Weinbezeichnung</label>
-              <input id="t-name" name="name" autocomplete="off" maxlength="200" [ngModel]="name()"
-                (ngModelChange)="name.set($event); typed()" />
+              <label for="t-search">Wein</label>
+              <input id="t-search" name="search" autocomplete="off" maxlength="200"
+                placeholder="Weingut und Wein, z. B. Gesellmann Bela Rex" [ngModel]="query()"
+                (ngModelChange)="query.set($event); typed()" />
             </div>
-          </div>
+          }
 
-          @if (suggestions().length > 0 || canAskAi()) {
+          @if (!showFields() && query().trim()) {
             <section aria-label="Vorschläge" aria-live="polite">
               @if (suggestions().length > 0) { <p class="sug-title">Meintest du …?</p> }
               <ul class="suggestions">
@@ -114,6 +125,10 @@ const FUTURE_TOLERANCE_MS = 5 * 60_000;
                 </div>
               }
               @if (aiError(); as text) { <p class="hint" role="alert">{{ text }}</p> }
+              <div class="ai">
+                <button type="button" class="btn btn-small" (click)="useAsTyped()">So übernehmen: „{{ query().trim() }}“</button>
+                <span class="meta">Weingut und Bezeichnung kannst du danach noch trennen.</span>
+              </div>
             </section>
           }
 
@@ -217,7 +232,9 @@ export class TastingEdit {
   protected readonly quota = signal<CaptureQuota | null>(null);
   protected readonly aiBusy = signal(false);
   protected readonly aiError = signal<string | null>(null);
-  private readonly query = computed(() => `${this.producer()} ${this.name()}`.trim());
+  /** The text of the single "Wein" search field (producer and wine together). */
+  protected readonly query = signal('');
+  protected readonly showFields = signal(false);
   /** The AI search is offered once something is typed and the server has an AI key. */
   protected readonly canAskAi = computed(() => this.quota()?.enabled === true && this.query().length >= 3);
 
@@ -258,7 +275,7 @@ export class TastingEdit {
   protected typed(): void {
     if (this.timer) clearTimeout(this.timer);
     this.aiError.set(null);
-    const query = this.query();
+    const query = this.query().trim();
     const mine = ++this.searchId;
     if (query.length < MIN_QUERY_LENGTH) {
       this.suggestions.set([]);
@@ -276,7 +293,7 @@ export class TastingEdit {
 
   /** Asks the AI which wine is meant; the answer is shown as a suggestion the user can accept. */
   protected async askAi(): Promise<void> {
-    const text = this.query();
+    const text = this.query().trim();
     if (text.length < 3 || this.aiBusy()) return;
     this.aiError.set(null);
     this.aiBusy.set(true);
@@ -296,10 +313,32 @@ export class TastingEdit {
     if (this.timer) clearTimeout(this.timer);
     this.suggestions.set([]);
     this.apply(suggestionToInitial(s));
+    this.showFields.set(true);
+  }
+
+  /** No suggestion fits: the typed text becomes the wine name; producer and name can be split in the fields. */
+  protected useAsTyped(): void {
+    const text = this.query().trim();
+    if (!text) return;
+    this.searchId++;
+    if (this.timer) clearTimeout(this.timer);
+    this.suggestions.set([]);
+    // Replaces the whole wine (like picking a suggestion), so nothing of a previously chosen wine stays behind.
+    this.apply({ ...EMPTY_TASTING, name: text });
+    this.showFields.set(true);
+  }
+
+  /** Back to the search field, starting from the current producer and name. */
+  protected searchAgain(): void {
+    this.query.set(`${this.producer()} ${this.name()}`.trim());
+    this.showFields.set(false);
+    this.typed();
   }
 
   protected async save(): Promise<void> {
     this.formError.set(null);
+    // Typed in the search field but neither picked nor "übernommen": take the text as the wine name.
+    if (!this.showFields() && this.query().trim()) this.useAsTyped();
     const alcohol = parseAlcohol(this.alcohol());
     this.alcoholError.set(alcohol === 'invalid');
     const tastedAt = fromLocalInput(this.tastedAt());
@@ -388,6 +427,7 @@ export class TastingEdit {
     this.loading.set(true);
     this.loadError.set(null);
     this.editing.set(!!id);
+    this.showFields.set(!!id || !!draft);
     this.detail.set(null);
     this.origins.set(null);
     try {

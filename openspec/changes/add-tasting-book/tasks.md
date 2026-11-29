@@ -46,6 +46,10 @@
 - [x] 8.2 Frontend: Anteilsfelder in der Verkostungsmaske, Anzeige „Blaufränkisch 60 %“ in Liste und Vorschlägen; Vitest für `grapeText` und die Zuordnung grün
 - [x] 8.3 `grape-picker`: Vorschlagsliste (Combobox) mit `suggestGrapes` und `STANDARD_GRAPES`, Tastaturbedienung; Vitest für Tippfehler, Akzente, Wortreihenfolge, „neu anlegen“, bereits gewählte Sorten grün; im Browser geprüft (Verkostung und Wein-Formular)
 
+## 9. Gemeinsames Suchfeld
+
+- [x] 9.1 Maske: ein Suchfeld „Wein“ mit Vorschlägen, „Mit KI suchen“ und „So übernehmen“; nach Auswahl Weingut/Bezeichnung als zwei Felder mit „Anderen Wein suchen“; Bearbeiten und Foto-Entwurf zeigen die zwei Felder direkt; Speichern ohne Auswahl übernimmt den Text als Bezeichnung; im Browser geprüft, Build und Frontend-Tests grün
+
 ## Workflow follow-up
 
 - Nach Umsetzung Change archivieren (`/openspec-archive-change`), damit `tasting-book` und die Ergänzungen in `photo-capture` in die Haupt-Specs übergehen.

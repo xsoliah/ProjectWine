@@ -53,6 +53,8 @@ Die Logik liegt als reine Klasse in `WineCellar.Application` (testbar ohne DB); 
 
 **10. Tippfehlertolerante Rebsortenauswahl im Frontend.** Der gemeinsame `grape-picker` ersetzt die Browser-`datalist` durch eine eigene Vorschlagsliste (Combobox: Pfeiltasten, Enter, Escape). `suggestGrapes` (rein, getestet) bewertet wie die serverseitige Weinsuche (Wörter, Präfix, Editierdistanz ≤ 1/2) über die eigenen Rebsorten und eine mitgelieferte Liste häufiger Rebsorten (`STANDARD_GRAPES`); eigene stehen zuerst, nicht vorhandene häufige werden als „neu anlegen“ gekennzeichnet und erst durch Auswahl angelegt. Läuft komplett im Browser (keine KI, kein Kontingent). Die Änderung gilt auch für das Wein-Formular, weil beide denselben Picker nutzen (Delta `grape-varieties`).
 
+**11. Ein gemeinsames Suchfeld „Wein“.** Man sucht einen Wein; Weingut und Bezeichnung ergeben sich daraus. Die Maske zeigt beim Neuanlegen zuerst nur ein Feld „Wein“ mit den Vorschlägen (lokal, „Mit KI suchen“) und „So übernehmen: „…““. Nach Auswahl eines Vorschlags oder „So übernehmen“ erscheinen Weingut und Bezeichnung als zwei änderbare Felder (bei „So übernehmen“ steht der Text in der Bezeichnung) plus „Anderen Wein suchen“. Beim Bearbeiten und bei Foto-Entwürfen sind die zwei Felder von Anfang an sichtbar. Speichern ohne Auswahl übernimmt den getippten Text als Bezeichnung. Gespeichert wird unverändert in zwei Feldern (`Producer`, `Name`); es ändern sich nur Frontend, Spec und Tests, nicht API und Datenmodell.
+
 ## Risks / Trade-offs
 
 - [Unscharfe Suche liefert unpassende Vorschläge] → Mindestscore, Tests mit realen Beispielen (Tippfehler, Umlaute, Reihenfolge), Vorschlag ist nur Vorbefüllung, nie Pflicht.

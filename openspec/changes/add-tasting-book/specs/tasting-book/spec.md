@@ -52,8 +52,8 @@ Jeder Eintrag SHALL mit Datum und Uhrzeit der Verkostung gespeichert werden. Vor
 - **WHEN** ich einen Zeitpunkt in der Zukunft wähle
 - **THEN** lehnt das System das Speichern ab
 
-### Requirement: Smarte Suche nach Weingut und Wein
-Beim Eingeben von Weingut und Weinbezeichnung SHALL das System Vorschläge aus den eigenen Weinen im Keller, im Archiv und aus früheren Verkostungen anbieten. Die Suche MUST Tippfehler, Groß-/Kleinschreibung, fehlende oder zusätzliche Akzente/Umlaute, Teilwörter und abweichende Wortreihenfolge tolerieren und die Treffer nach Ähnlichkeit ordnen. Gleiche Weine aus mehreren Quellen MUST nur einmal erscheinen. Fremde Daten dürfen nie vorgeschlagen werden.
+### Requirement: Gemeinsames Suchfeld und smarte Suche
+Die Erfassung SHALL den Wein in einem einzigen Suchfeld abfragen; Weingut und Bezeichnung ergeben sich aus dem gewählten Vorschlag. Vorgeschlagen werden eigene Weine aus Keller, Archiv und früheren Verkostungen, tolerant gegenüber Tippfehlern, Groß-/Kleinschreibung, Akzenten, Teilwörtern und Wortreihenfolge, nach Ähnlichkeit geordnet, ohne Doppelte und nie aus fremden Daten.
 
 #### Scenario: Tippfehler
 - **GIVEN** ich habe im Keller „Sassicaia“ von „Tenuta San Guido“
@@ -67,12 +67,13 @@ Beim Eingeben von Weingut und Weinbezeichnung SHALL das System Vorschläge aus d
 
 #### Scenario: Vorschlag übernehmen
 - **WHEN** ich einen Vorschlag wähle
-- **THEN** werden Weingut, Bezeichnung und, soweit bekannt, Jahrgang, Rebsorten, Alkoholgehalt und Weinart vorbefüllt
+- **THEN** erscheinen Weingut und Bezeichnung als zwei änderbare Felder, und es werden, soweit bekannt, Jahrgang, Rebsorten, Alkoholgehalt und Weinart vorbefüllt
 - **AND** ich kann alles noch ändern
 
 #### Scenario: Kein Treffer
 - **WHEN** zur Eingabe nichts Ähnliches bekannt ist
-- **THEN** kann ich meine Eingabe ohne Vorschlag unverändert verwenden
+- **THEN** kann ich meine Eingabe mit „So übernehmen“ als Weinbezeichnung verwenden und Weingut und Bezeichnung danach in zwei Feldern trennen
+- **AND** speichere ich direkt, wird der eingetippte Text als Weinbezeichnung gespeichert
 
 #### Scenario: Nur eigene Daten
 - **GIVEN** Benutzerin „anna“ hat einen Wein „Sassicaia“
