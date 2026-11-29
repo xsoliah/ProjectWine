@@ -18,6 +18,7 @@ Nicht Teil: Teilen von Verkostungen mit Freunden (kommt als Aktivität „verkos
 - `tasting-book`: Verkostungsbuch – Erfassen, Suchen (tippfehlertolerant), Bearbeiten, Auflisten und Auswerten verkosteter Weine mit Zeitstempel, unabhängig von Keller und Archiv.
 
 ### Modified Capabilities
+- `grape-varieties`: Die Rebsortenauswahl (Wein-Formular und Verkostung) schlägt tippfehlertolerant eigene und häufige Rebsorten vor.
 - `photo-capture`: Ein Entwurf kann statt für den Keller für eine Verkostung bestimmt sein; die Recherche liefert zusätzlich den Alkoholgehalt.
 
 ## Impact

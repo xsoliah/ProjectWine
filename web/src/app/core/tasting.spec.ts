@@ -5,6 +5,7 @@ import {
   captureOrigins,
   captureToTastingInitial,
   fromLocalInput,
+  grapeText,
   lookupToSuggestion,
   parseAlcohol,
   suggestionLabel,
@@ -57,10 +58,17 @@ const suggestion: TastingSuggestion = {
   vintage: 2022,
   alcoholPercent: 13.5,
   type: 'White',
-  grapes: [{ id: 'g1', name: 'Grüner Veltliner' }],
+  grapes: [{ id: 'g1', name: 'Grüner Veltliner', percent: 100 }],
   source: 'Tasting',
   score: 0.9,
 };
+
+describe('grapeText', () => {
+  it('shows the share only when it is known', () => {
+    expect(grapeText([{ name: 'Blaufränkisch', percent: 60 }, { name: 'St. Laurent', percent: null }])).toBe('Blaufränkisch 60 %, St. Laurent');
+    expect(grapeText([])).toBe('');
+  });
+});
 
 describe('suggestions', () => {
   it('labels a suggestion with name, producer and vintage', () => {
@@ -75,7 +83,7 @@ describe('suggestions', () => {
       vintage: 2022,
       alcohol: '13,5',
       type: 'White',
-      grapes: [{ name: 'Grüner Veltliner', percent: null }],
+      grapes: [{ name: 'Grüner Veltliner', percent: 100 }],
     });
   });
 });
@@ -88,7 +96,7 @@ describe('AI search result', () => {
       vintage: null,
       alcoholPercent: 14,
       type: 'Red',
-      grapes: ['Blaufränkisch', 'Zweigelt'],
+      grapes: [{ name: 'Blaufränkisch', percent: 60 }, { name: 'Zweigelt', percent: null }],
       summary: 'Cuvée aus dem Burgenland.',
     });
     expect(s.source).toBe('Web');
@@ -97,7 +105,7 @@ describe('AI search result', () => {
       producer: 'Gesellmann',
       name: 'Bela Rex',
       alcohol: '14',
-      grapes: [{ name: 'Blaufränkisch', percent: null }, { name: 'Zweigelt', percent: null }],
+      grapes: [{ name: 'Blaufränkisch', percent: 60 }, { name: 'Zweigelt', percent: null }],
     });
   });
 });

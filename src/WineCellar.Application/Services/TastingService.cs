@@ -61,7 +61,7 @@ public class TastingService(
             .Select(w => new
             {
                 w.Producer, w.Name, w.Vintage, w.Type, w.Quantity, w.CreatedAt,
-                Grapes = w.Grapes.OrderBy(g => g.Position).Select(g => new TastingGrapeDto(g.GrapeVarietyId, g.GrapeVariety.Name)).ToList()
+                Grapes = w.Grapes.OrderBy(g => g.Position).Select(g => new TastingGrapeDto(g.GrapeVarietyId, g.GrapeVariety.Name, g.Percent)).ToList()
             })
             .ToListAsync(ct);
         var tastings = await db.Tastings.AsNoTracking()
@@ -117,7 +117,7 @@ public class TastingService(
             clean.Vintage?.Value,
             clean.AlcoholPercent is { } a ? (decimal)a.Value : null,
             clean.Type?.Value,
-            clean.Grapes.Select(g => g.Name).ToList(),
+            clean.Grapes.Select(g => new TastingLookupGrape(g.Name, g.Percent)).ToList(),
             clean.Summary);
     }
 
@@ -127,13 +127,14 @@ public class TastingService(
             request.Producer, request.Name, request.Vintage, request.AlcoholPercent, request.Type,
             request.Rating, request.Note, ToUtc(request.TastedAt ?? now), now);
 
-        var ids = request.GrapeIds ?? [];
+        var requested = request.Grapes ?? [];
+        var ids = requested.Select(g => g.GrapeId).Distinct().ToList();
         var own = await db.GrapeVarieties
             .Where(g => g.OwnerId == user.UserId && ids.Contains(g.Id))
             .ToDictionaryAsync(g => g.Id, ct);
-        if (own.Count != ids.Distinct().Count()) throw new NotFoundException("Rebsorte nicht gefunden.");
+        if (own.Count != ids.Count) throw new NotFoundException("Rebsorte nicht gefunden.");
 
-        tasting.SetGrapes(ids);
+        tasting.SetGrapes(requested.Select(g => new GrapeShare(g.GrapeId, g.Percent)).ToList());
         foreach (var entry in tasting.Grapes) entry.GrapeVariety = own[entry.GrapeVarietyId];
     }
 
@@ -163,7 +164,7 @@ public class TastingService(
     };
 
     private static IReadOnlyList<TastingGrapeDto> ToGrapes(Tasting t) =>
-        t.Grapes.OrderBy(g => g.Position).Select(g => new TastingGrapeDto(g.GrapeVarietyId, g.GrapeVariety.Name)).ToList();
+        t.Grapes.OrderBy(g => g.Position).Select(g => new TastingGrapeDto(g.GrapeVarietyId, g.GrapeVariety.Name, g.Percent)).ToList();
 
     private static TastingDto ToDto(Tasting t) => new(
         t.Id, t.Producer, t.Name, t.Vintage, t.AlcoholPercent, t.Type, ToGrapes(t), t.Rating, t.Note,

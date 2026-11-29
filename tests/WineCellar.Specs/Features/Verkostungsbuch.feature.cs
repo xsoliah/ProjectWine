@@ -443,14 +443,14 @@ namespace WineCellar.Specs.Features
             await this.ScenarioCleanupAsync();
         }
         
-        [Xunit.SkippableFactAttribute(DisplayName="Standardzeitpunkt")]
+        [Xunit.SkippableFactAttribute(DisplayName="Rebsorten mit Anteilen")]
         [Xunit.TraitAttribute("FeatureTitle", "Verkostungsbuch")]
-        [Xunit.TraitAttribute("Description", "Standardzeitpunkt")]
-        public async global::System.Threading.Tasks.Task Standardzeitpunkt()
+        [Xunit.TraitAttribute("Description", "Rebsorten mit Anteilen")]
+        public async global::System.Threading.Tasks.Task RebsortenMitAnteilen()
         {
             string[] tagsOfScenario = ((string[])(null));
             global::System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new global::System.Collections.Specialized.OrderedDictionary();
-            global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Standardzeitpunkt", null, tagsOfScenario, argumentsOfScenario, featureTags);
+            global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Rebsorten mit Anteilen", null, tagsOfScenario, argumentsOfScenario, featureTags);
 #line 70
   this.ScenarioInitialize(scenarioInfo);
 #line hidden
@@ -469,26 +469,30 @@ namespace WineCellar.Specs.Features
                             "Wert"});
                 table73.AddRow(new string[] {
                             "Name",
-                            "Sassicaia"});
+                            "Bela Rex"});
+                table73.AddRow(new string[] {
+                            "Rebsorten",
+                            "Blaufränkisch 60, Zweigelt 25, St. Laurent"});
 #line 71
     await testRunner.WhenAsync("ich eine Verkostung speichere:", ((string)(null)), table73, "Wenn ");
 #line hidden
-#line 74
-    await testRunner.ThenAsync("trägt der Eintrag \"Sassicaia\" den Zeitpunkt des Speicherns", ((string)(null)), ((global::Reqnroll.Table)(null)), "Dann ");
+#line 75
+    await testRunner.ThenAsync("der Eintrag \"Bela Rex\" zeigt die Rebsortenanteile \"Blaufränkisch 60 %, Zweigelt 2" +
+                        "5 %, St. Laurent\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Dann ");
 #line hidden
             }
             await this.ScenarioCleanupAsync();
         }
         
-        [Xunit.SkippableFactAttribute(DisplayName="Nachtragen")]
+        [Xunit.SkippableFactAttribute(DisplayName="Anteile ergeben zusammen mehr als 100")]
         [Xunit.TraitAttribute("FeatureTitle", "Verkostungsbuch")]
-        [Xunit.TraitAttribute("Description", "Nachtragen")]
-        public async global::System.Threading.Tasks.Task Nachtragen()
+        [Xunit.TraitAttribute("Description", "Anteile ergeben zusammen mehr als 100")]
+        public async global::System.Threading.Tasks.Task AnteileErgebenZusammenMehrAls100()
         {
             string[] tagsOfScenario = ((string[])(null));
             global::System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new global::System.Collections.Specialized.OrderedDictionary();
-            global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Nachtragen", null, tagsOfScenario, argumentsOfScenario, featureTags);
-#line 76
+            global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Anteile ergeben zusammen mehr als 100", null, tagsOfScenario, argumentsOfScenario, featureTags);
+#line 77
   this.ScenarioInitialize(scenarioInfo);
 #line hidden
             if ((global::Reqnroll.TagHelper.ContainsIgnoreTag(scenarioInfo.CombinedTags) || global::Reqnroll.TagHelper.ContainsIgnoreTag(featureTags)))
@@ -506,29 +510,32 @@ namespace WineCellar.Specs.Features
                             "Wert"});
                 table74.AddRow(new string[] {
                             "Name",
-                            "Sassicaia"});
+                            "Bela Rex"});
                 table74.AddRow(new string[] {
-                            "Zeitpunkt",
-                            "gestern 19:30"});
-#line 77
+                            "Rebsorten",
+                            "Blaufränkisch 70, Zweigelt 40"});
+#line 78
     await testRunner.WhenAsync("ich eine Verkostung speichere:", ((string)(null)), table74, "Wenn ");
 #line hidden
-#line 81
-    await testRunner.ThenAsync("trägt der Eintrag \"Sassicaia\" den Zeitpunkt \"gestern 19:30\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Dann ");
+#line 82
+    await testRunner.ThenAsync("wird die Aktion abgelehnt mit \"höchstens 100\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Dann ");
+#line hidden
+#line 83
+    await testRunner.AndAsync("enthält mein Verkostungsbuch 0 Einträge", ((string)(null)), ((global::Reqnroll.Table)(null)), "Und ");
 #line hidden
             }
             await this.ScenarioCleanupAsync();
         }
         
-        [Xunit.SkippableFactAttribute(DisplayName="Zeitpunkt in der Zukunft")]
+        [Xunit.SkippableFactAttribute(DisplayName="Ungültiger Anteil")]
         [Xunit.TraitAttribute("FeatureTitle", "Verkostungsbuch")]
-        [Xunit.TraitAttribute("Description", "Zeitpunkt in der Zukunft")]
-        public async global::System.Threading.Tasks.Task ZeitpunktInDerZukunft()
+        [Xunit.TraitAttribute("Description", "Ungültiger Anteil")]
+        public async global::System.Threading.Tasks.Task UngultigerAnteil()
         {
             string[] tagsOfScenario = ((string[])(null));
             global::System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new global::System.Collections.Specialized.OrderedDictionary();
-            global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Zeitpunkt in der Zukunft", null, tagsOfScenario, argumentsOfScenario, featureTags);
-#line 83
+            global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Ungültiger Anteil", null, tagsOfScenario, argumentsOfScenario, featureTags);
+#line 85
   this.ScenarioInitialize(scenarioInfo);
 #line hidden
             if ((global::Reqnroll.TagHelper.ContainsIgnoreTag(scenarioInfo.CombinedTags) || global::Reqnroll.TagHelper.ContainsIgnoreTag(featureTags)))
@@ -546,29 +553,29 @@ namespace WineCellar.Specs.Features
                             "Wert"});
                 table75.AddRow(new string[] {
                             "Name",
-                            "Sassicaia"});
+                            "Bela Rex"});
                 table75.AddRow(new string[] {
-                            "Zeitpunkt",
-                            "morgen"});
-#line 84
+                            "Rebsorten",
+                            "Blaufränkisch 120"});
+#line 86
     await testRunner.WhenAsync("ich eine Verkostung speichere:", ((string)(null)), table75, "Wenn ");
 #line hidden
-#line 88
-    await testRunner.ThenAsync("wird die Aktion abgelehnt mit \"Zukunft\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Dann ");
+#line 90
+    await testRunner.ThenAsync("wird die Aktion abgelehnt mit \"zwischen 1 und 100\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Dann ");
 #line hidden
             }
             await this.ScenarioCleanupAsync();
         }
         
-        [Xunit.SkippableFactAttribute(DisplayName="Neueste zuerst")]
+        [Xunit.SkippableFactAttribute(DisplayName="Rebsorten zusammenführen mit Anteilen")]
         [Xunit.TraitAttribute("FeatureTitle", "Verkostungsbuch")]
-        [Xunit.TraitAttribute("Description", "Neueste zuerst")]
-        public async global::System.Threading.Tasks.Task NeuesteZuerst()
+        [Xunit.TraitAttribute("Description", "Rebsorten zusammenführen mit Anteilen")]
+        public async global::System.Threading.Tasks.Task RebsortenZusammenfuhrenMitAnteilen()
         {
             string[] tagsOfScenario = ((string[])(null));
             global::System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new global::System.Collections.Specialized.OrderedDictionary();
-            global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Neueste zuerst", null, tagsOfScenario, argumentsOfScenario, featureTags);
-#line 90
+            global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Rebsorten zusammenführen mit Anteilen", null, tagsOfScenario, argumentsOfScenario, featureTags);
+#line 92
   this.ScenarioInitialize(scenarioInfo);
 #line hidden
             if ((global::Reqnroll.TagHelper.ContainsIgnoreTag(scenarioInfo.CombinedTags) || global::Reqnroll.TagHelper.ContainsIgnoreTag(featureTags)))
@@ -586,41 +593,69 @@ namespace WineCellar.Specs.Features
                             "Wert"});
                 table76.AddRow(new string[] {
                             "Name",
-                            "Alt"});
+                            "Bela Rex"});
                 table76.AddRow(new string[] {
-                            "Zeitpunkt",
-                            "gestern 10:00"});
-#line 91
+                            "Rebsorten",
+                            "Blaufränkisch 50, Blaufrankisch 30"});
+#line 93
     await testRunner.GivenAsync("ich habe eine Verkostung:", ((string)(null)), table76, "Angenommen ");
+#line hidden
+#line 97
+    await testRunner.WhenAsync("ich die Rebsorte \"Blaufrankisch\" in \"Blaufränkisch\" zusammenführe", ((string)(null)), ((global::Reqnroll.Table)(null)), "Wenn ");
+#line hidden
+#line 98
+    await testRunner.ThenAsync("der Eintrag \"Bela Rex\" zeigt die Rebsortenanteile \"Blaufränkisch 80 %\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Dann ");
+#line hidden
+            }
+            await this.ScenarioCleanupAsync();
+        }
+        
+        [Xunit.SkippableFactAttribute(DisplayName="Standardzeitpunkt")]
+        [Xunit.TraitAttribute("FeatureTitle", "Verkostungsbuch")]
+        [Xunit.TraitAttribute("Description", "Standardzeitpunkt")]
+        public async global::System.Threading.Tasks.Task Standardzeitpunkt()
+        {
+            string[] tagsOfScenario = ((string[])(null));
+            global::System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new global::System.Collections.Specialized.OrderedDictionary();
+            global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Standardzeitpunkt", null, tagsOfScenario, argumentsOfScenario, featureTags);
+#line 102
+  this.ScenarioInitialize(scenarioInfo);
+#line hidden
+            if ((global::Reqnroll.TagHelper.ContainsIgnoreTag(scenarioInfo.CombinedTags) || global::Reqnroll.TagHelper.ContainsIgnoreTag(featureTags)))
+            {
+                testRunner.SkipScenario();
+            }
+            else
+            {
+                await this.ScenarioStartAsync();
+#line 6
+  await this.FeatureBackgroundAsync();
 #line hidden
                 global::Reqnroll.Table table77 = new global::Reqnroll.Table(new string[] {
                             "Feld",
                             "Wert"});
                 table77.AddRow(new string[] {
                             "Name",
-                            "Neu"});
-                table77.AddRow(new string[] {
-                            "Zeitpunkt",
-                            "gestern 20:00"});
-#line 95
-    await testRunner.AndAsync("ich habe eine Verkostung:", ((string)(null)), table77, "Und ");
+                            "Sassicaia"});
+#line 103
+    await testRunner.WhenAsync("ich eine Verkostung speichere:", ((string)(null)), table77, "Wenn ");
 #line hidden
-#line 99
-    await testRunner.ThenAsync("zeigt mein Verkostungsbuch die Reihenfolge \"Neu, Alt\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Dann ");
+#line 106
+    await testRunner.ThenAsync("trägt der Eintrag \"Sassicaia\" den Zeitpunkt des Speicherns", ((string)(null)), ((global::Reqnroll.Table)(null)), "Dann ");
 #line hidden
             }
             await this.ScenarioCleanupAsync();
         }
         
-        [Xunit.SkippableFactAttribute(DisplayName="Eintrag bearbeiten")]
+        [Xunit.SkippableFactAttribute(DisplayName="Nachtragen")]
         [Xunit.TraitAttribute("FeatureTitle", "Verkostungsbuch")]
-        [Xunit.TraitAttribute("Description", "Eintrag bearbeiten")]
-        public async global::System.Threading.Tasks.Task EintragBearbeiten()
+        [Xunit.TraitAttribute("Description", "Nachtragen")]
+        public async global::System.Threading.Tasks.Task Nachtragen()
         {
             string[] tagsOfScenario = ((string[])(null));
             global::System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new global::System.Collections.Specialized.OrderedDictionary();
-            global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Eintrag bearbeiten", null, tagsOfScenario, argumentsOfScenario, featureTags);
-#line 103
+            global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Nachtragen", null, tagsOfScenario, argumentsOfScenario, featureTags);
+#line 108
   this.ScenarioInitialize(scenarioInfo);
 #line hidden
             if ((global::Reqnroll.TagHelper.ContainsIgnoreTag(scenarioInfo.CombinedTags) || global::Reqnroll.TagHelper.ContainsIgnoreTag(featureTags)))
@@ -640,33 +675,27 @@ namespace WineCellar.Specs.Features
                             "Name",
                             "Sassicaia"});
                 table78.AddRow(new string[] {
-                            "Bewertung",
-                            "4"});
-#line 104
-    await testRunner.GivenAsync("ich habe eine Verkostung:", ((string)(null)), table78, "Angenommen ");
-#line hidden
-#line 108
-    await testRunner.WhenAsync("ich die Bewertung des Eintrags \"Sassicaia\" auf \"Top\" ändere", ((string)(null)), ((global::Reqnroll.Table)(null)), "Wenn ");
-#line hidden
+                            "Zeitpunkt",
+                            "gestern 19:30"});
 #line 109
-    await testRunner.ThenAsync("hat der Eintrag \"Sassicaia\" die Bewertung 6", ((string)(null)), ((global::Reqnroll.Table)(null)), "Dann ");
+    await testRunner.WhenAsync("ich eine Verkostung speichere:", ((string)(null)), table78, "Wenn ");
 #line hidden
-#line 110
-    await testRunner.AndAsync("enthält mein Verkostungsbuch 1 Eintrag", ((string)(null)), ((global::Reqnroll.Table)(null)), "Und ");
+#line 113
+    await testRunner.ThenAsync("trägt der Eintrag \"Sassicaia\" den Zeitpunkt \"gestern 19:30\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Dann ");
 #line hidden
             }
             await this.ScenarioCleanupAsync();
         }
         
-        [Xunit.SkippableFactAttribute(DisplayName="Eintrag löschen")]
+        [Xunit.SkippableFactAttribute(DisplayName="Zeitpunkt in der Zukunft")]
         [Xunit.TraitAttribute("FeatureTitle", "Verkostungsbuch")]
-        [Xunit.TraitAttribute("Description", "Eintrag löschen")]
-        public async global::System.Threading.Tasks.Task EintragLoschen()
+        [Xunit.TraitAttribute("Description", "Zeitpunkt in der Zukunft")]
+        public async global::System.Threading.Tasks.Task ZeitpunktInDerZukunft()
         {
             string[] tagsOfScenario = ((string[])(null));
             global::System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new global::System.Collections.Specialized.OrderedDictionary();
-            global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Eintrag löschen", null, tagsOfScenario, argumentsOfScenario, featureTags);
-#line 112
+            global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Zeitpunkt in der Zukunft", null, tagsOfScenario, argumentsOfScenario, featureTags);
+#line 115
   this.ScenarioInitialize(scenarioInfo);
 #line hidden
             if ((global::Reqnroll.TagHelper.ContainsIgnoreTag(scenarioInfo.CombinedTags) || global::Reqnroll.TagHelper.ContainsIgnoreTag(featureTags)))
@@ -685,28 +714,28 @@ namespace WineCellar.Specs.Features
                 table79.AddRow(new string[] {
                             "Name",
                             "Sassicaia"});
-#line 113
-    await testRunner.GivenAsync("ich habe eine Verkostung:", ((string)(null)), table79, "Angenommen ");
-#line hidden
+                table79.AddRow(new string[] {
+                            "Zeitpunkt",
+                            "morgen"});
 #line 116
-    await testRunner.WhenAsync("ich den Eintrag \"Sassicaia\" lösche", ((string)(null)), ((global::Reqnroll.Table)(null)), "Wenn ");
+    await testRunner.WhenAsync("ich eine Verkostung speichere:", ((string)(null)), table79, "Wenn ");
 #line hidden
-#line 117
-    await testRunner.ThenAsync("enthält mein Verkostungsbuch 0 Einträge", ((string)(null)), ((global::Reqnroll.Table)(null)), "Dann ");
+#line 120
+    await testRunner.ThenAsync("wird die Aktion abgelehnt mit \"Zukunft\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Dann ");
 #line hidden
             }
             await this.ScenarioCleanupAsync();
         }
         
-        [Xunit.SkippableFactAttribute(DisplayName="Fremder Eintrag")]
+        [Xunit.SkippableFactAttribute(DisplayName="Neueste zuerst")]
         [Xunit.TraitAttribute("FeatureTitle", "Verkostungsbuch")]
-        [Xunit.TraitAttribute("Description", "Fremder Eintrag")]
-        public async global::System.Threading.Tasks.Task FremderEintrag()
+        [Xunit.TraitAttribute("Description", "Neueste zuerst")]
+        public async global::System.Threading.Tasks.Task NeuesteZuerst()
         {
             string[] tagsOfScenario = ((string[])(null));
             global::System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new global::System.Collections.Specialized.OrderedDictionary();
-            global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Fremder Eintrag", null, tagsOfScenario, argumentsOfScenario, featureTags);
-#line 119
+            global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Neueste zuerst", null, tagsOfScenario, argumentsOfScenario, featureTags);
+#line 122
   this.ScenarioInitialize(scenarioInfo);
 #line hidden
             if ((global::Reqnroll.TagHelper.ContainsIgnoreTag(scenarioInfo.CombinedTags) || global::Reqnroll.TagHelper.ContainsIgnoreTag(featureTags)))
@@ -724,20 +753,158 @@ namespace WineCellar.Specs.Features
                             "Wert"});
                 table80.AddRow(new string[] {
                             "Name",
-                            "Sassicaia"});
-#line 120
+                            "Alt"});
+                table80.AddRow(new string[] {
+                            "Zeitpunkt",
+                            "gestern 10:00"});
+#line 123
     await testRunner.GivenAsync("ich habe eine Verkostung:", ((string)(null)), table80, "Angenommen ");
 #line hidden
-#line 123
-    await testRunner.AndAsync("ich bin als \"ben\" angemeldet", ((string)(null)), ((global::Reqnroll.Table)(null)), "Und ");
+                global::Reqnroll.Table table81 = new global::Reqnroll.Table(new string[] {
+                            "Feld",
+                            "Wert"});
+                table81.AddRow(new string[] {
+                            "Name",
+                            "Neu"});
+                table81.AddRow(new string[] {
+                            "Zeitpunkt",
+                            "gestern 20:00"});
+#line 127
+    await testRunner.AndAsync("ich habe eine Verkostung:", ((string)(null)), table81, "Und ");
 #line hidden
-#line 124
+#line 131
+    await testRunner.ThenAsync("zeigt mein Verkostungsbuch die Reihenfolge \"Neu, Alt\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Dann ");
+#line hidden
+            }
+            await this.ScenarioCleanupAsync();
+        }
+        
+        [Xunit.SkippableFactAttribute(DisplayName="Eintrag bearbeiten")]
+        [Xunit.TraitAttribute("FeatureTitle", "Verkostungsbuch")]
+        [Xunit.TraitAttribute("Description", "Eintrag bearbeiten")]
+        public async global::System.Threading.Tasks.Task EintragBearbeiten()
+        {
+            string[] tagsOfScenario = ((string[])(null));
+            global::System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new global::System.Collections.Specialized.OrderedDictionary();
+            global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Eintrag bearbeiten", null, tagsOfScenario, argumentsOfScenario, featureTags);
+#line 135
+  this.ScenarioInitialize(scenarioInfo);
+#line hidden
+            if ((global::Reqnroll.TagHelper.ContainsIgnoreTag(scenarioInfo.CombinedTags) || global::Reqnroll.TagHelper.ContainsIgnoreTag(featureTags)))
+            {
+                testRunner.SkipScenario();
+            }
+            else
+            {
+                await this.ScenarioStartAsync();
+#line 6
+  await this.FeatureBackgroundAsync();
+#line hidden
+                global::Reqnroll.Table table82 = new global::Reqnroll.Table(new string[] {
+                            "Feld",
+                            "Wert"});
+                table82.AddRow(new string[] {
+                            "Name",
+                            "Sassicaia"});
+                table82.AddRow(new string[] {
+                            "Bewertung",
+                            "4"});
+#line 136
+    await testRunner.GivenAsync("ich habe eine Verkostung:", ((string)(null)), table82, "Angenommen ");
+#line hidden
+#line 140
+    await testRunner.WhenAsync("ich die Bewertung des Eintrags \"Sassicaia\" auf \"Top\" ändere", ((string)(null)), ((global::Reqnroll.Table)(null)), "Wenn ");
+#line hidden
+#line 141
+    await testRunner.ThenAsync("hat der Eintrag \"Sassicaia\" die Bewertung 6", ((string)(null)), ((global::Reqnroll.Table)(null)), "Dann ");
+#line hidden
+#line 142
+    await testRunner.AndAsync("enthält mein Verkostungsbuch 1 Eintrag", ((string)(null)), ((global::Reqnroll.Table)(null)), "Und ");
+#line hidden
+            }
+            await this.ScenarioCleanupAsync();
+        }
+        
+        [Xunit.SkippableFactAttribute(DisplayName="Eintrag löschen")]
+        [Xunit.TraitAttribute("FeatureTitle", "Verkostungsbuch")]
+        [Xunit.TraitAttribute("Description", "Eintrag löschen")]
+        public async global::System.Threading.Tasks.Task EintragLoschen()
+        {
+            string[] tagsOfScenario = ((string[])(null));
+            global::System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new global::System.Collections.Specialized.OrderedDictionary();
+            global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Eintrag löschen", null, tagsOfScenario, argumentsOfScenario, featureTags);
+#line 144
+  this.ScenarioInitialize(scenarioInfo);
+#line hidden
+            if ((global::Reqnroll.TagHelper.ContainsIgnoreTag(scenarioInfo.CombinedTags) || global::Reqnroll.TagHelper.ContainsIgnoreTag(featureTags)))
+            {
+                testRunner.SkipScenario();
+            }
+            else
+            {
+                await this.ScenarioStartAsync();
+#line 6
+  await this.FeatureBackgroundAsync();
+#line hidden
+                global::Reqnroll.Table table83 = new global::Reqnroll.Table(new string[] {
+                            "Feld",
+                            "Wert"});
+                table83.AddRow(new string[] {
+                            "Name",
+                            "Sassicaia"});
+#line 145
+    await testRunner.GivenAsync("ich habe eine Verkostung:", ((string)(null)), table83, "Angenommen ");
+#line hidden
+#line 148
+    await testRunner.WhenAsync("ich den Eintrag \"Sassicaia\" lösche", ((string)(null)), ((global::Reqnroll.Table)(null)), "Wenn ");
+#line hidden
+#line 149
     await testRunner.ThenAsync("enthält mein Verkostungsbuch 0 Einträge", ((string)(null)), ((global::Reqnroll.Table)(null)), "Dann ");
 #line hidden
-#line 125
+            }
+            await this.ScenarioCleanupAsync();
+        }
+        
+        [Xunit.SkippableFactAttribute(DisplayName="Fremder Eintrag")]
+        [Xunit.TraitAttribute("FeatureTitle", "Verkostungsbuch")]
+        [Xunit.TraitAttribute("Description", "Fremder Eintrag")]
+        public async global::System.Threading.Tasks.Task FremderEintrag()
+        {
+            string[] tagsOfScenario = ((string[])(null));
+            global::System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new global::System.Collections.Specialized.OrderedDictionary();
+            global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Fremder Eintrag", null, tagsOfScenario, argumentsOfScenario, featureTags);
+#line 151
+  this.ScenarioInitialize(scenarioInfo);
+#line hidden
+            if ((global::Reqnroll.TagHelper.ContainsIgnoreTag(scenarioInfo.CombinedTags) || global::Reqnroll.TagHelper.ContainsIgnoreTag(featureTags)))
+            {
+                testRunner.SkipScenario();
+            }
+            else
+            {
+                await this.ScenarioStartAsync();
+#line 6
+  await this.FeatureBackgroundAsync();
+#line hidden
+                global::Reqnroll.Table table84 = new global::Reqnroll.Table(new string[] {
+                            "Feld",
+                            "Wert"});
+                table84.AddRow(new string[] {
+                            "Name",
+                            "Sassicaia"});
+#line 152
+    await testRunner.GivenAsync("ich habe eine Verkostung:", ((string)(null)), table84, "Angenommen ");
+#line hidden
+#line 155
+    await testRunner.AndAsync("ich bin als \"ben\" angemeldet", ((string)(null)), ((global::Reqnroll.Table)(null)), "Und ");
+#line hidden
+#line 156
+    await testRunner.ThenAsync("enthält mein Verkostungsbuch 0 Einträge", ((string)(null)), ((global::Reqnroll.Table)(null)), "Dann ");
+#line hidden
+#line 157
     await testRunner.WhenAsync("ich den Eintrag \"Sassicaia\" von Anna ändere oder lösche", ((string)(null)), ((global::Reqnroll.Table)(null)), "Wenn ");
 #line hidden
-#line 126
+#line 158
     await testRunner.ThenAsync("wird die Aktion abgelehnt mit \"nicht gefunden\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Dann ");
 #line hidden
             }
@@ -752,7 +919,7 @@ namespace WineCellar.Specs.Features
             string[] tagsOfScenario = ((string[])(null));
             global::System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new global::System.Collections.Specialized.OrderedDictionary();
             global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Verwendete Rebsorte lässt sich nicht löschen", null, tagsOfScenario, argumentsOfScenario, featureTags);
-#line 128
+#line 160
   this.ScenarioInitialize(scenarioInfo);
 #line hidden
             if ((global::Reqnroll.TagHelper.ContainsIgnoreTag(scenarioInfo.CombinedTags) || global::Reqnroll.TagHelper.ContainsIgnoreTag(featureTags)))
@@ -765,25 +932,25 @@ namespace WineCellar.Specs.Features
 #line 6
   await this.FeatureBackgroundAsync();
 #line hidden
-#line 129
+#line 161
     await testRunner.GivenAsync("ich habe die Rebsorte \"Zweigelt\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Angenommen ");
 #line hidden
-                global::Reqnroll.Table table81 = new global::Reqnroll.Table(new string[] {
+                global::Reqnroll.Table table85 = new global::Reqnroll.Table(new string[] {
                             "Feld",
                             "Wert"});
-                table81.AddRow(new string[] {
+                table85.AddRow(new string[] {
                             "Name",
                             "Zweigelt"});
-                table81.AddRow(new string[] {
+                table85.AddRow(new string[] {
                             "Rebsorten",
                             "Zweigelt"});
-#line 130
-    await testRunner.AndAsync("ich habe eine Verkostung:", ((string)(null)), table81, "Und ");
+#line 162
+    await testRunner.AndAsync("ich habe eine Verkostung:", ((string)(null)), table85, "Und ");
 #line hidden
-#line 134
+#line 166
     await testRunner.WhenAsync("ich die Rebsorte \"Zweigelt\" lösche", ((string)(null)), ((global::Reqnroll.Table)(null)), "Wenn ");
 #line hidden
-#line 135
+#line 167
     await testRunner.ThenAsync("wird die Aktion als Konflikt abgelehnt", ((string)(null)), ((global::Reqnroll.Table)(null)), "Dann ");
 #line hidden
             }
@@ -805,7 +972,7 @@ namespace WineCellar.Specs.Features
             argumentsOfScenario.Add("Eingabe", eingabe);
             argumentsOfScenario.Add("Wein", wein);
             global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Tippfehler und Umlaute", null, tagsOfScenario, argumentsOfScenario, featureTags);
-#line 139
+#line 171
   this.ScenarioInitialize(scenarioInfo);
 #line hidden
             if ((global::Reqnroll.TagHelper.ContainsIgnoreTag(scenarioInfo.CombinedTags) || global::Reqnroll.TagHelper.ContainsIgnoreTag(featureTags)))
@@ -818,16 +985,16 @@ namespace WineCellar.Specs.Features
 #line 6
   await this.FeatureBackgroundAsync();
 #line hidden
-#line 140
+#line 172
     await testRunner.GivenAsync("ich habe im Keller \"Sassicaia\" von \"Tenuta San Guido\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Angenommen ");
 #line hidden
-#line 141
+#line 173
     await testRunner.AndAsync("ich habe im Keller \"Grüner Veltliner Smaragd\" von \"Weingut Prager\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Und ");
 #line hidden
-#line 142
+#line 174
     await testRunner.WhenAsync(string.Format("ich nach \"{0}\" suche", eingabe), ((string)(null)), ((global::Reqnroll.Table)(null)), "Wenn ");
 #line hidden
-#line 143
+#line 175
     await testRunner.ThenAsync(string.Format("wird \"{0}\" vorgeschlagen", wein), ((string)(null)), ((global::Reqnroll.Table)(null)), "Dann ");
 #line hidden
             }
@@ -842,7 +1009,7 @@ namespace WineCellar.Specs.Features
             string[] tagsOfScenario = ((string[])(null));
             global::System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new global::System.Collections.Specialized.OrderedDictionary();
             global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Quellen Archiv und frühere Verkostung", null, tagsOfScenario, argumentsOfScenario, featureTags);
-#line 153
+#line 185
   this.ScenarioInitialize(scenarioInfo);
 #line hidden
             if ((global::Reqnroll.TagHelper.ContainsIgnoreTag(scenarioInfo.CombinedTags) || global::Reqnroll.TagHelper.ContainsIgnoreTag(featureTags)))
@@ -855,34 +1022,34 @@ namespace WineCellar.Specs.Features
 #line 6
   await this.FeatureBackgroundAsync();
 #line hidden
-#line 154
+#line 186
     await testRunner.GivenAsync("ich habe im Keller \"Blaufränkisch\" von \"Moric\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Angenommen ");
 #line hidden
-                global::Reqnroll.Table table82 = new global::Reqnroll.Table(new string[] {
+                global::Reqnroll.Table table86 = new global::Reqnroll.Table(new string[] {
                             "Feld",
                             "Wert"});
-                table82.AddRow(new string[] {
+                table86.AddRow(new string[] {
                             "Weingut",
                             "Gesellmann"});
-                table82.AddRow(new string[] {
+                table86.AddRow(new string[] {
                             "Name",
                             "Hochberg"});
-#line 155
-    await testRunner.AndAsync("ich habe eine Verkostung:", ((string)(null)), table82, "Und ");
+#line 187
+    await testRunner.AndAsync("ich habe eine Verkostung:", ((string)(null)), table86, "Und ");
 #line hidden
-#line 159
+#line 191
     await testRunner.WhenAsync("ich 1 Flasche \"Blaufränkisch\" trinke", ((string)(null)), ((global::Reqnroll.Table)(null)), "Wenn ");
 #line hidden
-#line 160
+#line 192
     await testRunner.AndAsync("ich nach \"blaufrankisch\" suche", ((string)(null)), ((global::Reqnroll.Table)(null)), "Und ");
 #line hidden
-#line 161
+#line 193
     await testRunner.ThenAsync("wird \"Blaufränkisch\" vorgeschlagen", ((string)(null)), ((global::Reqnroll.Table)(null)), "Dann ");
 #line hidden
-#line 162
+#line 194
     await testRunner.WhenAsync("ich nach \"hochbeg\" suche", ((string)(null)), ((global::Reqnroll.Table)(null)), "Wenn ");
 #line hidden
-#line 163
+#line 195
     await testRunner.ThenAsync("wird \"Hochberg\" vorgeschlagen", ((string)(null)), ((global::Reqnroll.Table)(null)), "Dann ");
 #line hidden
             }
@@ -897,7 +1064,7 @@ namespace WineCellar.Specs.Features
             string[] tagsOfScenario = ((string[])(null));
             global::System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new global::System.Collections.Specialized.OrderedDictionary();
             global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Gleicher Wein nur einmal", null, tagsOfScenario, argumentsOfScenario, featureTags);
-#line 165
+#line 197
   this.ScenarioInitialize(scenarioInfo);
 #line hidden
             if ((global::Reqnroll.TagHelper.ContainsIgnoreTag(scenarioInfo.CombinedTags) || global::Reqnroll.TagHelper.ContainsIgnoreTag(featureTags)))
@@ -910,34 +1077,34 @@ namespace WineCellar.Specs.Features
 #line 6
   await this.FeatureBackgroundAsync();
 #line hidden
-#line 166
+#line 198
     await testRunner.GivenAsync("ich habe im Keller \"Sassicaia\" von \"Tenuta San Guido\" mit Jahrgang 2021", ((string)(null)), ((global::Reqnroll.Table)(null)), "Angenommen ");
 #line hidden
-                global::Reqnroll.Table table83 = new global::Reqnroll.Table(new string[] {
+                global::Reqnroll.Table table87 = new global::Reqnroll.Table(new string[] {
                             "Feld",
                             "Wert"});
-                table83.AddRow(new string[] {
+                table87.AddRow(new string[] {
                             "Weingut",
                             "Tenuta San Guido"});
-                table83.AddRow(new string[] {
+                table87.AddRow(new string[] {
                             "Name",
                             "Sassicaia"});
-                table83.AddRow(new string[] {
+                table87.AddRow(new string[] {
                             "Jahrgang",
                             "2021"});
-                table83.AddRow(new string[] {
+                table87.AddRow(new string[] {
                             "Alkohol",
                             "13,5"});
-#line 167
-    await testRunner.AndAsync("ich habe eine Verkostung:", ((string)(null)), table83, "Und ");
+#line 199
+    await testRunner.AndAsync("ich habe eine Verkostung:", ((string)(null)), table87, "Und ");
 #line hidden
-#line 173
+#line 205
     await testRunner.WhenAsync("ich nach \"sassicaia\" suche", ((string)(null)), ((global::Reqnroll.Table)(null)), "Wenn ");
 #line hidden
-#line 174
+#line 206
     await testRunner.ThenAsync("enthalten die Vorschläge genau 1 Treffer", ((string)(null)), ((global::Reqnroll.Table)(null)), "Dann ");
 #line hidden
-#line 175
+#line 207
     await testRunner.AndAsync("der Vorschlag \"Sassicaia\" hat den Alkoholgehalt 13,5", ((string)(null)), ((global::Reqnroll.Table)(null)), "Und ");
 #line hidden
             }
@@ -952,7 +1119,7 @@ namespace WineCellar.Specs.Features
             string[] tagsOfScenario = ((string[])(null));
             global::System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new global::System.Collections.Specialized.OrderedDictionary();
             global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Vorschlag übernehmen", null, tagsOfScenario, argumentsOfScenario, featureTags);
-#line 177
+#line 209
   this.ScenarioInitialize(scenarioInfo);
 #line hidden
             if ((global::Reqnroll.TagHelper.ContainsIgnoreTag(scenarioInfo.CombinedTags) || global::Reqnroll.TagHelper.ContainsIgnoreTag(featureTags)))
@@ -965,36 +1132,40 @@ namespace WineCellar.Specs.Features
 #line 6
   await this.FeatureBackgroundAsync();
 #line hidden
-#line 178
+#line 210
     await testRunner.GivenAsync("ich habe die Rebsorte \"Grüner Veltliner\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Angenommen ");
 #line hidden
-                global::Reqnroll.Table table84 = new global::Reqnroll.Table(new string[] {
+                global::Reqnroll.Table table88 = new global::Reqnroll.Table(new string[] {
                             "Feld",
                             "Wert"});
-                table84.AddRow(new string[] {
+                table88.AddRow(new string[] {
                             "Weingut",
                             "Weingut Prager"});
-                table84.AddRow(new string[] {
+                table88.AddRow(new string[] {
                             "Name",
                             "Smaragd"});
-                table84.AddRow(new string[] {
+                table88.AddRow(new string[] {
                             "Rebsorten",
-                            "Grüner Veltliner"});
-                table84.AddRow(new string[] {
+                            "Grüner Veltliner 100"});
+                table88.AddRow(new string[] {
                             "Jahrgang",
                             "2022"});
-                table84.AddRow(new string[] {
+                table88.AddRow(new string[] {
                             "Alkohol",
                             "13,5"});
-#line 179
-    await testRunner.AndAsync("ich habe eine Verkostung:", ((string)(null)), table84, "Und ");
+#line 211
+    await testRunner.AndAsync("ich habe eine Verkostung:", ((string)(null)), table88, "Und ");
 #line hidden
-#line 186
+#line 218
     await testRunner.WhenAsync("ich nach \"prager smaragt\" suche", ((string)(null)), ((global::Reqnroll.Table)(null)), "Wenn ");
 #line hidden
-#line 187
+#line 219
     await testRunner.ThenAsync("schlägt der Vorschlag \"Smaragd\" Weingut \"Weingut Prager\", Jahrgang 2022, Alkohol " +
                         "13,5 und die Rebsorte \"Grüner Veltliner\" vor", ((string)(null)), ((global::Reqnroll.Table)(null)), "Dann ");
+#line hidden
+#line 220
+    await testRunner.AndAsync("schlägt der Vorschlag \"Smaragd\" die Rebsortenanteile \"Grüner Veltliner 100 %\" vor" +
+                        "", ((string)(null)), ((global::Reqnroll.Table)(null)), "Und ");
 #line hidden
             }
             await this.ScenarioCleanupAsync();
@@ -1008,7 +1179,7 @@ namespace WineCellar.Specs.Features
             string[] tagsOfScenario = ((string[])(null));
             global::System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new global::System.Collections.Specialized.OrderedDictionary();
             global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Kein Treffer", null, tagsOfScenario, argumentsOfScenario, featureTags);
-#line 189
+#line 222
   this.ScenarioInitialize(scenarioInfo);
 #line hidden
             if ((global::Reqnroll.TagHelper.ContainsIgnoreTag(scenarioInfo.CombinedTags) || global::Reqnroll.TagHelper.ContainsIgnoreTag(featureTags)))
@@ -1021,13 +1192,13 @@ namespace WineCellar.Specs.Features
 #line 6
   await this.FeatureBackgroundAsync();
 #line hidden
-#line 190
+#line 223
     await testRunner.GivenAsync("ich habe im Keller \"Sassicaia\" von \"Tenuta San Guido\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Angenommen ");
 #line hidden
-#line 191
+#line 224
     await testRunner.WhenAsync("ich nach \"Zweigelt Rubin Carnuntum\" suche", ((string)(null)), ((global::Reqnroll.Table)(null)), "Wenn ");
 #line hidden
-#line 192
+#line 225
     await testRunner.ThenAsync("gibt es keinen Vorschlag", ((string)(null)), ((global::Reqnroll.Table)(null)), "Dann ");
 #line hidden
             }
@@ -1042,7 +1213,7 @@ namespace WineCellar.Specs.Features
             string[] tagsOfScenario = ((string[])(null));
             global::System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new global::System.Collections.Specialized.OrderedDictionary();
             global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Nur eigene Daten", null, tagsOfScenario, argumentsOfScenario, featureTags);
-#line 194
+#line 227
   this.ScenarioInitialize(scenarioInfo);
 #line hidden
             if ((global::Reqnroll.TagHelper.ContainsIgnoreTag(scenarioInfo.CombinedTags) || global::Reqnroll.TagHelper.ContainsIgnoreTag(featureTags)))
@@ -1055,16 +1226,16 @@ namespace WineCellar.Specs.Features
 #line 6
   await this.FeatureBackgroundAsync();
 #line hidden
-#line 195
+#line 228
     await testRunner.GivenAsync("ich habe im Keller \"Sassicaia\" von \"Tenuta San Guido\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Angenommen ");
 #line hidden
-#line 196
+#line 229
     await testRunner.AndAsync("ich bin als \"ben\" angemeldet", ((string)(null)), ((global::Reqnroll.Table)(null)), "Und ");
 #line hidden
-#line 197
+#line 230
     await testRunner.WhenAsync("ich nach \"Sassicaia\" suche", ((string)(null)), ((global::Reqnroll.Table)(null)), "Wenn ");
 #line hidden
-#line 198
+#line 231
     await testRunner.ThenAsync("gibt es keinen Vorschlag", ((string)(null)), ((global::Reqnroll.Table)(null)), "Dann ");
 #line hidden
             }
@@ -1079,7 +1250,7 @@ namespace WineCellar.Specs.Features
             string[] tagsOfScenario = ((string[])(null));
             global::System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new global::System.Collections.Specialized.OrderedDictionary();
             global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Entwurf für eine Verkostung", null, tagsOfScenario, argumentsOfScenario, featureTags);
-#line 202
+#line 235
   this.ScenarioInitialize(scenarioInfo);
 #line hidden
             if ((global::Reqnroll.TagHelper.ContainsIgnoreTag(scenarioInfo.CombinedTags) || global::Reqnroll.TagHelper.ContainsIgnoreTag(featureTags)))
@@ -1092,16 +1263,16 @@ namespace WineCellar.Specs.Features
 #line 6
   await this.FeatureBackgroundAsync();
 #line hidden
-#line 203
+#line 236
     await testRunner.WhenAsync("ich ein Foto des Etiketts für eine Verkostung aufnehme", ((string)(null)), ((global::Reqnroll.Table)(null)), "Wenn ");
 #line hidden
-#line 204
+#line 237
     await testRunner.ThenAsync("ist der Entwurf für das Ziel \"Verkostung\" bestimmt", ((string)(null)), ((global::Reqnroll.Table)(null)), "Dann ");
 #line hidden
-#line 205
+#line 238
     await testRunner.AndAsync("ich habe heute 1 Recherchen verbraucht", ((string)(null)), ((global::Reqnroll.Table)(null)), "Und ");
 #line hidden
-#line 206
+#line 239
     await testRunner.AndAsync("der Hintergrunddienst wurde geweckt", ((string)(null)), ((global::Reqnroll.Table)(null)), "Und ");
 #line hidden
             }
@@ -1116,226 +1287,7 @@ namespace WineCellar.Specs.Features
             string[] tagsOfScenario = ((string[])(null));
             global::System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new global::System.Collections.Specialized.OrderedDictionary();
             global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Foto zu Verkostung übernehmen", null, tagsOfScenario, argumentsOfScenario, featureTags);
-#line 208
-  this.ScenarioInitialize(scenarioInfo);
-#line hidden
-            if ((global::Reqnroll.TagHelper.ContainsIgnoreTag(scenarioInfo.CombinedTags) || global::Reqnroll.TagHelper.ContainsIgnoreTag(featureTags)))
-            {
-                testRunner.SkipScenario();
-            }
-            else
-            {
-                await this.ScenarioStartAsync();
-#line 6
-  await this.FeatureBackgroundAsync();
-#line hidden
-                global::Reqnroll.Table table85 = new global::Reqnroll.Table(new string[] {
-                            "Feld",
-                            "Wert",
-                            "Herkunft"});
-                table85.AddRow(new string[] {
-                            "Name",
-                            "Sassicaia",
-                            "Etikett"});
-                table85.AddRow(new string[] {
-                            "Weingut",
-                            "Tenuta San Guido",
-                            "Etikett"});
-                table85.AddRow(new string[] {
-                            "Jahrgang",
-                            "2021",
-                            "Etikett"});
-                table85.AddRow(new string[] {
-                            "Alkohol",
-                            "13,5",
-                            "Etikett"});
-#line 209
-    await testRunner.GivenAsync("der Agent erkennt:", ((string)(null)), table85, "Angenommen ");
-#line hidden
-#line 215
-    await testRunner.AndAsync("ich habe ein Foto des Etiketts für eine Verkostung aufgenommen", ((string)(null)), ((global::Reqnroll.Table)(null)), "Und ");
-#line hidden
-#line 216
-    await testRunner.AndAsync("der Agent hat die Recherche abgeschlossen", ((string)(null)), ((global::Reqnroll.Table)(null)), "Und ");
-#line hidden
-#line 217
-    await testRunner.WhenAsync("ich den Entwurf als Verkostung mit der Bewertung \"4,5\" speichere", ((string)(null)), ((global::Reqnroll.Table)(null)), "Wenn ");
-#line hidden
-#line 218
-    await testRunner.ThenAsync("enthält mein Verkostungsbuch 1 Eintrag", ((string)(null)), ((global::Reqnroll.Table)(null)), "Dann ");
-#line hidden
-#line 219
-    await testRunner.AndAsync("der Eintrag \"Sassicaia\" hat Jahrgang 2021, Alkohol 13,5 und Bewertung \"4,5\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Und ");
-#line hidden
-#line 220
-    await testRunner.AndAsync("mein Keller und mein Archiv sind unverändert leer", ((string)(null)), ((global::Reqnroll.Table)(null)), "Und ");
-#line hidden
-#line 221
-    await testRunner.AndAsync("sehe ich keine Entwürfe", ((string)(null)), ((global::Reqnroll.Table)(null)), "Und ");
-#line hidden
-#line 222
-    await testRunner.AndAsync("es sind keine Bilder mehr gespeichert", ((string)(null)), ((global::Reqnroll.Table)(null)), "Und ");
-#line hidden
-            }
-            await this.ScenarioCleanupAsync();
-        }
-        
-        [Xunit.SkippableFactAttribute(DisplayName="Entwurf erst nach Speichern übernommen")]
-        [Xunit.TraitAttribute("FeatureTitle", "Verkostungsbuch")]
-        [Xunit.TraitAttribute("Description", "Entwurf erst nach Speichern übernommen")]
-        public async global::System.Threading.Tasks.Task EntwurfErstNachSpeichernUbernommen()
-        {
-            string[] tagsOfScenario = ((string[])(null));
-            global::System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new global::System.Collections.Specialized.OrderedDictionary();
-            global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Entwurf erst nach Speichern übernommen", null, tagsOfScenario, argumentsOfScenario, featureTags);
-#line 224
-  this.ScenarioInitialize(scenarioInfo);
-#line hidden
-            if ((global::Reqnroll.TagHelper.ContainsIgnoreTag(scenarioInfo.CombinedTags) || global::Reqnroll.TagHelper.ContainsIgnoreTag(featureTags)))
-            {
-                testRunner.SkipScenario();
-            }
-            else
-            {
-                await this.ScenarioStartAsync();
-#line 6
-  await this.FeatureBackgroundAsync();
-#line hidden
-                global::Reqnroll.Table table86 = new global::Reqnroll.Table(new string[] {
-                            "Feld",
-                            "Wert",
-                            "Herkunft"});
-                table86.AddRow(new string[] {
-                            "Name",
-                            "Sassicaia",
-                            "Etikett"});
-#line 225
-    await testRunner.GivenAsync("der Agent erkennt:", ((string)(null)), table86, "Angenommen ");
-#line hidden
-#line 228
-    await testRunner.AndAsync("ich habe ein Foto des Etiketts für eine Verkostung aufgenommen", ((string)(null)), ((global::Reqnroll.Table)(null)), "Und ");
-#line hidden
-#line 229
-    await testRunner.AndAsync("der Agent hat die Recherche abgeschlossen", ((string)(null)), ((global::Reqnroll.Table)(null)), "Und ");
-#line hidden
-#line 230
-    await testRunner.WhenAsync("ich den Entwurf öffne", ((string)(null)), ((global::Reqnroll.Table)(null)), "Wenn ");
-#line hidden
-#line 231
-    await testRunner.ThenAsync("hat der Entwurf den Status \"fertig\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Dann ");
-#line hidden
-#line 232
-    await testRunner.AndAsync("enthält mein Verkostungsbuch 0 Einträge", ((string)(null)), ((global::Reqnroll.Table)(null)), "Und ");
-#line hidden
-            }
-            await this.ScenarioCleanupAsync();
-        }
-        
-        [Xunit.SkippableFactAttribute(DisplayName="Verkostungsentwurf nicht als Wein übernehmbar")]
-        [Xunit.TraitAttribute("FeatureTitle", "Verkostungsbuch")]
-        [Xunit.TraitAttribute("Description", "Verkostungsentwurf nicht als Wein übernehmbar")]
-        public async global::System.Threading.Tasks.Task VerkostungsentwurfNichtAlsWeinUbernehmbar()
-        {
-            string[] tagsOfScenario = ((string[])(null));
-            global::System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new global::System.Collections.Specialized.OrderedDictionary();
-            global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Verkostungsentwurf nicht als Wein übernehmbar", null, tagsOfScenario, argumentsOfScenario, featureTags);
-#line 234
-  this.ScenarioInitialize(scenarioInfo);
-#line hidden
-            if ((global::Reqnroll.TagHelper.ContainsIgnoreTag(scenarioInfo.CombinedTags) || global::Reqnroll.TagHelper.ContainsIgnoreTag(featureTags)))
-            {
-                testRunner.SkipScenario();
-            }
-            else
-            {
-                await this.ScenarioStartAsync();
-#line 6
-  await this.FeatureBackgroundAsync();
-#line hidden
-                global::Reqnroll.Table table87 = new global::Reqnroll.Table(new string[] {
-                            "Feld",
-                            "Wert",
-                            "Herkunft"});
-                table87.AddRow(new string[] {
-                            "Name",
-                            "Sassicaia",
-                            "Etikett"});
-#line 235
-    await testRunner.GivenAsync("der Agent erkennt:", ((string)(null)), table87, "Angenommen ");
-#line hidden
-#line 238
-    await testRunner.AndAsync("ich habe ein Foto des Etiketts für eine Verkostung aufgenommen", ((string)(null)), ((global::Reqnroll.Table)(null)), "Und ");
-#line hidden
-#line 239
-    await testRunner.AndAsync("der Agent hat die Recherche abgeschlossen", ((string)(null)), ((global::Reqnroll.Table)(null)), "Und ");
-#line hidden
-#line 240
-    await testRunner.WhenAsync("ich versuche, den Entwurf als Wein zu übernehmen", ((string)(null)), ((global::Reqnroll.Table)(null)), "Wenn ");
-#line hidden
 #line 241
-    await testRunner.ThenAsync("wird die Aktion als Konflikt abgelehnt mit \"Verkostung\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Dann ");
-#line hidden
-            }
-            await this.ScenarioCleanupAsync();
-        }
-        
-        [Xunit.SkippableFactAttribute(DisplayName="Keller-Entwurf nicht als Verkostung übernehmbar")]
-        [Xunit.TraitAttribute("FeatureTitle", "Verkostungsbuch")]
-        [Xunit.TraitAttribute("Description", "Keller-Entwurf nicht als Verkostung übernehmbar")]
-        public async global::System.Threading.Tasks.Task Keller_EntwurfNichtAlsVerkostungUbernehmbar()
-        {
-            string[] tagsOfScenario = ((string[])(null));
-            global::System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new global::System.Collections.Specialized.OrderedDictionary();
-            global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Keller-Entwurf nicht als Verkostung übernehmbar", null, tagsOfScenario, argumentsOfScenario, featureTags);
-#line 243
-  this.ScenarioInitialize(scenarioInfo);
-#line hidden
-            if ((global::Reqnroll.TagHelper.ContainsIgnoreTag(scenarioInfo.CombinedTags) || global::Reqnroll.TagHelper.ContainsIgnoreTag(featureTags)))
-            {
-                testRunner.SkipScenario();
-            }
-            else
-            {
-                await this.ScenarioStartAsync();
-#line 6
-  await this.FeatureBackgroundAsync();
-#line hidden
-                global::Reqnroll.Table table88 = new global::Reqnroll.Table(new string[] {
-                            "Feld",
-                            "Wert",
-                            "Herkunft"});
-                table88.AddRow(new string[] {
-                            "Name",
-                            "Sassicaia",
-                            "Etikett"});
-#line 244
-    await testRunner.GivenAsync("der Agent erkennt:", ((string)(null)), table88, "Angenommen ");
-#line hidden
-#line 247
-    await testRunner.AndAsync("ich habe ein Foto des Etiketts aufgenommen", ((string)(null)), ((global::Reqnroll.Table)(null)), "Und ");
-#line hidden
-#line 248
-    await testRunner.AndAsync("der Agent hat die Recherche abgeschlossen", ((string)(null)), ((global::Reqnroll.Table)(null)), "Und ");
-#line hidden
-#line 249
-    await testRunner.WhenAsync("ich den Entwurf als Verkostung mit der Bewertung \"4\" speichere", ((string)(null)), ((global::Reqnroll.Table)(null)), "Wenn ");
-#line hidden
-#line 250
-    await testRunner.ThenAsync("wird die Aktion als Konflikt abgelehnt mit \"Keller\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Dann ");
-#line hidden
-            }
-            await this.ScenarioCleanupAsync();
-        }
-        
-        [Xunit.SkippableFactAttribute(DisplayName="Alkoholgehalt vom Etikett")]
-        [Xunit.TraitAttribute("FeatureTitle", "Verkostungsbuch")]
-        [Xunit.TraitAttribute("Description", "Alkoholgehalt vom Etikett")]
-        public async global::System.Threading.Tasks.Task AlkoholgehaltVomEtikett()
-        {
-            string[] tagsOfScenario = ((string[])(null));
-            global::System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new global::System.Collections.Specialized.OrderedDictionary();
-            global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Alkoholgehalt vom Etikett", null, tagsOfScenario, argumentsOfScenario, featureTags);
-#line 252
   this.ScenarioInitialize(scenarioInfo);
 #line hidden
             if ((global::Reqnroll.TagHelper.ContainsIgnoreTag(scenarioInfo.CombinedTags) || global::Reqnroll.TagHelper.ContainsIgnoreTag(featureTags)))
@@ -1354,37 +1306,60 @@ namespace WineCellar.Specs.Features
                             "Herkunft"});
                 table89.AddRow(new string[] {
                             "Name",
-                            "Wein",
+                            "Sassicaia",
+                            "Etikett"});
+                table89.AddRow(new string[] {
+                            "Weingut",
+                            "Tenuta San Guido",
+                            "Etikett"});
+                table89.AddRow(new string[] {
+                            "Jahrgang",
+                            "2021",
                             "Etikett"});
                 table89.AddRow(new string[] {
                             "Alkohol",
                             "13,5",
                             "Etikett"});
-#line 253
+#line 242
     await testRunner.GivenAsync("der Agent erkennt:", ((string)(null)), table89, "Angenommen ");
 #line hidden
-#line 257
-    await testRunner.AndAsync("ich habe ein Foto des Etiketts aufgenommen", ((string)(null)), ((global::Reqnroll.Table)(null)), "Und ");
+#line 248
+    await testRunner.AndAsync("ich habe ein Foto des Etiketts für eine Verkostung aufgenommen", ((string)(null)), ((global::Reqnroll.Table)(null)), "Und ");
 #line hidden
-#line 258
-    await testRunner.WhenAsync("der Agent die Recherche abschließt", ((string)(null)), ((global::Reqnroll.Table)(null)), "Wenn ");
+#line 249
+    await testRunner.AndAsync("der Agent hat die Recherche abgeschlossen", ((string)(null)), ((global::Reqnroll.Table)(null)), "Und ");
 #line hidden
-#line 259
-    await testRunner.ThenAsync("hat der Entwurf den Alkoholgehalt 13,5 vom Etikett", ((string)(null)), ((global::Reqnroll.Table)(null)), "Dann ");
+#line 250
+    await testRunner.WhenAsync("ich den Entwurf als Verkostung mit der Bewertung \"4,5\" speichere", ((string)(null)), ((global::Reqnroll.Table)(null)), "Wenn ");
+#line hidden
+#line 251
+    await testRunner.ThenAsync("enthält mein Verkostungsbuch 1 Eintrag", ((string)(null)), ((global::Reqnroll.Table)(null)), "Dann ");
+#line hidden
+#line 252
+    await testRunner.AndAsync("der Eintrag \"Sassicaia\" hat Jahrgang 2021, Alkohol 13,5 und Bewertung \"4,5\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Und ");
+#line hidden
+#line 253
+    await testRunner.AndAsync("mein Keller und mein Archiv sind unverändert leer", ((string)(null)), ((global::Reqnroll.Table)(null)), "Und ");
+#line hidden
+#line 254
+    await testRunner.AndAsync("sehe ich keine Entwürfe", ((string)(null)), ((global::Reqnroll.Table)(null)), "Und ");
+#line hidden
+#line 255
+    await testRunner.AndAsync("es sind keine Bilder mehr gespeichert", ((string)(null)), ((global::Reqnroll.Table)(null)), "Und ");
 #line hidden
             }
             await this.ScenarioCleanupAsync();
         }
         
-        [Xunit.SkippableFactAttribute(DisplayName="Unplausibler Alkoholgehalt")]
+        [Xunit.SkippableFactAttribute(DisplayName="Entwurf erst nach Speichern übernommen")]
         [Xunit.TraitAttribute("FeatureTitle", "Verkostungsbuch")]
-        [Xunit.TraitAttribute("Description", "Unplausibler Alkoholgehalt")]
-        public async global::System.Threading.Tasks.Task UnplausiblerAlkoholgehalt()
+        [Xunit.TraitAttribute("Description", "Entwurf erst nach Speichern übernommen")]
+        public async global::System.Threading.Tasks.Task EntwurfErstNachSpeichernUbernommen()
         {
             string[] tagsOfScenario = ((string[])(null));
             global::System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new global::System.Collections.Specialized.OrderedDictionary();
-            global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Unplausibler Alkoholgehalt", null, tagsOfScenario, argumentsOfScenario, featureTags);
-#line 261
+            global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Entwurf erst nach Speichern übernommen", null, tagsOfScenario, argumentsOfScenario, featureTags);
+#line 257
   this.ScenarioInitialize(scenarioInfo);
 #line hidden
             if ((global::Reqnroll.TagHelper.ContainsIgnoreTag(scenarioInfo.CombinedTags) || global::Reqnroll.TagHelper.ContainsIgnoreTag(featureTags)))
@@ -1403,37 +1378,39 @@ namespace WineCellar.Specs.Features
                             "Herkunft"});
                 table90.AddRow(new string[] {
                             "Name",
-                            "Wein",
+                            "Sassicaia",
                             "Etikett"});
-                table90.AddRow(new string[] {
-                            "Alkohol",
-                            "135",
-                            "Etikett"});
-#line 262
+#line 258
     await testRunner.GivenAsync("der Agent erkennt:", ((string)(null)), table90, "Angenommen ");
 #line hidden
-#line 266
-    await testRunner.AndAsync("ich habe ein Foto des Etiketts aufgenommen", ((string)(null)), ((global::Reqnroll.Table)(null)), "Und ");
+#line 261
+    await testRunner.AndAsync("ich habe ein Foto des Etiketts für eine Verkostung aufgenommen", ((string)(null)), ((global::Reqnroll.Table)(null)), "Und ");
 #line hidden
-#line 267
-    await testRunner.WhenAsync("der Agent die Recherche abschließt", ((string)(null)), ((global::Reqnroll.Table)(null)), "Wenn ");
+#line 262
+    await testRunner.AndAsync("der Agent hat die Recherche abgeschlossen", ((string)(null)), ((global::Reqnroll.Table)(null)), "Und ");
 #line hidden
-#line 268
-    await testRunner.ThenAsync("hat der Entwurf keinen Alkoholgehalt", ((string)(null)), ((global::Reqnroll.Table)(null)), "Dann ");
+#line 263
+    await testRunner.WhenAsync("ich den Entwurf öffne", ((string)(null)), ((global::Reqnroll.Table)(null)), "Wenn ");
+#line hidden
+#line 264
+    await testRunner.ThenAsync("hat der Entwurf den Status \"fertig\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Dann ");
+#line hidden
+#line 265
+    await testRunner.AndAsync("enthält mein Verkostungsbuch 0 Einträge", ((string)(null)), ((global::Reqnroll.Table)(null)), "Und ");
 #line hidden
             }
             await this.ScenarioCleanupAsync();
         }
         
-        [Xunit.SkippableFactAttribute(DisplayName="Wein mit KI finden")]
+        [Xunit.SkippableFactAttribute(DisplayName="Verkostungsentwurf nicht als Wein übernehmbar")]
         [Xunit.TraitAttribute("FeatureTitle", "Verkostungsbuch")]
-        [Xunit.TraitAttribute("Description", "Wein mit KI finden")]
-        public async global::System.Threading.Tasks.Task WeinMitKIFinden()
+        [Xunit.TraitAttribute("Description", "Verkostungsentwurf nicht als Wein übernehmbar")]
+        public async global::System.Threading.Tasks.Task VerkostungsentwurfNichtAlsWeinUbernehmbar()
         {
             string[] tagsOfScenario = ((string[])(null));
             global::System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new global::System.Collections.Specialized.OrderedDictionary();
-            global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Wein mit KI finden", null, tagsOfScenario, argumentsOfScenario, featureTags);
-#line 272
+            global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Verkostungsentwurf nicht als Wein übernehmbar", null, tagsOfScenario, argumentsOfScenario, featureTags);
+#line 267
   this.ScenarioInitialize(scenarioInfo);
 #line hidden
             if ((global::Reqnroll.TagHelper.ContainsIgnoreTag(scenarioInfo.CombinedTags) || global::Reqnroll.TagHelper.ContainsIgnoreTag(featureTags)))
@@ -1451,40 +1428,237 @@ namespace WineCellar.Specs.Features
                             "Wert",
                             "Herkunft"});
                 table91.AddRow(new string[] {
+                            "Name",
+                            "Sassicaia",
+                            "Etikett"});
+#line 268
+    await testRunner.GivenAsync("der Agent erkennt:", ((string)(null)), table91, "Angenommen ");
+#line hidden
+#line 271
+    await testRunner.AndAsync("ich habe ein Foto des Etiketts für eine Verkostung aufgenommen", ((string)(null)), ((global::Reqnroll.Table)(null)), "Und ");
+#line hidden
+#line 272
+    await testRunner.AndAsync("der Agent hat die Recherche abgeschlossen", ((string)(null)), ((global::Reqnroll.Table)(null)), "Und ");
+#line hidden
+#line 273
+    await testRunner.WhenAsync("ich versuche, den Entwurf als Wein zu übernehmen", ((string)(null)), ((global::Reqnroll.Table)(null)), "Wenn ");
+#line hidden
+#line 274
+    await testRunner.ThenAsync("wird die Aktion als Konflikt abgelehnt mit \"Verkostung\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Dann ");
+#line hidden
+            }
+            await this.ScenarioCleanupAsync();
+        }
+        
+        [Xunit.SkippableFactAttribute(DisplayName="Keller-Entwurf nicht als Verkostung übernehmbar")]
+        [Xunit.TraitAttribute("FeatureTitle", "Verkostungsbuch")]
+        [Xunit.TraitAttribute("Description", "Keller-Entwurf nicht als Verkostung übernehmbar")]
+        public async global::System.Threading.Tasks.Task Keller_EntwurfNichtAlsVerkostungUbernehmbar()
+        {
+            string[] tagsOfScenario = ((string[])(null));
+            global::System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new global::System.Collections.Specialized.OrderedDictionary();
+            global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Keller-Entwurf nicht als Verkostung übernehmbar", null, tagsOfScenario, argumentsOfScenario, featureTags);
+#line 276
+  this.ScenarioInitialize(scenarioInfo);
+#line hidden
+            if ((global::Reqnroll.TagHelper.ContainsIgnoreTag(scenarioInfo.CombinedTags) || global::Reqnroll.TagHelper.ContainsIgnoreTag(featureTags)))
+            {
+                testRunner.SkipScenario();
+            }
+            else
+            {
+                await this.ScenarioStartAsync();
+#line 6
+  await this.FeatureBackgroundAsync();
+#line hidden
+                global::Reqnroll.Table table92 = new global::Reqnroll.Table(new string[] {
+                            "Feld",
+                            "Wert",
+                            "Herkunft"});
+                table92.AddRow(new string[] {
+                            "Name",
+                            "Sassicaia",
+                            "Etikett"});
+#line 277
+    await testRunner.GivenAsync("der Agent erkennt:", ((string)(null)), table92, "Angenommen ");
+#line hidden
+#line 280
+    await testRunner.AndAsync("ich habe ein Foto des Etiketts aufgenommen", ((string)(null)), ((global::Reqnroll.Table)(null)), "Und ");
+#line hidden
+#line 281
+    await testRunner.AndAsync("der Agent hat die Recherche abgeschlossen", ((string)(null)), ((global::Reqnroll.Table)(null)), "Und ");
+#line hidden
+#line 282
+    await testRunner.WhenAsync("ich den Entwurf als Verkostung mit der Bewertung \"4\" speichere", ((string)(null)), ((global::Reqnroll.Table)(null)), "Wenn ");
+#line hidden
+#line 283
+    await testRunner.ThenAsync("wird die Aktion als Konflikt abgelehnt mit \"Keller\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Dann ");
+#line hidden
+            }
+            await this.ScenarioCleanupAsync();
+        }
+        
+        [Xunit.SkippableFactAttribute(DisplayName="Alkoholgehalt vom Etikett")]
+        [Xunit.TraitAttribute("FeatureTitle", "Verkostungsbuch")]
+        [Xunit.TraitAttribute("Description", "Alkoholgehalt vom Etikett")]
+        public async global::System.Threading.Tasks.Task AlkoholgehaltVomEtikett()
+        {
+            string[] tagsOfScenario = ((string[])(null));
+            global::System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new global::System.Collections.Specialized.OrderedDictionary();
+            global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Alkoholgehalt vom Etikett", null, tagsOfScenario, argumentsOfScenario, featureTags);
+#line 285
+  this.ScenarioInitialize(scenarioInfo);
+#line hidden
+            if ((global::Reqnroll.TagHelper.ContainsIgnoreTag(scenarioInfo.CombinedTags) || global::Reqnroll.TagHelper.ContainsIgnoreTag(featureTags)))
+            {
+                testRunner.SkipScenario();
+            }
+            else
+            {
+                await this.ScenarioStartAsync();
+#line 6
+  await this.FeatureBackgroundAsync();
+#line hidden
+                global::Reqnroll.Table table93 = new global::Reqnroll.Table(new string[] {
+                            "Feld",
+                            "Wert",
+                            "Herkunft"});
+                table93.AddRow(new string[] {
+                            "Name",
+                            "Wein",
+                            "Etikett"});
+                table93.AddRow(new string[] {
+                            "Alkohol",
+                            "13,5",
+                            "Etikett"});
+#line 286
+    await testRunner.GivenAsync("der Agent erkennt:", ((string)(null)), table93, "Angenommen ");
+#line hidden
+#line 290
+    await testRunner.AndAsync("ich habe ein Foto des Etiketts aufgenommen", ((string)(null)), ((global::Reqnroll.Table)(null)), "Und ");
+#line hidden
+#line 291
+    await testRunner.WhenAsync("der Agent die Recherche abschließt", ((string)(null)), ((global::Reqnroll.Table)(null)), "Wenn ");
+#line hidden
+#line 292
+    await testRunner.ThenAsync("hat der Entwurf den Alkoholgehalt 13,5 vom Etikett", ((string)(null)), ((global::Reqnroll.Table)(null)), "Dann ");
+#line hidden
+            }
+            await this.ScenarioCleanupAsync();
+        }
+        
+        [Xunit.SkippableFactAttribute(DisplayName="Unplausibler Alkoholgehalt")]
+        [Xunit.TraitAttribute("FeatureTitle", "Verkostungsbuch")]
+        [Xunit.TraitAttribute("Description", "Unplausibler Alkoholgehalt")]
+        public async global::System.Threading.Tasks.Task UnplausiblerAlkoholgehalt()
+        {
+            string[] tagsOfScenario = ((string[])(null));
+            global::System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new global::System.Collections.Specialized.OrderedDictionary();
+            global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Unplausibler Alkoholgehalt", null, tagsOfScenario, argumentsOfScenario, featureTags);
+#line 294
+  this.ScenarioInitialize(scenarioInfo);
+#line hidden
+            if ((global::Reqnroll.TagHelper.ContainsIgnoreTag(scenarioInfo.CombinedTags) || global::Reqnroll.TagHelper.ContainsIgnoreTag(featureTags)))
+            {
+                testRunner.SkipScenario();
+            }
+            else
+            {
+                await this.ScenarioStartAsync();
+#line 6
+  await this.FeatureBackgroundAsync();
+#line hidden
+                global::Reqnroll.Table table94 = new global::Reqnroll.Table(new string[] {
+                            "Feld",
+                            "Wert",
+                            "Herkunft"});
+                table94.AddRow(new string[] {
+                            "Name",
+                            "Wein",
+                            "Etikett"});
+                table94.AddRow(new string[] {
+                            "Alkohol",
+                            "135",
+                            "Etikett"});
+#line 295
+    await testRunner.GivenAsync("der Agent erkennt:", ((string)(null)), table94, "Angenommen ");
+#line hidden
+#line 299
+    await testRunner.AndAsync("ich habe ein Foto des Etiketts aufgenommen", ((string)(null)), ((global::Reqnroll.Table)(null)), "Und ");
+#line hidden
+#line 300
+    await testRunner.WhenAsync("der Agent die Recherche abschließt", ((string)(null)), ((global::Reqnroll.Table)(null)), "Wenn ");
+#line hidden
+#line 301
+    await testRunner.ThenAsync("hat der Entwurf keinen Alkoholgehalt", ((string)(null)), ((global::Reqnroll.Table)(null)), "Dann ");
+#line hidden
+            }
+            await this.ScenarioCleanupAsync();
+        }
+        
+        [Xunit.SkippableFactAttribute(DisplayName="Wein mit KI finden")]
+        [Xunit.TraitAttribute("FeatureTitle", "Verkostungsbuch")]
+        [Xunit.TraitAttribute("Description", "Wein mit KI finden")]
+        public async global::System.Threading.Tasks.Task WeinMitKIFinden()
+        {
+            string[] tagsOfScenario = ((string[])(null));
+            global::System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new global::System.Collections.Specialized.OrderedDictionary();
+            global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Wein mit KI finden", null, tagsOfScenario, argumentsOfScenario, featureTags);
+#line 305
+  this.ScenarioInitialize(scenarioInfo);
+#line hidden
+            if ((global::Reqnroll.TagHelper.ContainsIgnoreTag(scenarioInfo.CombinedTags) || global::Reqnroll.TagHelper.ContainsIgnoreTag(featureTags)))
+            {
+                testRunner.SkipScenario();
+            }
+            else
+            {
+                await this.ScenarioStartAsync();
+#line 6
+  await this.FeatureBackgroundAsync();
+#line hidden
+                global::Reqnroll.Table table95 = new global::Reqnroll.Table(new string[] {
+                            "Feld",
+                            "Wert",
+                            "Herkunft"});
+                table95.AddRow(new string[] {
                             "Weingut",
                             "Gesellmann",
                             "Web"});
-                table91.AddRow(new string[] {
+                table95.AddRow(new string[] {
                             "Name",
                             "Bela Rex",
                             "Web"});
-                table91.AddRow(new string[] {
+                table95.AddRow(new string[] {
                             "Alkohol",
                             "14",
                             "Web"});
-                table91.AddRow(new string[] {
+                table95.AddRow(new string[] {
                             "Rebsorten",
-                            "Blaufränkisch",
+                            "Blaufränkisch 60, Zweigelt 40",
                             "Web"});
-#line 273
-    await testRunner.GivenAsync("der Agent erkennt:", ((string)(null)), table91, "Angenommen ");
+#line 306
+    await testRunner.GivenAsync("der Agent erkennt:", ((string)(null)), table95, "Angenommen ");
 #line hidden
-#line 279
+#line 312
     await testRunner.WhenAsync("ich mit KI nach \"bela rex gesellman\" suche", ((string)(null)), ((global::Reqnroll.Table)(null)), "Wenn ");
 #line hidden
-#line 280
+#line 313
     await testRunner.ThenAsync("erkennt die KI Weingut \"Gesellmann\", Bezeichnung \"Bela Rex\" und Alkohol 14", ((string)(null)), ((global::Reqnroll.Table)(null)), "Dann ");
 #line hidden
-#line 281
+#line 314
     await testRunner.AndAsync("erkennt die KI die Rebsorte \"Blaufränkisch\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Und ");
 #line hidden
-#line 282
+#line 315
+    await testRunner.AndAsync("erkennt die KI die Rebsortenanteile \"Blaufränkisch 60 %, Zweigelt 40 %\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Und ");
+#line hidden
+#line 316
     await testRunner.AndAsync("die KI wurde ohne Foto mit dem Text \"bela rex gesellman\" befragt", ((string)(null)), ((global::Reqnroll.Table)(null)), "Und ");
 #line hidden
-#line 283
+#line 317
     await testRunner.AndAsync("ich habe heute 1 Recherchen verbraucht", ((string)(null)), ((global::Reqnroll.Table)(null)), "Und ");
 #line hidden
-#line 284
+#line 318
     await testRunner.AndAsync("enthält mein Verkostungsbuch 0 Einträge", ((string)(null)), ((global::Reqnroll.Table)(null)), "Und ");
 #line hidden
             }
@@ -1499,7 +1673,7 @@ namespace WineCellar.Specs.Features
             string[] tagsOfScenario = ((string[])(null));
             global::System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new global::System.Collections.Specialized.OrderedDictionary();
             global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("KI findet keinen Wein", null, tagsOfScenario, argumentsOfScenario, featureTags);
-#line 286
+#line 320
   this.ScenarioInitialize(scenarioInfo);
 #line hidden
             if ((global::Reqnroll.TagHelper.ContainsIgnoreTag(scenarioInfo.CombinedTags) || global::Reqnroll.TagHelper.ContainsIgnoreTag(featureTags)))
@@ -1512,16 +1686,16 @@ namespace WineCellar.Specs.Features
 #line 6
   await this.FeatureBackgroundAsync();
 #line hidden
-#line 287
+#line 321
     await testRunner.GivenAsync("der Agent erkennt keinen Wein", ((string)(null)), ((global::Reqnroll.Table)(null)), "Angenommen ");
 #line hidden
-#line 288
+#line 322
     await testRunner.WhenAsync("ich mit KI nach \"asdfgh\" suche", ((string)(null)), ((global::Reqnroll.Table)(null)), "Wenn ");
 #line hidden
-#line 289
+#line 323
     await testRunner.ThenAsync("wird die Aktion abgelehnt mit \"kein passender Wein\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Dann ");
 #line hidden
-#line 290
+#line 324
     await testRunner.AndAsync("ich habe heute 1 Recherchen verbraucht", ((string)(null)), ((global::Reqnroll.Table)(null)), "Und ");
 #line hidden
             }
@@ -1536,7 +1710,7 @@ namespace WineCellar.Specs.Features
             string[] tagsOfScenario = ((string[])(null));
             global::System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new global::System.Collections.Specialized.OrderedDictionary();
             global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Zu kurzer Suchtext", null, tagsOfScenario, argumentsOfScenario, featureTags);
-#line 292
+#line 326
   this.ScenarioInitialize(scenarioInfo);
 #line hidden
             if ((global::Reqnroll.TagHelper.ContainsIgnoreTag(scenarioInfo.CombinedTags) || global::Reqnroll.TagHelper.ContainsIgnoreTag(featureTags)))
@@ -1549,16 +1723,16 @@ namespace WineCellar.Specs.Features
 #line 6
   await this.FeatureBackgroundAsync();
 #line hidden
-#line 293
+#line 327
     await testRunner.WhenAsync("ich mit KI nach \"ab\" suche", ((string)(null)), ((global::Reqnroll.Table)(null)), "Wenn ");
 #line hidden
-#line 294
+#line 328
     await testRunner.ThenAsync("wird die Aktion abgelehnt mit \"drei Zeichen\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Dann ");
 #line hidden
-#line 295
+#line 329
     await testRunner.AndAsync("die KI wurde nicht befragt", ((string)(null)), ((global::Reqnroll.Table)(null)), "Und ");
 #line hidden
-#line 296
+#line 330
     await testRunner.AndAsync("ich habe heute 0 Recherchen verbraucht", ((string)(null)), ((global::Reqnroll.Table)(null)), "Und ");
 #line hidden
             }
@@ -1573,7 +1747,7 @@ namespace WineCellar.Specs.Features
             string[] tagsOfScenario = ((string[])(null));
             global::System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new global::System.Collections.Specialized.OrderedDictionary();
             global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Tageslimit erreicht", null, tagsOfScenario, argumentsOfScenario, featureTags);
-#line 298
+#line 332
   this.ScenarioInitialize(scenarioInfo);
 #line hidden
             if ((global::Reqnroll.TagHelper.ContainsIgnoreTag(scenarioInfo.CombinedTags) || global::Reqnroll.TagHelper.ContainsIgnoreTag(featureTags)))
@@ -1586,16 +1760,16 @@ namespace WineCellar.Specs.Features
 #line 6
   await this.FeatureBackgroundAsync();
 #line hidden
-#line 299
+#line 333
     await testRunner.GivenAsync("das Tageslimit ist 2 und ich habe heute 2 Recherchen gestartet", ((string)(null)), ((global::Reqnroll.Table)(null)), "Angenommen ");
 #line hidden
-#line 300
+#line 334
     await testRunner.WhenAsync("ich mit KI nach \"bela rex\" suche", ((string)(null)), ((global::Reqnroll.Table)(null)), "Wenn ");
 #line hidden
-#line 301
+#line 335
     await testRunner.ThenAsync("wird die Aktion abgelehnt mit \"Tageslimit\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Dann ");
 #line hidden
-#line 302
+#line 336
     await testRunner.AndAsync("die KI wurde nicht befragt", ((string)(null)), ((global::Reqnroll.Table)(null)), "Und ");
 #line hidden
             }
@@ -1610,7 +1784,7 @@ namespace WineCellar.Specs.Features
             string[] tagsOfScenario = ((string[])(null));
             global::System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new global::System.Collections.Specialized.OrderedDictionary();
             global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Ohne API-Schlüssel", null, tagsOfScenario, argumentsOfScenario, featureTags);
-#line 304
+#line 338
   this.ScenarioInitialize(scenarioInfo);
 #line hidden
             if ((global::Reqnroll.TagHelper.ContainsIgnoreTag(scenarioInfo.CombinedTags) || global::Reqnroll.TagHelper.ContainsIgnoreTag(featureTags)))
@@ -1623,16 +1797,16 @@ namespace WineCellar.Specs.Features
 #line 6
   await this.FeatureBackgroundAsync();
 #line hidden
-#line 305
+#line 339
     await testRunner.GivenAsync("der Server hat keinen API-Schlüssel für den KI-Dienst", ((string)(null)), ((global::Reqnroll.Table)(null)), "Angenommen ");
 #line hidden
-#line 306
+#line 340
     await testRunner.WhenAsync("ich mit KI nach \"bela rex\" suche", ((string)(null)), ((global::Reqnroll.Table)(null)), "Wenn ");
 #line hidden
-#line 307
+#line 341
     await testRunner.ThenAsync("wird die Aktion abgelehnt mit \"nicht verfügbar\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Dann ");
 #line hidden
-#line 308
+#line 342
     await testRunner.AndAsync("die KI wurde nicht befragt", ((string)(null)), ((global::Reqnroll.Table)(null)), "Und ");
 #line hidden
             }

@@ -73,34 +73,7 @@ public class GrapeService(IAppDbContext db, ICurrentUser user)
 
         foreach (var wine in wines)
         {
-            var shares = wine.Grapes.OrderBy(g => g.Position).ToList();
-            var fromSource = shares.First(g => g.GrapeVarietyId == sourceId);
-            var fromTarget = shares.FirstOrDefault(g => g.GrapeVarietyId == targetId);
-
-            int? percent = fromTarget is null
-                ? fromSource.Percent
-                : fromSource.Percent is null && fromTarget.Percent is null
-                    ? null
-                    : Math.Min(100, (fromSource.Percent ?? 0) + (fromTarget.Percent ?? 0));
-            var position = fromTarget is null ? fromSource.Position : Math.Min(fromSource.Position, fromTarget.Position);
-
-            var merged = shares
-                .Where(g => g.GrapeVarietyId != sourceId && g.GrapeVarietyId != targetId)
-                .Select(g => (g.Position, Share: new GrapeShare(g.GrapeVarietyId, g.Percent)))
-                .Append((Position: position, Share: new GrapeShare(targetId, percent)))
-                .OrderBy(x => x.Position)
-                .Select(x => x.Share)
-                .ToList();
-
-            // Shares of old data could exceed 100 together; cap the merged entry so the wine stays valid.
-            var others = merged.Where(m => m.GrapeVarietyId != targetId).Sum(m => m.Percent ?? 0);
-            merged = merged
-                .Select(m => m.GrapeVarietyId == targetId && m.Percent is { } p && p + others > 100
-                    ? m with { Percent = Math.Max(1, 100 - others) }
-                    : m)
-                .ToList();
-
-            wine.SetGrapes(merged);
+            wine.SetGrapes(MergeShares(wine.Grapes.Select(g => (g.GrapeVarietyId, g.Position, g.Percent)), sourceId, targetId));
         }
 
         var tastings = await db.Tastings
@@ -108,17 +81,49 @@ public class GrapeService(IAppDbContext db, ICurrentUser user)
             .ToListAsync(ct);
         foreach (var tasting in tastings)
         {
-            var ids = tasting.Grapes.OrderBy(g => g.Position)
-                .Select(g => g.GrapeVarietyId == sourceId ? targetId : g.GrapeVarietyId)
-                .Distinct()
-                .ToList();
-            tasting.SetGrapes(ids);
+            tasting.SetGrapes(MergeShares(tasting.Grapes.Select(g => (g.GrapeVarietyId, g.Position, g.Percent)), sourceId, targetId));
             foreach (var entry in tasting.Grapes.Where(g => g.GrapeVarietyId == targetId)) entry.GrapeVariety = target;
         }
 
         db.GrapeVarieties.Remove(source);
         await db.SaveChangesAsync(ct);
         return new GrapeVarietyDto(target.Id, target.Name, await CountUsageAsync(targetId, ct));
+    }
+
+    /// <summary>
+    /// The grapes of one wine or tasting after <paramref name="sourceId"/> was merged into <paramref name="targetId"/>:
+    /// the target appears once, at the earlier of the two positions, with the sum of both shares (capped so the total
+    /// stays at most 100).
+    /// </summary>
+    private static List<GrapeShare> MergeShares(
+        IEnumerable<(Guid Id, int Position, int? Percent)> grapes, Guid sourceId, Guid targetId)
+    {
+        var shares = grapes.OrderBy(g => g.Position).ToList();
+        var fromSource = shares.First(g => g.Id == sourceId);
+        var fromTarget = shares.Cast<(Guid Id, int Position, int? Percent)?>().FirstOrDefault(g => g!.Value.Id == targetId);
+
+        int? percent = fromTarget is null
+            ? fromSource.Percent
+            : fromSource.Percent is null && fromTarget.Value.Percent is null
+                ? null
+                : Math.Min(100, (fromSource.Percent ?? 0) + (fromTarget.Value.Percent ?? 0));
+        var position = fromTarget is null ? fromSource.Position : Math.Min(fromSource.Position, fromTarget.Value.Position);
+
+        var merged = shares
+            .Where(g => g.Id != sourceId && g.Id != targetId)
+            .Select(g => (g.Position, Share: new GrapeShare(g.Id, g.Percent)))
+            .Append((Position: position, Share: new GrapeShare(targetId, percent)))
+            .OrderBy(x => x.Position)
+            .Select(x => x.Share)
+            .ToList();
+
+        // Shares of old data could exceed 100 together; cap the merged entry so the result stays valid.
+        var others = merged.Where(m => m.GrapeVarietyId != targetId).Sum(m => m.Percent ?? 0);
+        return merged
+            .Select(m => m.GrapeVarietyId == targetId && m.Percent is { } p && p + others > 100
+                ? m with { Percent = Math.Max(1, 100 - others) }
+                : m)
+            .ToList();
     }
 
     /// <summary>Wines and tastings that still reference the grape.</summary>

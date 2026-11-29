@@ -65,6 +65,38 @@ Funktionalität: Verkostungsbuch
       | Bewertung | Hammer    |
     Dann hat der Eintrag "Sassicaia" die Bewertung 7
 
+  # ----- Rebsorten mit Anteilen -----
+
+  Szenario: Rebsorten mit Anteilen
+    Wenn ich eine Verkostung speichere:
+      | Feld      | Wert                                        |
+      | Name      | Bela Rex                                    |
+      | Rebsorten | Blaufränkisch 60, Zweigelt 25, St. Laurent  |
+    Dann der Eintrag "Bela Rex" zeigt die Rebsortenanteile "Blaufränkisch 60 %, Zweigelt 25 %, St. Laurent"
+
+  Szenario: Anteile ergeben zusammen mehr als 100
+    Wenn ich eine Verkostung speichere:
+      | Feld      | Wert                       |
+      | Name      | Bela Rex                   |
+      | Rebsorten | Blaufränkisch 70, Zweigelt 40 |
+    Dann wird die Aktion abgelehnt mit "höchstens 100"
+    Und enthält mein Verkostungsbuch 0 Einträge
+
+  Szenario: Ungültiger Anteil
+    Wenn ich eine Verkostung speichere:
+      | Feld      | Wert                  |
+      | Name      | Bela Rex              |
+      | Rebsorten | Blaufränkisch 120     |
+    Dann wird die Aktion abgelehnt mit "zwischen 1 und 100"
+
+  Szenario: Rebsorten zusammenführen mit Anteilen
+    Angenommen ich habe eine Verkostung:
+      | Feld      | Wert                            |
+      | Name      | Bela Rex                        |
+      | Rebsorten | Blaufränkisch 50, Blaufrankisch 30 |
+    Wenn ich die Rebsorte "Blaufrankisch" in "Blaufränkisch" zusammenführe
+    Dann der Eintrag "Bela Rex" zeigt die Rebsortenanteile "Blaufränkisch 80 %"
+
   # ----- Zeitstempel -----
 
   Szenario: Standardzeitpunkt
@@ -180,11 +212,12 @@ Funktionalität: Verkostungsbuch
       | Feld      | Wert              |
       | Weingut   | Weingut Prager    |
       | Name      | Smaragd           |
-      | Rebsorten | Grüner Veltliner  |
+      | Rebsorten | Grüner Veltliner 100 |
       | Jahrgang  | 2022              |
       | Alkohol   | 13,5              |
     Wenn ich nach "prager smaragt" suche
     Dann schlägt der Vorschlag "Smaragd" Weingut "Weingut Prager", Jahrgang 2022, Alkohol 13,5 und die Rebsorte "Grüner Veltliner" vor
+    Und schlägt der Vorschlag "Smaragd" die Rebsortenanteile "Grüner Veltliner 100 %" vor
 
   Szenario: Kein Treffer
     Angenommen ich habe im Keller "Sassicaia" von "Tenuta San Guido"
@@ -275,10 +308,11 @@ Funktionalität: Verkostungsbuch
       | Weingut   | Gesellmann        | Web      |
       | Name      | Bela Rex          | Web      |
       | Alkohol   | 14                | Web      |
-      | Rebsorten | Blaufränkisch     | Web      |
+      | Rebsorten | Blaufränkisch 60, Zweigelt 40 | Web |
     Wenn ich mit KI nach "bela rex gesellman" suche
     Dann erkennt die KI Weingut "Gesellmann", Bezeichnung "Bela Rex" und Alkohol 14
     Und erkennt die KI die Rebsorte "Blaufränkisch"
+    Und erkennt die KI die Rebsortenanteile "Blaufränkisch 60 %, Zweigelt 40 %"
     Und die KI wurde ohne Foto mit dem Text "bela rex gesellman" befragt
     Und ich habe heute 1 Recherchen verbraucht
     Und enthält mein Verkostungsbuch 0 Einträge

@@ -634,6 +634,9 @@ namespace WineCellar.Infrastructure.Migrations
                     b.Property<Guid>("GrapeVarietyId")
                         .HasColumnType("uniqueidentifier");
 
+                    b.Property<int?>("Percent")
+                        .HasColumnType("int");
+
                     b.Property<int>("Position")
                         .HasColumnType("int");
 

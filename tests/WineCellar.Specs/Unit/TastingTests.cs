@@ -178,12 +178,15 @@ public class TastingRulesTests
         var t = Create();
         var a = Guid.NewGuid();
         var b = Guid.NewGuid();
-        t.SetGrapes([b, a]);
+        t.SetGrapes([new GrapeShare(b, 60), new GrapeShare(a, null)]);
         Assert.Equal([b, a], t.Grapes.Select(g => g.GrapeVarietyId));
 
-        t.SetGrapes([a]);
+        t.SetGrapes([new GrapeShare(a, 100)]);
         Assert.Equal([a], t.Grapes.Select(g => g.GrapeVarietyId));
+        Assert.Equal(100, Assert.Single(t.Grapes).Percent);
 
-        Assert.Throws<DomainException>(() => t.SetGrapes([a, a]));
+        Assert.Throws<DomainException>(() => t.SetGrapes([new GrapeShare(a, null), new GrapeShare(a, null)]));
+        Assert.Throws<DomainException>(() => t.SetGrapes([new GrapeShare(a, 70), new GrapeShare(b, 40)]));
+        Assert.Throws<DomainException>(() => t.SetGrapes([new GrapeShare(a, 0)]));
     }
 }

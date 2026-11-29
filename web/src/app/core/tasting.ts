@@ -48,6 +48,11 @@ export function formatTastedAt(iso: string): string {
   return new Date(iso).toLocaleString('de-DE', { dateStyle: 'medium', timeStyle: 'short' });
 }
 
+/** „Blaufränkisch 60 %, Zweigelt 25 %, St. Laurent“ (Anteil nur, wenn bekannt). */
+export function grapeText(grapes: readonly { name: string; percent: number | null }[]): string {
+  return grapes.map((g) => (g.percent === null ? g.name : `${g.name} ${g.percent} %`)).join(', ');
+}
+
 export function tastingTitle(t: { name: string | null; producer: string | null }): string {
   return t.name ?? t.producer ?? 'Ohne Bezeichnung';
 }
@@ -72,7 +77,7 @@ export function suggestionToInitial(s: TastingSuggestion): TastingInitial {
     vintage: s.vintage,
     alcohol: alcoholText(s.alcoholPercent),
     type: s.type,
-    grapes: s.grapes.map((g) => ({ name: g.name, percent: null })),
+    grapes: s.grapes.map((g) => ({ name: g.name, percent: g.percent })),
   };
 }
 
@@ -84,7 +89,7 @@ export function captureToTastingInitial(d: CaptureDetail): TastingInitial {
     vintage: d.vintage?.value ?? null,
     alcohol: alcoholText(d.alcoholPercent?.value ?? null),
     type: d.type?.value ?? null,
-    grapes: d.grapes.map((g) => ({ name: g.name, percent: null })),
+    grapes: d.grapes.map((g) => ({ name: g.name, percent: g.percent })),
   };
 }
 
@@ -115,7 +120,7 @@ export function tastingToInitial(t: Tasting): TastingInitial {
     vintage: t.vintage,
     alcohol: alcoholText(t.alcoholPercent),
     type: t.type,
-    grapes: t.grapes.map((g) => ({ name: g.name, percent: null })),
+    grapes: t.grapes.map((g) => ({ name: g.name, percent: g.percent })),
   };
 }
 
@@ -127,7 +132,7 @@ export function lookupToSuggestion(l: TastingLookup): TastingSuggestion {
     vintage: l.vintage,
     alcoholPercent: l.alcoholPercent,
     type: l.type,
-    grapes: l.grapes.map((name) => ({ id: '', name })),
+    grapes: l.grapes.map((g) => ({ id: '', name: g.name, percent: g.percent })),
     source: 'Web',
     score: 1,
   };

@@ -40,6 +40,12 @@
 - [x] 7.1 Agent-Modus `lookupOnly` (Interface, Claude-Agent, Prompt „Text ist Daten, korrekte Schreibweise, sonst isWineLabel=false“) und `TastingService.LookupAsync` mit Kontingent-Prüfung, `POST /api/tastings/lookup`; Features „Wein mit KI finden“, „KI findet keinen Wein“, „Zu kurzer Suchtext“, „Tageslimit erreicht“, „Ohne API-Schlüssel“ und Prompt-Test grün
 - [x] 7.2 Frontend: Schaltfläche „Mit KI suchen“ ab drei Zeichen (nur mit eingerichteter KI, Hinweis auf Tageslimit und Restkontingent), Ergebnis als Vorschlag „Aus dem Web (KI)“, Fehlermeldungen; Vitest für die Umwandlung grün, Ablauf im Browser geprüft
 
+## 8. Rebsorten: Anteile und tippfehlertolerante Auswahl
+
+- [x] 8.1 `TastingGrape.Percent` mit Migration, Validierung wie beim Wein, `grapes: [{ grapeId, percent }]` in API, Vorschlägen, Foto-Entwurf und KI-Ergebnis, Zusammenführen addiert Anteile; Features „Rebsorten mit Anteilen“, „Anteile über 100“, „Ungültiger Anteil“, „Rebsorten zusammenführen mit Anteilen“ und Unit-Tests grün
+- [x] 8.2 Frontend: Anteilsfelder in der Verkostungsmaske, Anzeige „Blaufränkisch 60 %“ in Liste und Vorschlägen; Vitest für `grapeText` und die Zuordnung grün
+- [x] 8.3 `grape-picker`: Vorschlagsliste (Combobox) mit `suggestGrapes` und `STANDARD_GRAPES`, Tastaturbedienung; Vitest für Tippfehler, Akzente, Wortreihenfolge, „neu anlegen“, bereits gewählte Sorten grün; im Browser geprüft (Verkostung und Wein-Formular)
+
 ## Workflow follow-up
 
 - Nach Umsetzung Change archivieren (`/openspec-archive-change`), damit `tasting-book` und die Ergänzungen in `photo-capture` in die Haupt-Specs übergehen.

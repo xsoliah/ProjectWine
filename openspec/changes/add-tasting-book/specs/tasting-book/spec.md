@@ -7,12 +7,20 @@ Das Verkostungsbuch hält Weine fest, die der Benutzer auf Verkostungen probiert
 ## ADDED Requirements
 
 ### Requirement: Verkostung erfassen
-Das System SHALL einem angemeldeten Benutzer erlauben, einen Verkostungseintrag mit Weingut, Weinbezeichnung, Rebsorte(n), Jahrgang, Alkoholgehalt in Prozent und Bewertung anzulegen. Pflicht sind Weinbezeichnung oder Weingut (mindestens eines); alle übrigen Angaben sind optional. Zusätzlich sind Weinart und eine Notiz (höchstens 500 Zeichen) möglich. Der Alkoholgehalt MUST zwischen 0 und 25 liegen (eine Nachkommastelle), der Jahrgang zwischen 1800 und dem laufenden Jahr.
+Das System SHALL einem angemeldeten Benutzer erlauben, einen Verkostungseintrag mit Weingut, Weinbezeichnung, Rebsorte(n) mit optionalen Prozentanteilen (wie beim Wein), Jahrgang, Alkoholgehalt in Prozent und Bewertung anzulegen. Weinbezeichnung oder Weingut ist Pflicht, alles Übrige optional; Weinart und eine Notiz (höchstens 500 Zeichen) sind möglich. Alkohol MUST zwischen 0 und 25 liegen, der Jahrgang zwischen 1800 und dem laufenden Jahr.
 
 #### Scenario: Eintrag anlegen
 - **WHEN** ich Weingut „Tenuta San Guido“, Bezeichnung „Sassicaia“, Rebsorten „Cabernet Sauvignon“ und „Cabernet Franc“, Jahrgang 2021, Alkohol 13,5 % und Bewertung „Hammer“ speichere
 - **THEN** erscheint der Eintrag in meinem Verkostungsbuch
 - **AND** der Keller und das Archiv bleiben unverändert
+
+#### Scenario: Rebsorten mit Anteilen
+- **WHEN** ich „Blaufränkisch 60 %“, „Zweigelt 25 %“ und „St. Laurent“ ohne Anteil speichere
+- **THEN** zeigt der Eintrag „Blaufränkisch 60 %, Zweigelt 25 %, St. Laurent“
+
+#### Scenario: Anteile über 100 Prozent
+- **WHEN** die Anteile zusammen mehr als 100 % ergeben
+- **THEN** lehnt das System das Speichern mit einer verständlichen Meldung ab
 
 #### Scenario: Weder Weingut noch Bezeichnung
 - **WHEN** ich einen Eintrag ohne Weingut und ohne Bezeichnung speichern will

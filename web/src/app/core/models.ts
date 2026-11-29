@@ -437,6 +437,7 @@ export interface ResolvedOrigin {
 export interface TastingGrape {
   id: string;
   name: string;
+  percent: number | null;
 }
 
 export interface Tasting {
@@ -460,7 +461,7 @@ export interface SaveTastingRequest {
   vintage: number | null;
   alcoholPercent: number | null;
   type: WineType | null;
-  grapeIds: string[];
+  grapes: WineGrapeRequest[];
   rating: number | null;
   note: string | null;
   /** UTC instant (ISO); null = now. */
@@ -477,7 +478,7 @@ export interface TastingLookup {
   vintage: number | null;
   alcoholPercent: number | null;
   type: WineType | null;
-  grapes: string[];
+  grapes: { name: string; percent: number | null }[];
   summary: string | null;
 }
 

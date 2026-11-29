@@ -34,7 +34,7 @@ public class TastingSteps(TestWorld world)
         var current = await FindAsync(name);
         var request = new SaveTastingRequest(
             current.Producer, current.Name, current.Vintage, current.AlcoholPercent, current.Type,
-            current.Grapes.Select(g => g.Id).ToList(), CommonSteps.ParseStars(rating), current.Note, current.TastedAt);
+            current.Grapes.Select(g => new WineGrapeRequest(g.Id, g.Percent)).ToList(), CommonSteps.ParseStars(rating), current.Note, current.TastedAt);
         await world.TryAsync(async () => await world.Tastings.UpdateAsync(current.Id, request));
     }
 
@@ -74,7 +74,7 @@ public class TastingSteps(TestWorld world)
     }
 
     [Then(@"erkennt die KI die Rebsorte ""([^""]*)""")]
-    public void ThenAiGrape(string grape) => Assert.Contains(grape, world.LastAiLookup!.Grapes);
+    public void ThenAiGrape(string grape) => Assert.Contains(grape, world.LastAiLookup!.Grapes.Select(g => g.Name));
 
     [Then(@"die KI wurde ohne Foto mit dem Text ""([^""]*)"" befragt")]
     public void ThenAiAsked(string text)
@@ -123,6 +123,21 @@ public class TastingSteps(TestWorld world)
 
     [Then(@"enthält mein Verkostungsbuch (\d+) Eintr(?:ag|äge)")]
     public async Task ThenCount(int count) => Assert.Equal(count, (await world.Tastings.ListAsync()).Count);
+
+    [Then(@"der Eintrag ""([^""]*)"" zeigt die Rebsortenanteile ""([^""]*)""")]
+    public async Task ThenShares(string name, string expected) =>
+        Assert.Equal(expected, string.Join(", ",
+            (await FindAsync(name)).Grapes.Select(g => g.Percent is { } p ? $"{g.Name} {p} %" : g.Name)));
+
+    [Then(@"schlägt der Vorschlag ""([^""]*)"" die Rebsortenanteile ""([^""]*)"" vor")]
+    public void ThenSuggestionShares(string name, string expected) =>
+        Assert.Equal(expected, string.Join(", ",
+            world.LastSuggestions.First(s => s.Name == name).Grapes.Select(g => g.Percent is { } p ? $"{g.Name} {p} %" : g.Name)));
+
+    [Then(@"erkennt die KI die Rebsortenanteile ""([^""]*)""")]
+    public void ThenAiShares(string expected) =>
+        Assert.Equal(expected, string.Join(", ",
+            world.LastAiLookup!.Grapes.Select(g => g.Percent is { } p ? $"{g.Name} {p} %" : g.Name)));
 
     [Then(@"der Eintrag ""([^""]*)"" zeigt die Rebsorten ""([^""]*)"", Jahrgang (\d+), Alkohol ([\d,]+) und Bewertung ""([^""]*)""")]
     public async Task ThenShows(string name, string grapes, int vintage, string alcohol, string rating)
@@ -220,7 +235,7 @@ public class TastingSteps(TestWorld world)
         decimal? alcohol = null;
         double? rating = null;
         DateTime? time = null;
-        var grapeIds = new List<Guid>();
+        var grapes = new List<WineGrapeRequest>();
 
         foreach (var row in table.Rows)
         {
@@ -235,13 +250,19 @@ public class TastingSteps(TestWorld world)
                 case "Notiz": note = value; break;
                 case "Zeitpunkt": time = ParseTime(value); break;
                 case "Rebsorten":
-                    foreach (var grape in value.Split(',', StringSplitOptions.TrimEntries))
-                        grapeIds.Add(await GrapeIdAsync(grape));
+                    // "Merlot 60, Cabernet Franc 40": a trailing number is the share in percent.
+                    foreach (var part in value.Split(',', StringSplitOptions.TrimEntries))
+                    {
+                        var words = part.Split(' ');
+                        var hasPercent = int.TryParse(words[^1], out var percent);
+                        var grapeName = string.Join(' ', hasPercent ? words[..^1] : words);
+                        grapes.Add(new WineGrapeRequest(await GrapeIdAsync(grapeName), hasPercent ? percent : null));
+                    }
                     break;
                 case var f: throw new ArgumentException($"Unbekanntes Feld {f}");
             }
         }
-        return new SaveTastingRequest(producer, name, vintage, alcohol, null, grapeIds, rating, note, time);
+        return new SaveTastingRequest(producer, name, vintage, alcohol, null, grapes, rating, note, time);
     }
 
     /// <summary>The grape of the logged-in user; another user's grape is passed by its id so the service rejects it.</summary>

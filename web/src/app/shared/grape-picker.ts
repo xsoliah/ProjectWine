@@ -3,7 +3,8 @@ import { ApiService } from '../core/api.service';
 import { errorMessage } from '../core/errors';
 import { GrapeEntry, GrapeVariety } from '../core/models';
 import { ToastService } from '../core/toast.service';
-import { classify, findGrape, hasEntry, moveEntry, sumPercent } from './grape-picker.logic';
+import { STANDARD_GRAPES } from '../core/grape-names';
+import { GrapeSuggestion, classify, findGrape, hasEntry, moveEntry, sumPercent, suggestGrapes } from './grape-picker.logic';
 
 /**
  * Ordered list of grape varieties with optional shares. Varieties come from the user's list; a typed
@@ -49,18 +50,26 @@ import { classify, findGrape, hasEntry, moveEntry, sumPercent } from './grape-pi
 
       <div class="add">
         <label class="sr-only" [for]="idPrefix() + '-add'">Rebsorte hinzufügen</label>
-        <input [id]="idPrefix() + '-add'" [attr.list]="idPrefix() + '-list'" autocomplete="off"
-          placeholder="Rebsorte wählen oder eingeben" [value]="text()"
-          (input)="text.set($any($event.target).value)" (keydown.enter)="$event.preventDefault(); add()" />
-        <datalist [id]="idPrefix() + '-list'">
-          @for (v of available(); track v.id) {
-            <option [value]="v.name"></option>
-          }
-        </datalist>
+        <input [id]="idPrefix() + '-add'" autocomplete="off" role="combobox" aria-autocomplete="list"
+          [attr.aria-expanded]="open()" [attr.aria-controls]="idPrefix() + '-list'"
+          [attr.aria-activedescendant]="open() ? idPrefix() + '-opt-' + active() : null"
+          placeholder="Rebsorte eingeben, z. B. Grüner Veltliner" [value]="text()"
+          (input)="typed($any($event.target).value)" (keydown)="onKey($event)" (blur)="closeSoon()" />
         <button type="button" class="btn btn-small" [disabled]="!canAdd() || busy()" (click)="add()">
           @if (typedIsNew()) { „{{ text().trim() }}“ als Rebsorte anlegen } @else { Hinzufügen }
         </button>
       </div>
+      @if (open()) {
+        <ul class="suggest" role="listbox" [id]="idPrefix() + '-list'" aria-label="Rebsorten-Vorschläge">
+          @for (s of suggestions(); track s.name; let i = $index) {
+            <li role="option" [id]="idPrefix() + '-opt-' + i" [class.active]="i === active()" [attr.aria-selected]="i === active()"
+              (mousedown)="$event.preventDefault()" (click)="pick(s)">
+              <span>{{ s.name }}</span>
+              @if (!s.known) { <span class="new">neu anlegen</span> }
+            </li>
+          }
+        </ul>
+      }
 
       <p class="hint summary" aria-live="polite">
         @if (kind(); as k) { <span class="badge">{{ k }}</span> }
@@ -78,6 +87,10 @@ import { classify, findGrape, hasEntry, moveEntry, sumPercent } from './grape-pi
       display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; align-items: center; gap: var(--space-2);
       padding: var(--space-1) var(--space-2); border: 1px solid var(--line); border-radius: var(--radius-s); background: var(--surface);
     }
+    .suggest { margin: 0; padding: 0; list-style: none; border: 1px solid var(--line); border-radius: var(--radius-m); background: var(--surface); overflow: hidden; }
+    .suggest li { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); min-height: 2.5rem; padding: var(--space-1) var(--space-3); cursor: pointer; }
+    .suggest li + li { border-top: 1px solid var(--line); }
+    .suggest li:hover, .suggest li.active { background: color-mix(in srgb, var(--accent) 10%, transparent); }
     .entries li.no-pct { grid-template-columns: auto minmax(0, 1fr) auto; }
     .pos { color: var(--ink-soft); font-variant-numeric: tabular-nums; }
     .name { overflow: hidden; text-overflow: ellipsis; }
@@ -112,9 +125,13 @@ export class GrapePicker {
   protected readonly text = signal('');
   protected readonly busy = signal(false);
 
-  protected readonly available = computed(() =>
-    this.varieties().filter((v) => !hasEntry(this.entries(), v.name)),
+  /** Typo-tolerant suggestions: own varieties first, then common ones that can be created with one click. */
+  protected readonly suggestions = computed(() =>
+    suggestGrapes(this.text(), this.varieties(), this.entries(), STANDARD_GRAPES),
   );
+  protected readonly active = signal(0);
+  private readonly dismissed = signal(false);
+  protected readonly open = computed(() => !this.dismissed() && this.suggestions().length > 0);
   protected readonly typedIsNew = computed(() => !!this.text().trim() && !findGrape(this.varieties(), this.text()));
   protected readonly canAdd = computed(() => !!this.text().trim() && !hasEntry(this.entries(), this.text()));
   protected readonly sum = computed(() => sumPercent(this.entries()));
@@ -122,6 +139,49 @@ export class GrapePicker {
 
   protected isKnown(name: string): boolean {
     return !!findGrape(this.varieties(), name);
+  }
+
+  protected typed(value: string): void {
+    this.text.set(value);
+    this.active.set(0);
+    this.dismissed.set(false);
+  }
+
+  /** Arrow keys move through the suggestions, Enter takes the highlighted one (or the typed text without suggestions). */
+  protected onKey(event: KeyboardEvent): void {
+    const count = this.suggestions().length;
+    switch (event.key) {
+      case 'ArrowDown':
+        if (this.open()) {
+          event.preventDefault();
+          this.active.update((i) => (i + 1) % count);
+        }
+        break;
+      case 'ArrowUp':
+        if (this.open()) {
+          event.preventDefault();
+          this.active.update((i) => (i - 1 + count) % count);
+        }
+        break;
+      case 'Escape':
+        this.dismissed.set(true);
+        break;
+      case 'Enter':
+        event.preventDefault();
+        if (this.open()) this.pick(this.suggestions()[this.active()]);
+        else void this.add();
+        break;
+    }
+  }
+
+  protected pick(suggestion: GrapeSuggestion): void {
+    this.text.set(suggestion.name);
+    void this.add();
+  }
+
+  /** Delayed so a click on a suggestion still arrives before the list disappears. */
+  protected closeSoon(): void {
+    setTimeout(() => this.dismissed.set(true), 120);
   }
 
   protected async add(): Promise<void> {

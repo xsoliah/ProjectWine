@@ -64,8 +64,8 @@ describe('tastingStats', () => {
 
   it('zählt eine Cuvée bei jeder Rebsorte', () => {
     const s = tastingStats([
-      tasting({ grapes: [{ id: 'a', name: 'Merlot' }, { id: 'b', name: 'Cabernet Franc' }] }),
-      tasting({ grapes: [{ id: 'a', name: 'Merlot' }] }),
+      tasting({ grapes: [{ id: 'a', name: 'Merlot', percent: 70 }, { id: 'b', name: 'Cabernet Franc', percent: null }] }),
+      tasting({ grapes: [{ id: 'a', name: 'Merlot', percent: null }] }),
       tasting(),
     ]);
     expect(s.byGrape.map((r) => [r.label, r.bottles, r.share])).toEqual([

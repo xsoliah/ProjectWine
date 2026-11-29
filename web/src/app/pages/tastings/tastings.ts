@@ -5,7 +5,7 @@ import { errorMessage } from '../../core/errors';
 import { distinctOptions } from '../../core/list-options';
 import { ListViewState } from '../../core/list-view-state';
 import { Tasting } from '../../core/models';
-import { alcoholText, formatTastedAt, tastingTitle } from '../../core/tasting';
+import { alcoholText, formatTastedAt, grapeText, tastingTitle } from '../../core/tasting';
 import { Icon } from '../../shared/icon';
 import { ListFilter } from '../../shared/list-filter';
 import { ListTable } from '../../shared/list-table';
@@ -162,7 +162,7 @@ export class Tastings {
   }
 
   protected grapeNames(t: Tasting): string {
-    return t.grapes.map((g) => g.name).join(', ');
+    return grapeText(t.grapes);
   }
 
   protected when(t: Tasting): string {

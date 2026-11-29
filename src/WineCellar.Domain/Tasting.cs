@@ -74,18 +74,30 @@ public class Tasting
         TastedAt = tastedAtUtc;
     }
 
-    /// <summary>Replaces the grape varieties (each at most once); existing entries are updated in place.</summary>
-    public void SetGrapes(IReadOnlyList<Guid> grapeIds)
+    /// <summary>
+    /// Replaces the grape varieties. Each variety at most once; shares 1-100 percent, together at most 100 (like a wine).
+    /// Existing entries are updated in place so EF Core does not delete and re-insert the same key.
+    /// </summary>
+    public void SetGrapes(IReadOnlyList<GrapeShare> grapes)
     {
-        if (grapeIds.Distinct().Count() != grapeIds.Count)
+        if (grapes.Select(g => g.GrapeVarietyId).Distinct().Count() != grapes.Count)
             throw new DomainException("Eine Rebsorte darf pro Verkostung nur einmal vorkommen.");
+        if (grapes.Any(g => g.Percent is < 1 or > 100))
+            throw new DomainException("Der Anteil einer Rebsorte muss zwischen 1 und 100 Prozent liegen.");
+        if (grapes.Sum(g => g.Percent ?? 0) > 100)
+            throw new DomainException("Die Anteile der Rebsorten dürfen zusammen höchstens 100 % ergeben.");
 
-        Grapes.RemoveAll(existing => !grapeIds.Contains(existing.GrapeVarietyId));
-        for (var i = 0; i < grapeIds.Count; i++)
+        Grapes.RemoveAll(existing => grapes.All(g => g.GrapeVarietyId != existing.GrapeVarietyId));
+        for (var i = 0; i < grapes.Count; i++)
         {
-            var existing = Grapes.FirstOrDefault(g => g.GrapeVarietyId == grapeIds[i]);
-            if (existing is null) Grapes.Add(new TastingGrape { TastingId = Id, GrapeVarietyId = grapeIds[i], Position = i });
-            else existing.Position = i;
+            var existing = Grapes.FirstOrDefault(g => g.GrapeVarietyId == grapes[i].GrapeVarietyId);
+            if (existing is null)
+                Grapes.Add(new TastingGrape { TastingId = Id, GrapeVarietyId = grapes[i].GrapeVarietyId, Position = i, Percent = grapes[i].Percent });
+            else
+            {
+                existing.Position = i;
+                existing.Percent = grapes[i].Percent;
+            }
         }
         Grapes.Sort((a, b) => a.Position.CompareTo(b.Position));
     }
@@ -106,4 +118,7 @@ public class TastingGrape
 
     /// <summary>0-based order within the tasting.</summary>
     public int Position { get; set; }
+
+    /// <summary>1 to 100, or null when unknown.</summary>
+    public int? Percent { get; set; }
 }

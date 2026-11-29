@@ -351,7 +351,7 @@ public record SetDoorRequest(int Wall, int OffsetCm);
 
 // ----- Tasting book -----
 
-public record TastingGrapeDto(Guid Id, string Name);
+public record TastingGrapeDto(Guid Id, string Name, int? Percent = null);
 
 public record TastingDto(
     Guid Id,
@@ -376,7 +376,7 @@ public record SaveTastingRequest(
     int? Vintage = null,
     decimal? AlcoholPercent = null,
     WineType? Type = null,
-    IReadOnlyList<Guid>? GrapeIds = null,
+    IReadOnlyList<WineGrapeRequest>? Grapes = null,
     double? Rating = null,
     string? Note = null,
     DateTime? TastedAt = null,
@@ -395,6 +395,9 @@ public record TastingSuggestionDto(
     TastingSuggestionSource Source,
     double Score);
 
+/// <summary>A grape named by the AI search, with its share when known.</summary>
+public record TastingLookupGrape(string Name, int? Percent);
+
 /// <summary>The typed wine text of "search with AI".</summary>
 public record TastingLookupRequest(string? Text);
 
@@ -405,5 +408,5 @@ public record TastingLookupDto(
     int? Vintage,
     decimal? AlcoholPercent,
     WineType? Type,
-    IReadOnlyList<string> Grapes,
+    IReadOnlyList<TastingLookupGrape> Grapes,
     string? Summary);

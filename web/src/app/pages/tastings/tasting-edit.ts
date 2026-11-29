@@ -7,13 +7,14 @@ import { ConfirmService } from '../../core/confirm.service';
 import { errorMessage } from '../../core/errors';
 import { AuthImage } from '../../core/images';
 import { WINE_TYPES } from '../../core/labels';
-import { CaptureDetail, CaptureQuota, GrapeEntry, GrapeVariety, TastingSuggestion, WineType } from '../../core/models';
+import { CaptureDetail, CaptureQuota, GrapeEntry, GrapeVariety, TastingSuggestion, WineGrapeRequest, WineType } from '../../core/models';
 import {
   SUGGESTION_SOURCE_LABELS,
   TastingInitial,
   captureOrigins,
   captureToTastingInitial,
   fromLocalInput,
+  grapeText,
   lookupToSuggestion,
   parseAlcohol,
   suggestionLabel,
@@ -22,7 +23,7 @@ import {
   tastingToInitial,
 } from '../../core/tasting';
 import { ToastService } from '../../core/toast.service';
-import { findGrape, unknownNames } from '../../shared/grape-picker.logic';
+import { sumPercent, toRequests, unknownNames } from '../../shared/grape-picker.logic';
 import { GrapePicker } from '../../shared/grape-picker';
 import { StarRating } from '../../shared/star-rating';
 
@@ -138,7 +139,7 @@ const FUTURE_TOLERANCE_MS = 5 * 60_000;
             </div>
           </div>
 
-          <app-grape-picker idPrefix="t-grapes" [varieties]="varieties()" [showPercent]="false" [(entries)]="grapes"
+          <app-grape-picker idPrefix="t-grapes" [varieties]="varieties()" [(entries)]="grapes"
             (created)="loadGrapes()" />
 
           <div class="field">
@@ -242,7 +243,7 @@ export class TastingEdit {
   }
 
   protected grapeNames(s: TastingSuggestion): string {
-    return s.grapes.map((g) => g.name).join(', ');
+    return grapeText(s.grapes);
   }
 
   protected async loadGrapes(): Promise<void> {
@@ -310,16 +311,21 @@ export class TastingEdit {
       return;
     }
 
+    if (sumPercent(this.grapes()) > 100) {
+      this.formError.set('Die Anteile der Rebsorten dürfen zusammen höchstens 100 % ergeben.');
+      return;
+    }
+
     this.busy.set(true);
     try {
-      const grapeIds = await this.grapeIds();
+      const grapes = await this.grapeRequests();
       const request = {
         producer: this.producer().trim() || null,
         name: this.name().trim() || null,
         vintage: this.vintage(),
         alcoholPercent: alcohol,
         type: this.type() || null,
-        grapeIds,
+        grapes,
         rating: this.rating(),
         note: this.note().trim() || null,
         tastedAt,
@@ -363,10 +369,10 @@ export class TastingEdit {
   }
 
   /** Grapes suggested from outside (photo) may not exist yet: they are created now, on save. */
-  private async grapeIds(): Promise<string[]> {
+  private async grapeRequests(): Promise<WineGrapeRequest[]> {
     for (const name of unknownNames(this.grapes(), this.varieties())) await this.api.createGrape(name);
     await this.loadGrapes();
-    return this.grapes().map((g) => findGrape(this.varieties(), g.name)!.id);
+    return toRequests(this.grapes(), this.varieties());
   }
 
   private apply(initial: TastingInitial): void {
