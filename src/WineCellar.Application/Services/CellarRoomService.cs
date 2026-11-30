@@ -112,7 +112,7 @@ public class CellarRoomService(IAppDbContext db, ICurrentUser user)
         db.Racks.Where(r => r.OwnerId == user.UserId)
             .Include(r => r.Slots).ThenInclude(s => s.Wine).ToListAsync(ct);
 
-    private static CellarRoomDto ToDto(CellarRoom room, IEnumerable<Rack> racks) =>
+    internal static CellarRoomDto ToDto(CellarRoom room, IEnumerable<Rack> racks) =>
         new(room.WidthCm, room.DepthCm, room.HeightCm,
             racks.OrderBy(r => r.Name, StringComparer.CurrentCultureIgnoreCase)
                 .Select(r => new RoomRackDto(

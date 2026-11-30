@@ -61,6 +61,7 @@ app.UseStaticFiles();
 
 app.UseAuthentication();
 app.UseActiveUserValidation();
+app.UseProfileProvisioning();
 app.UseAuthorization();
 
 if (app.Environment.IsDevelopment())
@@ -80,6 +81,7 @@ app.MapRackEndpoints();
 app.MapCellarRoomEndpoints();
 app.MapCaptureEndpoints();
 app.MapPairingEndpoints();
+app.MapSocialEndpoints();
 
 // Angular client-side routing: everything that is not an API call falls back to index.html.
 app.MapFallbackToFile("{*path:regex(^(?!api/).*$)}", "index.html");

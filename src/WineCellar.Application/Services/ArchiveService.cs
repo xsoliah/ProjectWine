@@ -5,7 +5,7 @@ using static WineCellar.Application.Mapping;
 namespace WineCellar.Application.Services;
 
 /// <summary>The archive of drunk, sold and gifted wines, including ratings.</summary>
-public class ArchiveService(IAppDbContext db, ICurrentUser user)
+public class ArchiveService(IAppDbContext db, ICurrentUser user, FeedPublisher feed)
 {
     public async Task<IReadOnlyList<ArchiveEntryDto>> ListAsync(ConsumptionKind? kind = null, CancellationToken ct = default)
     {
@@ -38,6 +38,7 @@ public class ArchiveService(IAppDbContext db, ICurrentUser user)
         var record = await FindOwnedAsync(id, ct);
         record.Wine.AddBottles(record.Quantity);
         db.ConsumptionRecords.Remove(record);
+        await feed.RemoveForRecordAsync(record.Id, ct); // the activity goes with the entry
         await db.SaveChangesAsync(ct);
     }
 

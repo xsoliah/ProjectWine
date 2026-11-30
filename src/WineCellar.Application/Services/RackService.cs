@@ -5,7 +5,7 @@ using static WineCellar.Application.Mapping;
 namespace WineCellar.Application.Services;
 
 /// <summary>The user's wine racks and which bottle lies in which slot.</summary>
-public class RackService(IAppDbContext db, ICurrentUser user, TimeProvider time)
+public class RackService(IAppDbContext db, ICurrentUser user, TimeProvider time, FeedPublisher feed)
 {
     public async Task<IReadOnlyList<RackSummaryDto>> ListAsync(CancellationToken ct = default)
     {
@@ -186,6 +186,7 @@ public class RackService(IAppDbContext db, ICurrentUser user, TimeProvider time)
 
         db.RackSlots.Remove(slot);
         db.ConsumptionRecords.Add(record);
+        feed.RecordConsumed(wine, record);
         await db.SaveChangesAsync(ct);
         return record.ToDto(wine);
     }
@@ -240,7 +241,8 @@ public class RackService(IAppDbContext db, ICurrentUser user, TimeProvider time)
 
     private async Task<RackSlot> FindSlotAsync(Guid id, CancellationToken ct) =>
         await db.RackSlots
-            .Include(s => s.Wine)
+            .Include(s => s.Wine).ThenInclude(w => w.Country)
+            .Include(s => s.Wine).ThenInclude(w => w.Region)
             .Include(s => s.Rack)
             .FirstOrDefaultAsync(s => s.Id == id && s.OwnerId == user.UserId, ct)
         ?? throw new NotFoundException("Fach nicht gefunden.");

@@ -16,7 +16,8 @@ public class CaptureService(
     ICaptureAvailability availability,
     ICaptureQueue queue,
     IOptions<PhotoCaptureOptions> options,
-    TimeProvider time)
+    TimeProvider time,
+    FeedPublisher feed)
 {
     private int Limit => options.Value.DailyLimitPerUser;
 
@@ -225,7 +226,12 @@ public class CaptureService(
             .FirstOrDefaultAsync(w => w.Id == (request.WineId ?? request.AddToWineId) && w.OwnerId == user.UserId, ct)
             ?? throw new NotFoundException("Wein nicht gefunden.");
 
-        if (request.AddToWineId is not null) wine.AddBottles(request.Count ?? draft.BottleCount);
+        if (request.AddToWineId is not null)
+        {
+            var added = request.Count ?? draft.BottleCount;
+            wine.AddBottles(added);
+            feed.RecordStored(wine, added);
+        }
 
         var keep = new HashSet<Guid>();
         // New wine, or an existing wine without a picture: the draft's photos become its label image.
@@ -256,6 +262,8 @@ public class CaptureService(
             .Where(i => i is not null && !keep.Contains(i.Value));
         await images.RemoveAsync(drop, ct);
         db.CaptureDrafts.Remove(draft);
+        // New wine: its "stored" activity was written when the wine was created, before the label existed.
+        if (request.WineId is not null) await feed.AttachLabelAsync(wine, ct);
         await db.SaveChangesAsync(ct);
         return wine.ToDto();
     }

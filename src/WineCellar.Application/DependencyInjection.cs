@@ -9,6 +9,13 @@ public static class DependencyInjection
     public static IServiceCollection AddApplication(this IServiceCollection services)
     {
         services.TryAddSingleton(TimeProvider.System);
+        services.AddScoped<FeedPublisher>();
+        services.AddScoped<IFriendAccess, FriendAccess>();
+        services.AddScoped<ProfileService>();
+        services.AddScoped<FriendService>();
+        services.AddScoped<FeedService>();
+        services.AddScoped<FriendCellarService>();
+        services.AddScoped<AccountCleanupService>();
         services.AddScoped<WineService>();
         services.AddScoped<ArchiveService>();
         services.AddScoped<TastingService>();

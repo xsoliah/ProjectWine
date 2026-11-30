@@ -26,6 +26,9 @@ public interface IAppDbContext
     DbSet<CaptureUsage> CaptureUsages { get; }
     DbSet<Tasting> Tastings { get; }
     DbSet<TastingGrape> TastingGrapes { get; }
+    DbSet<UserProfile> UserProfiles { get; }
+    DbSet<Friendship> Friendships { get; }
+    DbSet<FeedEvent> FeedEvents { get; }
     Task<int> SaveChangesAsync(CancellationToken cancellationToken = default);
 }
 

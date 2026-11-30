@@ -11,7 +11,8 @@ public class TastingService(
     ImageService images,
     CaptureService captures,
     IWineResearchAgent agent,
-    TimeProvider time)
+    TimeProvider time,
+    FeedPublisher feed)
 {
     public async Task<IReadOnlyList<TastingDto>> ListAsync(CancellationToken ct = default)
     {
@@ -29,6 +30,7 @@ public class TastingService(
         var tasting = new Tasting { OwnerId = user.UserId, CreatedAt = now };
         await ApplyAsync(tasting, request, now, ct);
         db.Tastings.Add(tasting);
+        feed.RecordTasting(tasting);
 
         if (request.FromCaptureId is { } captureId) await TakeOverDraftAsync(captureId, ct);
 
@@ -40,6 +42,7 @@ public class TastingService(
     {
         var tasting = await FindAsync(id, ct);
         await ApplyAsync(tasting, request, time.GetUtcNow().UtcDateTime, ct);
+        await feed.SyncTastingAsync(tasting, ct);
         await db.SaveChangesAsync(ct);
         return ToDto(tasting);
     }
@@ -48,6 +51,7 @@ public class TastingService(
     {
         var tasting = await FindAsync(id, ct);
         db.Tastings.Remove(tasting);
+        await feed.RemoveForTastingAsync(tasting.Id, ct);
         await db.SaveChangesAsync(ct);
     }
 
