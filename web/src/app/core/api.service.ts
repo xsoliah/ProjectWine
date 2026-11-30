@@ -38,6 +38,21 @@ import {
   WineQuery,
 } from './models';
 import { CellarRoom, RackPlacement } from './cellar-room';
+import { imageUrlPath } from '../shared/read-only';
+import {
+  FeedCursor,
+  FeedPage,
+  Friend,
+  FriendCellar,
+  FriendRack,
+  FriendRequests,
+  FriendWine,
+  Profile,
+  RelationStatus,
+  UserSearchResult,
+  UserView,
+  cursorParams,
+} from './social';
 
 /** Typed access to the wine cellar API. Base URL and auth are handled by the interceptor. */
 @Injectable({ providedIn: 'root' })
@@ -357,7 +372,7 @@ export class ApiService {
 
   /** Protected image as a blob (img src cannot send the bearer token). */
   getImage(id: string): Promise<Blob> {
-    return firstValueFrom(this.http.get(`/api/images/${id}`, { responseType: 'blob' }));
+    return firstValueFrom(this.http.get(imageUrlPath(id), { responseType: 'blob' }));
   }
 
   /** Sets or replaces the label image: the server cuts the label out of the photo with the corners. */
@@ -424,5 +439,71 @@ export class ApiService {
     if (countryId) params = params.set('countryId', countryId);
     if (cuvee) params = params.set('cuvee', true);
     return firstValueFrom(this.http.get<Statistics>('/api/statistics', { params }));
+  }
+
+  // ----- Profile, friends and feed -----
+
+  getProfile(): Promise<Profile> {
+    return firstValueFrom(this.http.get<Profile>('/api/profile'));
+  }
+
+  updateProfile(profile: { displayName: string; shareActivity: boolean; shareCellar: boolean }): Promise<Profile> {
+    return firstValueFrom(this.http.put<Profile>('/api/profile', profile));
+  }
+
+  searchUsers(query: string): Promise<UserSearchResult[]> {
+    return firstValueFrom(this.http.get<UserSearchResult[]>('/api/users/search', { params: { q: query } }));
+  }
+
+  getUser(userId: string): Promise<UserView> {
+    return firstValueFrom(this.http.get<UserView>(`/api/users/${encodeURIComponent(userId)}`));
+  }
+
+  listFriends(): Promise<Friend[]> {
+    return firstValueFrom(this.http.get<Friend[]>('/api/friends'));
+  }
+
+  listFriendRequests(): Promise<FriendRequests> {
+    return firstValueFrom(this.http.get<FriendRequests>('/api/friends/requests'));
+  }
+
+  sendFriendRequest(userId: string): Promise<{ status: RelationStatus; friendshipId: string }> {
+    return firstValueFrom(this.http.post<{ status: RelationStatus; friendshipId: string }>('/api/friends/requests', { userId }));
+  }
+
+  acceptFriendRequest(id: string): Promise<void> {
+    return firstValueFrom(this.http.post<void>(`/api/friends/requests/${id}/accept`, null));
+  }
+
+  declineFriendRequest(id: string): Promise<void> {
+    return firstValueFrom(this.http.post<void>(`/api/friends/requests/${id}/decline`, null));
+  }
+
+  withdrawFriendRequest(id: string): Promise<void> {
+    return firstValueFrom(this.http.delete<void>(`/api/friends/requests/${id}`));
+  }
+
+  removeFriend(userId: string): Promise<void> {
+    return firstValueFrom(this.http.delete<void>(`/api/friends/${encodeURIComponent(userId)}`));
+  }
+
+  getFeed(cursor: FeedCursor | null): Promise<FeedPage> {
+    return firstValueFrom(this.http.get<FeedPage>('/api/feed', { params: cursorParams(cursor) }));
+  }
+
+  getFriendCellar(userId: string): Promise<FriendCellar> {
+    return firstValueFrom(this.http.get<FriendCellar>(`/api/friends/${encodeURIComponent(userId)}/cellar`));
+  }
+
+  getFriendRack(userId: string, rackId: string): Promise<FriendRack> {
+    return firstValueFrom(this.http.get<FriendRack>(`/api/friends/${encodeURIComponent(userId)}/racks/${rackId}`));
+  }
+
+  listFriendWines(userId: string): Promise<FriendWine[]> {
+    return firstValueFrom(this.http.get<FriendWine[]>(`/api/friends/${encodeURIComponent(userId)}/wines`));
+  }
+
+  getFriendWine(userId: string, wineId: string): Promise<FriendWine> {
+    return firstValueFrom(this.http.get<FriendWine>(`/api/friends/${encodeURIComponent(userId)}/wines/${wineId}`));
   }
 }

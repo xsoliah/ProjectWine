@@ -51,6 +51,35 @@
   </fieldset>
 
   @if (auth.isAuthenticated()) {
+    <form class="panel stack" id="profil" (ngSubmit)="saveProfile()">
+      <h2>Profil und Freunde</h2>
+      <p class="muted">Unter diesem Namen finden dich andere und sehen dich Freunde. Deine E-Mail-Adresse bleibt privat.</p>
+      @if (profileError(); as text) {
+        <div class="banner error" role="alert">{{ text }}</div>
+      }
+      <div class="field">
+        <label for="display-name">Anzeigename</label>
+        <input id="display-name" name="displayName" type="text" autocomplete="nickname" minlength="3" maxlength="30"
+          [ngModel]="displayName()" (ngModelChange)="displayName.set($event)" [disabled]="!profileLoaded()"
+          [attr.aria-invalid]="profileError() ? true : null" aria-describedby="display-name-hint" />
+        <span id="display-name-hint" class="hint muted">3 bis 30 Zeichen: Buchstaben, Ziffern, Leerzeichen, Punkt, Unterstrich, Bindestrich.</span>
+      </div>
+      <label class="row">
+        <input type="checkbox" name="shareActivity" [ngModel]="shareActivity()" (ngModelChange)="shareActivity.set($event)" [disabled]="!profileLoaded()" />
+        <span>Aktivitäten teilen</span>
+      </label>
+      <p class="muted small">Freunde sehen in ihrem Feed, was du einlagerst, trinkst, verschenkst, verkaufst und verkostest – mit Wein, Flaschenzahl und Bewertung, aber ohne Preise, Käufer, Beschenkte und Notizen.</p>
+      <label class="row">
+        <input type="checkbox" name="shareCellar" [ngModel]="shareCellar()" (ngModelChange)="shareCellar.set($event)" [disabled]="!profileLoaded()" />
+        <span>Keller für Freunde sichtbar</span>
+      </label>
+      <p class="muted small">Freunde sehen deinen Kellerraum, deine Regale und die Weine mit Bestand – schreibgeschützt und ohne Einkaufspreise und Notizen. Fremde sehen nur deinen Anzeigenamen.</p>
+      <div class="row">
+        <button type="submit" class="btn btn-primary" [disabled]="!profileLoaded() || profileBusy()">Speichern</button>
+        <a class="btn" routerLink="/friends">Freunde</a>
+      </div>
+    </form>
+
     <div class="panel stack">
       <h2>Stammdaten</h2>
       <p class="muted">Länder, Regionen und Rebsorten pflegen, umbenennen und Dubletten zusammenführen.</p>

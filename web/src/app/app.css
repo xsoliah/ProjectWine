@@ -38,6 +38,16 @@
     display: none;
   }
 
+  /* The friend list is reached from the feed tab on phones (a tab bar for ten entries would overflow). */
+  .nav a.desktop-only {
+    display: none;
+  }
+
+  .nav a.also-active {
+    color: var(--nav-active);
+    font-weight: 600;
+  }
+
   /* Bis zu acht Einträge teilen sich 375 px: Schrift etwas kleiner, damit "Einstellungen" nicht überläuft. */
   .nav a {
     font-size: 0.625rem;
@@ -61,6 +71,7 @@
 @media (max-width: 399px) {
   .nav a {
     font-size: 0.5625rem;
+    letter-spacing: -0.07em;
   }
 }
 

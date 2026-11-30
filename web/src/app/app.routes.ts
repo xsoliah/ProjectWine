@@ -89,6 +89,21 @@ export const routes: Routes = [
         loadComponent: () => import('./pages/archive/archive').then((m) => m.Archive),
       },
       {
+        path: 'feed',
+        title: 'Feed – Weinkeller',
+        loadComponent: () => import('./pages/feed/feed').then((m) => m.Feed),
+      },
+      {
+        path: 'friends',
+        title: 'Freunde – Weinkeller',
+        loadComponent: () => import('./pages/friends/friends').then((m) => m.Friends),
+      },
+      {
+        path: 'users/:id',
+        title: 'Profil – Weinkeller',
+        loadComponent: () => import('./pages/user-profile/user-profile').then((m) => m.UserProfile),
+      },
+      {
         path: 'tastings',
         title: 'Verkostungen – Weinkeller',
         loadComponent: () => import('./pages/tastings/tastings').then((m) => m.Tastings),

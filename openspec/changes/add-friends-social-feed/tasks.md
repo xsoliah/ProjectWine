@@ -30,15 +30,15 @@
 
 ## 5. Web: Freunde, Feed und Profil
 
-- [ ] 5.1 API-Client/Modelle (`friends`, `feed`, `users`) im Angular-Core mit Unit-Tests der Mapper und des Cursors; `ng test` für die neuen Dateien grün
-- [ ] 5.2 Seite „Freunde“ (`/friends`): Suche mit Debounce und Mindestlänge, Aktionen je Beziehungsstatus, erhaltene/gesendete Anfragen, Freundesliste mit Entfernen-Rückfrage (vorhandene Confirm-Komponente); Bedienung im Browser verifiziert
-- [ ] 5.3 Seite „Feed“ (`/feed`): Einträge mit Freund, Art (inkl. „verkostet“, ohne Flaschenzahl und Etikettenbild), Wein, Flaschenzahl, Bewertung (Sterne-Komponente) und relativer Zeit, „Mehr laden“, Leerzustand mit Link zur Suche; im Browser verifiziert (Desktop und Mobil)
-- [ ] 5.4 Nutzerprofil (`/users/:id`): abgestufte Ansicht; Freund mit Kellerraum zeigt 3D-Raum, ohne Raum die Regale, ohne Regale die Weinliste; Wein-Detail ohne Preis/Notizen; komplett ohne Bearbeiten-Aktionen
-- [ ] 5.5 Lesemodus-Eingabe für `cellar-room-3d`, `rack-3d` und Wein-Ansicht (keine Drag-/Änderungs-Events); Komponententests prüfen, dass im Lesemodus nichts gefeuert wird
-- [ ] 5.6 Einstellungen: Anzeigename ändern und Schalter „Aktivitäten teilen“/„Keller für Freunde sichtbar“; Fehlermeldung bei vergebenem Namen sichtbar
-- [ ] 5.7 Routen `/friends`, `/feed`, `/users/:id` (Auth-Guard) und Navigationseinträge in Desktop- und Mobilnavigation; Prüfung, dass die Navigation auf kleinen Bildschirmen nicht überläuft
+- [x] 5.1 API-Client/Modelle (`friends`, `feed`, `users`) im Angular-Core mit Unit-Tests der Mapper und des Cursors; `ng test` für die neuen Dateien grün
+- [x] 5.2 Seite „Freunde“ (`/friends`): Suche mit Debounce und Mindestlänge, Aktionen je Beziehungsstatus, erhaltene/gesendete Anfragen, Freundesliste mit Entfernen-Rückfrage (vorhandene Confirm-Komponente); Bedienung im Browser verifiziert
+- [x] 5.3 Seite „Feed“ (`/feed`): Einträge mit Freund, Art (inkl. „verkostet“, ohne Flaschenzahl und Etikettenbild), Wein, Flaschenzahl, Bewertung (Sterne-Komponente) und relativer Zeit, „Mehr laden“, Leerzustand mit Link zur Suche; im Browser verifiziert (Desktop und Mobil)
+- [x] 5.4 Nutzerprofil (`/users/:id`): abgestufte Ansicht; Freund mit Kellerraum zeigt 3D-Raum, ohne Raum die Regale, ohne Regale die Weinliste; Wein-Detail ohne Preis/Notizen; komplett ohne Bearbeiten-Aktionen
+- [x] 5.5 Lesemodus-Eingabe für `cellar-room-3d`, `rack-3d` und Wein-Ansicht (keine Drag-/Änderungs-Events); Komponententests prüfen, dass im Lesemodus nichts gefeuert wird
+- [x] 5.6 Einstellungen: Anzeigename ändern und Schalter „Aktivitäten teilen“/„Keller für Freunde sichtbar“; Fehlermeldung bei vergebenem Namen sichtbar
+- [x] 5.7 Routen `/friends`, `/feed`, `/users/:id` (Auth-Guard) und Navigationseinträge in Desktop- und Mobilnavigation; Prüfung, dass die Navigation auf kleinen Bildschirmen nicht überläuft
 
 ## 6. Integration
 
-- [ ] 6.1 Ende-zu-Ende-Durchlauf mit zwei Testnutzern im Browser: suchen → Anfrage → annehmen → einer scannt/trinkt/verschenkt/verkauft/verkostet → Aktivitäten im Feed des anderen → Profil mit Keller ansehen → Freundschaft beenden; alle Specs-Projekte (`dotnet test`) und `ng test`/Build grün
-- [ ] 6.2 README/Hinweise zur neuen Funktion und zur Datenschutz-Einstellung ergänzen; Dokumentation beschreibt, was Freunde sehen und was nicht
+- [x] 6.1 Ende-zu-Ende-Durchlauf mit zwei Testnutzern im Browser: suchen → Anfrage → annehmen → einer scannt/trinkt/verschenkt/verkauft/verkostet → Aktivitäten im Feed des anderen → Profil mit Keller ansehen → Freundschaft beenden; alle Specs-Projekte (`dotnet test`) und `ng test`/Build grün
+- [x] 6.2 README/Hinweise zur neuen Funktion und zur Datenschutz-Einstellung ergänzen; Dokumentation beschreibt, was Freunde sehen und was nicht
