@@ -366,6 +366,116 @@ namespace WineCellar.Infrastructure.Migrations
                     b.ToTable("countries", (string)null);
                 });
 
+            modelBuilder.Entity("WineCellar.Domain.FeedEvent", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid?>("ConsumptionRecordId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Kind")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
+
+                    b.Property<Guid?>("LabelImageId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("OriginText")
+                        .HasMaxLength(400)
+                        .HasColumnType("nvarchar(400)");
+
+                    b.Property<string>("OwnerId")
+                        .IsRequired()
+                        .HasMaxLength(450)
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<string>("Producer")
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<int>("Quantity")
+                        .HasColumnType("int");
+
+                    b.Property<double?>("Rating")
+                        .HasColumnType("float");
+
+                    b.Property<Guid?>("TastingId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<int?>("Vintage")
+                        .HasColumnType("int");
+
+                    b.Property<Guid?>("WineId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("WineName")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<string>("WineType")
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ConsumptionRecordId");
+
+                    b.HasIndex("TastingId");
+
+                    b.HasIndex("OwnerId", "CreatedAt");
+
+                    b.ToTable("feed_events", (string)null);
+                });
+
+            modelBuilder.Entity("WineCellar.Domain.Friendship", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime?>("AcceptedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("AddresseeId")
+                        .IsRequired()
+                        .HasMaxLength(450)
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("PairKey")
+                        .IsRequired()
+                        .HasMaxLength(910)
+                        .HasColumnType("nvarchar(910)");
+
+                    b.Property<string>("RequesterId")
+                        .IsRequired()
+                        .HasMaxLength(450)
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("AddresseeId");
+
+                    b.HasIndex("PairKey")
+                        .IsUnique();
+
+                    b.HasIndex("RequesterId");
+
+                    b.ToTable("friendships", (string)null);
+                });
+
             modelBuilder.Entity("WineCellar.Domain.GrapeVariety", b =>
                 {
                     b.Property<Guid>("Id")
@@ -645,6 +755,39 @@ namespace WineCellar.Infrastructure.Migrations
                     b.HasIndex("GrapeVarietyId");
 
                     b.ToTable("tasting_grapes", (string)null);
+                });
+
+            modelBuilder.Entity("WineCellar.Domain.UserProfile", b =>
+                {
+                    b.Property<string>("UserId")
+                        .HasMaxLength(450)
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("DisplayName")
+                        .IsRequired()
+                        .HasMaxLength(30)
+                        .HasColumnType("nvarchar(30)");
+
+                    b.Property<string>("NormalizedDisplayName")
+                        .IsRequired()
+                        .HasMaxLength(30)
+                        .HasColumnType("nvarchar(30)");
+
+                    b.Property<bool>("ShareActivity")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("ShareCellar")
+                        .HasColumnType("bit");
+
+                    b.HasKey("UserId");
+
+                    b.HasIndex("NormalizedDisplayName")
+                        .IsUnique();
+
+                    b.ToTable("user_profiles", (string)null);
                 });
 
             modelBuilder.Entity("WineCellar.Domain.Wine", b =>
@@ -945,6 +1088,30 @@ namespace WineCellar.Infrastructure.Migrations
                         .IsRequired();
                 });
 
+            modelBuilder.Entity("WineCellar.Domain.FeedEvent", b =>
+                {
+                    b.HasOne("WineCellar.Infrastructure.AppUser", null)
+                        .WithMany()
+                        .HasForeignKey("OwnerId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("WineCellar.Domain.Friendship", b =>
+                {
+                    b.HasOne("WineCellar.Infrastructure.AppUser", null)
+                        .WithMany()
+                        .HasForeignKey("AddresseeId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("WineCellar.Infrastructure.AppUser", null)
+                        .WithMany()
+                        .HasForeignKey("RequesterId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
             modelBuilder.Entity("WineCellar.Domain.GrapeVariety", b =>
                 {
                     b.HasOne("WineCellar.Infrastructure.AppUser", null)
@@ -1047,6 +1214,15 @@ namespace WineCellar.Infrastructure.Migrations
                         .IsRequired();
 
                     b.Navigation("GrapeVariety");
+                });
+
+            modelBuilder.Entity("WineCellar.Domain.UserProfile", b =>
+                {
+                    b.HasOne("WineCellar.Infrastructure.AppUser", null)
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
                 });
 
             modelBuilder.Entity("WineCellar.Domain.Wine", b =>

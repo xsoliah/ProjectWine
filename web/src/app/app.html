@@ -45,9 +45,21 @@
       <span class="label-long" aria-hidden="true">Verkostungen</span>
       <span class="label-short" aria-hidden="true">Proben</span>
     </a>
-    <a routerLink="/settings" [attr.aria-current]="section() === 'settings' ? 'page' : null">
+    <!-- Phones: one tab "Freunde" (opens the feed; the page switches to the friend list). The sidebar has both. -->
+    <a routerLink="/feed" aria-label="Feed" [attr.aria-current]="section() === 'feed' ? 'page' : null"
+      [class.also-active]="section() === 'friends'">
+      <app-icon name="people" />
+      <span class="label-long" aria-hidden="true">Feed</span>
+      <span class="label-short" aria-hidden="true">Freunde</span>
+    </a>
+    <a class="desktop-only" routerLink="/friends" [attr.aria-current]="section() === 'friends' ? 'page' : null">
+      <app-icon name="friends" />
+      <span>Freunde</span>
+    </a>
+    <a routerLink="/settings" aria-label="Einstellungen" [attr.aria-current]="section() === 'settings' ? 'page' : null">
       <app-icon name="gear" />
-      <span>Einstellungen</span>
+      <span class="label-long" aria-hidden="true">Einstellungen</span>
+      <span class="label-short" aria-hidden="true">Mehr</span>
     </a>
   </nav>
 }

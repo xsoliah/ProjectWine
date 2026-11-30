@@ -23,6 +23,9 @@ public class AppDbContext(DbContextOptions<AppDbContext> options)
     public DbSet<CaptureUsage> CaptureUsages => Set<CaptureUsage>();
     public DbSet<Tasting> Tastings => Set<Tasting>();
     public DbSet<TastingGrape> TastingGrapes => Set<TastingGrape>();
+    public DbSet<UserProfile> UserProfiles => Set<UserProfile>();
+    public DbSet<Friendship> Friendships => Set<Friendship>();
+    public DbSet<FeedEvent> FeedEvents => Set<FeedEvent>();
 
     /// <summary>Profile (up to 64 points) and outline (up to 100 points) as JSON.</summary>
     private const int BottleShapeJsonMaxLength = 8000;
@@ -233,6 +236,53 @@ public class AppDbContext(DbContextOptions<AppDbContext> options)
             e.HasKey(x => new { x.TastingId, x.GrapeVarietyId });
             e.HasOne(x => x.GrapeVariety).WithMany().HasForeignKey(x => x.GrapeVarietyId).OnDelete(DeleteBehavior.Restrict);
             e.Navigation(x => x.GrapeVariety).AutoInclude();
+        });
+
+        builder.Entity<UserProfile>(e =>
+        {
+            e.ToTable("user_profiles");
+            e.HasKey(x => x.UserId);
+            e.Property(x => x.UserId).HasMaxLength(450);
+            e.Property(x => x.DisplayName).IsRequired().HasMaxLength(UserProfile.MaxNameLength);
+            e.Property(x => x.NormalizedDisplayName).IsRequired().HasMaxLength(UserProfile.MaxNameLength);
+            e.HasIndex(x => x.NormalizedDisplayName).IsUnique();
+            e.HasOne<AppUser>().WithMany().HasForeignKey(x => x.UserId).OnDelete(DeleteBehavior.Cascade);
+        });
+
+        builder.Entity<Friendship>(e =>
+        {
+            e.ToTable("friendships");
+            e.HasKey(x => x.Id);
+            e.Property(x => x.Id).ValueGeneratedNever();
+            e.Property(x => x.RequesterId).IsRequired().HasMaxLength(450);
+            e.Property(x => x.AddresseeId).IsRequired().HasMaxLength(450);
+            e.Property(x => x.PairKey).IsRequired().HasMaxLength(910);
+            e.Property(x => x.Status).HasConversion<string>().HasMaxLength(20);
+            // One relation per unordered pair of users: no duplicate and no opposing request.
+            e.HasIndex(x => x.PairKey).IsUnique();
+            e.HasIndex(x => x.AddresseeId);
+            // SQL Server allows only one cascade path to the user: the requester side cascades, the addressee side is
+            // removed by AccountCleanupService (see there).
+            e.HasOne<AppUser>().WithMany().HasForeignKey(x => x.RequesterId).OnDelete(DeleteBehavior.Cascade);
+            e.HasOne<AppUser>().WithMany().HasForeignKey(x => x.AddresseeId).OnDelete(DeleteBehavior.Restrict);
+        });
+
+        builder.Entity<FeedEvent>(e =>
+        {
+            e.ToTable("feed_events");
+            e.HasKey(x => x.Id);
+            e.Property(x => x.Id).ValueGeneratedNever();
+            e.Property(x => x.OwnerId).IsRequired().HasMaxLength(450);
+            e.Property(x => x.Kind).HasConversion<string>().HasMaxLength(20);
+            e.Property(x => x.WineType).HasConversion<string>().HasMaxLength(20);
+            e.Property(x => x.WineName).IsRequired().HasMaxLength(FeedEvent.MaxTextLength);
+            e.Property(x => x.Producer).HasMaxLength(FeedEvent.MaxTextLength);
+            e.Property(x => x.OriginText).HasMaxLength(FeedEvent.MaxTextLength * 2);
+            // WineId, ConsumptionRecordId, TastingId and LabelImageId are plain ids without FK: the activity outlives them.
+            e.HasIndex(x => new { x.OwnerId, x.CreatedAt });
+            e.HasIndex(x => x.ConsumptionRecordId);
+            e.HasIndex(x => x.TastingId);
+            e.HasOne<AppUser>().WithMany().HasForeignKey(x => x.OwnerId).OnDelete(DeleteBehavior.Cascade);
         });
 
         builder.Entity<ConsumptionRecord>(e =>

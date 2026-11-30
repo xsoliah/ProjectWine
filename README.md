@@ -171,6 +171,43 @@ Weinbezeichnung (eines von beiden genügt), Rebsorten, Jahrgang, Alkohol in %, B
 - **Statistik:** Wie im Archiv Liste · Tabelle · Statistik (Anzahl, Ø Bewertung, Ø Alkohol; Aufteilung nach Jahr, Weinart,
   Rebsorte und Bewertung; Antippen filtert die Liste). Berechnet im Frontend aus der geladenen Liste.
 
+## Freunde und Feed
+
+Wie ein kleines soziales Netzwerk: Du siehst, was deine Freunde einlagern, trinken, verschenken, verkaufen und verkosten, und kannst
+ihren Keller ansehen – nur lesend. Die Seiten **Feed** und **Freunde** (mobil ein gemeinsamer Tab „Freunde“, die Seite schaltet
+zwischen beiden um) sowie das Nutzerprofil (`/users/:id`) sind neu; die Einstellungen bekommen den Abschnitt „Profil und Freunde“.
+
+- **Anzeigename:** Jeder hat einen eindeutigen Namen (3–30 Zeichen: Buchstaben, Ziffern, Leerzeichen, Punkt, Unterstrich,
+  Bindestrich; Groß-/Kleinschreibung zählt nicht). Beim ersten Aufruf nach dem Update bzw. nach der Registrierung wird er aus dem Teil
+  der E-Mail-Adresse vor dem „@“ vorbelegt (bei Kollision mit Zahl) und lässt sich in den Einstellungen ändern. **Die E-Mail-Adresse sieht
+  und findet niemand**: Die Suche läuft nur über Anzeigenamen (mindestens 2 Zeichen, höchstens 20 Treffer).
+- **Freundschaft:** Anfrage senden, annehmen, ablehnen, zurückziehen, Freund entfernen (mit Rückfrage). Zwischen zwei Nutzern gibt es
+  höchstens eine Beziehung; schicken sich beide gleichzeitig eine Anfrage, sind sie sofort befreundet. Abgelehnte und zurückgezogene
+  Anfragen werden gelöscht – der Absender erfährt von einer Ablehnung nichts.
+- **Aktivitäten** entstehen automatisch aus den vorhandenen Abläufen (Anlegen/Erfassen, Flaschen hinzufügen, Trinken/Verschenken/Verkaufen
+  auch aus dem Regal, Verkostung) und verschwinden wieder, wenn der Archiveintrag rückgängig gemacht oder die Verkostung gelöscht wird;
+  Änderungen einer Verkostung gleichen die Aktivität an. Gespeichert wird eine Momentaufnahme (Wein, Anzahl, Bewertung, Zeitpunkt), sie
+  bleibt auch lesbar, wenn der Wein später geändert oder gelöscht wird. Vor dem Update gelagerte oder getrunkene Weine haben keine
+  Aktivität (kein Rückfüllen). Der Feed lädt 20 Einträge je Seite („Mehr laden“, Keyset-Paginierung) und kennt keine Echtzeit –
+  „Aktualisieren“ lädt neu.
+- **Profilansicht eines Freundes:** Kopfdaten (Mitglied seit, Flaschen, Weine), der Kellerraum in 3D (mit platzierten Regalen), sonst die
+  Regale, sonst die Weine; Regale und Weine lassen sich öffnen, ein Wein im Detail mit 3D-Flasche. Alles ist schreibgeschützt.
+  Fremde sehen nur den Anzeigenamen und „Anfrage senden“.
+- **Was Freunde sehen – und was nicht:** Sichtbar sind Weinname, Erzeuger, Jahrgang, Typ, Herkunft, Rebsorten, Trinkfenster,
+  Flaschenzahl, Etikett und Bewertungen getrunkener oder verkosteter Weine. **Nie** sichtbar sind Einkaufs- und Verkaufspreise,
+  Käufer und Beschenkte, Notizen (auch Verkostungsnotizen), Alkoholgehalt und Rebsorten einer Verkostung, Archiv und Verbrauchshistorie.
+  Weine ohne Bestand werden nicht gezeigt.
+- **Datenschutz-Einstellungen** (Einstellungen → „Profil und Freunde“, jeweils standardmäßig **an**): „Aktivitäten teilen“ und „Keller
+  für Freunde sichtbar“. Sie wirken beim Abrufen – wer „Aktivitäten teilen“ ausschaltet, verschwindet sofort auch mit früheren
+  Aktivitäten aus den Feeds; wer den Keller verbirgt, zeigt Freunden nur den Anzeigenamen. Nicht-Freunde sehen unabhängig davon nichts.
+- **Zugriffsschutz:** Jeder Zugriff auf Daten eines anderen Nutzers läuft über `IFriendAccess` (bestätigte Freundschaft nötig, sonst
+  404 – ohne zu verraten, ob es die Daten gibt). Für Freunde gibt es ausschließlich lesende Endpunkte mit eigenen, schlanken DTOs;
+  Bilder liefert `/api/images/{id}` weiterhin nur dem Besitzer, Freunde bekommen sie über die freundesgeprüften Pfade unten.
+- **Konto löschen:** Die App hat (noch) keinen Löschpfad für Nutzer. Wird ein Konto trotzdem entfernt, vorher
+  `AccountCleanupService.RemoveSocialDataAsync(userId)` aufrufen: Er löscht Freundschaften beider Richtungen, Profil und Aktivitäten
+  (SQL Server erlaubt nur einen Kaskadenpfad, daher kaskadiert nur die Anfragenden-Seite der Freundschaft).
+- **Migration:** `AddSocialFeatures` ist rein additiv (Tabellen `user_profiles`, `friendships`, `feed_events`).
+
 ## Einlagerungsvorschlag
 
 Nach dem Anlegen eines Weins (Barcode, Foto oder von Hand) und nach „Flaschen hinzufügen“ bietet die App den Schritt
@@ -269,6 +306,12 @@ API-Schlüssel gemessen.
 | PUT | `/api/wines/{id}/bottle-shape`, `/api/captures/{id}/bottle-shape` | Flaschenumriss und Etikettenlage anpassen (kein Limit) |
 | POST | `/api/wines/{id}/bottle-shape/detect` | Flasche auf dem Originalfoto erkennen (zählt aufs Tageslimit) |
 | PUT/DELETE | `/api/wines/{id}/label-image`, PUT `/api/wines/{id}/label-image/corners` | Etikettenbild setzen (Foto + Ecken), Zuschnitt anpassen, entfernen |
+| GET/PUT | `/api/profile` | Eigenes Profil: Anzeigename, „Aktivitäten teilen“, „Keller für Freunde sichtbar“ (vergebener Name → 409) |
+| GET | `/api/users/search?q=`, `/api/users/{id}` | Nutzersuche (nur Anzeigenamen); Profil, nach Beziehung abgestuft |
+| GET/POST/DELETE | `/api/friends`, `/api/friends/requests`, `…/requests/{id}/accept`, `…/decline`, `DELETE …/requests/{id}`, `DELETE /api/friends/{userId}` | Freunde, Anfragen senden/annehmen/ablehnen/zurückziehen, Freund entfernen |
+| GET | `/api/feed?before=&beforeId=` | Aktivitäten der Freunde, 20 je Seite, `nextCursor` für die nächste |
+| GET | `/api/friends/{userId}/cellar`, `…/racks/{rackId}`, `…/wines`, `…/wines/{wineId}` | Keller, Regal, Weine eines Freundes (nur lesend, sonst 404) |
+| GET | `/api/friends/{userId}/wines/{wineId}/images/{label\|back\|bottle}`, `…/events/{eventId}/image` | Bilder eines Freundes (Freundschaft und Eigentum werden geprüft) |
 
 ## Stand der Verifikation
 

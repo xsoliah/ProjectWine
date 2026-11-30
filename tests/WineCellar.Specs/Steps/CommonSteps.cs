@@ -9,6 +9,10 @@ namespace WineCellar.Specs.Steps;
 public class CommonSteps(TestWorld world)
 {
     [Given(@"ich bin als ""([^""]*)"" angemeldet")]
+    [When(@"ich bin als ""([^""]*)"" angemeldet")]
+    [Then(@"ich bin als ""([^""]*)"" angemeldet")]
+    [When(@"ich als ""([^""]*)"" angemeldet bin")]
+    [Then(@"ich als ""([^""]*)"" angemeldet bin")]
     public async Task GivenLoggedIn(string name) => await world.LoginAsync(name);
 
     [Then(@"wird die Aktion abgelehnt mit ""([^""]*)""")]

@@ -60,6 +60,7 @@ import { ImageCache } from '../core/images';
 import { Rack, RackSlot } from '../core/models';
 import { cellFromIndex, cellIndex } from '../core/racks';
 import { Icon } from './icon';
+import { allowsPlacing } from './read-only';
 import { hasSparklingModel, sparklingGlassPoints, sparklingParts } from './sparkling-bottle';
 import { wineGeometry } from './wine-fill';
 import {
@@ -241,6 +242,8 @@ export class Rack3d {
   readonly bottleTapped = output<RackSlot>();
   /** Tap on empty space, or on the selected row, while a bottle is focused. */
   readonly emptyTapped = output<void>();
+  /** Looking at a friend's rack: tapping a free slot (placing a bottle) does nothing. */
+  readonly readonly = input(false);
   /** Tap on empty space, or on a free slot of the selected row, in the row view: the row wants to slide back in. */
   readonly rowDeselected = output<void>();
   /** Horizontal swipe while a bottle is focused: wants the previous/next bottle. */
@@ -596,7 +599,9 @@ export class Rack3d {
     const hit = this.raycaster.intersectObject(this.built.hits, false)[0];
     const row = hit?.instanceId === undefined ? null : cellFromIndex(hit.instanceId, this.rack().width).row;
     const action = tapAction(row, this.pullTarget, this.focused);
-    if (action === 'empty') this.emptyTapped.emit();
+    if (action === 'empty') {
+      if (allowsPlacing(this.readonly())) this.emptyTapped.emit();
+    }
     else if (action === 'deselect') this.rowDeselected.emit();
     else if (action === 'select' && row !== null) this.rowSelected.emit(row);
   };

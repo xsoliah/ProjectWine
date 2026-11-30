@@ -4,6 +4,7 @@ import {
   DestroyRef,
   ElementRef,
   afterNextRender,
+  computed,
   effect,
   inject,
   input,
@@ -64,6 +65,7 @@ import { Icon } from './icon';
 import { GlassTint } from '../core/glass-tint';
 import { GlassTintService } from '../core/glass-tint.service';
 import { glassColor } from './rack-3d-look';
+import { allowsArrange } from './read-only';
 
 /** Live state of a rack being dragged in the arrange mode. */
 export interface DragInfo {
@@ -114,7 +116,7 @@ interface Walls {
       <app-icon name="reset" /> Ansicht zurücksetzen
     </button>
     <p class="help muted" aria-hidden="true">
-      {{ arrange() ? 'Regal ziehen zum Verschieben, sonst Ziehen zum Drehen und Mausrad zum Zoomen.' : 'Ziehen zum Drehen, Mausrad oder Zwei-Finger-Geste zum Zoomen, Tippen wählt ein Regal.' }}
+      {{ canArrange() ? 'Regal ziehen zum Verschieben, sonst Ziehen zum Drehen und Mausrad zum Zoomen.' : 'Ziehen zum Drehen, Mausrad oder Zwei-Finger-Geste zum Zoomen, Tippen wählt ein Regal.' }}
     </p>
   `,
   styles: `
@@ -153,6 +155,9 @@ export class CellarRoom3d {
   readonly room = input.required<CellarRoom>();
   readonly selectedId = input<string | null>(null);
   readonly arrange = input(false);
+  /** Looking at somebody else's room: no dragging, whatever `arrange` says. */
+  readonly readonly = input(false);
+  private readonly canArrange = computed(() => allowsArrange(this.arrange(), this.readonly()));
   /** A rack was tapped (id) or the empty floor (null). */
   readonly rackTapped = output<string | null>();
   /** A rack was dropped on a valid spot. */
@@ -214,7 +219,7 @@ export class CellarRoom3d {
       const room = this.room();
       const selected = this.selectedId();
       const tint = this.glassTint.tint();
-      this.arrange();
+      this.canArrange();
       if (!this.ready()) return;
       untracked(() => this.sync(room, selected, tint));
     });
@@ -223,7 +228,7 @@ export class CellarRoom3d {
     let lastFocus: string | null = null;
     effect(() => {
       const id = this.selectedId();
-      const arrange = this.arrange();
+      const arrange = this.canArrange();
       if (!this.ready()) return;
       untracked(() => {
         if (id !== null && id !== lastFocus && !arrange) this.focusRack(id);
@@ -621,7 +626,7 @@ export class CellarRoom3d {
 
   private readonly onPointerDown = (event: PointerEvent) => {
     this.pointerStart = { x: event.clientX, y: event.clientY };
-    if (!this.arrange()) return;
+    if (!this.canArrange()) return;
     if (this.doorUnderPointer(event)) {
       this.doorDrag = { moved: false, last: null };
       this.captureDrag(event);

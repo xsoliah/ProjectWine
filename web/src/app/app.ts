@@ -43,8 +43,10 @@ export class App {
     inject(DestroyRef).onDestroy(() => clearInterval(timer));
   }
 
-  protected section(): 'overview' | 'cellar' | 'racks' | 'cellar-room' | 'food' | 'drafts' | 'archive' | 'tastings' | 'settings' {
+  protected section(): 'overview' | 'cellar' | 'racks' | 'cellar-room' | 'food' | 'drafts' | 'archive' | 'tastings' | 'feed' | 'friends' | 'settings' {
     const url = this.url();
+    if (url.startsWith('/feed')) return 'feed';
+    if (url.startsWith('/friends') || url.startsWith('/users')) return 'friends';
     if (url.startsWith('/food')) return 'food';
     if (url.startsWith('/drafts')) return 'drafts';
     if (url.startsWith('/cellar-room')) return 'cellar-room';

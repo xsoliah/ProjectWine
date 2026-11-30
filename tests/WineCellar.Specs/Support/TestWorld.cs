@@ -22,6 +22,13 @@ public sealed class TestWorld : IDisposable
     public AppDbContext Db { get; }
     public FakeCurrentUser User { get; } = new();
     public FakeBarcodeLookup ExternalBarcodes { get; } = new();
+    public FeedPublisher Feeds { get; }
+    public ProfileService Profiles { get; }
+    public FriendService Friends { get; }
+    public IFriendAccess Access { get; }
+    public FeedService Feed { get; }
+    public FriendCellarService FriendCellars { get; }
+    public AccountCleanupService Cleanup { get; }
     public WineService Wines { get; }
     public ArchiveService Archive { get; }
     public TastingService Tastings { get; }
@@ -83,12 +90,13 @@ public sealed class TestWorld : IDisposable
         Db = new AppDbContext(options);
         Db.Database.EnsureCreated();
 
-        Wines = new WineService(Db, User, ExternalBarcodes, TimeProvider.System);
-        Archive = new ArchiveService(Db, User);
+        Feeds = new FeedPublisher(Db);
+        Wines = new WineService(Db, User, ExternalBarcodes, TimeProvider.System, Feeds);
+        Archive = new ArchiveService(Db, User, Feeds);
         Origins = new OriginService(Db, User);
         Grapes = new GrapeService(Db, User);
         Statistics = new StatisticsService(Db, User);
-        Racks = new RackService(Db, User, TimeProvider.System);
+        Racks = new RackService(Db, User, TimeProvider.System, Feeds);
         CellarRooms = new CellarRoomService(Db, User);
         Suggestions = new PlacementSuggestionService(Db, User);
         Images = new ImageService(Db, User);
@@ -96,11 +104,17 @@ public sealed class TestWorld : IDisposable
         BackImages = new BackImageService(Db, User, Images, Extractor);
         var captureOptions = Options.Create(CaptureOptions);
         Bottles = new BottleAnalyzer(new SkiaBottleImageExtractor());
-        Captures = new CaptureService(Db, User, Images, Extractor, Bottles, Availability, Queue, captureOptions, TimeProvider.System);
+        Captures = new CaptureService(Db, User, Images, Extractor, Bottles, Availability, Queue, captureOptions, TimeProvider.System, Feeds);
         BottleShapes = new BottleShapeService(Db, User, Images, Bottles, Agent, Captures);
         DrinkingCurves = new DrinkingCurveService(Db, User, Agent, Captures, TimeProvider.System);
         Processor = new CaptureProcessor(Db, Agent, Extractor, Bottles, captureOptions, TimeProvider.System);
-        Tastings = new TastingService(Db, User, Images, Captures, Agent, TimeProvider.System);
+        Tastings = new TastingService(Db, User, Images, Captures, Agent, TimeProvider.System, Feeds);
+        Profiles = new ProfileService(Db, User, TimeProvider.System);
+        Friends = new FriendService(Db, User, TimeProvider.System);
+        Access = new FriendAccess(Db, User);
+        Feed = new FeedService(Db, User, Access);
+        FriendCellars = new FriendCellarService(Db, User, Access);
+        Cleanup = new AccountCleanupService(Db);
     }
 
     public async Task LoginAsync(string name)
@@ -109,6 +123,7 @@ public sealed class TestWorld : IDisposable
         {
             Db.Users.Add(new AppUser { Id = name, UserName = name, NormalizedUserName = name.ToUpperInvariant() });
             await Db.SaveChangesAsync();
+            await Profiles.EnsureAsync(name, name); // like the API does on the first call: a findable display name
         }
         User.UserId = name;
     }

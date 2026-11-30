@@ -24,6 +24,8 @@ const PATHS = {
   food: 'M6 3v7a2 2 0 0 0 4 0V3 M8 12v9 M17 3c-2 1.5-3 4-3 7h3v11',
   glass: 'M8 3h8l-.5 6a3.5 3.5 0 0 1-7 0L8 3Z M12 12.5V20 M8.5 20h7',
   bolt:'M13.5 2.5 5 13.5h6l-1 8 8.5-11h-6l1-8Z',
+  people: 'M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Z M2.5 20a6.5 6.5 0 0 1 13 0 M16.5 4.5a3.5 3.5 0 0 1 0 6.5 M18 14a6 6 0 0 1 3.5 6',
+  friends: 'M12 4a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z M5 20a7 7 0 0 1 14 0 M19 4v5 M16.5 6.5h5',
 } as const;
 
 export type IconName = keyof typeof PATHS;

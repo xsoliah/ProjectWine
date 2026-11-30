@@ -8,7 +8,8 @@ public class WineService(
     IAppDbContext db,
     ICurrentUser user,
     IBarcodeLookup barcodeLookup,
-    TimeProvider time)
+    TimeProvider time,
+    FeedPublisher feed)
 {
     public async Task<IReadOnlyList<WineDto>> ListAsync(WineQuery query, CancellationToken ct = default)
     {
@@ -47,6 +48,7 @@ public class WineService(
         await ApplyOriginAsync(wine, request, ct);
         await ApplyGrapesAsync(wine, request.Grapes, ct);
         db.Wines.Add(wine);
+        feed.RecordStored(wine, wine.Quantity);
         await db.SaveChangesAsync(ct);
         return wine.ToDto();
     }
@@ -90,6 +92,7 @@ public class WineService(
     {
         var wine = await FindOwnedAsync(id, track: true, ct);
         wine.AddBottles(count);
+        feed.RecordStored(wine, count);
         await db.SaveChangesAsync(ct);
         return wine.ToDto();
     }
@@ -120,6 +123,7 @@ public class WineService(
         db.RackSlots.RemoveRange(wine.Slots.Where(s => freedIds.Contains(s.Id)).ToList());
 
         db.ConsumptionRecords.Add(record);
+        feed.RecordConsumed(wine, record);
         await db.SaveChangesAsync(ct);
         return record.ToDto(wine, freed);
     }
