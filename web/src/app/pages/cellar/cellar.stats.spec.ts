@@ -34,21 +34,6 @@ function wine(o: Opts): Wine {
   } as unknown as Wine;
 }
 
-describe('cellarStats Kennzahlen', () => {
-  it('berechnet Flaschen, Weine und geschätzten Wert ohne Weine ohne Preis', () => {
-    const s = cellarStats(
-      [wine({ name: 'Zweigelt', quantity: 6, price: 12 }), wine({ name: 'Sassicaia', quantity: 2, price: 250 }), wine({ name: 'Hauswein', quantity: 3 })],
-      2026,
-    );
-    expect(s.tiles.map((t) => t.text)).toEqual(['11', '3', expect.stringContaining('572,00')]);
-    expect(s.tiles[2].hint).toBe('1 Wein ohne Einkaufspreis nicht eingerechnet');
-  });
-
-  it('zeigt Striche ohne Weine', () => {
-    expect(cellarStats([], 2026).tiles.map((t) => t.text)).toEqual(['–', '–', '–']);
-  });
-});
-
 describe('cellarStats Regale', () => {
   it('fasst Weinarten, Regionen und Wert je Regal zusammen', () => {
     const s = cellarStats(
@@ -80,7 +65,6 @@ describe('cellarStats Regale', () => {
       ['A', 3],
       ['B', 1],
     ]);
-    expect(s.tiles[0].text).toBe('4');
   });
 
   it('sammelt Flaschen ohne Fach zuletzt', () => {
@@ -101,54 +85,28 @@ describe('cellarStats Regale', () => {
   });
 });
 
-describe('cellarStats Aufteilungen', () => {
-  const wines = [
-    wine({ name: 'a', quantity: 4, country: 'Italien', region: 'Toskana', price: 10 }),
-    wine({ name: 'b', quantity: 2, country: 'Italien', region: 'Piemont' }),
-    wine({ name: 'c', quantity: 4, country: 'Spanien' }),
-  ];
-
-  it('teilt nach Land mit Regionen darunter, Anteil und Filter', () => {
-    const [italy, spain] = cellarStats(wines, 2026).byCountry;
-    expect([italy.label, italy.bottles, italy.share, italy.value]).toEqual(['Italien', 6, 60, 40]);
-    expect(italy.children?.map((c) => [c.label, c.bottles])).toEqual([
-      ['Toskana', 4],
-      ['Piemont', 2],
-    ]);
-    expect(italy.children?.[0].filter).toEqual([[['country', '=', 'Italien']], 'and', [['region', '=', 'Toskana']]]);
-    expect([spain.label, spain.bottles, spain.share, spain.value]).toEqual(['Spanien', 4, 40, null]);
-  });
-
-  it('sortiert nach Flaschen, dann alphabetisch, „Ohne Angabe“ zuletzt', () => {
-    const rows = cellarStats(
-      [
-        wine({ quantity: 3, country: 'Spanien' }),
-        wine({ quantity: 3, country: 'Italien' }),
-        wine({ quantity: 5, country: 'Frankreich' }),
-        wine({ quantity: 2 }),
-      ],
-      2026,
-    ).byCountry;
-    expect(rows.map((r) => r.label)).toEqual(['Frankreich', 'Italien', 'Spanien', 'Ohne Angabe']);
-    expect(rows[3].filter).toEqual([['country', '=', null]]);
-  });
-
+describe('cellarStats Trinkfenster', () => {
   it('zählt ein Cuvée nur einmal, auch mit mehreren Rebsorten', () => {
     const cuvee = { ...wine({ quantity: 6, country: 'Italien' }), grapes: [{ name: 'Merlot' }, { name: 'Cabernet' }], isCuvee: true } as unknown as Wine;
-    const s = cellarStats([cuvee], 2026);
-    expect(s.byType[0].bottles).toBe(6);
-    expect(s.byCountry[0].bottles).toBe(6);
-    expect(s.byWindow[0].bottles).toBe(6);
+    expect(cellarStats([cuvee], 2026).byWindow[0].bottles).toBe(6);
   });
 
-  it('teilt nach Trinkfenster', () => {
+  it('teilt nach Trinkfenster mit Anteil und Filter', () => {
     const s = cellarStats(
-      [wine({ quantity: 2, drinkFrom: 2020, drinkUntil: 2030 }), wine({ quantity: 1, drinkFrom: 2030, drinkUntil: 2035 }), wine({ quantity: 1 })],
+      [wine({ quantity: 4, drinkFrom: 2020, drinkUntil: 2030 }), wine({ quantity: 6, drinkFrom: 2030, drinkUntil: 2035 })],
       2026,
     );
+    expect(s.byWindow.map((r) => [r.label, r.bottles, r.share])).toEqual([
+      ['Noch warten', 6, 60],
+      ['Trinkreif', 4, 40],
+    ]);
+    expect(s.byWindow[1].filter).toEqual([['window', '=', 'Trinkreif']]);
+  });
+
+  it('ordnet Weine ohne Trinkfenster unter „Ohne Angabe“', () => {
+    const s = cellarStats([wine({ quantity: 2, drinkFrom: 2020, drinkUntil: 2030 }), wine({ quantity: 1 })], 2026);
     expect(s.byWindow.map((r) => [r.label, r.bottles])).toEqual([
       ['Trinkreif', 2],
-      ['Noch warten', 1],
       ['Ohne Angabe', 1],
     ]);
   });

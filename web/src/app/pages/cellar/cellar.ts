@@ -18,12 +18,11 @@ import { Icon } from '../../shared/icon';
 import { ListFilter } from '../../shared/list-filter';
 import { TypeBadge } from '../../shared/type-badge';
 import { ViewSwitch } from '../../shared/view-switch';
-import { CellarStats } from './cellar-stats';
-import { CELLAR_LEGACY, CELLAR_SEARCH_KEYS, cellarFields } from './cellar.views';
+import { CELLAR_LEGACY, CELLAR_SEARCH_KEYS, CELLAR_VIEWS, cellarFields } from './cellar.views';
 
 @Component({
   selector: 'app-cellar',
-  imports: [FormsModule, RouterLink, Icon, TypeBadge, AuthImage, ViewSwitch, ListFilter, ListTable, CellarStats],
+  imports: [FormsModule, RouterLink, Icon, TypeBadge, AuthImage, ViewSwitch, ListFilter, ListTable],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './cellar.html',
   styleUrl: './cellar.css',
@@ -34,13 +33,15 @@ export class Cellar {
   private readonly storage = inject(StorageService);
   private readonly toast = inject(ToastService);
 
-  protected readonly year =new Date().getFullYear();
+  protected readonly year = new Date().getFullYear();
+  protected readonly views = CELLAR_VIEWS;
 
   protected readonly fields = cellarFields(this.year);
 
   /** Ansicht, Suche und Filter stehen in der URL (?view=, ?q=, ?f=), damit sie eine Einzelansicht überleben. */
   protected readonly view = new ListViewState<Wine>({
     id: 'cellar',
+    views: CELLAR_VIEWS,
     fields: this.fields,
     legacy: CELLAR_LEGACY,
     searchKeys: CELLAR_SEARCH_KEYS,
@@ -53,7 +54,7 @@ export class Cellar {
 
   private readonly list = resource({ loader: () => this.api.listWines({ search: '', type: null }) });
 
-  /** Alle Weine im Keller; Suche und Filter wirken lokal auf Kacheln, Tabelle und Statistik. */
+  /** Alle Weine im Keller; Suche und Filter wirken lokal auf Kacheln und Tabelle. */
   protected readonly allWines = computed(() => (this.list.hasValue() ? this.list.value() : []));
   protected readonly wines = computed(() => this.view.apply(this.allWines()));
   /** Nur nach Suche gefiltert: die Tabelle wendet den Filter selbst an. */
