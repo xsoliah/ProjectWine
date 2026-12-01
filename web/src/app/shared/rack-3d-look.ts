@@ -188,6 +188,18 @@ export function focusDistance(fovDegrees: number, scale: number, inset: number):
   return frameDistance(fovDegrees, BOTTLE_LENGTH * scale, FOCUS_FILL * (1 - inset));
 }
 
+/**
+ * What a key press does while a bottle is focused: arrows move to the neighbouring bottle, Escape leaves the zoom.
+ * Nothing happens while a modal is open or the key goes to a form field.
+ */
+export function focusKeyAction(key: string, targetTag: string | undefined, blocked: boolean): 'prev' | 'next' | 'close' | null {
+  if (blocked || (targetTag && /^(INPUT|SELECT|TEXTAREA)$/.test(targetTag))) return null;
+  if (key === 'ArrowLeft') return 'prev';
+  if (key === 'ArrowRight') return 'next';
+  if (key === 'Escape') return 'close';
+  return null;
+}
+
 /** The next bottle of a row to the left or right of `current`; null at the end of the row. Free slots are skipped because they are not listed. */
 export function neighborSlot(slots: RackSlot[], current: RackSlot, direction: 'prev' | 'next'): RackSlot | null {
   const row = slots.filter((s) => s.row === current.row).sort((a, b) => a.column - b.column);
