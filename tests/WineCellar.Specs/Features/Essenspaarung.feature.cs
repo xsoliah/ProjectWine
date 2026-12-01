@@ -158,14 +158,14 @@ namespace WineCellar.Specs.Features
 #line 6
   await this.FeatureBackgroundAsync();
 #line hidden
-                global::Reqnroll.Table table1 = new global::Reqnroll.Table(new string[] {
+                global::Reqnroll.Table table26 = new global::Reqnroll.Table(new string[] {
                             "Wein",
                             "Flaschen",
                             "Typ",
                             "Land",
                             "Region",
                             "Rebsorten"});
-                table1.AddRow(new string[] {
+                table26.AddRow(new string[] {
                             "Chianti Classico",
                             "3",
                             "Rotwein",
@@ -173,7 +173,7 @@ namespace WineCellar.Specs.Features
                             "Toskana",
                             "\"Sangiovese\""});
 #line 10
-    await testRunner.GivenAsync("mein Keller enthält folgende Weine:", ((string)(null)), table1, "Angenommen ");
+    await testRunner.GivenAsync("mein Keller enthält folgende Weine:", ((string)(null)), table26, "Angenommen ");
 #line hidden
 #line 13
     await testRunner.WhenAsync("ich passende Gerichte für den Wein \"Chianti Classico\" vorschlagen lasse", ((string)(null)), ((global::Reqnroll.Table)(null)), "Wenn ");
@@ -209,14 +209,14 @@ namespace WineCellar.Specs.Features
 #line 17
     await testRunner.GivenAsync("ich bin als \"ben\" angemeldet", ((string)(null)), ((global::Reqnroll.Table)(null)), "Angenommen ");
 #line hidden
-                global::Reqnroll.Table table2 = new global::Reqnroll.Table(new string[] {
+                global::Reqnroll.Table table27 = new global::Reqnroll.Table(new string[] {
                             "Wein",
                             "Flaschen"});
-                table2.AddRow(new string[] {
+                table27.AddRow(new string[] {
                             "Merlot",
                             "2"});
 #line 18
-    await testRunner.AndAsync("mein Keller enthält folgende Weine:", ((string)(null)), table2, "Und ");
+    await testRunner.AndAsync("mein Keller enthält folgende Weine:", ((string)(null)), table27, "Und ");
 #line hidden
 #line 21
     await testRunner.AndAsync("ich bin als \"anna\" angemeldet", ((string)(null)), ((global::Reqnroll.Table)(null)), "Und ");
@@ -258,14 +258,14 @@ namespace WineCellar.Specs.Features
 #line 27
     await testRunner.GivenAsync("der KI-Dienst ist nicht eingerichtet", ((string)(null)), ((global::Reqnroll.Table)(null)), "Angenommen ");
 #line hidden
-                global::Reqnroll.Table table3 = new global::Reqnroll.Table(new string[] {
+                global::Reqnroll.Table table28 = new global::Reqnroll.Table(new string[] {
                             "Wein",
                             "Flaschen"});
-                table3.AddRow(new string[] {
+                table28.AddRow(new string[] {
                             "Merlot",
                             "2"});
 #line 28
-    await testRunner.AndAsync("mein Keller enthält folgende Weine:", ((string)(null)), table3, "Und ");
+    await testRunner.AndAsync("mein Keller enthält folgende Weine:", ((string)(null)), table28, "Und ");
 #line hidden
 #line 31
     await testRunner.WhenAsync("ich passende Gerichte für den Wein \"Merlot\" vorschlagen lasse", ((string)(null)), ((global::Reqnroll.Table)(null)), "Wenn ");
@@ -301,14 +301,14 @@ namespace WineCellar.Specs.Features
 #line 6
   await this.FeatureBackgroundAsync();
 #line hidden
-                global::Reqnroll.Table table4 = new global::Reqnroll.Table(new string[] {
+                global::Reqnroll.Table table29 = new global::Reqnroll.Table(new string[] {
                             "Wein",
                             "Flaschen"});
-                table4.AddRow(new string[] {
+                table29.AddRow(new string[] {
                             "Merlot",
                             "2"});
 #line 36
-    await testRunner.GivenAsync("mein Keller enthält folgende Weine:", ((string)(null)), table4, "Angenommen ");
+    await testRunner.GivenAsync("mein Keller enthält folgende Weine:", ((string)(null)), table29, "Angenommen ");
 #line hidden
 #line 39
     await testRunner.AndAsync("der KI-Dienst ist nicht erreichbar", ((string)(null)), ((global::Reqnroll.Table)(null)), "Und ");
@@ -344,20 +344,20 @@ namespace WineCellar.Specs.Features
 #line 6
   await this.FeatureBackgroundAsync();
 #line hidden
-                global::Reqnroll.Table table5 = new global::Reqnroll.Table(new string[] {
+                global::Reqnroll.Table table30 = new global::Reqnroll.Table(new string[] {
                             "Wein",
                             "Flaschen",
                             "Typ"});
-                table5.AddRow(new string[] {
+                table30.AddRow(new string[] {
                             "Barolo 2016",
                             "1",
                             "Rotwein"});
-                table5.AddRow(new string[] {
+                table30.AddRow(new string[] {
                             "Riesling",
                             "3",
                             "Weißwein"});
 #line 44
-    await testRunner.GivenAsync("mein Keller enthält folgende Weine:", ((string)(null)), table5, "Angenommen ");
+    await testRunner.GivenAsync("mein Keller enthält folgende Weine:", ((string)(null)), table30, "Angenommen ");
 #line hidden
 #line 48
     await testRunner.WhenAsync("ich für das Essen \"Rinderbraten mit Rotweinsauce\" einen Wein vorschlagen lasse", ((string)(null)), ((global::Reqnroll.Table)(null)), "Wenn ");
@@ -393,16 +393,16 @@ namespace WineCellar.Specs.Features
 #line 6
   await this.FeatureBackgroundAsync();
 #line hidden
-                global::Reqnroll.Table table6 = new global::Reqnroll.Table(new string[] {
+                global::Reqnroll.Table table31 = new global::Reqnroll.Table(new string[] {
                             "Wein",
                             "Flaschen",
                             "Typ"});
-                table6.AddRow(new string[] {
+                table31.AddRow(new string[] {
                             "Riesling",
                             "3",
                             "Weißwein"});
 #line 53
-    await testRunner.GivenAsync("mein Keller enthält folgende Weine:", ((string)(null)), table6, "Angenommen ");
+    await testRunner.GivenAsync("mein Keller enthält folgende Weine:", ((string)(null)), table31, "Angenommen ");
 #line hidden
 #line 56
     await testRunner.WhenAsync("ich für das Essen \"Rinderbraten mit Rotweinsauce\" einen Wein vorschlagen lasse", ((string)(null)), ((global::Reqnroll.Table)(null)), "Wenn ");
@@ -475,14 +475,14 @@ namespace WineCellar.Specs.Features
 #line 6
   await this.FeatureBackgroundAsync();
 #line hidden
-                global::Reqnroll.Table table7 = new global::Reqnroll.Table(new string[] {
+                global::Reqnroll.Table table32 = new global::Reqnroll.Table(new string[] {
                             "Wein",
                             "Flaschen"});
-                table7.AddRow(new string[] {
+                table32.AddRow(new string[] {
                             "Merlot",
                             "2"});
 #line 67
-    await testRunner.GivenAsync("mein Keller enthält folgende Weine:", ((string)(null)), table7, "Angenommen ");
+    await testRunner.GivenAsync("mein Keller enthält folgende Weine:", ((string)(null)), table32, "Angenommen ");
 #line hidden
 #line 70
     await testRunner.WhenAsync("ich für das Essen \"   \" einen Wein vorschlagen lasse", ((string)(null)), ((global::Reqnroll.Table)(null)), "Wenn ");
@@ -518,34 +518,34 @@ namespace WineCellar.Specs.Features
 #line 6
   await this.FeatureBackgroundAsync();
 #line hidden
-                global::Reqnroll.Table table8 = new global::Reqnroll.Table(new string[] {
+                global::Reqnroll.Table table33 = new global::Reqnroll.Table(new string[] {
                             "Wein",
                             "Flaschen",
                             "Typ"});
-                table8.AddRow(new string[] {
+                table33.AddRow(new string[] {
                             "Barolo 2016",
                             "1",
                             "Rotwein"});
-                table8.AddRow(new string[] {
+                table33.AddRow(new string[] {
                             "Ausgetrunken",
                             "0",
                             "Rotwein"});
 #line 75
-    await testRunner.GivenAsync("mein Keller enthält folgende Weine:", ((string)(null)), table8, "Angenommen ");
+    await testRunner.GivenAsync("mein Keller enthält folgende Weine:", ((string)(null)), table33, "Angenommen ");
 #line hidden
 #line 79
     await testRunner.AndAsync("ich bin als \"ben\" angemeldet", ((string)(null)), ((global::Reqnroll.Table)(null)), "Und ");
 #line hidden
-                global::Reqnroll.Table table9 = new global::Reqnroll.Table(new string[] {
+                global::Reqnroll.Table table34 = new global::Reqnroll.Table(new string[] {
                             "Wein",
                             "Flaschen",
                             "Typ"});
-                table9.AddRow(new string[] {
+                table34.AddRow(new string[] {
                             "Fremdwein",
                             "4",
                             "Rotwein"});
 #line 80
-    await testRunner.AndAsync("mein Keller enthält folgende Weine:", ((string)(null)), table9, "Und ");
+    await testRunner.AndAsync("mein Keller enthält folgende Weine:", ((string)(null)), table34, "Und ");
 #line hidden
 #line 83
     await testRunner.AndAsync("ich bin als \"anna\" angemeldet", ((string)(null)), ((global::Reqnroll.Table)(null)), "Und ");
