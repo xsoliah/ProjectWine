@@ -372,6 +372,9 @@ export class Rack3d {
       return;
     }
     this.cameraMove = null;
+    // An interrupted move back from a bottle may have left the picture shifted for the description sheet.
+    this.currentInset = 0;
+    this.updateViewOffset();
     this.controls.target.set(0, 0, 0);
     this.camera.position.set(0, 0, this.startDistance);
     this.controls.update();

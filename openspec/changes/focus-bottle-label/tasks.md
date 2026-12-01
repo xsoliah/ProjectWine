@@ -18,7 +18,7 @@
 
 ## 4. Abschluss
 
-- [ ] 4.1 Gesamtprüfung im 10 × 12 Regal: Reihe wählen, Flasche antippen, andere Flasche, zurück, Reihe wechseln, Fach-Aktionen aus der Leiste, „Zum Wein“; keine Konsolenfehler, `npm test` und `openspec validate focus-bottle-label` laufen durch
+- [x] 4.1 Gesamtprüfung im 10 × 12 Regal: Reihe wählen, Flasche antippen, andere Flasche, zurück, Reihe wechseln, Fach-Aktionen aus der Leiste, „Zum Wein“; keine Konsolenfehler, `npm test` und `openspec validate focus-bottle-label` laufen durch
 
 ## Workflow follow-up
 

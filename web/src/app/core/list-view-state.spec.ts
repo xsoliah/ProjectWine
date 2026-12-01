@@ -20,6 +20,13 @@ describe('ListViewState mit zwei Ansichten (Keller)', () => {
     expect(create({ view: 'stats' }, null).view()).toBe('tiles');
   });
 
+  it('öffnet „view=stats“ aus der Adresse als Kacheln, auch wenn die Tabelle gemerkt ist', async () => {
+    const state = create({ view: 'stats' }, 'table');
+    await Promise.resolve();
+    await Promise.resolve();
+    expect(state.view()).toBe('tiles');
+  });
+
   it('öffnet eine gemerkte Statistik als Kacheln', async () => {
     const state = create({}, 'stats');
     await Promise.resolve();

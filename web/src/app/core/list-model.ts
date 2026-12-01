@@ -16,7 +16,8 @@ export const LIST_VIEWS: readonly ListView[] = ['tiles', 'table', 'stats'];
 export function parseView(raw: string | null | undefined, allowed: readonly ListView[] = LIST_VIEWS): ListView | null {
   const view = raw === 'pivot' ? 'stats' : raw;
   if (!view || !(LIST_VIEWS as readonly string[]).includes(view)) return null;
-  return allowed.includes(view as ListView) ? (view as ListView) : raw === 'pivot' ? 'tiles' : null;
+  // A known view that this list does not offer (e.g. a former „pivot“ or „stats“) opens as tiles.
+  return allowed.includes(view as ListView) ? (view as ListView) : 'tiles';
 }
 
 export type FieldType = 'string' | 'number' | 'date';

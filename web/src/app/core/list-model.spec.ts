@@ -83,9 +83,12 @@ describe('parseView', () => {
     expect(parseView('pivot', ['tiles', 'table'])).toBe('tiles');
   });
 
-  it('ignoriert Unbekanntes und nicht angebotene Ansichten', () => {
+  it('ignoriert Unbekanntes', () => {
     expect(parseView('chart')).toBeNull();
     expect(parseView(undefined)).toBeNull();
-    expect(parseView('stats', ['tiles', 'table'])).toBeNull();
+  });
+
+  it('öffnet eine nicht angebotene Ansicht als Kacheln', () => {
+    expect(parseView('stats', ['tiles', 'table'])).toBe('tiles');
   });
 });

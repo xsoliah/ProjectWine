@@ -23,7 +23,7 @@
 
 ## 5. Abschluss
 
-- [ ] 5.1 Gesamtprüfung: Statistik in Keller und Archiv mit echten Daten durchklicken (Filter, Drill, Zurück, Regalkarte, Ansicht merken), Konsole ohne Fehler, Bundle-Größe vor/nach notiert – Verifikation: Ergebnis in der Zusammenfassung des Apply-Laufs
+- [x] 5.1 Gesamtprüfung: Statistik in Keller und Archiv mit echten Daten durchklicken (Filter, Drill, Zurück, Regalkarte, Ansicht merken), Konsole ohne Fehler, Bundle-Größe vor/nach notiert – Verifikation: Ergebnis in der Zusammenfassung des Apply-Laufs
 
 ## Workflow follow-up
 
