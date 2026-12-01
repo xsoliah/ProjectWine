@@ -18,7 +18,7 @@ import { ConsumeDialog } from '../../shared/consume-dialog';
 import { Icon } from '../../shared/icon';
 import { Modal } from '../../shared/modal';
 import { Rack3d } from '../../shared/rack-3d';
-import { neighborSlot, rowPosition } from '../../shared/rack-3d-look';
+import { focusKeyAction, neighborSlot, rowPosition } from '../../shared/rack-3d-look';
 import { TypeBadge } from '../../shared/type-badge';
 import { LatestRequest } from '../../shared/latest-request';
 
@@ -200,13 +200,12 @@ export class RackDetail {
   }
 
   protected onKey(event: KeyboardEvent): void {
-    if (!this.focusedSlot() || this.active() || this.consuming()) return;
-    const target = event.target as HTMLElement | null;
-    if (target && /^(INPUT|SELECT|TEXTAREA)$/.test(target.tagName)) return;
-    if (event.key === 'Escape') this.clearFocus();
-    else if (event.key === 'ArrowLeft') this.step('prev');
-    else if (event.key === 'ArrowRight') this.step('next');
-    else return;
+    if (!this.focusedSlot()) return;
+    const tag = (event.target as HTMLElement | null)?.tagName;
+    const action = focusKeyAction(event.key, tag, this.active() !== null || this.consuming() !== null);
+    if (!action) return;
+    if (action === 'close') this.clearFocus();
+    else this.step(action);
     event.preventDefault();
   }
 

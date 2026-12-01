@@ -1,5 +1,6 @@
 import { RackSlot, WineType } from '../core/models';
 import {
+  focusKeyAction,
   focusDistance,
   focusTarget,
   frameDistance,
@@ -267,6 +268,21 @@ describe('navigating between bottles of a row', () => {
   it('reports the rank among the occupied slots of the row', () => {
     expect(rowPosition(slots, slots[2])).toEqual({ rank: 2, count: 3 });
     expect(rowPosition(slots, slots[3])).toEqual({ rank: 1, count: 1 });
+  });
+});
+
+describe('keys while a bottle is focused', () => {
+  it('maps arrows to the neighbours and Escape to leaving the zoom', () => {
+    expect(focusKeyAction('ArrowLeft', 'BODY', false)).toBe('prev');
+    expect(focusKeyAction('ArrowRight', 'BUTTON', false)).toBe('next');
+    expect(focusKeyAction('Escape', undefined, false)).toBe('close');
+    expect(focusKeyAction('Enter', 'BODY', false)).toBeNull();
+  });
+
+  it('ignores keys in form fields and while a modal is open', () => {
+    expect(focusKeyAction('ArrowRight', 'INPUT', false)).toBeNull();
+    expect(focusKeyAction('ArrowLeft', 'TEXTAREA', false)).toBeNull();
+    expect(focusKeyAction('ArrowRight', 'BODY', true)).toBeNull();
   });
 });
 
