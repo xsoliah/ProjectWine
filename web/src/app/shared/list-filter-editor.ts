@@ -1,8 +1,8 @@
-import { ChangeDetectionStrategy, Component, computed, input, output, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, input, linkedSignal, output, signal } from '@angular/core';
 import { NgTemplateOutlet } from '@angular/common';
 import { FilterExpr } from '../core/filter-expr';
-import { ListField, isMulti, parseIsoDate, toIsoDate } from '../core/list-model';
-import { BLANK_OPS, GroupNode, Node, CondNode, fromExpr, newId, toExpr } from '../core/filter-tree';
+import { ListField, parseIsoDate, toIsoDate } from '../core/list-model';
+import { BLANK_OPS, GroupNode, Node, CondNode, fromExpr, lookupValues, newId, operatorsFor, toExpr } from '../core/filter-tree';
 
 /** Größte Verschachtelungstiefe der Gruppen (wie bisher im Editor). */
 const MAX_LEVEL = 4;
@@ -39,7 +39,7 @@ const OP_LABEL: Record<string, string> = {
             <label>Verknüpfung
               <select [value]="group.op" (change)="setGroupOp(group, $any($event.target).value)">
                 <option value="and">und</option>
-                <option value="or">oder</option>
+                <option value="or" [selected]="group.op === 'or'">oder</option>
               </select>
             </label>
           }
@@ -59,14 +59,14 @@ const OP_LABEL: Record<string, string> = {
               <label>Feld
                 <select [value]="item.field" (change)="setField(item, $any($event.target).value)">
                   @for (f of filterFields(); track f.key) {
-                    <option [value]="f.key">{{ f.title }}</option>
+                    <option [value]="f.key" [selected]="f.key === item.field">{{ f.title }}</option>
                   }
                 </select>
               </label>
               <label>Bedingung
                 <select [value]="item.op" (change)="item.op = $any($event.target).value">
                   @for (op of opsFor(item.field); track op) {
-                    <option [value]="op">{{ opLabel(op) }}</option>
+                    <option [value]="op" [selected]="op === item.op">{{ opLabel(op) }}</option>
                   }
                 </select>
               </label>
@@ -102,7 +102,7 @@ const OP_LABEL: Record<string, string> = {
         <select [attr.aria-label]="'Wert' + (which === 'value2' ? ' bis' : '')" [value]="current ?? ''" (change)="setValue(item, which, numberOrNull($any($event.target).value))">
           <option value="">–</option>
           @for (lvl of f!.levels!; track lvl) {
-            <option [value]="lvl">{{ f!.valueText!(lvl) }}</option>
+            <option [value]="lvl" [selected]="lvl === current">{{ f!.valueText!(lvl) }}</option>
           }
         </select>
       } @else if (f?.type === 'date') {
@@ -115,7 +115,7 @@ const OP_LABEL: Record<string, string> = {
         <select [attr.aria-label]="'Wert'" [value]="current ?? ''" (change)="setValue(item, which, $any($event.target).value)">
           <option value="">–</option>
           @for (v of lookupFor(item) ?? []; track v) {
-            <option [value]="v">{{ v }}</option>
+            <option [value]="v" [selected]="v === current">{{ v }}</option>
           }
         </select>
       } @else {
@@ -157,7 +157,7 @@ export class ListFilterEditor<T> {
   protected readonly MAX_LEVEL = MAX_LEVEL;
 
   /** Bearbeiteter Baum; wird beim Öffnen aus dem Ausdruck aufgebaut. */
-  private readonly tree = signal<GroupNode>(this.buildTree(this.value()));
+  private readonly tree = linkedSignal<GroupNode>(() => this.buildTree(this.value()));
   protected readonly root = computed(() => this.tree());
 
   protected readonly filterFields = computed(() => this.fields().filter((f) => !f.noFilter));
@@ -168,13 +168,7 @@ export class ListFilterEditor<T> {
 
   protected opsFor(key: string): string[] {
     const f = this.field(key);
-    if (!f) return [];
-    if (f.type === 'number' || f.type === 'date') {
-      if (f.levels && f.valueText) return ['=', '<>', '<', '>', '<=', '>=', ...BLANK_OPS];
-      return ['=', '<>', '<', '>', '<=', '>=', 'between', ...BLANK_OPS];
-    }
-    if (isMulti(f)) return ['contains', 'notcontains', ...BLANK_OPS];
-    return ['=', '<>', '<', '>', '<=', '>=', 'contains', 'notcontains', 'startswith', 'endswith', ...BLANK_OPS];
+    return f ? operatorsFor(f) : [];
   }
 
   protected opLabel(op: string): string {
@@ -187,9 +181,7 @@ export class ListFilterEditor<T> {
 
   protected lookupFor(item: CondNode): readonly string[] | null {
     const f = this.field(item.field);
-    if (!f || f.type !== 'string' || isMulti(f)) return null;
-    const values = f.order ?? this.options()[f.key];
-    return values && values.length > 0 ? values : null;
+    return f ? lookupValues(f, this.options()) : null;
   }
 
   protected dateText(v: unknown): string {
