@@ -1,7 +1,7 @@
 import { drinkWindow } from '../../core/drink-window';
 import { LegacyParam } from '../../core/filter-expr';
 import { WINE_TYPES, wineTypeLabel } from '../../core/labels';
-import { ListField } from '../../core/list-model';
+import { ListField, ListView } from '../../core/list-model';
 import { Wine } from '../../core/models';
 
 /** Trinkfenster-Status eines Weins als Anzeigetext; `null` ohne Angabe. */
@@ -110,3 +110,6 @@ export const CELLAR_LEGACY: LegacyParam[] = [
   { param: 'vintageFrom', key: 'vintage', kind: 'from' },
   { param: 'vintageTo', key: 'vintage', kind: 'to' },
 ];
+
+/** Ansichten des Kellers; die Statistik steht auf der Übersicht. */
+export const CELLAR_VIEWS: readonly ListView[] = ['tiles', 'table'];

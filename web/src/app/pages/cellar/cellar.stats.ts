@@ -1,8 +1,8 @@
-import { FilterExpr, andFilters } from '../../core/filter-expr';
+import { FilterExpr } from '../../core/filter-expr';
 import { NO_VALUE } from '../../core/list-model';
 import { wineTypeLabel } from '../../core/labels';
 import { Wine } from '../../core/models';
-import { Accumulator, StatRow, StatTile, add, compareRows, percent, sumOf, tile } from '../../core/stats';
+import { Accumulator, StatRow, add, compareRows, percent, sumOf } from '../../core/stats';
 import { PLACEMENT_PARTLY, PLACEMENT_UNPLACED, windowState } from './cellar.views';
 
 export const NO_REGION = 'Ohne Region';
@@ -27,10 +27,7 @@ export interface RackCard {
 }
 
 export interface CellarStats {
-  tiles: StatTile[];
   racks: RackCard[];
-  byType: StatRow[];
-  byCountry: StatRow[];
   byWindow: StatRow[];
 }
 
@@ -114,34 +111,11 @@ function split(
     .sort((a, b) => compareRows(a, b));
 }
 
+/** Regalkarten und Trinkfenster-Aufteilung der Weine (für die Übersicht). */
 export function cellarStats(wines: readonly Wine[], year: number): CellarStats {
   const bottles = sumOf(wines, (w) => w.quantity);
-  const value = sumOf(wines, (w) => (w.purchasePrice === null ? null : w.purchasePrice * w.quantity));
-  const unpriced = wines.filter((w) => w.purchasePrice === null).length;
-  const eq = (key: string) => (label: string | null) => [[key, '=', label]] as FilterExpr;
-  const empty = wines.length === 0;
-
-  const byCountry = split(wines, bottles, (w) => w.country?.name ?? null, eq('country')).map((row) => {
-    const inCountry = wines.filter((w) => (w.country?.name ?? NO_VALUE) === row.label);
-    const regions = split(inCountry, bottles, (w) => w.region?.name ?? null, eq('region'));
-    return { ...row, children: regions.map((r) => ({ ...r, filter: andFilters(row.filter, r.filter) })) };
-  });
-
   return {
-    tiles: [
-      tile('bottles', 'Flaschen', 'integer', empty ? null : bottles),
-      tile('wines', 'Weine', 'integer', empty ? null : wines.length),
-      tile(
-        'value',
-        'Geschätzter Wert',
-        'currency',
-        empty ? null : value,
-        unpriced > 0 ? `${unpriced} ${unpriced === 1 ? 'Wein' : 'Weine'} ohne Einkaufspreis nicht eingerechnet` : undefined,
-      ),
-    ],
     racks: rackCards(wines),
-    byType: split(wines, bottles, (w) => wineTypeLabel(w.type), eq('type')),
-    byCountry,
-    byWindow: split(wines, bottles, (w) => windowState(w, year), eq('window')),
+    byWindow: split(wines, bottles, (w) => windowState(w, year), (label) => [['window', '=', label]]),
   };
 }

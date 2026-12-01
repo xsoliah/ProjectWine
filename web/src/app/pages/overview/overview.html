@@ -108,6 +108,18 @@
           </p>
         }
       </section>
+
+      <section class="cellar-breakdown" aria-label="Regale und Trinkfenster">
+        @if (wineListError(); as text) {
+          <div class="banner error" role="alert">
+            {{ text }} <button type="button" class="btn-link" (click)="wineList.reload()">Erneut laden</button>
+          </div>
+        } @else if (wineList.hasValue()) {
+          <app-cellar-breakdown [wines]="wineList.value()" [year]="year" />
+        } @else {
+          <p class="muted" role="status">Regale werden geladen …</p>
+        }
+      </section>
     }
   }
 </div>

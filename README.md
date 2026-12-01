@@ -128,22 +128,22 @@ npx cap open android
 
 ## Ansichten: Kacheln, Tabelle, Statistik
 
-Keller und Archiv lassen sich über den Umschalter „Ansicht“ als **Kacheln** (Standard), **Tabelle** oder **Statistik**
-anzeigen, die Regale als Kacheln oder Tabelle; die Wahl wird je Liste im Gerät gemerkt (eine früher gemerkte Ansicht „Pivot“
-öffnet als „Statistik“). Die Tabelle und der Filter-Editor sind eigene Komponenten (ohne Drittanbieter-Bibliothek); sie werden erst beim Wechsel in die Ansicht bzw. beim Öffnen des Filter-Editors geladen.
+Der Keller lässt sich über den Umschalter „Ansicht“ als **Kacheln** (Standard) oder **Tabelle** anzeigen, das Archiv
+zusätzlich als **Statistik**, die Regale als Kacheln oder Tabelle; die Wahl wird je Liste im Gerät gemerkt (eine früher
+gemerkte Ansicht „Pivot“ öffnet als „Statistik“, im Keller eine gemerkte „Statistik“ als „Kacheln“). Die Tabelle und der Filter-Editor sind eigene Komponenten (ohne Drittanbieter-Bibliothek); sie werden erst beim Wechsel in die Ansicht bzw. beim Öffnen des Filter-Editors geladen.
 
-- **Statistik** (ohne Diagramme, folgt den Filtern): Im Keller Kennzahlkacheln (Flaschen, Weine, geschätzter Wert), je Regal
-  (und „Ohne Fach“) eine Karte mit Flaschen, Weinarten, Regionen und Wert sowie Listen nach Weinart, Land › Region und
-  Trinkfenster mit Flaschen, Anteil und Wert. Im Archiv Kacheln (Flaschen, Einträge, Ø Bewertung, Summe Preis) und Listen nach
-  Jahr, Abgangsart, Weinart und Bewertung. Der „geschätzte Wert“ ist Flaschen × Einkaufspreis; Weine ohne Preis zählen nicht
-  mit (ein Hinweis nennt ihre Anzahl). Ein Antippen einer Karte oder Zeile zeigt die zugehörigen Einträge als Tabelle („Zurück
-  zur Statistik“). Alles wird im Frontend aus der geladenen Liste berechnet.
+- **Statistik des Kellers** steht auf der **Übersicht** (Startseite): Kennzahlen und Verteilungs-Diagramm, darunter je Regal
+  (und „Ohne Fach“) eine Karte mit Flaschen, Weinarten, Regionen und geschätztem Wert sowie die Liste „Trinkfenster“ mit
+  Flaschen, Anteil und Wert. Ein Antippen einer Karte oder Zeile öffnet die Keller-Tabelle mit passendem Filter.
+- **Statistik des Archivs** (ohne Diagramme, folgt den Filtern): Kacheln (Flaschen, Einträge, Ø Bewertung, Summe Preis) und
+  Listen nach Jahr, Abgangsart, Weinart und Bewertung. Ein Antippen einer Karte oder Zeile zeigt die zugehörigen Einträge als
+  Tabelle („Zurück zur Statistik“). Der „geschätzte Wert“ ist Flaschen × Einkaufspreis; Weine ohne Preis zählen nicht mit.
 - **Spaltenfilter**: Filterzeile unter den Spaltenköpfen (auf dem Handy über „Filterzeile“ ein-/ausblendbar) und Werteliste
   mit Häufigkeit im Spaltenkopf. Spaltenwahl, Sortierung und Spaltenbreiten werden je Liste im Gerät gemerkt
   („Spalten zurücksetzen“).
 - **Verschachtelte Filter**: „Filter erstellen/Bearbeiten“ öffnet den Filter-Editor mit beliebig tief geschachtelten
   Gruppen („Und“, „Oder“, „Nicht“). Der aktive Filter steht als Text über der Liste und lässt sich aus-/einschalten,
-  bearbeiten und löschen. Er gilt für Kacheln, Tabelle und Statistik gleichermaßen und steht als JSON im Adressparameter `f`
+  bearbeiten und löschen. Er gilt für alle Ansichten der Liste gleichermaßen und steht als JSON im Adressparameter `f`
   (alte Parameter wie `?type=Red` werden übersetzt, die Suche steht in `q`). Mehrwertige Felder (Rebsorte, Regal) werden mit
   „enthält“ gefiltert.
 - Die Tabelle lässt sich als CSV exportieren (UTF-8 mit BOM, Semikolon). Sortieren und Filtern laufen im Frontend, das Backend

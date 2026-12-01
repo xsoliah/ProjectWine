@@ -1,27 +1,27 @@
-import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
-import { FilterExpr } from '../../core/filter-expr';
+import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
+import { Router } from '@angular/router';
+import { FilterExpr, serializeFilter } from '../../core/filter-expr';
 import { formatNumber } from '../../core/list-model';
 import { Wine } from '../../core/models';
-import { StatList, StatTiles } from '../../shared/stat-blocks';
-import { RackCard, cellarStats } from './cellar.stats';
+import { StatList } from '../../shared/stat-blocks';
+import { RackCard, cellarStats } from '../cellar/cellar.stats';
+import { cellarFields } from '../cellar/cellar.views';
 
-/** Statistik des Kellers: Kennzahlen, Inhalt der Regale und Aufteilungen der (gefilterten) Weine. */
+/** Inhalt der Regale und Verteilung nach Trinkfenster; ein Tipp öffnet die gefilterte Keller-Tabelle. */
 @Component({
-  selector: 'app-cellar-stats',
-  imports: [StatTiles, StatList],
+  selector: 'app-cellar-breakdown',
+  imports: [StatList],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  styleUrl: './cellar-stats.css',
+  styleUrl: './cellar-breakdown.css',
   template: `
-    <div class="stats">
-      <app-stat-tiles [tiles]="stats().tiles" />
-
+    <div class="breakdown">
       @if (stats().racks.length > 0) {
         <section aria-labelledby="stat-racks">
           <h2 id="stat-racks">Regale</h2>
           <ul class="racks">
             @for (card of stats().racks; track card.key) {
               <li>
-                <button type="button" class="rack" [attr.aria-label]="cardLabel(card)" (click)="drill.emit(card.filter)">
+                <button type="button" class="rack" [attr.aria-label]="cardLabel(card)" (click)="open(card.filter)">
                   <span class="rack-head">
                     <span class="rack-name">{{ card.name }}</span>
                     <span class="rack-bottles">{{ bottles(card.bottles) }} Fl.</span>
@@ -47,21 +47,25 @@ import { RackCard, cellarStats } from './cellar.stats';
         </section>
       }
 
-      <div class="lists">
-        <app-stat-list title="Nach Weinart" [rows]="stats().byType" [showValue]="true" (open)="drill.emit($event)" />
-        <app-stat-list title="Nach Land und Region" [rows]="stats().byCountry" [showValue]="true" (open)="drill.emit($event)" />
-        <app-stat-list title="Nach Trinkfenster" [rows]="stats().byWindow" [showValue]="true" (open)="drill.emit($event)" />
-      </div>
+      <app-stat-list title="Trinkfenster" [rows]="stats().byWindow" [showValue]="true" (open)="open($event)" />
     </div>
   `,
 })
-export class CellarStats {
+export class CellarBreakdown {
+  private readonly router = inject(Router);
+
   readonly wines = input.required<readonly Wine[]>();
   readonly year = input.required<number>();
-  /** Bedingung der angetippten Karte oder Zeile. */
-  readonly drill = output<FilterExpr | null>();
 
   protected readonly stats = computed(() => cellarStats(this.wines(), this.year()));
+  private readonly fields = computed(() => cellarFields(this.year()));
+
+  /** Keller-Tabelle mit der Bedingung der angetippten Karte oder Zeile. */
+  protected open(filter: FilterExpr | null): void {
+    void this.router.navigate(['/cellar'], {
+      queryParams: { view: 'table', f: serializeFilter(filter, this.fields()) },
+    });
+  }
 
   protected bottles(n: number): string {
     return formatNumber('integer', n);

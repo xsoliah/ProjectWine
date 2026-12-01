@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, resource, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { ApiService } from '../../core/api.service';
 import { errorMessage } from '../../core/errors';
@@ -6,6 +6,7 @@ import { formatPrice } from '../../core/format';
 import { OriginRef, Statistics, StatisticsGrouping } from '../../core/models';
 import { DonutChart, DonutSlice } from '../../shared/donut-chart';
 import { Icon } from '../../shared/icon';
+import { CellarBreakdown } from './cellar-breakdown';
 import { toLegend } from './overview.logic';
 
 const GROUPING_KEY = 'overview.groupBy';
@@ -29,7 +30,7 @@ function storedGrouping(): StatisticsGrouping {
 
 @Component({
   selector: 'app-overview',
-  imports: [RouterLink, DonutChart, Icon],
+  imports: [RouterLink, DonutChart, Icon, CellarBreakdown],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './overview.html',
   styleUrl: './overview.css',
@@ -47,6 +48,14 @@ export class Overview {
   protected readonly stats = signal<Statistics | null>(null);
   protected readonly loading = signal(true);
   protected readonly error = signal<string | null>(null);
+
+  protected readonly year = new Date().getFullYear();
+  /** Weinliste für Regale und Trinkfenster; lädt parallel zur Statistik und unabhängig von ihr. */
+  protected readonly wineList = resource({ loader: () => this.api.listWines({ search: '', type: null }) });
+  protected readonly wineListError = computed(() => {
+    const error = this.wineList.error();
+    return error ? errorMessage(error) : null;
+  });
   protected readonly active = signal<string | null>(null);
 
   protected readonly legend = computed(() => {
