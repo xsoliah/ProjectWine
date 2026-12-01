@@ -154,7 +154,7 @@ const MAX_WIDTH = 800;
     .list-table tbody tr { cursor: pointer; }
     .head { display: flex; align-items: center; gap: var(--space-1); }
     .sort { background: none; border: 0; padding: 0; font: inherit; color: inherit; font-weight: 600; cursor: pointer; }
-    .filter-btn { min-width: 2rem; }
+    .filter-btn { min-width: 1.5rem; padding-inline: 0.25rem; }
     .resize {
       position: absolute; top: 0; right: 0; width: 6px; height: 100%; cursor: col-resize; touch-action: none;
     }

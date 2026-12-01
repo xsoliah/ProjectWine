@@ -125,7 +125,13 @@
   gap: var(--space-4);
 }
 
-@media (min-width: 900px) {
+@media (min-width: 960px) {
+  /* Über der 3D-Fläche stehen hier mehr Kopfzeilen (Titel, Ansichtswahl, Reihen),
+     daher etwas weniger Höhe, damit Hilfezeile und Bedienelemente im Fenster bleiben. */
+  .three {
+    --view3d-height: clamp(28rem, 100dvh - 15rem, 60rem);
+  }
+
   .three.with-panel {
     grid-template-columns: minmax(0, 1fr) 22rem;
     align-items: start;
