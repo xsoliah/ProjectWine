@@ -1,5 +1,5 @@
 /**
- * Eigene Auswertung des Filterausdrucks (ersetzt die DevExtreme-Abfrage). Der Ausdruck hat das Listenformat aus
+ * Eigene Auswertung des Filterausdrucks. Der Ausdruck hat das Listenformat aus
  * filter-expr.ts; hier wird er in ein Prädikat über Datensätze übersetzt.
  *
  * Regeln wie bisher: Text ohne Beachtung von Groß-/Kleinschreibung bei „enthält“/„beginnt mit“/„endet mit“;

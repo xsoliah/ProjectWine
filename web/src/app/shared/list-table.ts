@@ -21,7 +21,7 @@ const MIN_WIDTH = 60;
 const MAX_WIDTH = 800;
 
 /**
- * Eigene Tabelle der Listen (ersetzt das DevExtreme-DataGrid): Sortierung per Spaltenkopf, Spalten ein- und
+ * Eigene Tabelle der Listen: Sortierung per Spaltenkopf, Spalten ein- und
  * ausblenden, Spaltenbreite per Ziehen, fixierte Namensspalte, Filterzeile und Werteliste je Spaltenkopf,
  * CSV-Export. Filter wirkt auf den Filterausdruck der Liste; Zustand wird je Liste gemerkt.
  */

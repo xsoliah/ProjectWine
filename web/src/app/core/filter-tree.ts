@@ -4,9 +4,26 @@
  */
 import { groupParts, isCondition, isNegation } from './filter-eval';
 import { FilterExpr } from './filter-expr';
-import { ListField } from './list-model';
+import { ListField, isMulti } from './list-model';
 
 export const BLANK_OPS = ['isblank', 'isnotblank'];
+
+/** Operatoren je Feldtyp im Filter-Editor (Stufen, Zahl/Datum, Mehrwertfeld, Text). */
+export function operatorsFor<T>(f: ListField<T>): string[] {
+  if (f.type === 'number' || f.type === 'date') {
+    if (f.levels && f.valueText) return ['=', '<>', '<', '>', '<=', '>=', ...BLANK_OPS];
+    return ['=', '<>', '<', '>', '<=', '>=', 'between', ...BLANK_OPS];
+  }
+  if (isMulti(f)) return ['contains', 'notcontains', ...BLANK_OPS];
+  return ['=', '<>', '<', '>', '<=', '>=', 'contains', 'notcontains', 'startswith', 'endswith', ...BLANK_OPS];
+}
+
+/** Wählbare Werte eines Textfelds: feste Reihenfolge `order`, sonst Werte aus den Daten; Mehrwertfelder frei. */
+export function lookupValues<T>(f: ListField<T>, options: Record<string, readonly string[]>): readonly string[] | null {
+  if (f.type !== 'string' || isMulti(f)) return null;
+  const values = f.order ?? options[f.key];
+  return values && values.length > 0 ? values : null;
+}
 
 export interface CondNode {
   kind: 'cond';

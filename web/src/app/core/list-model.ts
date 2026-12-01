@@ -1,6 +1,6 @@
 /**
  * Gemeinsames Modell der Listen Keller, Archiv und Regale: Felder (Tabellenspalten, Filterfelder)
- * daraus abgeleitete flache Datensätze für DevExtreme (Tabelle, Filter) sowie CSV-Erzeugung.
+ * daraus abgeleitete flache Datensätze für Tabelle und Filter sowie CSV-Erzeugung.
  * Keine Angular-Abhängigkeiten, damit alles ohne Oberfläche testbar ist.
  */
 
@@ -50,7 +50,7 @@ export interface ListField<T> {
 }
 
 
-/** Datensatz für DevExtreme: Feldwerte unter ihrem Schlüssel, die Zeile unter `__row`. */
+/** Datensatz für Tabelle und Filter: Feldwerte unter ihrem Schlüssel, die Zeile unter `__row`. */
 export type Rec<T> = Record<string, unknown> & { __row: T };
 
 
@@ -68,7 +68,7 @@ function blank(value: Scalar | undefined): Scalar {
   return value === undefined || value === '' ? null : value;
 }
 
-/** Flache Datensätze der Zeilen für DevExtreme; mehrwertige Felder stehen als „, “-getrennter Text. */
+/** Flache Datensätze der Zeilen; mehrwertige Felder stehen als „, “-getrennter Text. */
 export function toRecords<T>(rows: readonly T[], fields: readonly ListField<T>[]): Rec<T>[] {
   return rows.map((row) => {
     const record: Record<string, unknown> = { __row: row };

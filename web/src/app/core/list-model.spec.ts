@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { ListField, cellText, csvCell, joinValues, parseIsoDate, parseView, tableCsv, toCsv, toIsoDate, toRecords } from './list-model';
+import { ListField, cellText, csvCell, formatDateValue, formatNumber, joinValues, parseIsoDate, parseView, tableCsv, toCsv, toIsoDate, toRecords } from './list-model';
 
 interface Row {
   name: string;
@@ -50,6 +50,15 @@ describe('Anzeige und CSV', () => {
     expect(csvCell('a;b')).toBe('"a;b"');
     expect(csvCell(1.5)).toBe('1,5');
     expect(toCsv(['x'], [[null]])).toBe('﻿x\r\n\r\n');
+  });
+
+  it('formatiert Währung und Datum mit festen Werten (de-DE)', () => {
+    const nbsp = / /g;
+    expect(formatNumber('currency', 1234.5).replace(nbsp, ' ')).toBe('1.234,50 €');
+    expect(formatNumber('currency', 0).replace(nbsp, ' ')).toBe('0,00 €');
+    expect(formatNumber('decimal1', 3)).toBe('3,0');
+    expect(formatNumber('integer', 1234.4)).toBe('1.234');
+    expect(formatDateValue(new Date(2026, 0, 5))).toBe('05.01.2026');
   });
 
   it('wandelt Datum ohne Zeitzonenverschiebung', () => {
