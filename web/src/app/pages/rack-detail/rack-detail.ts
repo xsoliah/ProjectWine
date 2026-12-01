@@ -20,6 +20,7 @@ import { Modal } from '../../shared/modal';
 import { Rack3d } from '../../shared/rack-3d';
 import { neighborSlot, rowPosition } from '../../shared/rack-3d-look';
 import { TypeBadge } from '../../shared/type-badge';
+import { LatestRequest } from '../../shared/latest-request';
 
 type View = 'grid' | '3d';
 
@@ -84,7 +85,7 @@ export class RackDetail {
   });
   protected readonly hasPrev = computed(() => this.neighbor('prev') !== null);
   protected readonly hasNext = computed(() => this.neighbor('next') !== null);
-  private wineRequest = 0;
+  private readonly wineRequest = new LatestRequest();
   private readonly sheetTitle = viewChild<ElementRef<HTMLElement>>('sheetTitle');
 
   protected readonly rows = computed(() => {
@@ -183,7 +184,7 @@ export class RackDetail {
   protected clearFocus(): void {
     this.focusedId.set(null);
     this.focusedWine.set(null);
-    this.wineRequest++;
+    this.wineRequest.cancel();
   }
 
   /** Moves the zoom to the previous/next bottle of the row (nothing at the ends of the row). */
@@ -211,14 +212,9 @@ export class RackDetail {
 
   /** Loads the full wine for the sheet; an answer to an earlier request is discarded, a failure keeps the short details. */
   private async loadFocusedWine(id: string): Promise<void> {
-    const request = ++this.wineRequest;
     if (this.focusedWine()?.id !== id) this.focusedWine.set(null);
-    try {
-      const wine = await this.api.getWine(id);
-      if (request === this.wineRequest) this.focusedWine.set(wine);
-    } catch {
-      // The sheet shows name, producer, vintage and type from the slot.
-    }
+    // On failure the sheet keeps name, producer, vintage and type from the slot.
+    await this.wineRequest.run(() => this.api.getWine(id), (wine) => this.focusedWine.set(wine));
   }
 
   /** A tap on a slot (grid, row panel): completes a move/placement or opens the slot actions. */
