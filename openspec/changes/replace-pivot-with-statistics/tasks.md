@@ -9,7 +9,7 @@
 
 - [x] 2.1 `ListView` auf `'tiles' | 'table' | 'stats'` ändern, `ListViewState` anpassen (Migration von gemerkter/URL-Ansicht `pivot` → `stats`, `endDrill` → `stats`, „Zurück zur Statistik“), Umschalter mit zulässigen Ansichten als Eingabe und Beschriftung „Statistik“; Test der Migration – Verifikation: Unit-Test für `restoreView`/URL `view=pivot` und Umschalter zeigt in Regalen nur zwei Ansichten
 - [x] 2.2 Gemeinsame Bausteine (`shared/stat-tiles`, `shared/stat-list`) und Komponente `CellarStats`: Kachelreihe, Regalkarten (Weinarten, Regionen mit „+ n weitere“, Wert), Aufteilungslisten (Land mit Regionen darunter), Hinweis „n Weine ohne Preis“; antippbar per `<button>`, zugängliche Bezeichnung, `ListViewState.drill` mit dem Filter der Zeile – Verifikation: Komponententest öffnet per Klick/Enter die gefilterte Tabelle
-- [ ] 2.3 Keller-Seite: Pivot-Zweig durch `CellarStats` ersetzen, Hinweis „Keine passenden Einträge“ und Zurück-Banner; Styles für Karten/Listen (Hell/Dunkel, schmal ohne Seitwärtsscrollen) in `styles.css` oder Komponenten-CSS – Verifikation: Dev-Server, Keller › Statistik in Hell/Dunkel und bei 375 px per Browser geprüft
+- [x] 2.3 ~~Keller-Seite: Pivot-Zweig durch `CellarStats` ersetzen, Hinweis „Keine passenden Einträge“ und Zurück-Banner; Styles für Karten/Listen (Hell/Dunkel, schmal ohne Seitwärtsscrollen) in `styles.css` oder Komponenten-CSS – Verifikation: Dev-Server, Keller › Statistik in Hell/Dunkel und bei 375 px per Browser geprüft~~ – **Ersetzt durch `merge-cellar-statistics-into-overview`:** Der Keller hat keine Ansicht „Statistik“ mehr; Regalkarten und Aufteilungen stehen auf der Übersicht (`pages/overview/cellar-breakdown`). Kein eigener Umbau mehr nötig.
 
 ## 3. Archiv und Regale
 
