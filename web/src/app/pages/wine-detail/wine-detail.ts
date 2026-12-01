@@ -18,6 +18,7 @@ import { ToastService } from '../../core/toast.service';
 import { ArchiveEntryItem } from '../../shared/archive-entry-item';
 import { ConsumeDialog } from '../../shared/consume-dialog';
 import { LabelCornerEditor } from '../../shared/label-corner-editor';
+import { backCropSource } from './back-crop.logic';
 import { AuthImage, ImageCache } from '../../core/images';
 import { preparePhoto } from '../../core/photo';
 import { DishSuggestion, PairingService } from '../../core/pairing';
@@ -312,12 +313,11 @@ export class WineDetail {
 
   /** Opens the editor on the original photo; an older wine without one uses its unedited back photo. */
   protected async adjustBack(): Promise<void> {
-    const wine = this.wine();
-    const sourceId = wine?.backSourceImageId ?? wine?.backImageId;
-    if (!wine || !sourceId) return;
+    const source = backCropSource(this.wine());
+    if (!source) return;
     try {
-      const url = await this.images.url(sourceId);
-      this.backEditor.set({ url, corners: wine.backCorners ?? null, photo: null });
+      const url = await this.images.url(source.imageId);
+      this.backEditor.set({ url, corners: source.corners, photo: null });
     } catch (error) {
       this.toast.error(errorMessage(error));
     }
