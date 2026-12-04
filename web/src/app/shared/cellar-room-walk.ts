@@ -1,4 +1,4 @@
-import { rackHeightCm, rackWidthCm } from '../core/rack-types';
+import { isBarrel, pulledRowSpan, rackDepthCm, rackHeightCm, rackWidthCm, slotCenter } from '../core/rack-types';
 import { CellarRoom, Rect, footprint } from '../core/cellar-room';
 
 /**
@@ -246,4 +246,53 @@ export function pitchToRack(room: CellarRoom, rackId: string, p: WalkPoint): num
   const center = rackCenter(rack, rect);
   const middle = (rack.placement.elevationCm ?? 0) + rackHeightCm(rack) / 2;
   return -Math.atan2(EYE_HEIGHT_CM - middle, Math.max(1, Math.hypot(center.x - p.x, center.z - p.z)));
+}
+
+// Rack units (one 12 cm cell) of the detailed rack model, repeated here so this file stays free of three.js.
+const UNIT_CM = 12;
+const MODEL_RACK_DEPTH = 3.2;
+const MODEL_BOARD = 0.06;
+const MODEL_PULL_DISTANCE = 2.6;
+const MODEL_UPRIGHT_LIFT = 0.2;
+const MODEL_BOTTLE_LENGTH = 2.9;
+
+/** Where to stand and how high to hold the camera to look at a pulled-out row straight on. */
+export interface RowView {
+  pose: WalkPose;
+  /** Camera height above the floor in cm: the middle of the standing bottles. */
+  eyeCm: number;
+}
+
+/**
+ * Camera for a pulled-out row: level with the middle of the standing bottles (however high the rack or its podium
+ * is), straight in front of the row and far enough away that the whole row fits into the view (`fovDegrees` vertical,
+ * `aspect` width / height). Moved closer when a wall or rack is in the way.
+ */
+export function rowViewPose(room: CellarRoom, rackId: string, row: number, fovDegrees: number, aspect: number): RowView | null {
+  const rack = room.racks.find((r) => r.id === rackId);
+  if (!rack?.placement) return null;
+  const rect = footprint(rack, rack.placement);
+  const center = rackCenter(rack, rect);
+  const front = rackFront(rack.placement.rotation);
+
+  const frameCm = isBarrel(rack) ? rackHeightCm(rack) : ((rack.height ?? 0) + MODEL_BOARD) * UNIT_CM;
+  const rowY = slotCenter(rack, row, 1).y;
+  const bottleMiddle = (rack.placement.elevationCm ?? 0) + frameCm / 2 + (rowY + MODEL_UPRIGHT_LIFT) * UNIT_CM;
+  const eyeCm = Math.min(Math.max(bottleMiddle, 25), room.heightCm - 10);
+
+  // The standing bottles are this far in front of the rack's middle.
+  const frontShift = (rackDepthCm(rack) / UNIT_CM - MODEL_RACK_DEPTH) / 2;
+  const bottlesAhead = (MODEL_PULL_DISTANCE + frontShift) * UNIT_CM;
+  const halfFov = ((fovDegrees / 2) * Math.PI) / 180;
+  const byHeight = (MODEL_BOTTLE_LENGTH * UNIT_CM * 1.3) / 2 / Math.tan(halfFov);
+  const byWidth = ((pulledRowSpan(rack) + 1) * UNIT_CM) / 2 / (Math.tan(halfFov) * Math.max(aspect, 0.3));
+  const distance = Math.max(byHeight, byWidth, 60);
+
+  const obstacles = walkObstacles(room);
+  const halfDepth = Math.abs(front.x) > 0.5 ? rect.w / 2 : rect.d / 2;
+  const nearCm = Math.max(halfDepth + WALK_MARGIN_CM + 1, bottlesAhead + 30);
+  const near = { x: center.x + front.x * nearCm, z: center.z + front.z * nearCm };
+  const far = { x: center.x + front.x * (bottlesAhead + distance), z: center.z + front.z * (bottlesAhead + distance) };
+  const p = isFree(near, room, obstacles) ? lastFreePoint(near, far, room, obstacles) : nearestFree(far, room, obstacles);
+  return { pose: { ...p, yaw: yawToward(p, center) }, eyeCm };
 }

@@ -121,3 +121,20 @@ Im Kellerraum SHALL ein Weinfass mit seinem Durchmesser als Breite und einer Tie
 - **GIVEN** ein geschlossenes Regal mit eingelagerten Flaschen
 - **WHEN** der Benutzer den Typ auf „Weinfass“ ändert
 - **THEN** lehnt das System dies ab mit dem Hinweis, das Regal zuerst zu leeren
+
+### Requirement: Ausgefahrene Reihe auf Augenhöhe
+Wird im Kellerraum eine Reihe (bzw. Fasslage) ausgefahren, SHALL die Kamera auf die Höhe der Mitte der herausgefahrenen Flaschen gehen und waagrecht von vorne darauf schauen – unabhängig davon, wie hoch das Regal oder sein Podest steht –, in einem Abstand, in dem die ganze Reihe zu sehen ist. Die Kamerahöhe MUST zwischen 25 cm über dem Boden und 10 cm unter der Decke bleiben. Beim Einfahren MUST die Kamera wieder auf Augenhöhe und, wenn man sich nicht bewegt hat, an die vorherige Stelle zurückkehren.
+
+#### Scenario: Regal auf einem Podest
+- **GIVEN** ein Regal steht auf einem 120 cm hohen Podest
+- **WHEN** der Benutzer im Kellerraum eine Reihe ausfährt
+- **THEN** schaut die Kamera auf Höhe der herausgefahrenen Flaschen waagrecht auf die Reihe
+
+#### Scenario: Unterste Reihe
+- **WHEN** der Benutzer die unterste Reihe eines Regals auf dem Boden ausfährt
+- **THEN** geht die Kamera nach unten, aber nicht tiefer als 25 cm über den Boden
+
+#### Scenario: Reihe einfahren
+- **GIVEN** eine Reihe ist ausgefahren und die Kamera steht auf Flaschenhöhe
+- **WHEN** der Benutzer die Reihe einfährt
+- **THEN** ist die Kamera wieder auf Augenhöhe

@@ -81,6 +81,7 @@ import {
   rackAhead,
   rackDistance,
   resolveWalk,
+  rowViewPose,
   standInFront,
   startPose,
   walkDelta,
@@ -464,6 +465,12 @@ export class CellarRoom3d {
   // ----- Walking -----
 
   private walk: WalkPose = { x: 200, z: 150, yaw: 0 };
+  /** Camera height while walking; lowered or raised to look at a pulled-out row straight on. */
+  private eyeCm = EYE_HEIGHT_CM;
+  /** Walking pose before a row was pulled out (back there when the row goes in again). */
+  private beforeRow: { pose: WalkPose; pitch: number } | null = null;
+  /** Where the camera went for the pulled-out row. */
+  private rowPose: WalkPose | null = null;
   private pitch = 0;
   /** Where the walk was left (back there when walking again). */
   private lastWalk: WalkPose | null = null;
@@ -963,6 +970,7 @@ export class CellarRoom3d {
   private selectRow(rackId: string, row: number): void {
     this.clearFocus();
     this.selectedRow.set({ rackId, row });
+    this.lookAtRow(rackId, row);
     const name = this.room().racks.find((r) => r.id === rackId)?.name ?? '';
     this.announcement.set(`Reihe ${row} von „${name}“ ausgefahren.`);
     this.updateDetailSet();
@@ -972,8 +980,44 @@ export class CellarRoom3d {
     this.clearFocus();
     if (!this.selectedRow()) return;
     this.selectedRow.set(null);
+    this.leaveRow();
     this.announcement.set('Reihe eingefahren.');
     this.updateDetailSet();
+  }
+
+  /**
+   * Looks at a pulled-out row straight on: the camera goes to the height of the standing bottles (lower for low rows,
+   * higher for racks on a podium) and steps back far enough to show the whole row.
+   */
+  private lookAtRow(rackId: string, row: number): void {
+    if (!this.camera) return;
+    const view = rowViewPose(this.room(), rackId, row, WALK_FOV, this.camera.aspect);
+    if (!view) return;
+    if (!this.beforeRow) this.beforeRow = { pose: { ...this.walk }, pitch: this.pitch };
+    this.eyeCm = view.eyeCm;
+    this.rowPose = { ...view.pose };
+    if (this.view() !== 'walk') {
+      this.lastWalk = view.pose;
+      this.nextPitch = 0;
+      this.view.set('walk');
+      return;
+    }
+    this.walkTo(view.pose, 0);
+  }
+
+  /** Back to eye height (and to where one stood) when the row goes in again. */
+  private leaveRow(): void {
+    const before = this.beforeRow;
+    const rowPose = this.rowPose;
+    this.beforeRow = null;
+    this.rowPose = null;
+    if (this.eyeCm === EYE_HEIGHT_CM && !before) return;
+    this.eyeCm = EYE_HEIGHT_CM;
+    if (this.view() !== 'walk') return;
+    // Still where the row view put us: back to where one stood; walked on since: stand up where one is now.
+    const stayed = rowPose && Math.hypot(rowPose.x - this.walk.x, rowPose.z - this.walk.z) < 1;
+    if (before && stayed) this.walkTo(before.pose, before.pitch);
+    else this.walkTo(this.walk, WALK_PITCH);
   }
 
   private focusSlot(rackId: string, slot: RackSlot): void {
@@ -1097,6 +1141,9 @@ export class CellarRoom3d {
       this.focusedDetails.set(null);
       this.savedCamera = null;
       this.selectedRow.set(null);
+      this.eyeCm = EYE_HEIGHT_CM;
+      this.beforeRow = null;
+      this.rowPose = null;
       this.showOutline(this.selectedId(), COLOR_SELECTED);
       if (first) this.fitCamera(true);
       else this.flyToOverview();
@@ -1114,7 +1161,7 @@ export class CellarRoom3d {
 
   /** Camera of the current walking pose. */
   private walkCamera(): CameraState {
-    const position = new Vector3(this.walk.x * CM, EYE_HEIGHT_CM * CM, this.walk.z * CM);
+    const position = new Vector3(this.walk.x * CM, this.eyeCm * CM, this.walk.z * CM);
     const quaternion = new Quaternion().setFromEuler(new Object3D().rotation.set(this.pitch, this.walk.yaw, 0, 'YXZ'));
     return { position, quaternion, inset: 0, fov: WALK_FOV };
   }

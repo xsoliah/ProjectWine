@@ -35,3 +35,9 @@
 
 - [x] 5.1 Alle Tests grün (`dotnet test`, `ng test`)
 - [x] 5.2 Im Browser: je ein Regal pro Typ (inkl. kleinem und großem Fass) anlegen, in 3D und im Kellerraum ansehen, Typ wechseln mit Flaschen
+
+## 6. Nachbesserungen
+
+- [x] 6.1 Fass bauchiger, herausgezogene Fassflaschen mit mehr Abstand
+- [x] 6.2 Fass nur 40 cm tief (vorderer Teil eines Fasses)
+- [x] 6.3 Kellerraum: Kamera beim Ausfahren auf Flaschenhöhe, beim Einfahren zurück auf Augenhöhe (`rowViewPose` + Tests)

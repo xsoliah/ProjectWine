@@ -12,6 +12,7 @@ import {
   rackFront,
   resolveWalk,
   standInFront,
+  rowViewPose,
   startPose,
   walkDelta,
   walkObstacles,
@@ -217,5 +218,34 @@ describe('pitchToRack', () => {
   it('looks down at a low rack', () => {
     const r = room([rack('a', { x: 100, z: 0, rotation: 0 })]);
     expect(pitchToRack(r, 'a', { x: 136, z: 150 })).toBeLessThan(-0.3);
+  });
+});
+
+describe('rowViewPose', () => {
+  it('holds the camera level with the standing bottles of the row', () => {
+    const r = room([rack('a', { x: 100, z: 0, rotation: 0 }, 6, 5)]);
+    const top = rowViewPose(r, 'a', 1, 65, 1.5)!;
+    const middle = rowViewPose(r, 'a', 3, 65, 1.5)!;
+    // Row 1 middle: 2.5 cells above the middle (30 cm) - frame middle at 30.4 cm - plus the upright lift.
+    expect(top.eyeCm).toBeCloseTo(30.36 + 24 + 2.4, 0);
+    expect(top.eyeCm - middle.eyeCm).toBeCloseTo(24, 5);
+    expect(top.pose.yaw).toBeCloseTo(0, 5);
+    expect(top.pose.x).toBeCloseTo(136, 0);
+  });
+
+  it('rises with the podium and stays under the ceiling', () => {
+    const r = room([rack('a', { x: 100, z: 0, rotation: 0, elevationCm: 150 }, 6, 5)]);
+    expect(rowViewPose(r, 'a', 5, 65, 1.5)!.eyeCm).toBeCloseTo(150 + 30.36 - 24 + 2.4, 0);
+    expect(rowViewPose(r, 'a', 1, 65, 1.5)!.eyeCm).toBeLessThanOrEqual(240);
+  });
+
+  it('never goes below 25 cm', () => {
+    const r = room([rack('a', { x: 100, z: 0, rotation: 0 }, 6, 1)]);
+    expect(rowViewPose(r, 'a', 1, 65, 1.5)!.eyeCm).toBeGreaterThanOrEqual(25);
+  });
+
+  it('stands in front of the pulled-out bottles', () => {
+    const r = room([rack('a', { x: 100, z: 0, rotation: 0 })]);
+    expect(rowViewPose(r, 'a', 3, 65, 1.5)!.pose.z).toBeGreaterThan(19 + 2.6 * 12 + 30 - 1);
   });
 });
