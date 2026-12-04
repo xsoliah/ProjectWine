@@ -44,9 +44,21 @@ public sealed class TestWorld : IDisposable
     public CellarRoomDto? LastRoom { get; set; }
     public PlacementSuggestionService Suggestions { get; }
     public ImageService Images { get; }
-    public LabelImageService LabelImages { get; }
-    public BackImageService BackImages { get; }
-    public CaptureService Captures { get; }
+    public LabelImageService LabelImages { get; private set; }
+    public BackImageService BackImages { get; private set; }
+    public CaptureService Captures { get; private set; }
+
+    private Microsoft.Extensions.Options.IOptions<WineCellar.Application.Capture.PhotoCaptureOptions> _captureOptions = null!;
+
+    /// <summary>Switches on label rating with <see cref="LabelRater"/> (off by default: every label is taken).</summary>
+    public void EnableLabelRating()
+    {
+        var judge = new LabelJudge(LabelRater);
+        LabelImages = new LabelImageService(Db, User, Images, Extractor, judge);
+        BackImages = new BackImageService(Db, User, Images, Extractor, judge);
+        Captures = new CaptureService(Db, User, Images, Extractor, Bottles, Availability, Queue, _captureOptions, TimeProvider.System, Feeds, Catalog, judge);
+    }
+
     public BottleShapeService BottleShapes { get; }
     public DrinkingCurveService DrinkingCurves { get; }
     public BottleAnalyzer Bottles { get; }
@@ -107,6 +119,7 @@ public sealed class TestWorld : IDisposable
         var captureOptions = Options.Create(CaptureOptions);
         Bottles = new BottleAnalyzer(new SkiaBottleImageExtractor());
         Captures = new CaptureService(Db, User, Images, Extractor, Bottles, Availability, Queue, captureOptions, TimeProvider.System, Feeds, Catalog);
+        _captureOptions = captureOptions;
         BottleShapes = new BottleShapeService(Db, User, Images, Bottles, Agent, Captures);
         DrinkingCurves = new DrinkingCurveService(Db, User, Agent, Captures, TimeProvider.System);
         Processor = new CaptureProcessor(Db, Agent, Extractor, Bottles, captureOptions, TimeProvider.System);

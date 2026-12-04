@@ -18,7 +18,8 @@ public class CaptureService(
     IOptions<PhotoCaptureOptions> options,
     TimeProvider time,
     FeedPublisher feed,
-    CatalogService catalog)
+    CatalogService catalog,
+    LabelJudge? judge = null)
 {
     private int Limit => options.Value.DailyLimitPerUser;
 
@@ -239,8 +240,21 @@ public class CaptureService(
         }
 
         var keep = new HashSet<Guid>();
-        // New wine, or an existing wine without a picture: the draft's photos become its label image.
-        if (request.WineId is not null || (wine.Catalog.LabelImageId is null && wine.Catalog.LabelSourceImageId is null))
+        // New cellar entry, or an existing wine without a picture: the draft's photos become its label image.
+        // The catalog wine may already carry another user's label: then only a better one replaces it.
+        var takeLabel = request.WineId is not null || (wine.Catalog.LabelImageId is null && wine.Catalog.LabelSourceImageId is null);
+        LabelSubmissionDto? submission = null;
+        if (takeLabel && wine.Catalog.LabelImageId is not null && draft.LabelPreviewImageId is { } candidate)
+        {
+            var preview = await images.GetAsync(candidate, ct);
+            var verdict = await (judge ?? new LabelJudge()).JudgeAsync(preview.Data, preview.ContentType, true, wine.Catalog.LabelScore, ct);
+            takeLabel = verdict.Accepted;
+            submission = verdict.Submission;
+            if (verdict.Accepted) wine.Catalog.LabelScore = verdict.Score;
+        }
+        else if (takeLabel && wine.Catalog.LabelImageId is not null)
+            takeLabel = false; // no cut label in the draft: the existing catalog label stays
+        if (takeLabel)
         {
             await images.RemoveAsync([wine.Catalog.LabelImageId, wine.Catalog.LabelSourceImageId, wine.Catalog.BottleImageId], ct);
             wine.Catalog.BottleShapeJson = draft.BottleShapeJson;
@@ -254,7 +268,7 @@ public class CaptureService(
         }
 
         // The back photo is kept whole as the wine's back image, unless the wine already has one (never overwritten).
-        if (draft.BackImageId is { } backId && (request.WineId is not null || wine.Catalog.BackImageId is null))
+        if (draft.BackImageId is { } backId && wine.Catalog.BackImageId is null)
         {
             await images.RemoveAsync([wine.Catalog.BackImageId, wine.Catalog.BackSourceImageId], ct);
             wine.Catalog.BackImageId = backId;
@@ -270,7 +284,7 @@ public class CaptureService(
         // New wine: its "stored" activity was written when the wine was created, before the label existed.
         if (request.WineId is not null) await feed.AttachLabelAsync(wine, ct);
         await db.SaveChangesAsync(ct);
-        return wine.ToDto();
+        return wine.ToDto() with { Submission = submission };
     }
 
     /// <summary>Deletes the draft with its photos in any state; a running research result is thrown away.</summary>

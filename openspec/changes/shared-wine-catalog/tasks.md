@@ -25,9 +25,9 @@
 
 ## 4. Etikettenbewertung
 
-- [ ] 4.1 `ILabelQualityRater` und die Claude-Umsetzung (Vision-Aufruf, JSON-Note, Auflösungsgrenze); Tests des Response-Readers mit Beispielantworten
-- [ ] 4.2 `LabelImageService`/`BackImageService`: eingereichtes Etikett bewerten, nur bei höherer Note ersetzen, Verlierer löschen, Rückfall bei Ausfall des Modells; Tests mit einem Fake-Rater für ersetzen, verwerfen und Ausfall
-- [ ] 4.3 Nachbewertung der migrierten Etiketten im Zusammenführungsschritt; Test mit zwei Etiketten, das bessere bleibt
+- [x] 4.1 `ILabelQualityRater` und die Claude-Umsetzung (Vision-Aufruf, JSON-Note, Auflösungsgrenze); Tests des Response-Readers mit Beispielantworten
+- [x] 4.2 `LabelImageService`/`BackImageService`: eingereichtes Etikett bewerten, nur bei höherer Note ersetzen, Verlierer löschen, Rückfall bei Ausfall des Modells; Tests mit einem Fake-Rater für ersetzen, verwerfen und Ausfall
+- [x] 4.3 Nachbewertung der migrierten Etiketten im Zusammenführungsschritt; Test mit zwei Etiketten, das bessere bleibt
 
 ## 5. Web-Frontend
 

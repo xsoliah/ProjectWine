@@ -34,7 +34,8 @@ public record WineDto(
     double? DrinkSpread = null,
     string? CountryName = null,
     string? RegionName = null,
-    Guid? CatalogWineId = null);
+    Guid? CatalogWineId = null,
+    LabelSubmissionDto? Submission = null);
 
 /// <summary>Used for create and update (update replaces all fields, including the bottle count).</summary>
 public record SaveWineRequest(
