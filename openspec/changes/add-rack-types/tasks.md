@@ -22,14 +22,14 @@
 ## 4. Weinfass
 
 - [x] 4.1 `BarrelSize`-Enum und `BarrelLayout` (Lagen, Plätze je Lage, Zeile → Fach/Lage, Koordinaten) in der Domain mit Unit-Tests für beide Größen
-- [x] 4.2 `Rack`: beim Fass Größe Pflicht; Height/Width/Capacity/Contains/Footprint (Tiefe 90 cm) aus dem Layout; Typwechsel von/zu Fass nur bei leerem Regal
+- [x] 4.2 `Rack`: beim Fass Größe Pflicht; Height/Width/Capacity/Contains/Footprint (Tiefe 40 cm) aus dem Layout; Typwechsel von/zu Fass nur bei leerem Regal
 - [x] 4.3 Migration um `BarrelSize` ergänzen, DTOs/Request um `barrelSize`
 - [x] 4.4 Reqnroll-Szenarien: Fass anlegen, Kapazität klein = 24 (12 + 12), groß > klein, gültiger/ungültiger Platz, Typwechsel mit Flaschen abgelehnt, Fass im Raum
 - [x] 4.5 `core/barrel-layout.ts` (gespiegelt, gleiche Testwerte); Platzvorschlag auf gültige Plätze umstellen
 - [x] 4.6 Regal-Dialog: bei „Weinfass“ Größe statt Höhe/Breite
 - [x] 4.7 Raster-Ansicht: zentrierte Lagen unterschiedlicher Länge mit Fachboden-Trennlinie
 - [x] 4.8 3D: Fass (Dauben, Reifen, Fachboden), Flaschen in versetzten Lagen, Hit-Boxen, Lagen-Highlight, Flaschenzoom/Navigation
-- [x] 4.9 Kellerraum: Fass mit rundem Querschnitt und 90 cm Tiefe zeichnen und platzieren
+- [x] 4.9 Kellerraum: Fass mit rundem Querschnitt und 40 cm Tiefe zeichnen und platzieren
 
 ## 5. Abnahme
 

@@ -68,7 +68,7 @@ Funktionalität: Regaltypen
   Szenario: Weinfass im Kellerraum
     Angenommen ich habe ein kleines Weinfass "Fass"
     Wenn ich das Regal "Fass" an Position 0 / 0 mit Drehung 0 setze
-    Dann belegt das Regal "Fass" 65 x 90 cm
+    Dann belegt das Regal "Fass" 65 x 40 cm
 
   Szenario: Platzvorschlag im Weinfass nur auf gültigen Plätzen
     Angenommen mein Keller enthält 24 Flaschen "Zweigelt"

@@ -29,7 +29,7 @@ public static class BarrelLayout
 
     /// <summary>How much wider the barrel is in the middle than at its ends (per side).</summary>
     public const double BulgeCm = 4;
-    public const int DepthCm = 90;
+    public const int DepthCm = 40;
 
     private static readonly int[] Small = [3, 4, 5, 5, 4, 3];
     private static readonly int[] Large = [4, 5, 6, 7, 7, 6, 5, 4];

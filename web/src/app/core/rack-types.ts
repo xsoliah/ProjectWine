@@ -38,7 +38,7 @@ export const STAVE_CM = 3;
 export const BULGE_CM = 4;
 /** Distance between pulled-out bottles of a barrel layer (rack units), so that upright bottles do not touch. */
 export const BARREL_PULL_SPACING = 1.05;
-export const BARREL_DEPTH_CM = 90;
+export const BARREL_DEPTH_CM = 40;
 const BARREL_ROWS: Record<BarrelSize, number[]> = {
   Small: [3, 4, 5, 5, 4, 3],
   Large: [4, 5, 6, 7, 7, 6, 5, 4],

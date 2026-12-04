@@ -110,12 +110,12 @@ Die Raster-Ansicht SHALL ein Weinfass als zwei Fächer zeigen, deren Lagen von o
 - **THEN** wird ihre Lage hervorgehoben und alle Plätze dieser Lage werden von links nach rechts aufgelistet
 
 ### Requirement: Weinfass im Kellerraum
-Im Kellerraum SHALL ein Weinfass mit seinem Durchmesser als Breite und einer Tiefe von rund 90 cm Platz belegen und wie andere Regale platziert, gedreht und erhöht werden können. Der Typ eines Regals MUST nur zwischen „Weinfass“ und einem anderen Typ gewechselt werden können, wenn das Regal leer ist.
+Im Kellerraum SHALL ein Weinfass mit seinem Durchmesser als Breite und einer Tiefe von rund 40 cm (so tief, dass eine Flasche hineinpasst) Platz belegen und wie andere Regale platziert, gedreht und erhöht werden können. Der Typ eines Regals MUST nur zwischen „Weinfass“ und einem anderen Typ gewechselt werden können, wenn das Regal leer ist.
 
 #### Scenario: Fass im Raum
 - **GIVEN** ein kleines Weinfass
 - **WHEN** der Benutzer es im Kellerraum aufstellt
-- **THEN** belegt es eine Grundfläche von Fassdurchmesser × ca. 90 cm und überschneidet sich nicht mit anderen Regalen
+- **THEN** belegt es eine Grundfläche von Fassdurchmesser × ca. 40 cm und überschneidet sich nicht mit anderen Regalen
 
 #### Scenario: Volles Regal zum Fass machen
 - **GIVEN** ein geschlossenes Regal mit eingelagerten Flaschen

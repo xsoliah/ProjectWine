@@ -34,7 +34,7 @@ describe('rack types', () => {
     expect(barrelOuterDiameterCm('Small')).toBe(65);
     expect(barrelOuterDiameterCm('Large')).toBe(81);
     expect(rackWidthCm(small)).toBe(65);
-    expect(rackDepthCm(small)).toBe(90);
+    expect(rackDepthCm(small)).toBe(40);
     expect(rackWidthCm(grid)).toBe(72);
     expect(rackDepthCm(grid)).toBe(38);
   });

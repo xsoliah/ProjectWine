@@ -13,7 +13,7 @@ Es gibt bisher nur einen Regaltyp: ein geschlossenes Holzregal mit Rückwand, B�
 - 3D-Regalansicht und 3D-Kellerraum zeichnen jedes Regal entsprechend seinem Typ.
 - Bestehende Regale werden zu „Geschlossen“ migriert – keine sichtbare Änderung.
 - Für die Gestell-Typen (geschlossen, offen, Metallgitter) bleiben Raster, Kapazität, Platzierung und Maße im Raum gleich.
-- Das **Weinfass** hat eine eigene Form: Die Flaschen liegen in versetzten Lagen (jede Flasche ruht in der Mulde zwischen zwei Flaschen darunter), die Breite jeder Lage folgt dem runden Fassquerschnitt. Man wählt die Fassgröße (kleines Fass ≈ Barrique 225 l, großes Fass ≈ 500 l), daraus ergeben sich Lagen, Plätze und Kapazität. Im Kellerraum hat das Fass seinen runden Querschnitt und eine Tiefe von rund 90 cm.
+- Das **Weinfass** hat eine eigene Form: Die Flaschen liegen in versetzten Lagen (jede Flasche ruht in der Mulde zwischen zwei Flaschen darunter), die Breite jeder Lage folgt dem runden Fassquerschnitt. Man wählt die Fassgröße (kleines Fass ≈ Barrique 225 l, großes Fass ≈ 500 l), daraus ergeben sich Lagen, Plätze und Kapazität. Im Kellerraum hat das Fass seinen runden Querschnitt und eine Tiefe von rund 40 cm (so tief, dass eine Flasche hineinpasst).
 
 ## Capabilities
 

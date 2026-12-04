@@ -28,6 +28,9 @@ import {
   rackWidthCm,
 } from '../core/rack-types';
 
+/** Length of the whole barrel the rack is cut from (for the curve of the staves). */
+const FULL_BARREL_CM = 90;
+
 /** Thickness of a wooden board in rack units (1 = 12 cm). */
 export const FRAME_BOARD = 0.06;
 
@@ -143,17 +146,22 @@ function metalFrame(rack: RackShape, mat: FrameMaterials): RackFrame {
   return frame;
 }
 
-/** A lying barrel, open at the front, with bulging staves, iron hoops, a closed back head and a shelf board. */
+/**
+ * The front part of a lying barrel, cut off just deep enough for a bottle: open at the front, staves that widen
+ * toward the belly at the back, iron hoops, a closed back wall and a shelf board.
+ */
 function barrelFrame(rack: RackShape, mat: FrameMaterials): RackFrame {
   const frame: RackFrame = { objects: [], disposables: [] };
   const inner = barrelInnerDiameterCm(rack.barrelSize ?? 'Small') / 2 / CELL_CM;
   const outer = rackWidthCm(rack) / 2 / CELL_CM;
   const length = BARREL_DEPTH_CM / CELL_CM;
   const stave = STAVE_CM / CELL_CM;
-  // Radius of the staves' inside along the barrel: `inner` at the open ends, widest in the middle.
+  // The piece is cut from a whole barrel of FULL_BARREL_CM: t runs over the whole barrel (0 = back end, 1 = front end,
+  // 0.5 = belly); the piece covers its front part. Radius of the staves' inside: `inner` at the open front.
   const bulge = Math.max(0, outer - inner - stave);
-  const insideAt = (t: number) => {
-    const s = 2 * t - 1;
+  const t0 = 1 - BARREL_DEPTH_CM / FULL_BARREL_CM;
+  const insideAt = (u: number) => {
+    const s = 2 * (t0 + u * (1 - t0)) - 1;
     return inner + bulge * (1 - s * s);
   };
 
@@ -179,14 +187,14 @@ function barrelFrame(rack: RackShape, mat: FrameMaterials): RackFrame {
   const rim = new Mesh(rimGeometry, mat.barrel);
   rim.position.z = length / 2;
   // Back head.
-  const head = new CircleGeometry(inner, 28);
+  const head = new CircleGeometry(insideAt(0), 28);
   const headMesh = new Mesh(head, mat.barrelInside);
   headMesh.position.z = -length / 2 + 0.02;
 
-  // Hoops: two near each end.
+  // Hoops: one near the front, one further back.
   const hoops: Mesh[] = [];
   const hoopGeometries: BufferGeometry[] = [];
-  for (const t of [0.06, 0.2, 0.8, 0.94]) {
+  for (const t of [0.3, 0.88]) {
     const radius = insideAt(t) + stave + 0.015;
     const g = new TorusGeometry(radius, 0.035, 6, 32);
     const hoop = new Mesh(g, mat.hoop);
