@@ -266,7 +266,8 @@ export class WineDetail {
         : await this.api.setLabelCorners(this.id(), corners);
       this.wineResource.set(updated);
       this.closeLabelEditor();
-      this.toast.info('Etikettenbild gespeichert.');
+      // Shared catalog: a new photo only replaces the label when it is rated better.
+      this.toast.info(updated.submission?.message ?? 'Etikettenbild gespeichert.');
     } catch (error) {
       this.toast.error(errorMessage(error));
     } finally {
@@ -341,7 +342,7 @@ export class WineDetail {
       this.wineResource.set(updated);
       this.closeBackEditor();
       this.view.set('back');
-      this.toast.info('Rückseite gespeichert.');
+      this.toast.info(updated.submission?.message ?? 'Rückseite gespeichert.');
     } catch (error) {
       this.toast.error(errorMessage(error));
     } finally {

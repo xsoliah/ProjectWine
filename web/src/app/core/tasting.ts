@@ -8,6 +8,8 @@ export interface TastingInitial {
   alcohol: string;
   type: WineType | null;
   grapes: GrapeEntry[];
+  /** Linked wine of the shared catalog (its label is shown with the entry). */
+  catalogWineId?: string | null;
 }
 
 export const EMPTY_TASTING: TastingInitial = { producer: '', name: '', vintage: null, alcohol: '', type: null, grapes: [] };
@@ -66,6 +68,7 @@ export const SUGGESTION_SOURCE_LABELS: Record<TastingSuggestion['source'], strin
   Tasting: 'Verkostung',
   Cellar: 'Keller',
   Archive: 'Archiv',
+  Catalog: 'Weinkatalog',
   Web: 'Aus dem Web (KI)',
 };
 
@@ -78,6 +81,7 @@ export function suggestionToInitial(s: TastingSuggestion): TastingInitial {
     alcohol: alcoholText(s.alcoholPercent),
     type: s.type,
     grapes: s.grapes.map((g) => ({ name: g.name, percent: g.percent })),
+    catalogWineId: s.catalogWineId ?? null,
   };
 }
 
@@ -90,6 +94,7 @@ export function captureToTastingInitial(d: CaptureDetail): TastingInitial {
     alcohol: alcoholText(d.alcoholPercent?.value ?? null),
     type: d.type?.value ?? null,
     grapes: d.grapes.map((g) => ({ name: g.name, percent: g.percent })),
+    catalogWineId: d.catalogMatch?.id ?? d.existingWine?.catalogWineId ?? null,
   };
 }
 
@@ -121,6 +126,7 @@ export function tastingToInitial(t: Tasting): TastingInitial {
     alcohol: alcoholText(t.alcoholPercent),
     type: t.type,
     grapes: t.grapes.map((g) => ({ name: g.name, percent: g.percent })),
+    catalogWineId: t.catalogWineId ?? null,
   };
 }
 

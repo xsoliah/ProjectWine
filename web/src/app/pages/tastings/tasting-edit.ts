@@ -46,6 +46,8 @@ const FUTURE_TOLERANCE_MS = 5 * 60_000;
     .suggestions li + li { border-top: 1px solid var(--line); }
     .suggestions button { display: grid; gap: 2px; width: 100%; min-height: 2.75rem; padding: var(--space-2) var(--space-4); border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
     .suggestions button:hover, .suggestions button:focus-visible { background: color-mix(in srgb, var(--accent) 8%, transparent); }
+    .suggestions button:has(.sug-label) { grid-template-columns: auto 1fr; column-gap: var(--space-3); align-items: center; }
+    .suggestions .sug-label { grid-row: span 2; width: 2rem; height: 2.67rem; object-fit: cover; border-radius: 3px; }
     .suggestions .meta { color: var(--ink-soft); font-size: 0.8125rem; }
     .ai { display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center; margin-top: var(--space-2); }
     .ai .meta { color: var(--ink-soft); font-size: 0.8125rem; }
@@ -110,6 +112,9 @@ const FUTURE_TOLERANCE_MS = 5 * 60_000;
                 @for (s of suggestions(); track $index) {
                   <li>
                     <button type="button" (click)="pick(s)">
+                      @if (s.labelImageId) {
+                        <img class="sug-label" [appAuthImage]="s.labelImageId" [alt]="'Etikett von ' + (s.name ?? '')" loading="lazy" />
+                      }
                       <span>{{ label(s) }}</span>
                       <span class="meta">{{ sourceLabel(s) }}@if (s.grapes.length > 0) { · {{ grapeNames(s) }} }</span>
                     </button>
@@ -217,6 +222,8 @@ export class TastingEdit {
   protected readonly origins = signal<{ label: string[]; web: string[] } | null>(null);
 
   protected readonly producer = signal('');
+  /** Linked catalog wine, set by picking a suggestion; cleared when the wine is typed freely. */
+  protected readonly catalogWineId = signal<string | null>(null);
   protected readonly name = signal('');
   protected readonly vintage = signal<number | null>(null);
   protected readonly alcohol = signal('');
@@ -368,6 +375,7 @@ export class TastingEdit {
         rating: this.rating(),
         note: this.note().trim() || null,
         tastedAt,
+        catalogWineId: this.catalogWineId(),
       };
       const id = this.id();
       if (id) {
@@ -421,6 +429,7 @@ export class TastingEdit {
     this.alcohol.set(initial.alcohol);
     this.type.set(initial.type ?? '');
     this.grapes.set(initial.grapes);
+    this.catalogWineId.set(initial.catalogWineId ?? null);
   }
 
   private async load(id: string | undefined, draft: string | undefined): Promise<void> {

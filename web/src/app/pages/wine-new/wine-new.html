@@ -22,6 +22,28 @@
         </div>
         <div><button type="button" class="btn-link" (click)="restart()">Anderen Barcode verwenden</button></div>
       </section>
+    } @else if (result.step === 'catalog') {
+      <section class="panel stack" aria-label="Wein im Katalog">
+        <p class="banner">Diesen Wein gibt es schon im Weinkatalog. Übernimm ihn – Stammdaten und Etikett sind bereits da.</p>
+        <div class="existing" [attr.data-type]="result.catalogWine.type">
+          @if (result.catalogWine.labelImageId) {
+            <img class="label" [appAuthImage]="result.catalogWine.labelImageId" [alt]="'Etikett von ' + result.catalogWine.name" />
+          }
+          <h2>{{ result.catalogWine.name }}</h2>
+          <p class="muted">
+            @if (result.catalogWine.producer) { {{ result.catalogWine.producer }} }
+            @if (result.catalogWine.vintage !== null) { · {{ result.catalogWine.vintage }} }
+          </p>
+          <app-type-badge [type]="result.catalogWine.type" />
+        </div>
+        <div class="row">
+          <app-stepper [(value)]="bottles" label="Anzahl Flaschen" />
+          <button type="button" class="btn btn-primary" [disabled]="busy()" (click)="takeFromCatalog(result.catalogWine.id)">
+            In den Keller übernehmen
+          </button>
+        </div>
+        <div><button type="button" class="btn-link" (click)="restart()">Anderen Barcode verwenden</button></div>
+      </section>
     } @else {
       @if (result.hint; as hint) {
         <p class="banner" role="status">{{ hint }}</p>
@@ -35,8 +57,10 @@
       />
     }
   } @else if (quota()?.enabled && !barcodeOnly()) {
+    <app-catalog-search (taken)="afterSaved($event.wine, $event.added)" />
     <app-photo-capture [quota]="quota()" (cancelled)="cancel()" (barcodeOnly)="barcodeOnly.set(true)" />
   } @else {
+    <app-catalog-search (taken)="afterSaved($event.wine, $event.added)" />
     <section class="panel stack start">
       <button type="button" class="btn btn-primary scan" [disabled]="busy()" (click)="scan()">
         <app-icon name="scan" /> Barcode scannen

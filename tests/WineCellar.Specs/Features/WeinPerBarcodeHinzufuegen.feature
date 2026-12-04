@@ -27,10 +27,11 @@ Funktionalität: Wein per Barcode hinzufügen
     Wenn ich den Wein "Zweigelt" mit dem Barcode "9001111111111" und 6 Flaschen anlege
     Dann enthält mein Keller 6 Flaschen "Zweigelt"
 
-  Szenario: Derselbe Barcode kann nicht doppelt angelegt werden
+  Szenario: Derselbe Barcode bei einem anderen Wein ist erlaubt
     Angenommen mein Keller enthält 1 Flasche "Zweigelt" mit dem Barcode "9001111111111"
     Wenn ich den Wein "Zweigelt Reserve" mit dem Barcode "9001111111111" und 1 Flasche anlege
-    Dann wird die Aktion abgelehnt mit "Barcode"
+    Dann enthält mein Keller 1 Flasche "Zweigelt Reserve"
+    Und enthält mein Keller 1 Flasche "Zweigelt"
 
   Szenario: Ungültiger Barcode
     Wenn ich den Barcode "abc" nachschlage

@@ -76,6 +76,7 @@ app.MapArchiveEndpoints();
 app.MapTastingEndpoints();
 app.MapOriginEndpoints();
 app.MapGrapeEndpoints();
+app.MapCatalogEndpoints();
 app.MapStatisticsEndpoints();
 app.MapRackEndpoints();
 app.MapCellarRoomEndpoints();

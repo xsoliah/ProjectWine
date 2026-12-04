@@ -19,12 +19,12 @@ Funktionalität: Rebsorten
     Wenn ich die Rebsorte "  " anlege
     Dann wird die Aktion abgelehnt mit "leer"
 
-  Szenario: Rebsorten anderer Nutzer sind nicht sichtbar
+  Szenario: Rebsorten anderer Nutzer sind gemeinsam nutzbar
     Angenommen ich habe die Rebsorte "Furmint"
     Und ich bin als "ben" angemeldet
-    Dann enthält meine Rebsortenliste nicht "Furmint"
+    Dann erscheint "Furmint" in meiner Rebsortenliste
     Wenn ich einem Wein "Tokajer" die Rebsorte "Furmint" zuweise
-    Dann wird die Aktion abgelehnt mit "nicht gefunden"
+    Dann hat mein Wein "Tokajer" die Rebsorte "Furmint"
 
   Szenario: Rebsortenliste mit Verwendung
     Angenommen der Wein "Wein1" hat die Rebsorte "Merlot"

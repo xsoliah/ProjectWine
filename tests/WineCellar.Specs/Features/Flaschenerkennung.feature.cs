@@ -449,14 +449,14 @@ namespace WineCellar.Specs.Features
             await this.ScenarioCleanupAsync();
         }
         
-        [Xunit.SkippableFactAttribute(DisplayName="Wein löschen löscht Flaschenmaß und Flaschenbild")]
+        [Xunit.SkippableFactAttribute(DisplayName="Kellereintrag löschen behält Flaschenmaß und Flaschenbild des Katalogweins")]
         [Xunit.TraitAttribute("FeatureTitle", "Flaschenerkennung und Flaschenmaß eines Weins")]
-        [Xunit.TraitAttribute("Description", "Wein löschen löscht Flaschenmaß und Flaschenbild")]
-        public async global::System.Threading.Tasks.Task WeinLoschenLoschtFlaschenmaBUndFlaschenbild()
+        [Xunit.TraitAttribute("Description", "Kellereintrag löschen behält Flaschenmaß und Flaschenbild des Katalogweins")]
+        public async global::System.Threading.Tasks.Task KellereintragLoschenBehaltFlaschenmaBUndFlaschenbildDesKatalogweins()
         {
             string[] tagsOfScenario = ((string[])(null));
             global::System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new global::System.Collections.Specialized.OrderedDictionary();
-            global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Wein löschen löscht Flaschenmaß und Flaschenbild", null, tagsOfScenario, argumentsOfScenario, featureTags);
+            global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Kellereintrag löschen behält Flaschenmaß und Flaschenbild des Katalogweins", null, tagsOfScenario, argumentsOfScenario, featureTags);
 #line 69
   this.ScenarioInitialize(scenarioInfo);
 #line hidden
@@ -483,20 +483,20 @@ namespace WineCellar.Specs.Features
     await testRunner.WhenAsync("ich den Wein \"Sassicaia\" lösche", ((string)(null)), ((global::Reqnroll.Table)(null)), "Wenn ");
 #line hidden
 #line 74
-    await testRunner.ThenAsync("es sind keine Bilder mehr gespeichert", ((string)(null)), ((global::Reqnroll.Table)(null)), "Dann ");
+    await testRunner.ThenAsync("die Bilder des Katalogweins \"Sassicaia\" sind weiterhin gespeichert", ((string)(null)), ((global::Reqnroll.Table)(null)), "Dann ");
 #line hidden
             }
             await this.ScenarioCleanupAsync();
         }
         
-        [Xunit.SkippableFactAttribute(DisplayName="Fremdes Flaschenbild")]
+        [Xunit.SkippableFactAttribute(DisplayName="Flaschenbild des Katalogweins ist für alle sichtbar")]
         [Xunit.TraitAttribute("FeatureTitle", "Flaschenerkennung und Flaschenmaß eines Weins")]
-        [Xunit.TraitAttribute("Description", "Fremdes Flaschenbild")]
-        public async global::System.Threading.Tasks.Task FremdesFlaschenbild()
+        [Xunit.TraitAttribute("Description", "Flaschenbild des Katalogweins ist für alle sichtbar")]
+        public async global::System.Threading.Tasks.Task FlaschenbildDesKatalogweinsIstFurAlleSichtbar()
         {
             string[] tagsOfScenario = ((string[])(null));
             global::System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new global::System.Collections.Specialized.OrderedDictionary();
-            global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Fremdes Flaschenbild", null, tagsOfScenario, argumentsOfScenario, featureTags);
+            global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Flaschenbild des Katalogweins ist für alle sichtbar", null, tagsOfScenario, argumentsOfScenario, featureTags);
 #line 76
   this.ScenarioInitialize(scenarioInfo);
 #line hidden
@@ -526,7 +526,7 @@ namespace WineCellar.Specs.Features
     await testRunner.WhenAsync("ich Annas Flaschenbild abrufe", ((string)(null)), ((global::Reqnroll.Table)(null)), "Wenn ");
 #line hidden
 #line 82
-    await testRunner.ThenAsync("wird die Aktion abgelehnt mit \"nicht gefunden\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Dann ");
+    await testRunner.ThenAsync("gelingt die Aktion", ((string)(null)), ((global::Reqnroll.Table)(null)), "Dann ");
 #line hidden
             }
             await this.ScenarioCleanupAsync();

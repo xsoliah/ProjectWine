@@ -14,8 +14,6 @@ public class PlacementSuggestionService(IAppDbContext db, ICurrentUser user)
     {
         var wine = await db.Wines.AsNoTracking()
                        .Include(w => w.Slots)
-                       .Include(w => w.Country)
-                       .Include(w => w.Region)
                        .FirstOrDefaultAsync(w => w.Id == wineId && w.OwnerId == user.UserId, ct)
                    ?? throw new NotFoundException("Wein nicht gefunden.");
 
@@ -26,8 +24,7 @@ public class PlacementSuggestionService(IAppDbContext db, ICurrentUser user)
 
         var racks = await db.Racks.AsNoTracking()
             .Where(r => r.OwnerId == user.UserId)
-            .Include(r => r.Slots).ThenInclude(s => s.Wine).ThenInclude(w => w.Country)
-            .Include(r => r.Slots).ThenInclude(s => s.Wine).ThenInclude(w => w.Region)
+            .Include(r => r.Slots).ThenInclude(s => s.Wine)
             .ToListAsync(ct);
 
         var planned = racks
@@ -54,8 +51,8 @@ public sealed record PlacementWine(
     int? DrinkFrom,
     int? DrinkUntil)
 {
-    public static PlacementWine From(Wine w) => new(w.Id, w.Name, w.Producer, w.RegionId, w.Region?.Name,
-        w.CountryId, w.Country?.Name, w.Type, w.Vintage, w.DrinkFrom, w.DrinkUntil);
+    public static PlacementWine From(Wine w) => new(w.Id, w.Catalog.Name, w.Catalog.Producer, w.Catalog.RegionId, w.Catalog.Region?.Name,
+        w.Catalog.CountryId, w.Catalog.Country?.Name, w.Catalog.Type, w.Catalog.Vintage, w.Catalog.DrinkFrom, w.Catalog.DrinkUntil);
 }
 
 /// <summary>A rack as the planner sees it: size and occupied slots (row, column) → wine.</summary>

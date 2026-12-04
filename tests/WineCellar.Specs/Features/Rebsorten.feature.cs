@@ -233,14 +233,14 @@ namespace WineCellar.Specs.Features
             await this.ScenarioCleanupAsync();
         }
         
-        [Xunit.SkippableFactAttribute(DisplayName="Rebsorten anderer Nutzer sind nicht sichtbar")]
+        [Xunit.SkippableFactAttribute(DisplayName="Rebsorten anderer Nutzer sind gemeinsam nutzbar")]
         [Xunit.TraitAttribute("FeatureTitle", "Rebsorten")]
-        [Xunit.TraitAttribute("Description", "Rebsorten anderer Nutzer sind nicht sichtbar")]
-        public async global::System.Threading.Tasks.Task RebsortenAndererNutzerSindNichtSichtbar()
+        [Xunit.TraitAttribute("Description", "Rebsorten anderer Nutzer sind gemeinsam nutzbar")]
+        public async global::System.Threading.Tasks.Task RebsortenAndererNutzerSindGemeinsamNutzbar()
         {
             string[] tagsOfScenario = ((string[])(null));
             global::System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new global::System.Collections.Specialized.OrderedDictionary();
-            global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Rebsorten anderer Nutzer sind nicht sichtbar", null, tagsOfScenario, argumentsOfScenario, featureTags);
+            global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Rebsorten anderer Nutzer sind gemeinsam nutzbar", null, tagsOfScenario, argumentsOfScenario, featureTags);
 #line 22
   this.ScenarioInitialize(scenarioInfo);
 #line hidden
@@ -261,13 +261,13 @@ namespace WineCellar.Specs.Features
     await testRunner.AndAsync("ich bin als \"ben\" angemeldet", ((string)(null)), ((global::Reqnroll.Table)(null)), "Und ");
 #line hidden
 #line 25
-    await testRunner.ThenAsync("enthält meine Rebsortenliste nicht \"Furmint\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Dann ");
+    await testRunner.ThenAsync("erscheint \"Furmint\" in meiner Rebsortenliste", ((string)(null)), ((global::Reqnroll.Table)(null)), "Dann ");
 #line hidden
 #line 26
     await testRunner.WhenAsync("ich einem Wein \"Tokajer\" die Rebsorte \"Furmint\" zuweise", ((string)(null)), ((global::Reqnroll.Table)(null)), "Wenn ");
 #line hidden
 #line 27
-    await testRunner.ThenAsync("wird die Aktion abgelehnt mit \"nicht gefunden\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Dann ");
+    await testRunner.ThenAsync("hat mein Wein \"Tokajer\" die Rebsorte \"Furmint\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Dann ");
 #line hidden
             }
             await this.ScenarioCleanupAsync();

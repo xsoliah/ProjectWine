@@ -16,6 +16,7 @@ public static class DependencyInjection
         services.AddScoped<FeedService>();
         services.AddScoped<FriendCellarService>();
         services.AddScoped<AccountCleanupService>();
+        services.AddScoped<CatalogService>();
         services.AddScoped<WineService>();
         services.AddScoped<ArchiveService>();
         services.AddScoped<TastingService>();
@@ -26,6 +27,7 @@ public static class DependencyInjection
         services.AddScoped<CellarRoomService>();
         services.AddScoped<PlacementSuggestionService>();
         services.AddScoped<ImageService>();
+        services.AddScoped<LabelJudge>(sp => new LabelJudge(sp.GetService<ILabelQualityRater>()));
         services.AddScoped<LabelImageService>();
         services.AddScoped<BackImageService>();
         services.AddScoped<CaptureService>();

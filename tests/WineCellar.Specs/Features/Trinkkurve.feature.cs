@@ -367,16 +367,16 @@ namespace WineCellar.Specs.Features
 #line 6
   await this.FeatureBackgroundAsync();
 #line hidden
-                global::Reqnroll.Table table89 = new global::Reqnroll.Table(new string[] {
+                global::Reqnroll.Table table90 = new global::Reqnroll.Table(new string[] {
                             "Feld",
                             "Wert",
                             "Herkunft"});
-                table89.AddRow(new string[] {
+                table90.AddRow(new string[] {
                             "Trinkreif",
                             "2026-2034",
                             "Web"});
 #line 50
-    await testRunner.GivenAsync("der Agent erkennt:", ((string)(null)), table89, "Angenommen ");
+    await testRunner.GivenAsync("der Agent erkennt:", ((string)(null)), table90, "Angenommen ");
 #line hidden
 #line 53
     await testRunner.AndAsync("ich habe ein Foto des Etiketts aufgenommen", ((string)(null)), ((global::Reqnroll.Table)(null)), "Und ");
@@ -412,16 +412,16 @@ namespace WineCellar.Specs.Features
 #line 6
   await this.FeatureBackgroundAsync();
 #line hidden
-                global::Reqnroll.Table table90 = new global::Reqnroll.Table(new string[] {
+                global::Reqnroll.Table table91 = new global::Reqnroll.Table(new string[] {
                             "Feld",
                             "Wert",
                             "Herkunft"});
-                table90.AddRow(new string[] {
+                table91.AddRow(new string[] {
                             "Jahrgang",
                             "2020",
                             "Etikett"});
 #line 58
-    await testRunner.GivenAsync("der Agent erkennt:", ((string)(null)), table90, "Angenommen ");
+    await testRunner.GivenAsync("der Agent erkennt:", ((string)(null)), table91, "Angenommen ");
 #line hidden
 #line 61
     await testRunner.AndAsync("der Agent ermittelt den Trinkzeitpunkt 1850 mit Streuung 3 aus dem Web", ((string)(null)), ((global::Reqnroll.Table)(null)), "Und ");

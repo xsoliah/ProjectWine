@@ -338,14 +338,14 @@ namespace WineCellar.Specs.Features
             await this.ScenarioCleanupAsync();
         }
         
-        [Xunit.SkippableFactAttribute(DisplayName="Länder und Regionen anderer Nutzer sind nicht sichtbar")]
+        [Xunit.SkippableFactAttribute(DisplayName="Länder anderer Nutzer sind gemeinsam nutzbar")]
         [Xunit.TraitAttribute("FeatureTitle", "Herkunft der Weine (Länder und Regionen)")]
-        [Xunit.TraitAttribute("Description", "Länder und Regionen anderer Nutzer sind nicht sichtbar")]
-        public async global::System.Threading.Tasks.Task LanderUndRegionenAndererNutzerSindNichtSichtbar()
+        [Xunit.TraitAttribute("Description", "Länder anderer Nutzer sind gemeinsam nutzbar")]
+        public async global::System.Threading.Tasks.Task LanderAndererNutzerSindGemeinsamNutzbar()
         {
             string[] tagsOfScenario = ((string[])(null));
             global::System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new global::System.Collections.Specialized.OrderedDictionary();
-            global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Länder und Regionen anderer Nutzer sind nicht sichtbar", null, tagsOfScenario, argumentsOfScenario, featureTags);
+            global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Länder anderer Nutzer sind gemeinsam nutzbar", null, tagsOfScenario, argumentsOfScenario, featureTags);
 #line 38
   this.ScenarioInitialize(scenarioInfo);
 #line hidden
@@ -366,26 +366,26 @@ namespace WineCellar.Specs.Features
     await testRunner.AndAsync("ich bin als \"ben\" angemeldet", ((string)(null)), ((global::Reqnroll.Table)(null)), "Und ");
 #line hidden
 #line 41
-    await testRunner.ThenAsync("enthält meine Länderliste nicht \"Spanien\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Dann ");
+    await testRunner.ThenAsync("enthält meine Länderliste \"Spanien\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Dann ");
 #line hidden
 #line 42
     await testRunner.WhenAsync("ich einem Wein \"Rioja\" das Land \"Spanien\" zuweise", ((string)(null)), ((global::Reqnroll.Table)(null)), "Wenn ");
 #line hidden
 #line 43
-    await testRunner.ThenAsync("wird die Aktion abgelehnt mit \"nicht gefunden\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Dann ");
+    await testRunner.ThenAsync("hat mein Wein \"Rioja\" das Land \"Spanien\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Dann ");
 #line hidden
             }
             await this.ScenarioCleanupAsync();
         }
         
-        [Xunit.SkippableFactAttribute(DisplayName="Herkunftsliste sortiert mit Regionen")]
+        [Xunit.SkippableFactAttribute(DisplayName="Kein zweites gleiches Land")]
         [Xunit.TraitAttribute("FeatureTitle", "Herkunft der Weine (Länder und Regionen)")]
-        [Xunit.TraitAttribute("Description", "Herkunftsliste sortiert mit Regionen")]
-        public async global::System.Threading.Tasks.Task HerkunftslisteSortiertMitRegionen()
+        [Xunit.TraitAttribute("Description", "Kein zweites gleiches Land")]
+        public async global::System.Threading.Tasks.Task KeinZweitesGleichesLand()
         {
             string[] tagsOfScenario = ((string[])(null));
             global::System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new global::System.Collections.Specialized.OrderedDictionary();
-            global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Herkunftsliste sortiert mit Regionen", null, tagsOfScenario, argumentsOfScenario, featureTags);
+            global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Kein zweites gleiches Land", null, tagsOfScenario, argumentsOfScenario, featureTags);
 #line 45
   this.ScenarioInitialize(scenarioInfo);
 #line hidden
@@ -400,12 +400,49 @@ namespace WineCellar.Specs.Features
   await this.FeatureBackgroundAsync();
 #line hidden
 #line 46
-    await testRunner.GivenAsync("\"Österreich\" hat die Regionen \"Wachau\" und \"Burgenland\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Angenommen ");
+    await testRunner.GivenAsync("ich habe das Land \"Österreich\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Angenommen ");
 #line hidden
 #line 47
-    await testRunner.AndAsync("\"Italien\" hat die Region \"Toskana\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Und ");
+    await testRunner.AndAsync("ich bin als \"ben\" angemeldet", ((string)(null)), ((global::Reqnroll.Table)(null)), "Und ");
 #line hidden
 #line 48
+    await testRunner.WhenAsync("ich einen Wein \"Zweigelt\" nur mit dem Landesnamen \"österreich\" speichere", ((string)(null)), ((global::Reqnroll.Table)(null)), "Wenn ");
+#line hidden
+#line 49
+    await testRunner.ThenAsync("enthält meine Länderliste genau einmal \"Österreich\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Dann ");
+#line hidden
+            }
+            await this.ScenarioCleanupAsync();
+        }
+        
+        [Xunit.SkippableFactAttribute(DisplayName="Herkunftsliste sortiert mit Regionen")]
+        [Xunit.TraitAttribute("FeatureTitle", "Herkunft der Weine (Länder und Regionen)")]
+        [Xunit.TraitAttribute("Description", "Herkunftsliste sortiert mit Regionen")]
+        public async global::System.Threading.Tasks.Task HerkunftslisteSortiertMitRegionen()
+        {
+            string[] tagsOfScenario = ((string[])(null));
+            global::System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new global::System.Collections.Specialized.OrderedDictionary();
+            global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Herkunftsliste sortiert mit Regionen", null, tagsOfScenario, argumentsOfScenario, featureTags);
+#line 51
+  this.ScenarioInitialize(scenarioInfo);
+#line hidden
+            if ((global::Reqnroll.TagHelper.ContainsIgnoreTag(scenarioInfo.CombinedTags) || global::Reqnroll.TagHelper.ContainsIgnoreTag(featureTags)))
+            {
+                testRunner.SkipScenario();
+            }
+            else
+            {
+                await this.ScenarioStartAsync();
+#line 6
+  await this.FeatureBackgroundAsync();
+#line hidden
+#line 52
+    await testRunner.GivenAsync("\"Österreich\" hat die Regionen \"Wachau\" und \"Burgenland\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Angenommen ");
+#line hidden
+#line 53
+    await testRunner.AndAsync("\"Italien\" hat die Region \"Toskana\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Und ");
+#line hidden
+#line 54
     await testRunner.ThenAsync("zeigt meine Herkunftsliste \"Italien (Toskana); Österreich (Burgenland, Wachau)\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Dann ");
 #line hidden
             }
@@ -420,7 +457,7 @@ namespace WineCellar.Specs.Features
             string[] tagsOfScenario = ((string[])(null));
             global::System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new global::System.Collections.Specialized.OrderedDictionary();
             global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Wein mit Land und Region", null, tagsOfScenario, argumentsOfScenario, featureTags);
-#line 50
+#line 56
   this.ScenarioInitialize(scenarioInfo);
 #line hidden
             if ((global::Reqnroll.TagHelper.ContainsIgnoreTag(scenarioInfo.CombinedTags) || global::Reqnroll.TagHelper.ContainsIgnoreTag(featureTags)))
@@ -433,14 +470,14 @@ namespace WineCellar.Specs.Features
 #line 6
   await this.FeatureBackgroundAsync();
 #line hidden
-#line 51
+#line 57
     await testRunner.GivenAsync("\"Italien\" hat die Region \"Toskana\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Angenommen ");
 #line hidden
-#line 52
+#line 58
     await testRunner.WhenAsync("ich einen Wein \"Sassicaia\" mit dem Land \"Italien\" und der Region \"Toskana\" speich" +
                         "ere", ((string)(null)), ((global::Reqnroll.Table)(null)), "Wenn ");
 #line hidden
-#line 53
+#line 59
     await testRunner.ThenAsync("zeigt der Wein \"Sassicaia\" die Herkunft \"Toskana, Italien\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Dann ");
 #line hidden
             }
@@ -455,7 +492,7 @@ namespace WineCellar.Specs.Features
             string[] tagsOfScenario = ((string[])(null));
             global::System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new global::System.Collections.Specialized.OrderedDictionary();
             global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Wein nur mit Land", null, tagsOfScenario, argumentsOfScenario, featureTags);
-#line 55
+#line 61
   this.ScenarioInitialize(scenarioInfo);
 #line hidden
             if ((global::Reqnroll.TagHelper.ContainsIgnoreTag(scenarioInfo.CombinedTags) || global::Reqnroll.TagHelper.ContainsIgnoreTag(featureTags)))
@@ -468,13 +505,13 @@ namespace WineCellar.Specs.Features
 #line 6
   await this.FeatureBackgroundAsync();
 #line hidden
-#line 56
+#line 62
     await testRunner.GivenAsync("ich habe das Land \"Italien\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Angenommen ");
 #line hidden
-#line 57
+#line 63
     await testRunner.WhenAsync("ich einen Wein \"Chianti\" nur mit dem Land \"Italien\" speichere", ((string)(null)), ((global::Reqnroll.Table)(null)), "Wenn ");
 #line hidden
-#line 58
+#line 64
     await testRunner.ThenAsync("zeigt der Wein \"Chianti\" die Herkunft \"Italien\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Dann ");
 #line hidden
             }
@@ -489,44 +526,6 @@ namespace WineCellar.Specs.Features
             string[] tagsOfScenario = ((string[])(null));
             global::System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new global::System.Collections.Specialized.OrderedDictionary();
             global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Region passt nicht zum Land", null, tagsOfScenario, argumentsOfScenario, featureTags);
-#line 60
-  this.ScenarioInitialize(scenarioInfo);
-#line hidden
-            if ((global::Reqnroll.TagHelper.ContainsIgnoreTag(scenarioInfo.CombinedTags) || global::Reqnroll.TagHelper.ContainsIgnoreTag(featureTags)))
-            {
-                testRunner.SkipScenario();
-            }
-            else
-            {
-                await this.ScenarioStartAsync();
-#line 6
-  await this.FeatureBackgroundAsync();
-#line hidden
-#line 61
-    await testRunner.GivenAsync("\"Österreich\" hat die Region \"Wachau\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Angenommen ");
-#line hidden
-#line 62
-    await testRunner.AndAsync("ich habe das Land \"Italien\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Und ");
-#line hidden
-#line 63
-    await testRunner.WhenAsync("ich einen Wein \"Grüner Veltliner\" mit dem Land \"Italien\" und der Region \"Wachau\" " +
-                        "speichere", ((string)(null)), ((global::Reqnroll.Table)(null)), "Wenn ");
-#line hidden
-#line 64
-    await testRunner.ThenAsync("wird die Aktion abgelehnt mit \"gehört nicht\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Dann ");
-#line hidden
-            }
-            await this.ScenarioCleanupAsync();
-        }
-        
-        [Xunit.SkippableFactAttribute(DisplayName="Region ohne Land")]
-        [Xunit.TraitAttribute("FeatureTitle", "Herkunft der Weine (Länder und Regionen)")]
-        [Xunit.TraitAttribute("Description", "Region ohne Land")]
-        public async global::System.Threading.Tasks.Task RegionOhneLand()
-        {
-            string[] tagsOfScenario = ((string[])(null));
-            global::System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new global::System.Collections.Specialized.OrderedDictionary();
-            global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Region ohne Land", null, tagsOfScenario, argumentsOfScenario, featureTags);
 #line 66
   this.ScenarioInitialize(scenarioInfo);
 #line hidden
@@ -541,12 +540,50 @@ namespace WineCellar.Specs.Features
   await this.FeatureBackgroundAsync();
 #line hidden
 #line 67
-    await testRunner.GivenAsync("\"Italien\" hat die Region \"Toskana\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Angenommen ");
+    await testRunner.GivenAsync("\"Österreich\" hat die Region \"Wachau\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Angenommen ");
 #line hidden
 #line 68
-    await testRunner.WhenAsync("ich einen Wein \"Chianti\" mit der Region \"Toskana\", aber ohne Land speichere", ((string)(null)), ((global::Reqnroll.Table)(null)), "Wenn ");
+    await testRunner.AndAsync("ich habe das Land \"Italien\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Und ");
 #line hidden
 #line 69
+    await testRunner.WhenAsync("ich einen Wein \"Grüner Veltliner\" mit dem Land \"Italien\" und der Region \"Wachau\" " +
+                        "speichere", ((string)(null)), ((global::Reqnroll.Table)(null)), "Wenn ");
+#line hidden
+#line 70
+    await testRunner.ThenAsync("wird die Aktion abgelehnt mit \"gehört nicht\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Dann ");
+#line hidden
+            }
+            await this.ScenarioCleanupAsync();
+        }
+        
+        [Xunit.SkippableFactAttribute(DisplayName="Region ohne Land")]
+        [Xunit.TraitAttribute("FeatureTitle", "Herkunft der Weine (Länder und Regionen)")]
+        [Xunit.TraitAttribute("Description", "Region ohne Land")]
+        public async global::System.Threading.Tasks.Task RegionOhneLand()
+        {
+            string[] tagsOfScenario = ((string[])(null));
+            global::System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new global::System.Collections.Specialized.OrderedDictionary();
+            global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Region ohne Land", null, tagsOfScenario, argumentsOfScenario, featureTags);
+#line 72
+  this.ScenarioInitialize(scenarioInfo);
+#line hidden
+            if ((global::Reqnroll.TagHelper.ContainsIgnoreTag(scenarioInfo.CombinedTags) || global::Reqnroll.TagHelper.ContainsIgnoreTag(featureTags)))
+            {
+                testRunner.SkipScenario();
+            }
+            else
+            {
+                await this.ScenarioStartAsync();
+#line 6
+  await this.FeatureBackgroundAsync();
+#line hidden
+#line 73
+    await testRunner.GivenAsync("\"Italien\" hat die Region \"Toskana\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Angenommen ");
+#line hidden
+#line 74
+    await testRunner.WhenAsync("ich einen Wein \"Chianti\" mit der Region \"Toskana\", aber ohne Land speichere", ((string)(null)), ((global::Reqnroll.Table)(null)), "Wenn ");
+#line hidden
+#line 75
     await testRunner.ThenAsync("wird die Aktion abgelehnt mit \"Land\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Dann ");
 #line hidden
             }
@@ -561,44 +598,6 @@ namespace WineCellar.Specs.Features
             string[] tagsOfScenario = ((string[])(null));
             global::System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new global::System.Collections.Specialized.OrderedDictionary();
             global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Barcode-Vorschlag mit vorhandenem Land", null, tagsOfScenario, argumentsOfScenario, featureTags);
-#line 71
-  this.ScenarioInitialize(scenarioInfo);
-#line hidden
-            if ((global::Reqnroll.TagHelper.ContainsIgnoreTag(scenarioInfo.CombinedTags) || global::Reqnroll.TagHelper.ContainsIgnoreTag(featureTags)))
-            {
-                testRunner.SkipScenario();
-            }
-            else
-            {
-                await this.ScenarioStartAsync();
-#line 6
-  await this.FeatureBackgroundAsync();
-#line hidden
-#line 72
-    await testRunner.GivenAsync("ich habe das Land \"Italy\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Angenommen ");
-#line hidden
-#line 73
-    await testRunner.AndAsync("die externe Datenbank kennt den Barcode \"8001234567890\" als \"Chianti Classico\" au" +
-                        "s \"Italy\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Und ");
-#line hidden
-#line 74
-    await testRunner.WhenAsync("ich den Barcode \"8001234567890\" nachschlage", ((string)(null)), ((global::Reqnroll.Table)(null)), "Wenn ");
-#line hidden
-#line 75
-    await testRunner.ThenAsync("ist im Vorschlag das Land \"Italy\" ausgewählt", ((string)(null)), ((global::Reqnroll.Table)(null)), "Dann ");
-#line hidden
-            }
-            await this.ScenarioCleanupAsync();
-        }
-        
-        [Xunit.SkippableFactAttribute(DisplayName="Barcode-Vorschlag mit unbekanntem Land")]
-        [Xunit.TraitAttribute("FeatureTitle", "Herkunft der Weine (Länder und Regionen)")]
-        [Xunit.TraitAttribute("Description", "Barcode-Vorschlag mit unbekanntem Land")]
-        public async global::System.Threading.Tasks.Task Barcode_VorschlagMitUnbekanntemLand()
-        {
-            string[] tagsOfScenario = ((string[])(null));
-            global::System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new global::System.Collections.Specialized.OrderedDictionary();
-            global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Barcode-Vorschlag mit unbekanntem Land", null, tagsOfScenario, argumentsOfScenario, featureTags);
 #line 77
   this.ScenarioInitialize(scenarioInfo);
 #line hidden
@@ -613,13 +612,51 @@ namespace WineCellar.Specs.Features
   await this.FeatureBackgroundAsync();
 #line hidden
 #line 78
+    await testRunner.GivenAsync("ich habe das Land \"Italy\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Angenommen ");
+#line hidden
+#line 79
+    await testRunner.AndAsync("die externe Datenbank kennt den Barcode \"8001234567890\" als \"Chianti Classico\" au" +
+                        "s \"Italy\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Und ");
+#line hidden
+#line 80
+    await testRunner.WhenAsync("ich den Barcode \"8001234567890\" nachschlage", ((string)(null)), ((global::Reqnroll.Table)(null)), "Wenn ");
+#line hidden
+#line 81
+    await testRunner.ThenAsync("ist im Vorschlag das Land \"Italy\" ausgewählt", ((string)(null)), ((global::Reqnroll.Table)(null)), "Dann ");
+#line hidden
+            }
+            await this.ScenarioCleanupAsync();
+        }
+        
+        [Xunit.SkippableFactAttribute(DisplayName="Barcode-Vorschlag mit unbekanntem Land")]
+        [Xunit.TraitAttribute("FeatureTitle", "Herkunft der Weine (Länder und Regionen)")]
+        [Xunit.TraitAttribute("Description", "Barcode-Vorschlag mit unbekanntem Land")]
+        public async global::System.Threading.Tasks.Task Barcode_VorschlagMitUnbekanntemLand()
+        {
+            string[] tagsOfScenario = ((string[])(null));
+            global::System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new global::System.Collections.Specialized.OrderedDictionary();
+            global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Barcode-Vorschlag mit unbekanntem Land", null, tagsOfScenario, argumentsOfScenario, featureTags);
+#line 83
+  this.ScenarioInitialize(scenarioInfo);
+#line hidden
+            if ((global::Reqnroll.TagHelper.ContainsIgnoreTag(scenarioInfo.CombinedTags) || global::Reqnroll.TagHelper.ContainsIgnoreTag(featureTags)))
+            {
+                testRunner.SkipScenario();
+            }
+            else
+            {
+                await this.ScenarioStartAsync();
+#line 6
+  await this.FeatureBackgroundAsync();
+#line hidden
+#line 84
     await testRunner.GivenAsync("die externe Datenbank kennt den Barcode \"8001234567890\" als \"Chianti Classico\" au" +
                         "s \"Italy\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Angenommen ");
 #line hidden
-#line 79
+#line 85
     await testRunner.WhenAsync("ich den Barcode \"8001234567890\" nachschlage", ((string)(null)), ((global::Reqnroll.Table)(null)), "Wenn ");
 #line hidden
-#line 80
+#line 86
     await testRunner.ThenAsync("schlägt der Vorschlag das neue Land \"Italy\" vor", ((string)(null)), ((global::Reqnroll.Table)(null)), "Dann ");
 #line hidden
             }
@@ -634,59 +671,7 @@ namespace WineCellar.Specs.Features
             string[] tagsOfScenario = ((string[])(null));
             global::System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new global::System.Collections.Specialized.OrderedDictionary();
             global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Region umbenennen", null, tagsOfScenario, argumentsOfScenario, featureTags);
-#line 82
-  this.ScenarioInitialize(scenarioInfo);
-#line hidden
-            if ((global::Reqnroll.TagHelper.ContainsIgnoreTag(scenarioInfo.CombinedTags) || global::Reqnroll.TagHelper.ContainsIgnoreTag(featureTags)))
-            {
-                testRunner.SkipScenario();
-            }
-            else
-            {
-                await this.ScenarioStartAsync();
-#line 6
-  await this.FeatureBackgroundAsync();
-#line hidden
-                global::Reqnroll.Table table53 = new global::Reqnroll.Table(new string[] {
-                            "Wein",
-                            "Flaschen",
-                            "Land",
-                            "Region"});
-                table53.AddRow(new string[] {
-                            "Wein1",
-                            "1",
-                            "Italien",
-                            "Toscana"});
-                table53.AddRow(new string[] {
-                            "Wein2",
-                            "1",
-                            "Italien",
-                            "Toscana"});
-#line 83
-    await testRunner.GivenAsync("mein Keller enthält folgende Weine:", ((string)(null)), table53, "Angenommen ");
-#line hidden
-#line 87
-    await testRunner.WhenAsync("ich die Region \"Toscana\" in \"Toskana\" umbenenne", ((string)(null)), ((global::Reqnroll.Table)(null)), "Wenn ");
-#line hidden
 #line 88
-    await testRunner.ThenAsync("hat der Wein \"Wein1\" die Herkunft \"Toskana, Italien\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Dann ");
-#line hidden
-#line 89
-    await testRunner.AndAsync("hat der Wein \"Wein2\" die Herkunft \"Toskana, Italien\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Und ");
-#line hidden
-            }
-            await this.ScenarioCleanupAsync();
-        }
-        
-        [Xunit.SkippableFactAttribute(DisplayName="Länder zusammenführen")]
-        [Xunit.TraitAttribute("FeatureTitle", "Herkunft der Weine (Länder und Regionen)")]
-        [Xunit.TraitAttribute("Description", "Länder zusammenführen")]
-        public async global::System.Threading.Tasks.Task LanderZusammenfuhren()
-        {
-            string[] tagsOfScenario = ((string[])(null));
-            global::System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new global::System.Collections.Specialized.OrderedDictionary();
-            global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Länder zusammenführen", null, tagsOfScenario, argumentsOfScenario, featureTags);
-#line 91
   this.ScenarioInitialize(scenarioInfo);
 #line hidden
             if ((global::Reqnroll.TagHelper.ContainsIgnoreTag(scenarioInfo.CombinedTags) || global::Reqnroll.TagHelper.ContainsIgnoreTag(featureTags)))
@@ -707,49 +692,38 @@ namespace WineCellar.Specs.Features
                 table54.AddRow(new string[] {
                             "Wein1",
                             "1",
-                            "Italy",
-                            "Tuscany"});
+                            "Italien",
+                            "Toscana"});
                 table54.AddRow(new string[] {
                             "Wein2",
                             "1",
                             "Italien",
-                            "Toskana"});
-                table54.AddRow(new string[] {
-                            "Wein3",
-                            "1",
-                            "Italien",
-                            "Toskana"});
-#line 92
+                            "Toscana"});
+#line 89
     await testRunner.GivenAsync("mein Keller enthält folgende Weine:", ((string)(null)), table54, "Angenommen ");
 #line hidden
-#line 97
-    await testRunner.WhenAsync("ich das Land \"Italy\" in \"Italien\" zusammenführe", ((string)(null)), ((global::Reqnroll.Table)(null)), "Wenn ");
+#line 93
+    await testRunner.WhenAsync("ich die Region \"Toscana\" in \"Toskana\" umbenenne", ((string)(null)), ((global::Reqnroll.Table)(null)), "Wenn ");
 #line hidden
-#line 98
-    await testRunner.ThenAsync("gibt es kein Land \"Italy\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Dann ");
+#line 94
+    await testRunner.ThenAsync("hat der Wein \"Wein1\" die Herkunft \"Toskana, Italien\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Dann ");
 #line hidden
-#line 99
-    await testRunner.AndAsync("hat der Wein \"Wein1\" die Herkunft \"Tuscany, Italien\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Und ");
-#line hidden
-#line 100
+#line 95
     await testRunner.AndAsync("hat der Wein \"Wein2\" die Herkunft \"Toskana, Italien\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Und ");
-#line hidden
-#line 101
-    await testRunner.AndAsync("zeigt meine Herkunftsliste \"Italien (Toskana, Tuscany)\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Und ");
 #line hidden
             }
             await this.ScenarioCleanupAsync();
         }
         
-        [Xunit.SkippableFactAttribute(DisplayName="Länder mit gleichnamiger Region zusammenführen")]
+        [Xunit.SkippableFactAttribute(DisplayName="Länder zusammenführen")]
         [Xunit.TraitAttribute("FeatureTitle", "Herkunft der Weine (Länder und Regionen)")]
-        [Xunit.TraitAttribute("Description", "Länder mit gleichnamiger Region zusammenführen")]
-        public async global::System.Threading.Tasks.Task LanderMitGleichnamigerRegionZusammenfuhren()
+        [Xunit.TraitAttribute("Description", "Länder zusammenführen")]
+        public async global::System.Threading.Tasks.Task LanderZusammenfuhren()
         {
             string[] tagsOfScenario = ((string[])(null));
             global::System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new global::System.Collections.Specialized.OrderedDictionary();
-            global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Länder mit gleichnamiger Region zusammenführen", null, tagsOfScenario, argumentsOfScenario, featureTags);
-#line 103
+            global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Länder zusammenführen", null, tagsOfScenario, argumentsOfScenario, featureTags);
+#line 97
   this.ScenarioInitialize(scenarioInfo);
 #line hidden
             if ((global::Reqnroll.TagHelper.ContainsIgnoreTag(scenarioInfo.CombinedTags) || global::Reqnroll.TagHelper.ContainsIgnoreTag(featureTags)))
@@ -771,37 +745,48 @@ namespace WineCellar.Specs.Features
                             "Wein1",
                             "1",
                             "Italy",
-                            "Toskana"});
+                            "Tuscany"});
                 table55.AddRow(new string[] {
                             "Wein2",
                             "1",
                             "Italien",
                             "Toskana"});
-#line 104
+                table55.AddRow(new string[] {
+                            "Wein3",
+                            "1",
+                            "Italien",
+                            "Toskana"});
+#line 98
     await testRunner.GivenAsync("mein Keller enthält folgende Weine:", ((string)(null)), table55, "Angenommen ");
 #line hidden
-#line 108
+#line 103
     await testRunner.WhenAsync("ich das Land \"Italy\" in \"Italien\" zusammenführe", ((string)(null)), ((global::Reqnroll.Table)(null)), "Wenn ");
 #line hidden
-#line 109
-    await testRunner.ThenAsync("zeigt meine Herkunftsliste \"Italien (Toskana)\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Dann ");
+#line 104
+    await testRunner.ThenAsync("gibt es kein Land \"Italy\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Dann ");
 #line hidden
-#line 110
-    await testRunner.AndAsync("hat der Wein \"Wein1\" die Herkunft \"Toskana, Italien\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Und ");
+#line 105
+    await testRunner.AndAsync("hat der Wein \"Wein1\" die Herkunft \"Tuscany, Italien\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Und ");
+#line hidden
+#line 106
+    await testRunner.AndAsync("hat der Wein \"Wein2\" die Herkunft \"Toskana, Italien\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Und ");
+#line hidden
+#line 107
+    await testRunner.AndAsync("zeigt meine Herkunftsliste \"Italien (Toskana, Tuscany)\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Und ");
 #line hidden
             }
             await this.ScenarioCleanupAsync();
         }
         
-        [Xunit.SkippableFactAttribute(DisplayName="Regionen zusammenführen")]
+        [Xunit.SkippableFactAttribute(DisplayName="Länder mit gleichnamiger Region zusammenführen")]
         [Xunit.TraitAttribute("FeatureTitle", "Herkunft der Weine (Länder und Regionen)")]
-        [Xunit.TraitAttribute("Description", "Regionen zusammenführen")]
-        public async global::System.Threading.Tasks.Task RegionenZusammenfuhren()
+        [Xunit.TraitAttribute("Description", "Länder mit gleichnamiger Region zusammenführen")]
+        public async global::System.Threading.Tasks.Task LanderMitGleichnamigerRegionZusammenfuhren()
         {
             string[] tagsOfScenario = ((string[])(null));
             global::System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new global::System.Collections.Specialized.OrderedDictionary();
-            global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Regionen zusammenführen", null, tagsOfScenario, argumentsOfScenario, featureTags);
-#line 112
+            global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Länder mit gleichnamiger Region zusammenführen", null, tagsOfScenario, argumentsOfScenario, featureTags);
+#line 109
   this.ScenarioInitialize(scenarioInfo);
 #line hidden
             if ((global::Reqnroll.TagHelper.ContainsIgnoreTag(scenarioInfo.CombinedTags) || global::Reqnroll.TagHelper.ContainsIgnoreTag(featureTags)))
@@ -822,114 +807,38 @@ namespace WineCellar.Specs.Features
                 table56.AddRow(new string[] {
                             "Wein1",
                             "1",
-                            "Italien",
-                            "Tuscany"});
+                            "Italy",
+                            "Toskana"});
                 table56.AddRow(new string[] {
                             "Wein2",
                             "1",
                             "Italien",
                             "Toskana"});
-                table56.AddRow(new string[] {
-                            "Wein3",
-                            "1",
-                            "Italien",
-                            "Toskana"});
-#line 113
+#line 110
     await testRunner.GivenAsync("mein Keller enthält folgende Weine:", ((string)(null)), table56, "Angenommen ");
 #line hidden
-#line 118
-    await testRunner.WhenAsync("ich die Region \"Tuscany\" in \"Toskana\" zusammenführe", ((string)(null)), ((global::Reqnroll.Table)(null)), "Wenn ");
+#line 114
+    await testRunner.WhenAsync("ich das Land \"Italy\" in \"Italien\" zusammenführe", ((string)(null)), ((global::Reqnroll.Table)(null)), "Wenn ");
 #line hidden
-#line 119
-    await testRunner.ThenAsync("gibt es keine Region \"Tuscany\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Dann ");
+#line 115
+    await testRunner.ThenAsync("zeigt meine Herkunftsliste \"Italien (Toskana)\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Dann ");
 #line hidden
-#line 120
+#line 116
     await testRunner.AndAsync("hat der Wein \"Wein1\" die Herkunft \"Toskana, Italien\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Und ");
 #line hidden
             }
             await this.ScenarioCleanupAsync();
         }
         
-        [Xunit.SkippableFactAttribute(DisplayName="Region in ein anderes Land zusammenführen")]
+        [Xunit.SkippableFactAttribute(DisplayName="Regionen zusammenführen")]
         [Xunit.TraitAttribute("FeatureTitle", "Herkunft der Weine (Länder und Regionen)")]
-        [Xunit.TraitAttribute("Description", "Region in ein anderes Land zusammenführen")]
-        public async global::System.Threading.Tasks.Task RegionInEinAnderesLandZusammenfuhren()
+        [Xunit.TraitAttribute("Description", "Regionen zusammenführen")]
+        public async global::System.Threading.Tasks.Task RegionenZusammenfuhren()
         {
             string[] tagsOfScenario = ((string[])(null));
             global::System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new global::System.Collections.Specialized.OrderedDictionary();
-            global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Region in ein anderes Land zusammenführen", null, tagsOfScenario, argumentsOfScenario, featureTags);
-#line 122
-  this.ScenarioInitialize(scenarioInfo);
-#line hidden
-            if ((global::Reqnroll.TagHelper.ContainsIgnoreTag(scenarioInfo.CombinedTags) || global::Reqnroll.TagHelper.ContainsIgnoreTag(featureTags)))
-            {
-                testRunner.SkipScenario();
-            }
-            else
-            {
-                await this.ScenarioStartAsync();
-#line 6
-  await this.FeatureBackgroundAsync();
-#line hidden
-#line 123
-    await testRunner.GivenAsync("\"Italien\" hat die Region \"Toskana\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Angenommen ");
-#line hidden
-#line 124
-    await testRunner.AndAsync("\"Österreich\" hat die Region \"Wachau\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Und ");
-#line hidden
-#line 125
-    await testRunner.WhenAsync("ich die Region \"Toskana\" in \"Wachau\" zusammenführe", ((string)(null)), ((global::Reqnroll.Table)(null)), "Wenn ");
-#line hidden
-#line 126
-    await testRunner.ThenAsync("wird die Aktion abgelehnt mit \"desselben Landes\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Dann ");
-#line hidden
-            }
-            await this.ScenarioCleanupAsync();
-        }
-        
-        [Xunit.SkippableFactAttribute(DisplayName="Unbenutzte Region löschen")]
-        [Xunit.TraitAttribute("FeatureTitle", "Herkunft der Weine (Länder und Regionen)")]
-        [Xunit.TraitAttribute("Description", "Unbenutzte Region löschen")]
-        public async global::System.Threading.Tasks.Task UnbenutzteRegionLoschen()
-        {
-            string[] tagsOfScenario = ((string[])(null));
-            global::System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new global::System.Collections.Specialized.OrderedDictionary();
-            global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Unbenutzte Region löschen", null, tagsOfScenario, argumentsOfScenario, featureTags);
-#line 128
-  this.ScenarioInitialize(scenarioInfo);
-#line hidden
-            if ((global::Reqnroll.TagHelper.ContainsIgnoreTag(scenarioInfo.CombinedTags) || global::Reqnroll.TagHelper.ContainsIgnoreTag(featureTags)))
-            {
-                testRunner.SkipScenario();
-            }
-            else
-            {
-                await this.ScenarioStartAsync();
-#line 6
-  await this.FeatureBackgroundAsync();
-#line hidden
-#line 129
-    await testRunner.GivenAsync("\"Österreich\" hat die Region \"Wachau\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Angenommen ");
-#line hidden
-#line 130
-    await testRunner.WhenAsync("ich die Region \"Wachau\" lösche", ((string)(null)), ((global::Reqnroll.Table)(null)), "Wenn ");
-#line hidden
-#line 131
-    await testRunner.ThenAsync("gibt es keine Region \"Wachau\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Dann ");
-#line hidden
-            }
-            await this.ScenarioCleanupAsync();
-        }
-        
-        [Xunit.SkippableFactAttribute(DisplayName="Verwendetes Land löschen")]
-        [Xunit.TraitAttribute("FeatureTitle", "Herkunft der Weine (Länder und Regionen)")]
-        [Xunit.TraitAttribute("Description", "Verwendetes Land löschen")]
-        public async global::System.Threading.Tasks.Task VerwendetesLandLoschen()
-        {
-            string[] tagsOfScenario = ((string[])(null));
-            global::System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new global::System.Collections.Specialized.OrderedDictionary();
-            global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Verwendetes Land löschen", null, tagsOfScenario, argumentsOfScenario, featureTags);
-#line 133
+            global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Regionen zusammenführen", null, tagsOfScenario, argumentsOfScenario, featureTags);
+#line 118
   this.ScenarioInitialize(scenarioInfo);
 #line hidden
             if ((global::Reqnroll.TagHelper.ContainsIgnoreTag(scenarioInfo.CombinedTags) || global::Reqnroll.TagHelper.ContainsIgnoreTag(featureTags)))
@@ -945,33 +854,119 @@ namespace WineCellar.Specs.Features
                 global::Reqnroll.Table table57 = new global::Reqnroll.Table(new string[] {
                             "Wein",
                             "Flaschen",
-                            "Land"});
+                            "Land",
+                            "Region"});
                 table57.AddRow(new string[] {
-                            "Chianti",
+                            "Wein1",
                             "1",
-                            "Italien"});
-#line 134
+                            "Italien",
+                            "Tuscany"});
+                table57.AddRow(new string[] {
+                            "Wein2",
+                            "1",
+                            "Italien",
+                            "Toskana"});
+                table57.AddRow(new string[] {
+                            "Wein3",
+                            "1",
+                            "Italien",
+                            "Toskana"});
+#line 119
     await testRunner.GivenAsync("mein Keller enthält folgende Weine:", ((string)(null)), table57, "Angenommen ");
 #line hidden
-#line 137
-    await testRunner.WhenAsync("ich das Land \"Italien\" lösche", ((string)(null)), ((global::Reqnroll.Table)(null)), "Wenn ");
+#line 124
+    await testRunner.WhenAsync("ich die Region \"Tuscany\" in \"Toskana\" zusammenführe", ((string)(null)), ((global::Reqnroll.Table)(null)), "Wenn ");
 #line hidden
-#line 138
-    await testRunner.ThenAsync("wird die Aktion als Konflikt abgelehnt mit \"1 Wein\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Dann ");
+#line 125
+    await testRunner.ThenAsync("gibt es keine Region \"Tuscany\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Dann ");
+#line hidden
+#line 126
+    await testRunner.AndAsync("hat der Wein \"Wein1\" die Herkunft \"Toskana, Italien\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Und ");
 #line hidden
             }
             await this.ScenarioCleanupAsync();
         }
         
-        [Xunit.SkippableFactAttribute(DisplayName="Land, dessen Wein nur noch im Archiv steht, kann nicht gelöscht werden")]
+        [Xunit.SkippableFactAttribute(DisplayName="Region in ein anderes Land zusammenführen")]
         [Xunit.TraitAttribute("FeatureTitle", "Herkunft der Weine (Länder und Regionen)")]
-        [Xunit.TraitAttribute("Description", "Land, dessen Wein nur noch im Archiv steht, kann nicht gelöscht werden")]
-        public async global::System.Threading.Tasks.Task LandDessenWeinNurNochImArchivStehtKannNichtGeloschtWerden()
+        [Xunit.TraitAttribute("Description", "Region in ein anderes Land zusammenführen")]
+        public async global::System.Threading.Tasks.Task RegionInEinAnderesLandZusammenfuhren()
         {
             string[] tagsOfScenario = ((string[])(null));
             global::System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new global::System.Collections.Specialized.OrderedDictionary();
-            global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Land, dessen Wein nur noch im Archiv steht, kann nicht gelöscht werden", null, tagsOfScenario, argumentsOfScenario, featureTags);
-#line 140
+            global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Region in ein anderes Land zusammenführen", null, tagsOfScenario, argumentsOfScenario, featureTags);
+#line 128
+  this.ScenarioInitialize(scenarioInfo);
+#line hidden
+            if ((global::Reqnroll.TagHelper.ContainsIgnoreTag(scenarioInfo.CombinedTags) || global::Reqnroll.TagHelper.ContainsIgnoreTag(featureTags)))
+            {
+                testRunner.SkipScenario();
+            }
+            else
+            {
+                await this.ScenarioStartAsync();
+#line 6
+  await this.FeatureBackgroundAsync();
+#line hidden
+#line 129
+    await testRunner.GivenAsync("\"Italien\" hat die Region \"Toskana\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Angenommen ");
+#line hidden
+#line 130
+    await testRunner.AndAsync("\"Österreich\" hat die Region \"Wachau\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Und ");
+#line hidden
+#line 131
+    await testRunner.WhenAsync("ich die Region \"Toskana\" in \"Wachau\" zusammenführe", ((string)(null)), ((global::Reqnroll.Table)(null)), "Wenn ");
+#line hidden
+#line 132
+    await testRunner.ThenAsync("wird die Aktion abgelehnt mit \"desselben Landes\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Dann ");
+#line hidden
+            }
+            await this.ScenarioCleanupAsync();
+        }
+        
+        [Xunit.SkippableFactAttribute(DisplayName="Unbenutzte Region löschen")]
+        [Xunit.TraitAttribute("FeatureTitle", "Herkunft der Weine (Länder und Regionen)")]
+        [Xunit.TraitAttribute("Description", "Unbenutzte Region löschen")]
+        public async global::System.Threading.Tasks.Task UnbenutzteRegionLoschen()
+        {
+            string[] tagsOfScenario = ((string[])(null));
+            global::System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new global::System.Collections.Specialized.OrderedDictionary();
+            global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Unbenutzte Region löschen", null, tagsOfScenario, argumentsOfScenario, featureTags);
+#line 134
+  this.ScenarioInitialize(scenarioInfo);
+#line hidden
+            if ((global::Reqnroll.TagHelper.ContainsIgnoreTag(scenarioInfo.CombinedTags) || global::Reqnroll.TagHelper.ContainsIgnoreTag(featureTags)))
+            {
+                testRunner.SkipScenario();
+            }
+            else
+            {
+                await this.ScenarioStartAsync();
+#line 6
+  await this.FeatureBackgroundAsync();
+#line hidden
+#line 135
+    await testRunner.GivenAsync("\"Österreich\" hat die Region \"Wachau\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Angenommen ");
+#line hidden
+#line 136
+    await testRunner.WhenAsync("ich die Region \"Wachau\" lösche", ((string)(null)), ((global::Reqnroll.Table)(null)), "Wenn ");
+#line hidden
+#line 137
+    await testRunner.ThenAsync("gibt es keine Region \"Wachau\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Dann ");
+#line hidden
+            }
+            await this.ScenarioCleanupAsync();
+        }
+        
+        [Xunit.SkippableFactAttribute(DisplayName="Verwendetes Land löschen")]
+        [Xunit.TraitAttribute("FeatureTitle", "Herkunft der Weine (Länder und Regionen)")]
+        [Xunit.TraitAttribute("Description", "Verwendetes Land löschen")]
+        public async global::System.Threading.Tasks.Task VerwendetesLandLoschen()
+        {
+            string[] tagsOfScenario = ((string[])(null));
+            global::System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new global::System.Collections.Specialized.OrderedDictionary();
+            global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Verwendetes Land löschen", null, tagsOfScenario, argumentsOfScenario, featureTags);
+#line 139
   this.ScenarioInitialize(scenarioInfo);
 #line hidden
             if ((global::Reqnroll.TagHelper.ContainsIgnoreTag(scenarioInfo.CombinedTags) || global::Reqnroll.TagHelper.ContainsIgnoreTag(featureTags)))
@@ -992,16 +987,58 @@ namespace WineCellar.Specs.Features
                             "Chianti",
                             "1",
                             "Italien"});
-#line 141
+#line 140
     await testRunner.GivenAsync("mein Keller enthält folgende Weine:", ((string)(null)), table58, "Angenommen ");
 #line hidden
+#line 143
+    await testRunner.WhenAsync("ich das Land \"Italien\" lösche", ((string)(null)), ((global::Reqnroll.Table)(null)), "Wenn ");
+#line hidden
 #line 144
+    await testRunner.ThenAsync("wird die Aktion als Konflikt abgelehnt mit \"1 Wein\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Dann ");
+#line hidden
+            }
+            await this.ScenarioCleanupAsync();
+        }
+        
+        [Xunit.SkippableFactAttribute(DisplayName="Land, dessen Wein nur noch im Archiv steht, kann nicht gelöscht werden")]
+        [Xunit.TraitAttribute("FeatureTitle", "Herkunft der Weine (Länder und Regionen)")]
+        [Xunit.TraitAttribute("Description", "Land, dessen Wein nur noch im Archiv steht, kann nicht gelöscht werden")]
+        public async global::System.Threading.Tasks.Task LandDessenWeinNurNochImArchivStehtKannNichtGeloschtWerden()
+        {
+            string[] tagsOfScenario = ((string[])(null));
+            global::System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new global::System.Collections.Specialized.OrderedDictionary();
+            global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Land, dessen Wein nur noch im Archiv steht, kann nicht gelöscht werden", null, tagsOfScenario, argumentsOfScenario, featureTags);
+#line 146
+  this.ScenarioInitialize(scenarioInfo);
+#line hidden
+            if ((global::Reqnroll.TagHelper.ContainsIgnoreTag(scenarioInfo.CombinedTags) || global::Reqnroll.TagHelper.ContainsIgnoreTag(featureTags)))
+            {
+                testRunner.SkipScenario();
+            }
+            else
+            {
+                await this.ScenarioStartAsync();
+#line 6
+  await this.FeatureBackgroundAsync();
+#line hidden
+                global::Reqnroll.Table table59 = new global::Reqnroll.Table(new string[] {
+                            "Wein",
+                            "Flaschen",
+                            "Land"});
+                table59.AddRow(new string[] {
+                            "Chianti",
+                            "1",
+                            "Italien"});
+#line 147
+    await testRunner.GivenAsync("mein Keller enthält folgende Weine:", ((string)(null)), table59, "Angenommen ");
+#line hidden
+#line 150
     await testRunner.WhenAsync("ich 1 Flasche \"Chianti\" trinke", ((string)(null)), ((global::Reqnroll.Table)(null)), "Wenn ");
 #line hidden
-#line 145
+#line 151
     await testRunner.AndAsync("ich das Land \"Italien\" lösche", ((string)(null)), ((global::Reqnroll.Table)(null)), "Und ");
 #line hidden
-#line 146
+#line 152
     await testRunner.ThenAsync("wird die Aktion als Konflikt abgelehnt", ((string)(null)), ((global::Reqnroll.Table)(null)), "Dann ");
 #line hidden
             }
@@ -1016,44 +1053,6 @@ namespace WineCellar.Specs.Features
             string[] tagsOfScenario = ((string[])(null));
             global::System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new global::System.Collections.Specialized.OrderedDictionary();
             global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Unbekannte Region wird beim Speichern angelegt", null, tagsOfScenario, argumentsOfScenario, featureTags);
-#line 150
-  this.ScenarioInitialize(scenarioInfo);
-#line hidden
-            if ((global::Reqnroll.TagHelper.ContainsIgnoreTag(scenarioInfo.CombinedTags) || global::Reqnroll.TagHelper.ContainsIgnoreTag(featureTags)))
-            {
-                testRunner.SkipScenario();
-            }
-            else
-            {
-                await this.ScenarioStartAsync();
-#line 6
-  await this.FeatureBackgroundAsync();
-#line hidden
-#line 151
-    await testRunner.GivenAsync("ich habe das Land \"Italien\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Angenommen ");
-#line hidden
-#line 152
-    await testRunner.WhenAsync("ich den Wein \"Chianti\" mit Land \"Italien\" und Region \"Chianti\" als Text speichere" +
-                        "", ((string)(null)), ((global::Reqnroll.Table)(null)), "Wenn ");
-#line hidden
-#line 153
-    await testRunner.ThenAsync("hat \"Italien\" die Unterregion \"Chianti\" auf oberster Ebene", ((string)(null)), ((global::Reqnroll.Table)(null)), "Dann ");
-#line hidden
-#line 154
-    await testRunner.AndAsync("zeigt der Wein \"Chianti\" die Herkunft \"Chianti, Italien\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Und ");
-#line hidden
-            }
-            await this.ScenarioCleanupAsync();
-        }
-        
-        [Xunit.SkippableFactAttribute(DisplayName="Unbekanntes Land mit Region wird angelegt")]
-        [Xunit.TraitAttribute("FeatureTitle", "Herkunft der Weine (Länder und Regionen)")]
-        [Xunit.TraitAttribute("Description", "Unbekanntes Land mit Region wird angelegt")]
-        public async global::System.Threading.Tasks.Task UnbekanntesLandMitRegionWirdAngelegt()
-        {
-            string[] tagsOfScenario = ((string[])(null));
-            global::System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new global::System.Collections.Specialized.OrderedDictionary();
-            global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Unbekanntes Land mit Region wird angelegt", null, tagsOfScenario, argumentsOfScenario, featureTags);
 #line 156
   this.ScenarioInitialize(scenarioInfo);
 #line hidden
@@ -1068,10 +1067,48 @@ namespace WineCellar.Specs.Features
   await this.FeatureBackgroundAsync();
 #line hidden
 #line 157
+    await testRunner.GivenAsync("ich habe das Land \"Italien\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Angenommen ");
+#line hidden
+#line 158
+    await testRunner.WhenAsync("ich den Wein \"Chianti\" mit Land \"Italien\" und Region \"Chianti\" als Text speichere" +
+                        "", ((string)(null)), ((global::Reqnroll.Table)(null)), "Wenn ");
+#line hidden
+#line 159
+    await testRunner.ThenAsync("hat \"Italien\" die Unterregion \"Chianti\" auf oberster Ebene", ((string)(null)), ((global::Reqnroll.Table)(null)), "Dann ");
+#line hidden
+#line 160
+    await testRunner.AndAsync("zeigt der Wein \"Chianti\" die Herkunft \"Chianti, Italien\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Und ");
+#line hidden
+            }
+            await this.ScenarioCleanupAsync();
+        }
+        
+        [Xunit.SkippableFactAttribute(DisplayName="Unbekanntes Land mit Region wird angelegt")]
+        [Xunit.TraitAttribute("FeatureTitle", "Herkunft der Weine (Länder und Regionen)")]
+        [Xunit.TraitAttribute("Description", "Unbekanntes Land mit Region wird angelegt")]
+        public async global::System.Threading.Tasks.Task UnbekanntesLandMitRegionWirdAngelegt()
+        {
+            string[] tagsOfScenario = ((string[])(null));
+            global::System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new global::System.Collections.Specialized.OrderedDictionary();
+            global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Unbekanntes Land mit Region wird angelegt", null, tagsOfScenario, argumentsOfScenario, featureTags);
+#line 162
+  this.ScenarioInitialize(scenarioInfo);
+#line hidden
+            if ((global::Reqnroll.TagHelper.ContainsIgnoreTag(scenarioInfo.CombinedTags) || global::Reqnroll.TagHelper.ContainsIgnoreTag(featureTags)))
+            {
+                testRunner.SkipScenario();
+            }
+            else
+            {
+                await this.ScenarioStartAsync();
+#line 6
+  await this.FeatureBackgroundAsync();
+#line hidden
+#line 163
     await testRunner.WhenAsync("ich den Wein \"Douro Rot\" mit Land \"Portugal\" und Region \"Douro\" als Text speicher" +
                         "e", ((string)(null)), ((global::Reqnroll.Table)(null)), "Wenn ");
 #line hidden
-#line 158
+#line 164
     await testRunner.ThenAsync("zeigt meine Herkunftsliste \"Portugal (Douro)\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Dann ");
 #line hidden
             }
@@ -1086,43 +1123,6 @@ namespace WineCellar.Specs.Features
             string[] tagsOfScenario = ((string[])(null));
             global::System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new global::System.Collections.Specialized.OrderedDictionary();
             global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Formular weist auf neue Region hin", null, tagsOfScenario, argumentsOfScenario, featureTags);
-#line 160
-  this.ScenarioInitialize(scenarioInfo);
-#line hidden
-            if ((global::Reqnroll.TagHelper.ContainsIgnoreTag(scenarioInfo.CombinedTags) || global::Reqnroll.TagHelper.ContainsIgnoreTag(featureTags)))
-            {
-                testRunner.SkipScenario();
-            }
-            else
-            {
-                await this.ScenarioStartAsync();
-#line 6
-  await this.FeatureBackgroundAsync();
-#line hidden
-#line 161
-    await testRunner.GivenAsync("ich habe das Land \"Italien\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Angenommen ");
-#line hidden
-#line 162
-    await testRunner.WhenAsync("ich im Formular Land \"Italien\" und Region \"Chianti\" prüfe", ((string)(null)), ((global::Reqnroll.Table)(null)), "Wenn ");
-#line hidden
-#line 163
-    await testRunner.ThenAsync("kündigt das Formular die neue Region \"Chianti\" an", ((string)(null)), ((global::Reqnroll.Table)(null)), "Dann ");
-#line hidden
-#line 164
-    await testRunner.AndAsync("es wurde noch nichts angelegt: keine Region \"Chianti\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Und ");
-#line hidden
-            }
-            await this.ScenarioCleanupAsync();
-        }
-        
-        [Xunit.SkippableFactAttribute(DisplayName="Sprachvariante wird zugeordnet")]
-        [Xunit.TraitAttribute("FeatureTitle", "Herkunft der Weine (Länder und Regionen)")]
-        [Xunit.TraitAttribute("Description", "Sprachvariante wird zugeordnet")]
-        public async global::System.Threading.Tasks.Task SprachvarianteWirdZugeordnet()
-        {
-            string[] tagsOfScenario = ((string[])(null));
-            global::System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new global::System.Collections.Specialized.OrderedDictionary();
-            global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Sprachvariante wird zugeordnet", null, tagsOfScenario, argumentsOfScenario, featureTags);
 #line 166
   this.ScenarioInitialize(scenarioInfo);
 #line hidden
@@ -1137,30 +1137,29 @@ namespace WineCellar.Specs.Features
   await this.FeatureBackgroundAsync();
 #line hidden
 #line 167
-    await testRunner.GivenAsync("\"Italien\" hat die Region \"Toskana\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Angenommen ");
+    await testRunner.GivenAsync("ich habe das Land \"Italien\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Angenommen ");
 #line hidden
 #line 168
-    await testRunner.WhenAsync("ich den Wein \"Sassicaia\" mit Land \"Italien\" und Region \"Tuscany\" als Text speiche" +
-                        "re", ((string)(null)), ((global::Reqnroll.Table)(null)), "Wenn ");
+    await testRunner.WhenAsync("ich im Formular Land \"Italien\" und Region \"Chianti\" prüfe", ((string)(null)), ((global::Reqnroll.Table)(null)), "Wenn ");
 #line hidden
 #line 169
-    await testRunner.ThenAsync("zeigt der Wein \"Sassicaia\" die Herkunft \"Toskana, Italien\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Dann ");
+    await testRunner.ThenAsync("kündigt das Formular die neue Region \"Chianti\" an", ((string)(null)), ((global::Reqnroll.Table)(null)), "Dann ");
 #line hidden
 #line 170
-    await testRunner.AndAsync("gibt es keine Region \"Tuscany\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Und ");
+    await testRunner.AndAsync("es wurde noch nichts angelegt: keine Region \"Chianti\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Und ");
 #line hidden
             }
             await this.ScenarioCleanupAsync();
         }
         
-        [Xunit.SkippableFactAttribute(DisplayName="Schreibunterschied wird erkannt")]
+        [Xunit.SkippableFactAttribute(DisplayName="Sprachvariante wird zugeordnet")]
         [Xunit.TraitAttribute("FeatureTitle", "Herkunft der Weine (Länder und Regionen)")]
-        [Xunit.TraitAttribute("Description", "Schreibunterschied wird erkannt")]
-        public async global::System.Threading.Tasks.Task SchreibunterschiedWirdErkannt()
+        [Xunit.TraitAttribute("Description", "Sprachvariante wird zugeordnet")]
+        public async global::System.Threading.Tasks.Task SprachvarianteWirdZugeordnet()
         {
             string[] tagsOfScenario = ((string[])(null));
             global::System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new global::System.Collections.Specialized.OrderedDictionary();
-            global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Schreibunterschied wird erkannt", null, tagsOfScenario, argumentsOfScenario, featureTags);
+            global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Sprachvariante wird zugeordnet", null, tagsOfScenario, argumentsOfScenario, featureTags);
 #line 172
   this.ScenarioInitialize(scenarioInfo);
 #line hidden
@@ -1175,30 +1174,30 @@ namespace WineCellar.Specs.Features
   await this.FeatureBackgroundAsync();
 #line hidden
 #line 173
-    await testRunner.GivenAsync("\"Italien\" hat die Region \"Venezien\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Angenommen ");
+    await testRunner.GivenAsync("\"Italien\" hat die Region \"Toskana\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Angenommen ");
 #line hidden
 #line 174
-    await testRunner.WhenAsync("ich den Wein \"Prosecco\" mit Land \"Italien\" und Region \"Venezia\" als Text speicher" +
-                        "e", ((string)(null)), ((global::Reqnroll.Table)(null)), "Wenn ");
+    await testRunner.WhenAsync("ich den Wein \"Sassicaia\" mit Land \"Italien\" und Region \"Tuscany\" als Text speiche" +
+                        "re", ((string)(null)), ((global::Reqnroll.Table)(null)), "Wenn ");
 #line hidden
 #line 175
-    await testRunner.ThenAsync("zeigt der Wein \"Prosecco\" die Herkunft \"Venezien, Italien\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Dann ");
+    await testRunner.ThenAsync("zeigt der Wein \"Sassicaia\" die Herkunft \"Toskana, Italien\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Dann ");
 #line hidden
 #line 176
-    await testRunner.AndAsync("gibt es keine Region \"Venezia\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Und ");
+    await testRunner.AndAsync("gibt es keine Region \"Tuscany\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Und ");
 #line hidden
             }
             await this.ScenarioCleanupAsync();
         }
         
-        [Xunit.SkippableFactAttribute(DisplayName="Unsicherer Treffer wird nur vorgeschlagen")]
+        [Xunit.SkippableFactAttribute(DisplayName="Schreibunterschied wird erkannt")]
         [Xunit.TraitAttribute("FeatureTitle", "Herkunft der Weine (Länder und Regionen)")]
-        [Xunit.TraitAttribute("Description", "Unsicherer Treffer wird nur vorgeschlagen")]
-        public async global::System.Threading.Tasks.Task UnsichererTrefferWirdNurVorgeschlagen()
+        [Xunit.TraitAttribute("Description", "Schreibunterschied wird erkannt")]
+        public async global::System.Threading.Tasks.Task SchreibunterschiedWirdErkannt()
         {
             string[] tagsOfScenario = ((string[])(null));
             global::System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new global::System.Collections.Specialized.OrderedDictionary();
-            global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Unsicherer Treffer wird nur vorgeschlagen", null, tagsOfScenario, argumentsOfScenario, featureTags);
+            global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Schreibunterschied wird erkannt", null, tagsOfScenario, argumentsOfScenario, featureTags);
 #line 178
   this.ScenarioInitialize(scenarioInfo);
 #line hidden
@@ -1213,29 +1212,30 @@ namespace WineCellar.Specs.Features
   await this.FeatureBackgroundAsync();
 #line hidden
 #line 179
-    await testRunner.GivenAsync("\"Frankreich\" hat die Region \"Côtes du Rhône\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Angenommen ");
+    await testRunner.GivenAsync("\"Italien\" hat die Region \"Venezien\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Angenommen ");
 #line hidden
 #line 180
-    await testRunner.WhenAsync("ich im Formular Land \"Frankreich\" und Region \"Rhône\" prüfe", ((string)(null)), ((global::Reqnroll.Table)(null)), "Wenn ");
+    await testRunner.WhenAsync("ich den Wein \"Prosecco\" mit Land \"Italien\" und Region \"Venezia\" als Text speicher" +
+                        "e", ((string)(null)), ((global::Reqnroll.Table)(null)), "Wenn ");
 #line hidden
 #line 181
-    await testRunner.ThenAsync("schlägt das Formular die Region \"Côtes du Rhône\" vor", ((string)(null)), ((global::Reqnroll.Table)(null)), "Dann ");
+    await testRunner.ThenAsync("zeigt der Wein \"Prosecco\" die Herkunft \"Venezien, Italien\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Dann ");
 #line hidden
 #line 182
-    await testRunner.AndAsync("kündigt das Formular die neue Region \"Rhône\" an", ((string)(null)), ((global::Reqnroll.Table)(null)), "Und ");
+    await testRunner.AndAsync("gibt es keine Region \"Venezia\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Und ");
 #line hidden
             }
             await this.ScenarioCleanupAsync();
         }
         
-        [Xunit.SkippableFactAttribute(DisplayName="Unterschiedliche Regionen bleiben getrennt")]
+        [Xunit.SkippableFactAttribute(DisplayName="Unsicherer Treffer wird nur vorgeschlagen")]
         [Xunit.TraitAttribute("FeatureTitle", "Herkunft der Weine (Länder und Regionen)")]
-        [Xunit.TraitAttribute("Description", "Unterschiedliche Regionen bleiben getrennt")]
-        public async global::System.Threading.Tasks.Task UnterschiedlicheRegionenBleibenGetrennt()
+        [Xunit.TraitAttribute("Description", "Unsicherer Treffer wird nur vorgeschlagen")]
+        public async global::System.Threading.Tasks.Task UnsichererTrefferWirdNurVorgeschlagen()
         {
             string[] tagsOfScenario = ((string[])(null));
             global::System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new global::System.Collections.Specialized.OrderedDictionary();
-            global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Unterschiedliche Regionen bleiben getrennt", null, tagsOfScenario, argumentsOfScenario, featureTags);
+            global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Unsicherer Treffer wird nur vorgeschlagen", null, tagsOfScenario, argumentsOfScenario, featureTags);
 #line 184
   this.ScenarioInitialize(scenarioInfo);
 #line hidden
@@ -1250,12 +1250,49 @@ namespace WineCellar.Specs.Features
   await this.FeatureBackgroundAsync();
 #line hidden
 #line 185
-    await testRunner.GivenAsync("\"Italien\" hat die Region \"Toskana\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Angenommen ");
+    await testRunner.GivenAsync("\"Frankreich\" hat die Region \"Côtes du Rhône\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Angenommen ");
 #line hidden
 #line 186
-    await testRunner.WhenAsync("ich den Wein \"Barolo\" mit Land \"Italien\" und Region \"Piemont\" als Text speichere", ((string)(null)), ((global::Reqnroll.Table)(null)), "Wenn ");
+    await testRunner.WhenAsync("ich im Formular Land \"Frankreich\" und Region \"Rhône\" prüfe", ((string)(null)), ((global::Reqnroll.Table)(null)), "Wenn ");
 #line hidden
 #line 187
+    await testRunner.ThenAsync("schlägt das Formular die Region \"Côtes du Rhône\" vor", ((string)(null)), ((global::Reqnroll.Table)(null)), "Dann ");
+#line hidden
+#line 188
+    await testRunner.AndAsync("kündigt das Formular die neue Region \"Rhône\" an", ((string)(null)), ((global::Reqnroll.Table)(null)), "Und ");
+#line hidden
+            }
+            await this.ScenarioCleanupAsync();
+        }
+        
+        [Xunit.SkippableFactAttribute(DisplayName="Unterschiedliche Regionen bleiben getrennt")]
+        [Xunit.TraitAttribute("FeatureTitle", "Herkunft der Weine (Länder und Regionen)")]
+        [Xunit.TraitAttribute("Description", "Unterschiedliche Regionen bleiben getrennt")]
+        public async global::System.Threading.Tasks.Task UnterschiedlicheRegionenBleibenGetrennt()
+        {
+            string[] tagsOfScenario = ((string[])(null));
+            global::System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new global::System.Collections.Specialized.OrderedDictionary();
+            global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Unterschiedliche Regionen bleiben getrennt", null, tagsOfScenario, argumentsOfScenario, featureTags);
+#line 190
+  this.ScenarioInitialize(scenarioInfo);
+#line hidden
+            if ((global::Reqnroll.TagHelper.ContainsIgnoreTag(scenarioInfo.CombinedTags) || global::Reqnroll.TagHelper.ContainsIgnoreTag(featureTags)))
+            {
+                testRunner.SkipScenario();
+            }
+            else
+            {
+                await this.ScenarioStartAsync();
+#line 6
+  await this.FeatureBackgroundAsync();
+#line hidden
+#line 191
+    await testRunner.GivenAsync("\"Italien\" hat die Region \"Toskana\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Angenommen ");
+#line hidden
+#line 192
+    await testRunner.WhenAsync("ich den Wein \"Barolo\" mit Land \"Italien\" und Region \"Piemont\" als Text speichere", ((string)(null)), ((global::Reqnroll.Table)(null)), "Wenn ");
+#line hidden
+#line 193
     await testRunner.ThenAsync("zeigt meine Herkunftsliste \"Italien (Piemont, Toskana)\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Dann ");
 #line hidden
             }
@@ -1270,44 +1307,6 @@ namespace WineCellar.Specs.Features
             string[] tagsOfScenario = ((string[])(null));
             global::System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new global::System.Collections.Specialized.OrderedDictionary();
             global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Land in anderer Sprache", null, tagsOfScenario, argumentsOfScenario, featureTags);
-#line 189
-  this.ScenarioInitialize(scenarioInfo);
-#line hidden
-            if ((global::Reqnroll.TagHelper.ContainsIgnoreTag(scenarioInfo.CombinedTags) || global::Reqnroll.TagHelper.ContainsIgnoreTag(featureTags)))
-            {
-                testRunner.SkipScenario();
-            }
-            else
-            {
-                await this.ScenarioStartAsync();
-#line 6
-  await this.FeatureBackgroundAsync();
-#line hidden
-#line 190
-    await testRunner.GivenAsync("ich habe das Land \"Italien\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Angenommen ");
-#line hidden
-#line 191
-    await testRunner.AndAsync("die externe Datenbank kennt den Barcode \"8001234567890\" als \"Chianti Classico\" au" +
-                        "s \"Italy\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Und ");
-#line hidden
-#line 192
-    await testRunner.WhenAsync("ich den Barcode \"8001234567890\" nachschlage", ((string)(null)), ((global::Reqnroll.Table)(null)), "Wenn ");
-#line hidden
-#line 193
-    await testRunner.ThenAsync("ist im Vorschlag das Land \"Italien\" ausgewählt", ((string)(null)), ((global::Reqnroll.Table)(null)), "Dann ");
-#line hidden
-            }
-            await this.ScenarioCleanupAsync();
-        }
-        
-        [Xunit.SkippableFactAttribute(DisplayName="Land in anderer Sprache beim Speichern")]
-        [Xunit.TraitAttribute("FeatureTitle", "Herkunft der Weine (Länder und Regionen)")]
-        [Xunit.TraitAttribute("Description", "Land in anderer Sprache beim Speichern")]
-        public async global::System.Threading.Tasks.Task LandInAndererSpracheBeimSpeichern()
-        {
-            string[] tagsOfScenario = ((string[])(null));
-            global::System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new global::System.Collections.Specialized.OrderedDictionary();
-            global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Land in anderer Sprache beim Speichern", null, tagsOfScenario, argumentsOfScenario, featureTags);
 #line 195
   this.ScenarioInitialize(scenarioInfo);
 #line hidden
@@ -1325,9 +1324,47 @@ namespace WineCellar.Specs.Features
     await testRunner.GivenAsync("ich habe das Land \"Italien\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Angenommen ");
 #line hidden
 #line 197
-    await testRunner.WhenAsync("ich den Wein \"Chianti\" mit Land \"Italy\" und Region \"Chianti\" als Text speichere", ((string)(null)), ((global::Reqnroll.Table)(null)), "Wenn ");
+    await testRunner.AndAsync("die externe Datenbank kennt den Barcode \"8001234567890\" als \"Chianti Classico\" au" +
+                        "s \"Italy\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Und ");
 #line hidden
 #line 198
+    await testRunner.WhenAsync("ich den Barcode \"8001234567890\" nachschlage", ((string)(null)), ((global::Reqnroll.Table)(null)), "Wenn ");
+#line hidden
+#line 199
+    await testRunner.ThenAsync("ist im Vorschlag das Land \"Italien\" ausgewählt", ((string)(null)), ((global::Reqnroll.Table)(null)), "Dann ");
+#line hidden
+            }
+            await this.ScenarioCleanupAsync();
+        }
+        
+        [Xunit.SkippableFactAttribute(DisplayName="Land in anderer Sprache beim Speichern")]
+        [Xunit.TraitAttribute("FeatureTitle", "Herkunft der Weine (Länder und Regionen)")]
+        [Xunit.TraitAttribute("Description", "Land in anderer Sprache beim Speichern")]
+        public async global::System.Threading.Tasks.Task LandInAndererSpracheBeimSpeichern()
+        {
+            string[] tagsOfScenario = ((string[])(null));
+            global::System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new global::System.Collections.Specialized.OrderedDictionary();
+            global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Land in anderer Sprache beim Speichern", null, tagsOfScenario, argumentsOfScenario, featureTags);
+#line 201
+  this.ScenarioInitialize(scenarioInfo);
+#line hidden
+            if ((global::Reqnroll.TagHelper.ContainsIgnoreTag(scenarioInfo.CombinedTags) || global::Reqnroll.TagHelper.ContainsIgnoreTag(featureTags)))
+            {
+                testRunner.SkipScenario();
+            }
+            else
+            {
+                await this.ScenarioStartAsync();
+#line 6
+  await this.FeatureBackgroundAsync();
+#line hidden
+#line 202
+    await testRunner.GivenAsync("ich habe das Land \"Italien\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Angenommen ");
+#line hidden
+#line 203
+    await testRunner.WhenAsync("ich den Wein \"Chianti\" mit Land \"Italy\" und Region \"Chianti\" als Text speichere", ((string)(null)), ((global::Reqnroll.Table)(null)), "Wenn ");
+#line hidden
+#line 204
     await testRunner.ThenAsync("zeigt meine Herkunftsliste \"Italien (Chianti)\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Dann ");
 #line hidden
             }
@@ -1342,7 +1379,7 @@ namespace WineCellar.Specs.Features
             string[] tagsOfScenario = ((string[])(null));
             global::System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new global::System.Collections.Specialized.OrderedDictionary();
             global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Akzente zählen bei der Eindeutigkeit nicht", null, tagsOfScenario, argumentsOfScenario, featureTags);
-#line 200
+#line 206
   this.ScenarioInitialize(scenarioInfo);
 #line hidden
             if ((global::Reqnroll.TagHelper.ContainsIgnoreTag(scenarioInfo.CombinedTags) || global::Reqnroll.TagHelper.ContainsIgnoreTag(featureTags)))
@@ -1355,13 +1392,13 @@ namespace WineCellar.Specs.Features
 #line 6
   await this.FeatureBackgroundAsync();
 #line hidden
-#line 201
+#line 207
     await testRunner.GivenAsync("\"Frankreich\" hat die Region \"Médoc\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Angenommen ");
 #line hidden
-#line 202
+#line 208
     await testRunner.WhenAsync("ich unter \"Frankreich\" die Region \"Medoc\" anlege", ((string)(null)), ((global::Reqnroll.Table)(null)), "Wenn ");
 #line hidden
-#line 203
+#line 209
     await testRunner.ThenAsync("wird die Aktion als Konflikt abgelehnt", ((string)(null)), ((global::Reqnroll.Table)(null)), "Dann ");
 #line hidden
             }
@@ -1376,7 +1413,7 @@ namespace WineCellar.Specs.Features
             string[] tagsOfScenario = ((string[])(null));
             global::System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new global::System.Collections.Specialized.OrderedDictionary();
             global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Unterregion anlegen", null, tagsOfScenario, argumentsOfScenario, featureTags);
-#line 205
+#line 211
   this.ScenarioInitialize(scenarioInfo);
 #line hidden
             if ((global::Reqnroll.TagHelper.ContainsIgnoreTag(scenarioInfo.CombinedTags) || global::Reqnroll.TagHelper.ContainsIgnoreTag(featureTags)))
@@ -1389,13 +1426,13 @@ namespace WineCellar.Specs.Features
 #line 6
   await this.FeatureBackgroundAsync();
 #line hidden
-#line 206
+#line 212
     await testRunner.GivenAsync("\"Italien\" hat die Region \"Toskana\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Angenommen ");
 #line hidden
-#line 207
+#line 213
     await testRunner.WhenAsync("ich unter \"Toskana\" die Unterregion \"Bolgheri\" anlege", ((string)(null)), ((global::Reqnroll.Table)(null)), "Wenn ");
 #line hidden
-#line 208
+#line 214
     await testRunner.ThenAsync("hat \"Bolgheri\" die Elternregion \"Toskana\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Dann ");
 #line hidden
             }
@@ -1410,7 +1447,7 @@ namespace WineCellar.Specs.Features
             string[] tagsOfScenario = ((string[])(null));
             global::System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new global::System.Collections.Specialized.OrderedDictionary();
             global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Herkunft zeigt die Kette", null, tagsOfScenario, argumentsOfScenario, featureTags);
-#line 210
+#line 216
   this.ScenarioInitialize(scenarioInfo);
 #line hidden
             if ((global::Reqnroll.TagHelper.ContainsIgnoreTag(scenarioInfo.CombinedTags) || global::Reqnroll.TagHelper.ContainsIgnoreTag(featureTags)))
@@ -1423,14 +1460,14 @@ namespace WineCellar.Specs.Features
 #line 6
   await this.FeatureBackgroundAsync();
 #line hidden
-#line 211
+#line 217
     await testRunner.GivenAsync("\"Bolgheri\" liegt in \"Toskana\" in \"Italien\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Angenommen ");
 #line hidden
-#line 212
+#line 218
     await testRunner.WhenAsync("ich den Wein \"Sassicaia\" mit Land \"Italien\" und Region \"Bolgheri\" als Text speich" +
                         "ere", ((string)(null)), ((global::Reqnroll.Table)(null)), "Wenn ");
 #line hidden
-#line 213
+#line 219
     await testRunner.ThenAsync("zeigt der Wein \"Sassicaia\" die Herkunft \"Bolgheri, Toskana, Italien\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Dann ");
 #line hidden
             }
@@ -1445,7 +1482,7 @@ namespace WineCellar.Specs.Features
             string[] tagsOfScenario = ((string[])(null));
             global::System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new global::System.Collections.Specialized.OrderedDictionary();
             global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Zyklus wird abgelehnt", null, tagsOfScenario, argumentsOfScenario, featureTags);
-#line 215
+#line 221
   this.ScenarioInitialize(scenarioInfo);
 #line hidden
             if ((global::Reqnroll.TagHelper.ContainsIgnoreTag(scenarioInfo.CombinedTags) || global::Reqnroll.TagHelper.ContainsIgnoreTag(featureTags)))
@@ -1458,13 +1495,13 @@ namespace WineCellar.Specs.Features
 #line 6
   await this.FeatureBackgroundAsync();
 #line hidden
-#line 216
+#line 222
     await testRunner.GivenAsync("\"Bolgheri\" liegt in \"Toskana\" in \"Italien\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Angenommen ");
 #line hidden
-#line 217
+#line 223
     await testRunner.WhenAsync("ich \"Toskana\" unter \"Bolgheri\" einordne", ((string)(null)), ((global::Reqnroll.Table)(null)), "Wenn ");
 #line hidden
-#line 218
+#line 224
     await testRunner.ThenAsync("wird die Aktion abgelehnt mit \"Unterregion\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Dann ");
 #line hidden
             }
@@ -1479,43 +1516,6 @@ namespace WineCellar.Specs.Features
             string[] tagsOfScenario = ((string[])(null));
             global::System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new global::System.Collections.Specialized.OrderedDictionary();
             global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Elternregion in anderem Land", null, tagsOfScenario, argumentsOfScenario, featureTags);
-#line 220
-  this.ScenarioInitialize(scenarioInfo);
-#line hidden
-            if ((global::Reqnroll.TagHelper.ContainsIgnoreTag(scenarioInfo.CombinedTags) || global::Reqnroll.TagHelper.ContainsIgnoreTag(featureTags)))
-            {
-                testRunner.SkipScenario();
-            }
-            else
-            {
-                await this.ScenarioStartAsync();
-#line 6
-  await this.FeatureBackgroundAsync();
-#line hidden
-#line 221
-    await testRunner.GivenAsync("\"Bolgheri\" liegt in \"Toskana\" in \"Italien\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Angenommen ");
-#line hidden
-#line 222
-    await testRunner.AndAsync("\"Österreich\" hat die Region \"Wachau\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Und ");
-#line hidden
-#line 223
-    await testRunner.WhenAsync("ich \"Bolgheri\" unter \"Wachau\" einordne", ((string)(null)), ((global::Reqnroll.Table)(null)), "Wenn ");
-#line hidden
-#line 224
-    await testRunner.ThenAsync("wird die Aktion abgelehnt mit \"selben Land\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Dann ");
-#line hidden
-            }
-            await this.ScenarioCleanupAsync();
-        }
-        
-        [Xunit.SkippableFactAttribute(DisplayName="Eindeutigkeit gilt im ganzen Land")]
-        [Xunit.TraitAttribute("FeatureTitle", "Herkunft der Weine (Länder und Regionen)")]
-        [Xunit.TraitAttribute("Description", "Eindeutigkeit gilt im ganzen Land")]
-        public async global::System.Threading.Tasks.Task EindeutigkeitGiltImGanzenLand()
-        {
-            string[] tagsOfScenario = ((string[])(null));
-            global::System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new global::System.Collections.Specialized.OrderedDictionary();
-            global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Eindeutigkeit gilt im ganzen Land", null, tagsOfScenario, argumentsOfScenario, featureTags);
 #line 226
   this.ScenarioInitialize(scenarioInfo);
 #line hidden
@@ -1533,26 +1533,26 @@ namespace WineCellar.Specs.Features
     await testRunner.GivenAsync("\"Bolgheri\" liegt in \"Toskana\" in \"Italien\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Angenommen ");
 #line hidden
 #line 228
-    await testRunner.AndAsync("\"Italien\" hat die Region \"Piemont\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Und ");
+    await testRunner.AndAsync("\"Österreich\" hat die Region \"Wachau\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Und ");
 #line hidden
 #line 229
-    await testRunner.WhenAsync("ich unter \"Piemont\" die Unterregion \"bolgheri\" anlege", ((string)(null)), ((global::Reqnroll.Table)(null)), "Wenn ");
+    await testRunner.WhenAsync("ich \"Bolgheri\" unter \"Wachau\" einordne", ((string)(null)), ((global::Reqnroll.Table)(null)), "Wenn ");
 #line hidden
 #line 230
-    await testRunner.ThenAsync("wird die Aktion als Konflikt abgelehnt", ((string)(null)), ((global::Reqnroll.Table)(null)), "Dann ");
+    await testRunner.ThenAsync("wird die Aktion abgelehnt mit \"selben Land\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Dann ");
 #line hidden
             }
             await this.ScenarioCleanupAsync();
         }
         
-        [Xunit.SkippableFactAttribute(DisplayName="Zerlegung mit vorhandener Elternregion")]
+        [Xunit.SkippableFactAttribute(DisplayName="Eindeutigkeit gilt im ganzen Land")]
         [Xunit.TraitAttribute("FeatureTitle", "Herkunft der Weine (Länder und Regionen)")]
-        [Xunit.TraitAttribute("Description", "Zerlegung mit vorhandener Elternregion")]
-        public async global::System.Threading.Tasks.Task ZerlegungMitVorhandenerElternregion()
+        [Xunit.TraitAttribute("Description", "Eindeutigkeit gilt im ganzen Land")]
+        public async global::System.Threading.Tasks.Task EindeutigkeitGiltImGanzenLand()
         {
             string[] tagsOfScenario = ((string[])(null));
             global::System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new global::System.Collections.Specialized.OrderedDictionary();
-            global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Zerlegung mit vorhandener Elternregion", null, tagsOfScenario, argumentsOfScenario, featureTags);
+            global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Eindeutigkeit gilt im ganzen Land", null, tagsOfScenario, argumentsOfScenario, featureTags);
 #line 232
   this.ScenarioInitialize(scenarioInfo);
 #line hidden
@@ -1567,22 +1567,59 @@ namespace WineCellar.Specs.Features
   await this.FeatureBackgroundAsync();
 #line hidden
 #line 233
-    await testRunner.GivenAsync("\"Italien\" hat die Region \"Toskana\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Angenommen ");
+    await testRunner.GivenAsync("\"Bolgheri\" liegt in \"Toskana\" in \"Italien\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Angenommen ");
 #line hidden
 #line 234
+    await testRunner.AndAsync("\"Italien\" hat die Region \"Piemont\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Und ");
+#line hidden
+#line 235
+    await testRunner.WhenAsync("ich unter \"Piemont\" die Unterregion \"bolgheri\" anlege", ((string)(null)), ((global::Reqnroll.Table)(null)), "Wenn ");
+#line hidden
+#line 236
+    await testRunner.ThenAsync("wird die Aktion als Konflikt abgelehnt", ((string)(null)), ((global::Reqnroll.Table)(null)), "Dann ");
+#line hidden
+            }
+            await this.ScenarioCleanupAsync();
+        }
+        
+        [Xunit.SkippableFactAttribute(DisplayName="Zerlegung mit vorhandener Elternregion")]
+        [Xunit.TraitAttribute("FeatureTitle", "Herkunft der Weine (Länder und Regionen)")]
+        [Xunit.TraitAttribute("Description", "Zerlegung mit vorhandener Elternregion")]
+        public async global::System.Threading.Tasks.Task ZerlegungMitVorhandenerElternregion()
+        {
+            string[] tagsOfScenario = ((string[])(null));
+            global::System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new global::System.Collections.Specialized.OrderedDictionary();
+            global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Zerlegung mit vorhandener Elternregion", null, tagsOfScenario, argumentsOfScenario, featureTags);
+#line 238
+  this.ScenarioInitialize(scenarioInfo);
+#line hidden
+            if ((global::Reqnroll.TagHelper.ContainsIgnoreTag(scenarioInfo.CombinedTags) || global::Reqnroll.TagHelper.ContainsIgnoreTag(featureTags)))
+            {
+                testRunner.SkipScenario();
+            }
+            else
+            {
+                await this.ScenarioStartAsync();
+#line 6
+  await this.FeatureBackgroundAsync();
+#line hidden
+#line 239
+    await testRunner.GivenAsync("\"Italien\" hat die Region \"Toskana\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Angenommen ");
+#line hidden
+#line 240
     await testRunner.WhenAsync("ich den Wein \"Sassicaia\" mit Land \"Italien\" und Region \"Bolgheri (Tuscany)\" als T" +
                         "ext speichere", ((string)(null)), ((global::Reqnroll.Table)(null)), "Wenn ");
 #line hidden
-#line 235
+#line 241
     await testRunner.ThenAsync("hat \"Bolgheri\" die Elternregion \"Toskana\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Dann ");
 #line hidden
-#line 236
+#line 242
     await testRunner.AndAsync("zeigt der Wein \"Sassicaia\" die Herkunft \"Bolgheri, Toskana, Italien\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Und ");
 #line hidden
-#line 237
+#line 243
     await testRunner.AndAsync("gibt es keine Region \"Bolgheri (Tuscany)\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Und ");
 #line hidden
-#line 238
+#line 244
     await testRunner.AndAsync("gibt es keine Region \"Tuscany\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Und ");
 #line hidden
             }
@@ -1597,7 +1634,7 @@ namespace WineCellar.Specs.Features
             string[] tagsOfScenario = ((string[])(null));
             global::System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new global::System.Collections.Specialized.OrderedDictionary();
             global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Zerlegung mit neuer Elternregion", null, tagsOfScenario, argumentsOfScenario, featureTags);
-#line 240
+#line 246
   this.ScenarioInitialize(scenarioInfo);
 #line hidden
             if ((global::Reqnroll.TagHelper.ContainsIgnoreTag(scenarioInfo.CombinedTags) || global::Reqnroll.TagHelper.ContainsIgnoreTag(featureTags)))
@@ -1610,14 +1647,14 @@ namespace WineCellar.Specs.Features
 #line 6
   await this.FeatureBackgroundAsync();
 #line hidden
-#line 241
+#line 247
     await testRunner.GivenAsync("ich habe das Land \"Italien\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Angenommen ");
 #line hidden
-#line 242
+#line 248
     await testRunner.WhenAsync("ich den Wein \"Collio Bianco\" mit Land \"Italien\" und Region \"Collio (Friaul)\" als " +
                         "Text speichere", ((string)(null)), ((global::Reqnroll.Table)(null)), "Wenn ");
 #line hidden
-#line 243
+#line 249
     await testRunner.ThenAsync("hat \"Collio\" die Elternregion \"Friaul\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Dann ");
 #line hidden
             }
@@ -1632,7 +1669,7 @@ namespace WineCellar.Specs.Features
             string[] tagsOfScenario = ((string[])(null));
             global::System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new global::System.Collections.Specialized.OrderedDictionary();
             global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Unterregion existiert schon", null, tagsOfScenario, argumentsOfScenario, featureTags);
-#line 245
+#line 251
   this.ScenarioInitialize(scenarioInfo);
 #line hidden
             if ((global::Reqnroll.TagHelper.ContainsIgnoreTag(scenarioInfo.CombinedTags) || global::Reqnroll.TagHelper.ContainsIgnoreTag(featureTags)))
@@ -1645,14 +1682,14 @@ namespace WineCellar.Specs.Features
 #line 6
   await this.FeatureBackgroundAsync();
 #line hidden
-#line 246
+#line 252
     await testRunner.GivenAsync("\"Bolgheri\" liegt in \"Toskana\" in \"Italien\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Angenommen ");
 #line hidden
-#line 247
+#line 253
     await testRunner.WhenAsync("ich den Wein \"Sassicaia\" mit Land \"Italien\" und Region \"Bolgheri (Toskana)\" als T" +
                         "ext speichere", ((string)(null)), ((global::Reqnroll.Table)(null)), "Wenn ");
 #line hidden
-#line 248
+#line 254
     await testRunner.ThenAsync("zeigt meine Herkunftsliste \"Italien (Bolgheri, Toskana)\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Dann ");
 #line hidden
             }
@@ -1667,7 +1704,7 @@ namespace WineCellar.Specs.Features
             string[] tagsOfScenario = ((string[])(null));
             global::System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new global::System.Collections.Specialized.OrderedDictionary();
             global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Zusatz ohne Ortsnamen wird nicht zerlegt", null, tagsOfScenario, argumentsOfScenario, featureTags);
-#line 250
+#line 256
   this.ScenarioInitialize(scenarioInfo);
 #line hidden
             if ((global::Reqnroll.TagHelper.ContainsIgnoreTag(scenarioInfo.CombinedTags) || global::Reqnroll.TagHelper.ContainsIgnoreTag(featureTags)))
@@ -1680,14 +1717,14 @@ namespace WineCellar.Specs.Features
 #line 6
   await this.FeatureBackgroundAsync();
 #line hidden
-#line 251
+#line 257
     await testRunner.GivenAsync("ich habe das Land \"Italien\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Angenommen ");
 #line hidden
-#line 252
+#line 258
     await testRunner.WhenAsync("ich den Wein \"Rosso\" mit Land \"Italien\" und Region \"Rosso (trocken)\" als Text spe" +
                         "ichere", ((string)(null)), ((global::Reqnroll.Table)(null)), "Wenn ");
 #line hidden
-#line 253
+#line 259
     await testRunner.ThenAsync("zeigt meine Herkunftsliste \"Italien (Rosso (trocken))\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Dann ");
 #line hidden
             }
@@ -1702,7 +1739,7 @@ namespace WineCellar.Specs.Features
             string[] tagsOfScenario = ((string[])(null));
             global::System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new global::System.Collections.Specialized.OrderedDictionary();
             global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Baum der Herkunftsliste zählt Unterregionen mit", null, tagsOfScenario, argumentsOfScenario, featureTags);
-#line 255
+#line 261
   this.ScenarioInitialize(scenarioInfo);
 #line hidden
             if ((global::Reqnroll.TagHelper.ContainsIgnoreTag(scenarioInfo.CombinedTags) || global::Reqnroll.TagHelper.ContainsIgnoreTag(featureTags)))
@@ -1715,36 +1752,36 @@ namespace WineCellar.Specs.Features
 #line 6
   await this.FeatureBackgroundAsync();
 #line hidden
-#line 256
+#line 262
     await testRunner.GivenAsync("\"Bolgheri\" liegt in \"Toskana\" in \"Italien\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Angenommen ");
 #line hidden
-                global::Reqnroll.Table table59 = new global::Reqnroll.Table(new string[] {
+                global::Reqnroll.Table table60 = new global::Reqnroll.Table(new string[] {
                             "Wein",
                             "Flaschen",
                             "Land",
                             "Region"});
-                table59.AddRow(new string[] {
+                table60.AddRow(new string[] {
                             "Wein1",
                             "1",
                             "Italien",
                             "Bolgheri"});
-                table59.AddRow(new string[] {
+                table60.AddRow(new string[] {
                             "Wein2",
                             "1",
                             "Italien",
                             "Bolgheri"});
-                table59.AddRow(new string[] {
+                table60.AddRow(new string[] {
                             "Wein3",
                             "1",
                             "Italien",
                             "Toskana"});
-#line 257
-    await testRunner.AndAsync("mein Keller enthält folgende Weine:", ((string)(null)), table59, "Und ");
+#line 263
+    await testRunner.AndAsync("mein Keller enthält folgende Weine:", ((string)(null)), table60, "Und ");
 #line hidden
-#line 262
+#line 268
     await testRunner.ThenAsync("zeigt die Region \"Toskana\" 3 Weine, davon 1 direkt", ((string)(null)), ((global::Reqnroll.Table)(null)), "Dann ");
 #line hidden
-#line 263
+#line 269
     await testRunner.AndAsync("zeigt die Region \"Bolgheri\" 2 Weine, davon 2 direkt", ((string)(null)), ((global::Reqnroll.Table)(null)), "Und ");
 #line hidden
             }
@@ -1759,7 +1796,7 @@ namespace WineCellar.Specs.Features
             string[] tagsOfScenario = ((string[])(null));
             global::System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new global::System.Collections.Specialized.OrderedDictionary();
             global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Zusammenführen merkt den alten Namen", null, tagsOfScenario, argumentsOfScenario, featureTags);
-#line 265
+#line 271
   this.ScenarioInitialize(scenarioInfo);
 #line hidden
             if ((global::Reqnroll.TagHelper.ContainsIgnoreTag(scenarioInfo.CombinedTags) || global::Reqnroll.TagHelper.ContainsIgnoreTag(featureTags)))
@@ -1772,20 +1809,20 @@ namespace WineCellar.Specs.Features
 #line 6
   await this.FeatureBackgroundAsync();
 #line hidden
-#line 266
+#line 272
     await testRunner.GivenAsync("\"Italien\" hat die Regionen \"Tuscany\" und \"Toskana\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Angenommen ");
 #line hidden
-#line 267
+#line 273
     await testRunner.WhenAsync("ich die Region \"Tuscany\" in \"Toskana\" zusammenführe", ((string)(null)), ((global::Reqnroll.Table)(null)), "Wenn ");
 #line hidden
-#line 268
+#line 274
     await testRunner.ThenAsync("ist \"Tuscany\" ein Alias der Region \"Toskana\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Dann ");
 #line hidden
-#line 269
+#line 275
     await testRunner.WhenAsync("ich den Wein \"Sassicaia\" mit Land \"Italien\" und Region \"Tuscany\" als Text speiche" +
                         "re", ((string)(null)), ((global::Reqnroll.Table)(null)), "Wenn ");
 #line hidden
-#line 270
+#line 276
     await testRunner.ThenAsync("zeigt der Wein \"Sassicaia\" die Herkunft \"Toskana, Italien\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Dann ");
 #line hidden
             }
@@ -1800,44 +1837,6 @@ namespace WineCellar.Specs.Features
             string[] tagsOfScenario = ((string[])(null));
             global::System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new global::System.Collections.Specialized.OrderedDictionary();
             global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Alias hinzufügen", null, tagsOfScenario, argumentsOfScenario, featureTags);
-#line 272
-  this.ScenarioInitialize(scenarioInfo);
-#line hidden
-            if ((global::Reqnroll.TagHelper.ContainsIgnoreTag(scenarioInfo.CombinedTags) || global::Reqnroll.TagHelper.ContainsIgnoreTag(featureTags)))
-            {
-                testRunner.SkipScenario();
-            }
-            else
-            {
-                await this.ScenarioStartAsync();
-#line 6
-  await this.FeatureBackgroundAsync();
-#line hidden
-#line 273
-    await testRunner.GivenAsync("\"Frankreich\" hat die Region \"Côtes du Rhône\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Angenommen ");
-#line hidden
-#line 274
-    await testRunner.WhenAsync("ich der Region \"Côtes du Rhône\" den Alias \"Rhone-Tal\" hinzufüge", ((string)(null)), ((global::Reqnroll.Table)(null)), "Wenn ");
-#line hidden
-#line 275
-    await testRunner.AndAsync("ich den Wein \"Syrah\" mit Land \"Frankreich\" und Region \"Rhone-Tal\" als Text speich" +
-                        "ere", ((string)(null)), ((global::Reqnroll.Table)(null)), "Und ");
-#line hidden
-#line 276
-    await testRunner.ThenAsync("zeigt der Wein \"Syrah\" die Herkunft \"Côtes du Rhône, Frankreich\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Dann ");
-#line hidden
-            }
-            await this.ScenarioCleanupAsync();
-        }
-        
-        [Xunit.SkippableFactAttribute(DisplayName="Unterregionen wandern beim Zusammenführen mit")]
-        [Xunit.TraitAttribute("FeatureTitle", "Herkunft der Weine (Länder und Regionen)")]
-        [Xunit.TraitAttribute("Description", "Unterregionen wandern beim Zusammenführen mit")]
-        public async global::System.Threading.Tasks.Task UnterregionenWandernBeimZusammenfuhrenMit()
-        {
-            string[] tagsOfScenario = ((string[])(null));
-            global::System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new global::System.Collections.Specialized.OrderedDictionary();
-            global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Unterregionen wandern beim Zusammenführen mit", null, tagsOfScenario, argumentsOfScenario, featureTags);
 #line 278
   this.ScenarioInitialize(scenarioInfo);
 #line hidden
@@ -1852,29 +1851,30 @@ namespace WineCellar.Specs.Features
   await this.FeatureBackgroundAsync();
 #line hidden
 #line 279
-    await testRunner.GivenAsync("\"Bolgheri\" liegt in \"Tuscany\" in \"Italien\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Angenommen ");
+    await testRunner.GivenAsync("\"Frankreich\" hat die Region \"Côtes du Rhône\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Angenommen ");
 #line hidden
 #line 280
-    await testRunner.AndAsync("\"Italien\" hat die Region \"Toskana\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Und ");
+    await testRunner.WhenAsync("ich der Region \"Côtes du Rhône\" den Alias \"Rhone-Tal\" hinzufüge", ((string)(null)), ((global::Reqnroll.Table)(null)), "Wenn ");
 #line hidden
 #line 281
-    await testRunner.WhenAsync("ich die Region \"Tuscany\" in \"Toskana\" zusammenführe", ((string)(null)), ((global::Reqnroll.Table)(null)), "Wenn ");
+    await testRunner.AndAsync("ich den Wein \"Syrah\" mit Land \"Frankreich\" und Region \"Rhone-Tal\" als Text speich" +
+                        "ere", ((string)(null)), ((global::Reqnroll.Table)(null)), "Und ");
 #line hidden
 #line 282
-    await testRunner.ThenAsync("hat \"Bolgheri\" die Elternregion \"Toskana\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Dann ");
+    await testRunner.ThenAsync("zeigt der Wein \"Syrah\" die Herkunft \"Côtes du Rhône, Frankreich\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Dann ");
 #line hidden
             }
             await this.ScenarioCleanupAsync();
         }
         
-        [Xunit.SkippableFactAttribute(DisplayName="Region in eigene Unterregion zusammenführen")]
+        [Xunit.SkippableFactAttribute(DisplayName="Unterregionen wandern beim Zusammenführen mit")]
         [Xunit.TraitAttribute("FeatureTitle", "Herkunft der Weine (Länder und Regionen)")]
-        [Xunit.TraitAttribute("Description", "Region in eigene Unterregion zusammenführen")]
-        public async global::System.Threading.Tasks.Task RegionInEigeneUnterregionZusammenfuhren()
+        [Xunit.TraitAttribute("Description", "Unterregionen wandern beim Zusammenführen mit")]
+        public async global::System.Threading.Tasks.Task UnterregionenWandernBeimZusammenfuhrenMit()
         {
             string[] tagsOfScenario = ((string[])(null));
             global::System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new global::System.Collections.Specialized.OrderedDictionary();
-            global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Region in eigene Unterregion zusammenführen", null, tagsOfScenario, argumentsOfScenario, featureTags);
+            global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Unterregionen wandern beim Zusammenführen mit", null, tagsOfScenario, argumentsOfScenario, featureTags);
 #line 284
   this.ScenarioInitialize(scenarioInfo);
 #line hidden
@@ -1889,12 +1889,49 @@ namespace WineCellar.Specs.Features
   await this.FeatureBackgroundAsync();
 #line hidden
 #line 285
-    await testRunner.GivenAsync("\"Bolgheri\" liegt in \"Toskana\" in \"Italien\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Angenommen ");
+    await testRunner.GivenAsync("\"Bolgheri\" liegt in \"Tuscany\" in \"Italien\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Angenommen ");
 #line hidden
 #line 286
-    await testRunner.WhenAsync("ich die Region \"Toskana\" in \"Bolgheri\" zusammenführe", ((string)(null)), ((global::Reqnroll.Table)(null)), "Wenn ");
+    await testRunner.AndAsync("\"Italien\" hat die Region \"Toskana\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Und ");
 #line hidden
 #line 287
+    await testRunner.WhenAsync("ich die Region \"Tuscany\" in \"Toskana\" zusammenführe", ((string)(null)), ((global::Reqnroll.Table)(null)), "Wenn ");
+#line hidden
+#line 288
+    await testRunner.ThenAsync("hat \"Bolgheri\" die Elternregion \"Toskana\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Dann ");
+#line hidden
+            }
+            await this.ScenarioCleanupAsync();
+        }
+        
+        [Xunit.SkippableFactAttribute(DisplayName="Region in eigene Unterregion zusammenführen")]
+        [Xunit.TraitAttribute("FeatureTitle", "Herkunft der Weine (Länder und Regionen)")]
+        [Xunit.TraitAttribute("Description", "Region in eigene Unterregion zusammenführen")]
+        public async global::System.Threading.Tasks.Task RegionInEigeneUnterregionZusammenfuhren()
+        {
+            string[] tagsOfScenario = ((string[])(null));
+            global::System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new global::System.Collections.Specialized.OrderedDictionary();
+            global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Region in eigene Unterregion zusammenführen", null, tagsOfScenario, argumentsOfScenario, featureTags);
+#line 290
+  this.ScenarioInitialize(scenarioInfo);
+#line hidden
+            if ((global::Reqnroll.TagHelper.ContainsIgnoreTag(scenarioInfo.CombinedTags) || global::Reqnroll.TagHelper.ContainsIgnoreTag(featureTags)))
+            {
+                testRunner.SkipScenario();
+            }
+            else
+            {
+                await this.ScenarioStartAsync();
+#line 6
+  await this.FeatureBackgroundAsync();
+#line hidden
+#line 291
+    await testRunner.GivenAsync("\"Bolgheri\" liegt in \"Toskana\" in \"Italien\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Angenommen ");
+#line hidden
+#line 292
+    await testRunner.WhenAsync("ich die Region \"Toskana\" in \"Bolgheri\" zusammenführe", ((string)(null)), ((global::Reqnroll.Table)(null)), "Wenn ");
+#line hidden
+#line 293
     await testRunner.ThenAsync("wird die Aktion abgelehnt mit \"Unterregionen\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Dann ");
 #line hidden
             }
@@ -1909,7 +1946,7 @@ namespace WineCellar.Specs.Features
             string[] tagsOfScenario = ((string[])(null));
             global::System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new global::System.Collections.Specialized.OrderedDictionary();
             global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Region mit verwendeter Unterregion löschen", null, tagsOfScenario, argumentsOfScenario, featureTags);
-#line 289
+#line 295
   this.ScenarioInitialize(scenarioInfo);
 #line hidden
             if ((global::Reqnroll.TagHelper.ContainsIgnoreTag(scenarioInfo.CombinedTags) || global::Reqnroll.TagHelper.ContainsIgnoreTag(featureTags)))
@@ -1922,26 +1959,26 @@ namespace WineCellar.Specs.Features
 #line 6
   await this.FeatureBackgroundAsync();
 #line hidden
-#line 290
+#line 296
     await testRunner.GivenAsync("\"Bolgheri\" liegt in \"Toskana\" in \"Italien\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Angenommen ");
 #line hidden
-                global::Reqnroll.Table table60 = new global::Reqnroll.Table(new string[] {
+                global::Reqnroll.Table table61 = new global::Reqnroll.Table(new string[] {
                             "Wein",
                             "Flaschen",
                             "Land",
                             "Region"});
-                table60.AddRow(new string[] {
+                table61.AddRow(new string[] {
                             "Wein1",
                             "1",
                             "Italien",
                             "Bolgheri"});
-#line 291
-    await testRunner.AndAsync("mein Keller enthält folgende Weine:", ((string)(null)), table60, "Und ");
+#line 297
+    await testRunner.AndAsync("mein Keller enthält folgende Weine:", ((string)(null)), table61, "Und ");
 #line hidden
-#line 294
+#line 300
     await testRunner.WhenAsync("ich die Region \"Toskana\" lösche", ((string)(null)), ((global::Reqnroll.Table)(null)), "Wenn ");
 #line hidden
-#line 295
+#line 301
     await testRunner.ThenAsync("wird die Aktion als Konflikt abgelehnt mit \"1 Wein\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Dann ");
 #line hidden
             }
@@ -1956,43 +1993,6 @@ namespace WineCellar.Specs.Features
             string[] tagsOfScenario = ((string[])(null));
             global::System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new global::System.Collections.Specialized.OrderedDictionary();
             global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Unbenutzte Region mit Unterregion löschen", null, tagsOfScenario, argumentsOfScenario, featureTags);
-#line 297
-  this.ScenarioInitialize(scenarioInfo);
-#line hidden
-            if ((global::Reqnroll.TagHelper.ContainsIgnoreTag(scenarioInfo.CombinedTags) || global::Reqnroll.TagHelper.ContainsIgnoreTag(featureTags)))
-            {
-                testRunner.SkipScenario();
-            }
-            else
-            {
-                await this.ScenarioStartAsync();
-#line 6
-  await this.FeatureBackgroundAsync();
-#line hidden
-#line 298
-    await testRunner.GivenAsync("\"Bolgheri\" liegt in \"Toskana\" in \"Italien\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Angenommen ");
-#line hidden
-#line 299
-    await testRunner.WhenAsync("ich die Region \"Toskana\" lösche", ((string)(null)), ((global::Reqnroll.Table)(null)), "Wenn ");
-#line hidden
-#line 300
-    await testRunner.ThenAsync("gibt es keine Region \"Toskana\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Dann ");
-#line hidden
-#line 301
-    await testRunner.AndAsync("gibt es keine Region \"Bolgheri\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Und ");
-#line hidden
-            }
-            await this.ScenarioCleanupAsync();
-        }
-        
-        [Xunit.SkippableFactAttribute(DisplayName="Ähnlich klingende andere Region wird nicht vorgeschlagen")]
-        [Xunit.TraitAttribute("FeatureTitle", "Herkunft der Weine (Länder und Regionen)")]
-        [Xunit.TraitAttribute("Description", "Ähnlich klingende andere Region wird nicht vorgeschlagen")]
-        public async global::System.Threading.Tasks.Task AhnlichKlingendeAndereRegionWirdNichtVorgeschlagen()
-        {
-            string[] tagsOfScenario = ((string[])(null));
-            global::System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new global::System.Collections.Specialized.OrderedDictionary();
-            global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Ähnlich klingende andere Region wird nicht vorgeschlagen", null, tagsOfScenario, argumentsOfScenario, featureTags);
 #line 303
   this.ScenarioInitialize(scenarioInfo);
 #line hidden
@@ -2007,15 +2007,52 @@ namespace WineCellar.Specs.Features
   await this.FeatureBackgroundAsync();
 #line hidden
 #line 304
-    await testRunner.GivenAsync("\"Frankreich\" hat die Region \"Côtes du Rhône\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Angenommen ");
+    await testRunner.GivenAsync("\"Bolgheri\" liegt in \"Toskana\" in \"Italien\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Angenommen ");
 #line hidden
 #line 305
-    await testRunner.WhenAsync("ich im Formular Land \"Frankreich\" und Region \"Côte Rôtie\" prüfe", ((string)(null)), ((global::Reqnroll.Table)(null)), "Wenn ");
+    await testRunner.WhenAsync("ich die Region \"Toskana\" lösche", ((string)(null)), ((global::Reqnroll.Table)(null)), "Wenn ");
 #line hidden
 #line 306
-    await testRunner.ThenAsync("kündigt das Formular die neue Region \"Côte Rôtie\" an", ((string)(null)), ((global::Reqnroll.Table)(null)), "Dann ");
+    await testRunner.ThenAsync("gibt es keine Region \"Toskana\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Dann ");
 #line hidden
 #line 307
+    await testRunner.AndAsync("gibt es keine Region \"Bolgheri\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Und ");
+#line hidden
+            }
+            await this.ScenarioCleanupAsync();
+        }
+        
+        [Xunit.SkippableFactAttribute(DisplayName="Ähnlich klingende andere Region wird nicht vorgeschlagen")]
+        [Xunit.TraitAttribute("FeatureTitle", "Herkunft der Weine (Länder und Regionen)")]
+        [Xunit.TraitAttribute("Description", "Ähnlich klingende andere Region wird nicht vorgeschlagen")]
+        public async global::System.Threading.Tasks.Task AhnlichKlingendeAndereRegionWirdNichtVorgeschlagen()
+        {
+            string[] tagsOfScenario = ((string[])(null));
+            global::System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new global::System.Collections.Specialized.OrderedDictionary();
+            global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Ähnlich klingende andere Region wird nicht vorgeschlagen", null, tagsOfScenario, argumentsOfScenario, featureTags);
+#line 309
+  this.ScenarioInitialize(scenarioInfo);
+#line hidden
+            if ((global::Reqnroll.TagHelper.ContainsIgnoreTag(scenarioInfo.CombinedTags) || global::Reqnroll.TagHelper.ContainsIgnoreTag(featureTags)))
+            {
+                testRunner.SkipScenario();
+            }
+            else
+            {
+                await this.ScenarioStartAsync();
+#line 6
+  await this.FeatureBackgroundAsync();
+#line hidden
+#line 310
+    await testRunner.GivenAsync("\"Frankreich\" hat die Region \"Côtes du Rhône\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Angenommen ");
+#line hidden
+#line 311
+    await testRunner.WhenAsync("ich im Formular Land \"Frankreich\" und Region \"Côte Rôtie\" prüfe", ((string)(null)), ((global::Reqnroll.Table)(null)), "Wenn ");
+#line hidden
+#line 312
+    await testRunner.ThenAsync("kündigt das Formular die neue Region \"Côte Rôtie\" an", ((string)(null)), ((global::Reqnroll.Table)(null)), "Dann ");
+#line hidden
+#line 313
     await testRunner.AndAsync("schlägt das Formular keine Region vor", ((string)(null)), ((global::Reqnroll.Table)(null)), "Und ");
 #line hidden
             }

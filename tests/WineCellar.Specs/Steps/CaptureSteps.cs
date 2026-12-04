@@ -391,6 +391,13 @@ public class CaptureSteps(TestWorld world)
         Assert.Equal(world.KnownGrapes[grape], _detail.Grapes.Single().GrapeId);
     }
 
+    [Then(@"bietet der Entwurf den Katalogwein ""([^""]*)"" an")]
+    public void ThenCatalogMatch(string name)
+    {
+        Assert.Null(_detail!.ExistingWine);
+        Assert.Equal(name, _detail.CatalogMatch?.Name);
+    }
+
     [Then(@"erkennt der Entwurf den vorhandenen Wein ""([^""]*)""")]
     public void ThenExisting(string name) => Assert.Equal(name, _detail!.ExistingWine?.Name);
 
@@ -453,6 +460,15 @@ public class CaptureSteps(TestWorld world)
 
     [Then(@"es sind keine Bilder mehr gespeichert")]
     public async Task ThenNoImages() => Assert.False(await world.Db.StoredImages.AnyAsync());
+
+    [Then(@"die Bilder des Katalogweins ""([^""]*)"" sind weiterhin gespeichert")]
+    public async Task ThenCatalogImagesKept(string name)
+    {
+        var wine = await world.Db.CatalogWines.SingleAsync(c => c.Name == name);
+        var ids = new[] { wine.LabelImageId, wine.LabelSourceImageId, wine.BottleImageId, wine.BackImageId, wine.BackSourceImageId }.OfType<Guid>().ToList();
+        Assert.NotEmpty(ids);
+        foreach (var id in ids) Assert.True(await world.Db.StoredImages.AnyAsync(i => i.Id == id), $"Bild {id} fehlt.");
+    }
 
     [Then(@"die Foto-Erfassung wird als nicht verfügbar gemeldet")]
     public async Task ThenDisabled() => Assert.False((await world.Captures.GetQuotaAsync()).Enabled);

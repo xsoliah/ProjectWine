@@ -33,6 +33,10 @@ public static class DependencyInjection
         if (!string.IsNullOrWhiteSpace(configuration[$"{Research.AnthropicOptions.Section}:ApiKey"]))
             services.AddSingleton<Application.Pairing.IFoodPairingAgent, Pairing.ClaudePairingAgent>();
 
+        // Label rating for the shared catalog: without an API key no rater exists and the first label is kept.
+        if (!string.IsNullOrWhiteSpace(configuration[$"{Research.AnthropicOptions.Section}:ApiKey"]))
+            services.AddSingleton<ILabelQualityRater, Imaging.ClaudeLabelQualityRater>();
+
         services.AddHttpClient<IBarcodeLookup, OpenFoodFactsBarcodeLookup>(client =>
         {
             client.BaseAddress = new Uri("https://world.openfoodfacts.org/");
@@ -58,6 +62,7 @@ public static class DependencyInjection
         {
             await db.Database.MigrateAsync();
             await OriginRenormalizer.RunAsync(db);
+            await new WineCellar.Application.Services.CatalogMerger(db, scope.ServiceProvider.GetService<WineCellar.Application.ILabelQualityRater>()).RunAsync();
         }
         else
         {

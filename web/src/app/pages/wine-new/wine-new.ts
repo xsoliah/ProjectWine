@@ -8,6 +8,8 @@ import { errorMessage } from '../../core/errors';
 import { CaptureQuota, SaveWineRequest, Wine } from '../../core/models';
 import { NO_RACK_HINT, PlacingRequest, decidePlacement } from '../../core/placement-flow';
 import { ToastService } from '../../core/toast.service';
+import { AuthImage } from '../../core/images';
+import { CatalogSearch } from '../../shared/catalog-search';
 import { Icon } from '../../shared/icon';
 import { PlacementStep } from '../../shared/placement-step';
 import { Stepper } from '../../shared/stepper';
@@ -17,7 +19,7 @@ import { PhotoCapture } from './photo-capture';
 
 @Component({
   selector: 'app-wine-new',
-  imports: [FormsModule, Icon, Stepper, TypeBadge, WineForm, PhotoCapture, PlacementStep],
+  imports: [FormsModule, Icon, Stepper, TypeBadge, WineForm, PhotoCapture, PlacementStep, CatalogSearch, AuthImage],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './wine-new.html',
   styleUrl: './wine-new.css',
@@ -97,7 +99,21 @@ export class WineNew {
   protected readonly placing = signal<PlacingRequest | null>(null);
 
   /** Offers placing the new bottles (only with a free slot), otherwise goes straight to the wine. */
-  private async afterSaved(wine: Wine, added: number): Promise<void> {
+  protected async takeFromCatalog(catalogWineId: string): Promise<void> {
+    this.busy.set(true);
+    try {
+      const added = this.bottles();
+      const wine = await this.api.addCatalogWineToCellar(catalogWineId, { quantity: added, purchasePrice: null, notes: null });
+      this.toast.info('Wein aus dem Katalog übernommen.');
+      await this.afterSaved(wine, added);
+    } catch (error) {
+      this.toast.error(errorMessage(error));
+    } finally {
+      this.busy.set(false);
+    }
+  }
+
+  protected async afterSaved(wine: Wine, added: number): Promise<void> {
     const decision = await decidePlacement(() => this.api.listRacks(), wine, added);
     if (decision.request) {
       this.placing.set(decision.request);

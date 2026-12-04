@@ -177,7 +177,7 @@ Funktionalität: Foto-Erfassung und Etikettenbild
     Dann der Wein "Sassicaia" hat Flaschenmaß und Flaschenbild des Entwurfs
     Und es gibt keinen Entwurf
 
-  Szenario: Wein löschen löscht das Flaschenbild
+  Szenario: Kellereintrag löschen behält das Flaschenbild des Katalogweins
     Angenommen der Agent erkennt die ganze Flasche
     Und der Agent erkennt:
       | Feld | Wert      | Herkunft |
@@ -186,7 +186,7 @@ Funktionalität: Foto-Erfassung und Etikettenbild
     Und der Agent hat die Recherche abgeschlossen
     Wenn ich den Entwurf als neuen Wein speichere
     Und ich den Wein "Sassicaia" lösche
-    Dann es sind keine Bilder mehr gespeichert
+    Dann die Bilder des Katalogweins "Sassicaia" sind weiterhin gespeichert
 
   Szenario: Dienst vorübergehend nicht erreichbar
     Angenommen der KI-Dienst ist beim ersten Versuch überlastet
@@ -287,6 +287,17 @@ Funktionalität: Foto-Erfassung und Etikettenbild
     Dann hat der Entwurf den Status "fertig"
     Und zeigt die Kelleransicht keine Weine
 
+  Szenario: Wein schon im Katalog eines anderen Benutzers
+    Angenommen mein Keller enthält 1 Flasche "Sassicaia"
+    Und ich bin als "ben" angemeldet
+    Und der Agent erkennt:
+      | Feld | Wert      | Herkunft |
+      | Name | Sassicaia | Etikett  |
+    Und ich habe ein Foto des Etiketts aufgenommen und 2 Flaschen angegeben
+    Und der Agent hat die Recherche abgeschlossen
+    Wenn ich den Entwurf öffne
+    Dann bietet der Entwurf den Katalogwein "Sassicaia" an
+
   Szenario: Wein schon im Keller
     Angenommen mein Keller enthält 1 Flasche "Sassicaia"
     Und der Agent erkennt:
@@ -361,18 +372,18 @@ Funktionalität: Foto-Erfassung und Etikettenbild
     Dann hat "Sassicaia" kein Etikettenbild mehr
     Und es sind keine Bilder mehr gespeichert
 
-  Szenario: Wein löschen löscht das Etikettenbild
+  Szenario: Kellereintrag löschen behält das Etikettenbild des Katalogweins
     Angenommen mein Keller enthält 1 Flasche "Sassicaia"
     Und "Sassicaia" hat ein Etikettenbild
     Wenn ich den Wein "Sassicaia" lösche
-    Dann es sind keine Bilder mehr gespeichert
+    Dann die Bilder des Katalogweins "Sassicaia" sind weiterhin gespeichert
 
-  Szenario: Fremdes Bild
+  Szenario: Etikett des Katalogweins ist für alle sichtbar, das Originalfoto nicht
     Angenommen mein Keller enthält 1 Flasche "Sassicaia"
     Und "Sassicaia" hat ein Etikettenbild
     Und ich bin als "ben" angemeldet
     Wenn ich Annas Etikettenbild abrufe
-    Dann wird die Aktion abgelehnt mit "nicht gefunden"
+    Dann gelingt die Aktion
     Wenn ich Annas Originalfoto abrufe
     Dann wird die Aktion abgelehnt mit "nicht gefunden"
 

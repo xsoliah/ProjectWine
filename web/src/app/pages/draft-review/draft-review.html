@@ -28,6 +28,25 @@
         </div>
         <div><button type="button" class="btn-link" (click)="createAnyway.set(true)">Trotzdem neu anlegen</button></div>
       </section>
+    } @else if (d.catalogMatch && !createAnyway()) {
+      <section class="panel stack" aria-label="Wein im Katalog">
+        <p class="banner">Diesen Wein gibt es schon im Weinkatalog. Übernimm ihn – Stammdaten sind bereits da, dein Foto wird nur verwendet, wenn es besser ist.</p>
+        <div class="existing" [attr.data-type]="d.catalogMatch.type">
+          <h2>{{ d.catalogMatch.name }}</h2>
+          <p class="muted">
+            @if (d.catalogMatch.producer) { {{ d.catalogMatch.producer }} }
+            @if (d.catalogMatch.vintage !== null) { · {{ d.catalogMatch.vintage }} }
+          </p>
+          <app-type-badge [type]="d.catalogMatch.type" />
+        </div>
+        <div class="row">
+          <app-stepper [(value)]="bottles" label="Anzahl Flaschen" />
+          <button type="button" class="btn btn-primary" [disabled]="busy()" (click)="takeFromCatalog(d.catalogMatch.id)">
+            In den Keller übernehmen
+          </button>
+        </div>
+        <div><button type="button" class="btn-link" (click)="createAnyway.set(true)">Ist ein anderer Wein – neu anlegen</button></div>
+      </section>
     } @else {
       <div class="review">
         <section class="label panel" aria-labelledby="label-title">

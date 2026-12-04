@@ -98,6 +98,25 @@ public class OriginSteps(TestWorld world)
     public async Task ThenOriginList(string expected) =>
         Assert.Equal(expected, Format(await world.Origins.ListAsync()));
 
+    [Then(@"enthält meine Länderliste ""([^""]*)""")]
+    public async Task ThenListContains(string country) =>
+        Assert.Contains(await world.Origins.ListAsync(), c => c.Name == country);
+
+    [Then(@"enthält meine Länderliste genau einmal ""([^""]*)""")]
+    public async Task ThenListContainsOnce(string country) =>
+        Assert.Single(await world.Origins.ListAsync(), c => c.Name == country);
+
+    [When(@"ich einen Wein ""([^""]*)"" nur mit dem Landesnamen ""([^""]*)"" speichere")]
+    public async Task WhenSaveWithCountryName(string wine, string country) =>
+        await world.TryAsync(async () => await world.Wines.CreateAsync(new SaveWineRequest(Barcode: null, Name: wine, CountryName: country)));
+
+    [Then(@"hat mein Wein ""([^""]*)"" das Land ""([^""]*)""")]
+    public async Task ThenWineHasCountry(string wine, string country)
+    {
+        Assert.Null(world.LastError);
+        Assert.Equal(country, (await world.FindWineAsync(wine)).Country?.Name);
+    }
+
     [Then(@"enthält meine Länderliste nicht ""([^""]*)""")]
     public async Task ThenListDoesNotContain(string country) =>
         Assert.DoesNotContain(await world.Origins.ListAsync(), c => c.Name == country);

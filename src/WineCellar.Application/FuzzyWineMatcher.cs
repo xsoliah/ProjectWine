@@ -13,7 +13,9 @@ public sealed record WineCandidate(
     WineType? Type,
     IReadOnlyList<TastingGrapeDto> Grapes,
     TastingSuggestionSource Source,
-    DateTime Recency);
+    DateTime Recency,
+    Guid? CatalogWineId = null,
+    Guid? LabelImageId = null);
 
 /// <summary>
 /// Typo-tolerant search over producer and wine name: ignores case, accents and word order, matches word
@@ -152,6 +154,8 @@ public static class FuzzyWineMatcher
             ordered.Select(c => c.Type).FirstOrDefault(t => t is not null),
             ordered.Select(c => c.Grapes).FirstOrDefault(g => g.Count > 0) ?? [],
             first.Source,
-            Math.Round(group.Max(g => g.Score), 3));
+            Math.Round(group.Max(g => g.Score), 3),
+            ordered.Select(c => c.CatalogWineId).FirstOrDefault(i => i is not null),
+            ordered.Select(c => c.LabelImageId).FirstOrDefault(i => i is not null));
     }
 }

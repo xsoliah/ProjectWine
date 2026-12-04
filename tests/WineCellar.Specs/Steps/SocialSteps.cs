@@ -94,7 +94,7 @@ public partial class SocialSteps(TestWorld world)
     private static partial Regex QuotedRegex();
 
     private async Task<Guid> WineIdAsync(string ownerId, string name) =>
-        await world.Db.Wines.Where(w => w.OwnerId == ownerId && w.Name == name).Select(w => w.Id).SingleAsync();
+        await world.Db.Wines.Where(w => w.OwnerId == ownerId && w.Catalog.Name == name).Select(w => w.Id).SingleAsync();
 
     private async Task StoreWineAsync(string userId, string name, int quantity = 1) =>
         await AsAsync(userId, async () => await world.SeedWineAsync(name, quantity));
@@ -424,13 +424,15 @@ public partial class SocialSteps(TestWorld world)
     {
         await EnsureUserAsync(userId);
         await StoreWineAsync(userId, name, 2);
-        var wine = await world.Db.Wines.SingleAsync(w => w.OwnerId == userId && w.Name == name);
+        var wine = await world.Db.Wines.SingleAsync(w => w.OwnerId == userId && w.Catalog.Name == name);
         var (photo, _) = TestImages.LabelPhoto();
         var label = new StoredImage { OwnerId = userId, ContentType = "image/png", Data = photo };
         var back = new StoredImage { OwnerId = userId, ContentType = "image/png", Data = photo };
-        world.Db.StoredImages.AddRange(label, back);
-        wine.LabelImageId = label.Id;
-        wine.BackImageId = back.Id;
+        var source = new StoredImage { OwnerId = userId, ContentType = "image/png", Data = photo };
+        world.Db.StoredImages.AddRange(label, back, source);
+        wine.Catalog.LabelSourceImageId = source.Id;
+        wine.Catalog.LabelImageId = label.Id;
+        wine.Catalog.BackImageId = back.Id;
         await world.Db.SaveChangesAsync();
     }
 
@@ -727,10 +729,10 @@ public partial class SocialSteps(TestWorld world)
         Assert.NotEmpty(back.Data);
     }
 
-    [Then(@"^der bestehende Bildabruf von ""([^""]*)"" liefert Annas Bild nicht$")]
+    [Then(@"^der bestehende Bildabruf von ""([^""]*)"" liefert Annas Originalfoto nicht$")]
     public async Task ThenOwnImageRouteStaysPrivate(string viewer)
     {
-        var labelId = await world.Db.Wines.Where(w => w.OwnerId == "anna" && w.LabelImageId != null).Select(w => w.LabelImageId!.Value).FirstAsync();
+        var labelId = await world.Db.Wines.Where(w => w.OwnerId == "anna" && w.Catalog.LabelSourceImageId != null).Select(w => w.Catalog.LabelSourceImageId!.Value).FirstAsync();
         await AssertNotFound("nicht gefunden", () => world.Images.GetAsync(labelId));
     }
 

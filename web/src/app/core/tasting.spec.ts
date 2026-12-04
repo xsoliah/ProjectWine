@@ -8,6 +8,7 @@ import {
   grapeText,
   lookupToSuggestion,
   parseAlcohol,
+  SUGGESTION_SOURCE_LABELS,
   suggestionLabel,
   suggestionToInitial,
   toLocalInput,
@@ -84,7 +85,13 @@ describe('suggestions', () => {
       alcohol: '13,5',
       type: 'White',
       grapes: [{ name: 'Grüner Veltliner', percent: 100 }],
+      catalogWineId: null,
     });
+  });
+
+  it('keeps the link to the catalog wine', () => {
+    expect(suggestionToInitial({ ...suggestion, source: 'Catalog', catalogWineId: 'c1' }).catalogWineId).toBe('c1');
+    expect(SUGGESTION_SOURCE_LABELS.Catalog).toBe('Weinkatalog');
   });
 });
 

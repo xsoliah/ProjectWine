@@ -26,15 +26,15 @@ public class StatisticsService(IAppDbContext db, ICurrentUser user)
         var wines = await db.Wines.AsNoTracking()
             .Where(w => w.OwnerId == user.UserId && w.Quantity > 0)
             .Select(w => new Row(
-                w.Type,
+                w.Catalog.Type,
                 w.Quantity,
                 w.PurchasePrice,
-                w.Producer,
-                w.CountryId,
-                w.Country != null ? w.Country.Name : null,
-                w.RegionId,
-                w.Region != null ? w.Region.Name : null,
-                w.Grapes.OrderBy(g => g.Position)
+                w.Catalog.Producer,
+                w.Catalog.CountryId,
+                w.Catalog.Country != null ? w.Catalog.Country.Name : null,
+                w.Catalog.RegionId,
+                w.Catalog.Region != null ? w.Catalog.Region.Name : null,
+                w.Catalog.Grapes.OrderBy(g => g.Position)
                     .Select(g => new GrapeRef(g.GrapeVarietyId, g.GrapeVariety.Name))
                     .ToList()))
             .ToListAsync(ct);
@@ -49,7 +49,7 @@ public class StatisticsService(IAppDbContext db, ICurrentUser user)
         if (countryId is { } cid)
         {
             var country = await db.Countries.AsNoTracking()
-                              .FirstOrDefaultAsync(c => c.Id == cid && c.OwnerId == user.UserId, ct)
+                              .FirstOrDefaultAsync(c => c.Id == cid, ct)
                           ?? throw new NotFoundException("Land nicht gefunden.");
             drillCountry = new OriginRefDto(country.Id, country.Name);
             wines = wines.Where(w => w.CountryId == cid).ToList();

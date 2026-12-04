@@ -64,19 +64,31 @@ public class TastingService(
             .Where(w => w.OwnerId == user.UserId)
             .Select(w => new
             {
-                w.Producer, w.Name, w.Vintage, w.Type, w.Quantity, w.CreatedAt,
-                Grapes = w.Grapes.OrderBy(g => g.Position).Select(g => new TastingGrapeDto(g.GrapeVarietyId, g.GrapeVariety.Name, g.Percent)).ToList()
+                w.CatalogWineId, w.Catalog.LabelImageId,
+                w.Catalog.Producer, w.Catalog.Name, w.Catalog.Vintage, w.Catalog.Type, w.Quantity, w.CreatedAt,
+                Grapes = w.Catalog.Grapes.OrderBy(g => g.Position).Select(g => new TastingGrapeDto(g.GrapeVarietyId, g.GrapeVariety.Name, g.Percent)).ToList()
             })
             .ToListAsync(ct);
         var tastings = await db.Tastings.AsNoTracking()
             .Where(t => t.OwnerId == user.UserId)
             .ToListAsync(ct);
 
+        // The shared catalog: every wine any user has entered.
+        var catalog = await db.CatalogWines.AsNoTracking()
+            .Select(c => new
+            {
+                c.Id, c.LabelImageId, c.Producer, c.Name, c.Vintage, c.Type, c.UpdatedAt,
+                Grapes = c.Grapes.OrderBy(g => g.Position).Select(g => new TastingGrapeDto(g.GrapeVarietyId, g.GrapeVariety.Name, g.Percent)).ToList()
+            })
+            .ToListAsync(ct);
+
         var candidates = wines
             .Select(w => new WineCandidate(w.Producer, w.Name, w.Vintage, null, w.Type, w.Grapes,
-                w.Quantity > 0 ? TastingSuggestionSource.Cellar : TastingSuggestionSource.Archive, w.CreatedAt))
+                w.Quantity > 0 ? TastingSuggestionSource.Cellar : TastingSuggestionSource.Archive, w.CreatedAt, w.CatalogWineId, w.LabelImageId))
             .Concat(tastings.Select(t => new WineCandidate(t.Producer, t.Name, t.Vintage, t.AlcoholPercent, t.Type,
-                ToGrapes(t), TastingSuggestionSource.Tasting, t.TastedAt)));
+                ToGrapes(t), TastingSuggestionSource.Tasting, t.TastedAt, t.CatalogWineId)))
+            .Concat(catalog.Select(c => new WineCandidate(c.Producer, c.Name, c.Vintage, null, c.Type, c.Grapes,
+                TastingSuggestionSource.Catalog, c.UpdatedAt, c.Id, c.LabelImageId)));
 
         return FuzzyWineMatcher.Search(query, candidates);
     }
@@ -134,11 +146,16 @@ public class TastingService(
         var requested = request.Grapes ?? [];
         var ids = requested.Select(g => g.GrapeId).Distinct().ToList();
         var own = await db.GrapeVarieties
-            .Where(g => g.OwnerId == user.UserId && ids.Contains(g.Id))
+            .Where(g => ids.Contains(g.Id))
             .ToDictionaryAsync(g => g.Id, ct);
         if (own.Count != ids.Count) throw new NotFoundException("Rebsorte nicht gefunden.");
 
         tasting.SetGrapes(requested.Select(g => new GrapeShare(g.GrapeId, g.Percent)).ToList());
+
+        // Optional link to the shared catalog wine (its label is shown with the entry).
+        if (request.CatalogWineId is { } catalogId && !await db.CatalogWines.AnyAsync(c => c.Id == catalogId, ct))
+            throw new NotFoundException("Katalogwein nicht gefunden.");
+        tasting.CatalogWineId = request.CatalogWineId;
         foreach (var entry in tasting.Grapes) entry.GrapeVariety = own[entry.GrapeVarietyId];
     }
 
@@ -170,7 +187,9 @@ public class TastingService(
     private static IReadOnlyList<TastingGrapeDto> ToGrapes(Tasting t) =>
         t.Grapes.OrderBy(g => g.Position).Select(g => new TastingGrapeDto(g.GrapeVarietyId, g.GrapeVariety.Name, g.Percent)).ToList();
 
-    private static TastingDto ToDto(Tasting t) => new(
+    private TastingDto ToDto(Tasting t) => new(
         t.Id, t.Producer, t.Name, t.Vintage, t.AlcoholPercent, t.Type, ToGrapes(t), t.Rating, t.Note,
-        DateTime.SpecifyKind(t.TastedAt, DateTimeKind.Utc), DateTime.SpecifyKind(t.CreatedAt, DateTimeKind.Utc));
+        DateTime.SpecifyKind(t.TastedAt, DateTimeKind.Utc), DateTime.SpecifyKind(t.CreatedAt, DateTimeKind.Utc),
+        t.CatalogWineId,
+        t.CatalogWineId is { } id ? db.CatalogWines.AsNoTracking().Where(c => c.Id == id).Select(c => c.LabelImageId).FirstOrDefault() : null);
 }

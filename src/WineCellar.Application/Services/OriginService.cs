@@ -10,17 +10,16 @@ public class OriginService(IAppDbContext db, ICurrentUser user)
     {
         var countries = await db.Countries.AsNoTracking()
             .Include(c => c.Regions)
-            .Where(c => c.OwnerId == user.UserId)
             .ToListAsync(ct);
-        var aliases = await db.OriginAliases.AsNoTracking().Where(a => a.OwnerId == user.UserId).ToListAsync(ct);
+        var aliases = await db.OriginAliases.AsNoTracking().ToListAsync(ct);
 
         // Counts include wines that are only left in the archive (quantity 0): they still reference the origin.
-        var ownWines = db.Wines.Where(w => w.OwnerId == user.UserId);
-        var winesPerCountry = await ownWines.Where(w => w.CountryId != null)
+        var catalogWines = db.CatalogWines.AsQueryable();
+        var winesPerCountry = await catalogWines.Where(w => w.CountryId != null)
             .GroupBy(w => w.CountryId!.Value)
             .Select(g => new { Id = g.Key, Count = g.Count() })
             .ToDictionaryAsync(x => x.Id, x => x.Count, ct);
-        var directPerRegion = await ownWines.Where(w => w.RegionId != null)
+        var directPerRegion = await catalogWines.Where(w => w.RegionId != null)
             .GroupBy(w => w.RegionId!.Value)
             .Select(g => new { Id = g.Key, Count = g.Count() })
             .ToDictionaryAsync(x => x.Id, x => x.Count, ct);
@@ -85,7 +84,7 @@ public class OriginService(IAppDbContext db, ICurrentUser user)
     public async Task DeleteCountryAsync(Guid id, CancellationToken ct = default)
     {
         var country = await FindCountryAsync(id, ct);
-        var used = await db.Wines.CountAsync(w => w.OwnerId == user.UserId && w.CountryId == id, ct);
+        var used = await db.CatalogWines.CountAsync(w => w.CountryId == id, ct);
         if (used > 0)
             throw new ConflictException($"Das Land „{country.Name}“ wird noch von {used} Wein(en) verwendet.");
 
@@ -112,8 +111,8 @@ public class OriginService(IAppDbContext db, ICurrentUser user)
         var source = await FindCountryAsync(sourceId, ct, withRegions: true);
         var target = await FindCountryAsync(targetId, ct, withRegions: true);
 
-        var wines = await db.Wines
-            .Where(w => w.OwnerId == user.UserId && w.CountryId == sourceId)
+        var wines = await db.CatalogWines
+            .Where(w => w.CountryId == sourceId)
             .ToListAsync(ct);
         var aliases = await db.OriginAliases.Where(a => a.CountryId == sourceId).ToListAsync(ct);
 
@@ -236,7 +235,7 @@ public class OriginService(IAppDbContext db, ICurrentUser user)
         var subtree = Subtree(all, id);
         var ids = subtree.Select(r => r.Id).ToList();
 
-        var used = await db.Wines.CountAsync(w => w.OwnerId == user.UserId && w.RegionId != null && ids.Contains(w.RegionId.Value), ct);
+        var used = await db.CatalogWines.CountAsync(w => w.RegionId != null && ids.Contains(w.RegionId.Value), ct);
         if (used > 0)
             throw new ConflictException($"Die Region „{region.Name}“ wird noch von {used} Wein(en) verwendet.");
 
@@ -267,8 +266,8 @@ public class OriginService(IAppDbContext db, ICurrentUser user)
         if (await IsSameOrDescendantAsync(target.Id, of: source.Id, ct))
             throw new DomainException("Eine Region kann nicht in eine ihrer eigenen Unterregionen zusammengeführt werden.");
 
-        var wines = await db.Wines
-            .Where(w => w.OwnerId == user.UserId && w.RegionId == sourceId)
+        var wines = await db.CatalogWines
+            .Where(w => w.RegionId == sourceId)
             .ToListAsync(ct);
         foreach (var wine in wines)
             wine.RegionId = target.Id;
@@ -318,7 +317,7 @@ public class OriginService(IAppDbContext db, ICurrentUser user)
 
     public async Task DeleteAliasAsync(Guid id, CancellationToken ct = default)
     {
-        var alias = await db.OriginAliases.FirstOrDefaultAsync(a => a.Id == id && a.OwnerId == user.UserId, ct)
+        var alias = await db.OriginAliases.FirstOrDefaultAsync(a => a.Id == id, ct)
                     ?? throw new NotFoundException("Alias nicht gefunden.");
         db.OriginAliases.Remove(alias);
         await db.SaveChangesAsync(ct);
@@ -345,8 +344,8 @@ public class OriginService(IAppDbContext db, ICurrentUser user)
     {
         var normalized = alias.NormalizedName;
         var taken = alias.RegionId is null
-            ? await db.Countries.AnyAsync(c => c.OwnerId == user.UserId && c.NormalizedName == normalized, ct)
-              || await db.OriginAliases.AnyAsync(a => a.OwnerId == user.UserId && a.RegionId == null && a.NormalizedName == normalized, ct)
+            ? await db.Countries.AnyAsync(c => c.NormalizedName == normalized, ct)
+              || await db.OriginAliases.AnyAsync(a => a.RegionId == null && a.NormalizedName == normalized, ct)
             : await db.Regions.AnyAsync(r => r.CountryId == alias.CountryId && r.NormalizedName == normalized, ct)
               || await db.OriginAliases.AnyAsync(a => a.CountryId == alias.CountryId && a.RegionId != null && a.NormalizedName == normalized, ct);
         if (taken) throw new ConflictException($"Der Name „{alias.Name}“ ist bereits vergeben.");
@@ -355,7 +354,7 @@ public class OriginService(IAppDbContext db, ICurrentUser user)
     /// <summary>True when <paramref name="candidate"/> is <paramref name="of"/> itself or lies below it.</summary>
     private async Task<bool> IsSameOrDescendantAsync(Guid candidate, Guid of, CancellationToken ct)
     {
-        var parents = await db.Regions.Where(r => r.OwnerId == user.UserId)
+        var parents = await db.Regions
             .Select(r => new { r.Id, r.ParentRegionId }).ToDictionaryAsync(r => r.Id, r => r.ParentRegionId, ct);
         for (Guid? current = candidate; current is { } id; current = parents.GetValueOrDefault(id))
         {
@@ -387,21 +386,21 @@ public class OriginService(IAppDbContext db, ICurrentUser user)
     private async Task<Country> FindCountryAsync(Guid id, CancellationToken ct, bool withRegions = false)
     {
         var query = withRegions ? db.Countries.Include(c => c.Regions) : db.Countries.AsQueryable();
-        return await query.FirstOrDefaultAsync(c => c.Id == id && c.OwnerId == user.UserId, ct)
+        return await query.FirstOrDefaultAsync(c => c.Id == id, ct)
                ?? throw new NotFoundException("Land nicht gefunden.");
     }
 
     private async Task<Region> FindRegionAsync(Guid id, CancellationToken ct) =>
         await db.Regions.Include(r => r.Country)
-            .FirstOrDefaultAsync(r => r.Id == id && r.OwnerId == user.UserId, ct)
+            .FirstOrDefaultAsync(r => r.Id == id, ct)
         ?? throw new NotFoundException("Region nicht gefunden.");
 
     private async Task EnsureCountryNameFreeAsync(string normalized, string name, Guid? exceptId, CancellationToken ct)
     {
         var taken = await db.Countries.AnyAsync(
-                        c => c.OwnerId == user.UserId && c.NormalizedName == normalized && c.Id != exceptId, ct)
+                        c => c.NormalizedName == normalized && c.Id != exceptId, ct)
                     || await db.OriginAliases.AnyAsync(
-                        a => a.OwnerId == user.UserId && a.RegionId == null && a.NormalizedName == normalized
+                        a => a.RegionId == null && a.NormalizedName == normalized
                              && a.CountryId != exceptId, ct);
         if (taken) throw new ConflictException($"Das Land „{name}“ gibt es bereits.");
     }

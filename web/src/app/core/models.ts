@@ -2,7 +2,7 @@ import { BarrelSize, RackType } from './rack-types';
 export type WineType = 'Red' | 'White' | 'Rose' | 'Sparkling' | 'Dessert' | 'Fortified' | 'Other';
 export type BottleForm = 'Bordeaux' | 'Burgundy' | 'Champagne' | 'Flute' | 'Port' | 'Bocksbeutel';
 export type ConsumptionKind = 'Drunk' | 'Sold' | 'Gifted';
-export type LookupSource = 'Cellar' | 'External' | 'None';
+export type LookupSource = 'Cellar' | 'Catalog' | 'External' | 'None';
 
 export interface Wine {
   id: string;
@@ -45,9 +45,47 @@ export interface Wine {
   drinkSpread?: number | null;
   purchasePrice: number | null;
   notes: string | null;
+  /** The shared catalog wine holding the master data (drinking window, label, …) for all owners. */
+  catalogWineId?: string | null;
+  /** Only after submitting a label: whether it replaced the catalog label, with a message for the user. */
+  submission?: LabelSubmission | null;
 }
 
-export type SaveWineRequest = Omit<Wine, 'id' | 'country' | 'region' | 'grapes' | 'isCuvee' | 'slots' | 'unplacedCount' | 'labelImageId' | 'labelSourceImageId' | 'labelCorners' | 'bottleImageId' | 'bottleShape' | 'backImageId' | 'backSourceImageId' | 'backCorners'> & {
+export interface LabelSubmission {
+  accepted: boolean;
+  score: number | null;
+  previousScore: number | null;
+  message: string;
+}
+
+/** A wine of the shared catalog; ownWineId/ownQuantity describe the current user's cellar entry, if any. */
+export interface CatalogWine {
+  id: string;
+  barcode: string | null;
+  name: string;
+  producer: string | null;
+  vintage: number | null;
+  type: WineType;
+  country: OriginRef | null;
+  region: OriginRef | null;
+  grapes: WineGrape[];
+  bottleSizeMl: number;
+  bottleForm: BottleForm | null;
+  drinkFrom: number | null;
+  drinkUntil: number | null;
+  labelImageId: string | null;
+  ownWineId: string | null;
+  ownQuantity: number;
+  score: number;
+}
+
+export interface AddToCellarRequest {
+  quantity: number;
+  purchasePrice: number | null;
+  notes: string | null;
+}
+
+export type SaveWineRequest = Omit<Wine, 'id' | 'catalogWineId' | 'submission' | 'country' | 'region' | 'grapes' | 'isCuvee' | 'slots' | 'unplacedCount' | 'labelImageId' | 'labelSourceImageId' | 'labelCorners' | 'bottleImageId' | 'bottleShape' | 'backImageId' | 'backSourceImageId' | 'backCorners'> & {
   countryId: string | null;
   regionId: string | null;
   grapes: WineGrapeRequest[];
@@ -119,6 +157,8 @@ export interface BarcodeLookupResult {
   barcode: string;
   source: LookupSource;
   existingWine: Wine | null;
+  /** Found in the shared catalog (another user's wine): it can be taken over without a photo. */
+  catalogWine?: CatalogWine | null;
   draft: WineDraft | null;
   /** Own country matching draft.country (case-insensitive), if any. */
   draftCountryId?: string | null;
@@ -411,6 +451,8 @@ export interface CaptureDetail {
   countryId: string | null;
   regionId: string | null;
   existingWine: Wine | null;
+  /** Not in the own cellar, but already in the shared catalog. */
+  catalogMatch?: CatalogWine | null;
   bottleImageId?: string | null;
   bottleShape?: BottleShape | null;
   alcoholPercent?: Field<number> | null;
@@ -460,6 +502,9 @@ export interface Tasting {
   /** UTC instant of the tasting (ISO). */
   tastedAt: string;
   createdAt: string;
+  catalogWineId?: string | null;
+  /** Label of the linked catalog wine; load with appAuthImage. */
+  labelImageId?: string | null;
 }
 
 export interface SaveTastingRequest {
@@ -474,9 +519,10 @@ export interface SaveTastingRequest {
   /** UTC instant (ISO); null = now. */
   tastedAt: string | null;
   fromCaptureId?: string | null;
+  catalogWineId?: string | null;
 }
 
-export type TastingSuggestionSource = 'Tasting' | 'Cellar' | 'Archive' | 'Web';
+export type TastingSuggestionSource = 'Tasting' | 'Cellar' | 'Archive' | 'Catalog' | 'Web';
 
 /** A wine identified from typed text by the AI search (grapes by name). */
 export interface TastingLookup {
@@ -498,4 +544,6 @@ export interface TastingSuggestion {
   grapes: TastingGrape[];
   source: TastingSuggestionSource;
   score: number;
+  catalogWineId?: string | null;
+  labelImageId?: string | null;
 }

@@ -81,25 +81,22 @@ public class PairingTests
     [Fact]
     public void Mapping_ContainsOnlyAllowedFields()
     {
-        var wine = new Wine
+        var catalog = new CatalogWine
         {
-            Name = "Barolo",
-            Producer = "Conterno",
-            Vintage = 2016,
             Type = WineType.Red,
             Barcode = "9001234567890",
-            Notes = "GEHEIMNOTIZ",
-            PurchasePrice = 987.65m,
             DrinkFrom = 2024,
             DrinkUntil = 2040,
             LabelImageId = Guid.NewGuid(),
             Country = new Country(),
             Region = new Region(),
         };
-        wine.Country.Rename("Italien");
-        wine.Region.Rename("Piemont");
+        catalog.SetIdentity("Conterno", "Barolo", 2016, 750);
+        catalog.Country.Rename("Italien");
+        catalog.Region.Rename("Piemont");
+        var wine = new Wine { Catalog = catalog, Notes = "GEHEIMNOTIZ", PurchasePrice = 987.65m };
         wine.SetQuantity(2);
-        wine.Grapes.Add(new WineGrape { Position = 0, Percent = 100, GrapeVariety = Grape("Nebbiolo") });
+        catalog.Grapes.Add(new WineGrape { Position = 0, Percent = 100, GrapeVariety = Grape("Nebbiolo") });
 
         var mapped = PairingWine.From(wine);
         var prompt = PairingPrompt.WinesInstruction("Braten", [mapped]) + PairingPrompt.DishesInstruction(mapped);

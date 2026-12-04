@@ -29,7 +29,7 @@ public class FeedPublisher(IAppDbContext db)
     /// <summary>The label image only exists after a photo capture is accepted: add it to the activity of the new wine.</summary>
     public async Task AttachLabelAsync(Wine wine, CancellationToken ct)
     {
-        if (wine.LabelImageId is not { } labelId) return;
+        if (wine.Catalog.LabelImageId is not { } labelId) return;
         var pending = await db.FeedEvents
             .Where(e => e.OwnerId == wine.OwnerId && e.WineId == wine.Id && e.LabelImageId == null)
             .ToListAsync(ct);
@@ -68,12 +68,12 @@ public class FeedPublisher(IAppDbContext db)
         Rating = rating,
         WineId = wine.Id,
         ConsumptionRecordId = recordId,
-        WineName = Cut(wine.Name) ?? string.Empty,
-        Producer = Cut(wine.Producer),
-        Vintage = wine.Vintage,
-        WineType = wine.Type,
+        WineName = Cut(wine.Catalog.Name) ?? string.Empty,
+        Producer = Cut(wine.Catalog.Producer),
+        Vintage = wine.Catalog.Vintage,
+        WineType = wine.Catalog.Type,
         OriginText = OriginText(wine),
-        LabelImageId = wine.LabelImageId,
+        LabelImageId = wine.Catalog.LabelImageId,
         CreatedAt = DateTime.UtcNow
     };
 
@@ -97,7 +97,7 @@ public class FeedPublisher(IAppDbContext db)
 
     internal static string? OriginText(Wine wine)
     {
-        var parts = new[] { wine.Region?.Name, wine.Country?.Name }.Where(p => !string.IsNullOrWhiteSpace(p));
+        var parts = new[] { wine.Catalog.Region?.Name, wine.Catalog.Country?.Name }.Where(p => !string.IsNullOrWhiteSpace(p));
         var text = string.Join(", ", parts);
         return text.Length == 0 ? null : Cut(text, FeedEvent.MaxTextLength * 2);
     }

@@ -25,15 +25,15 @@ public sealed record PairingWine(
     /// <summary>Maps a wine (with grapes, country and region loaded) to the allowed fields.</summary>
     public static PairingWine From(Wine wine) => new(
         wine.Id,
-        wine.Name,
-        wine.Vintage,
-        wine.Producer,
-        wine.Type,
-        wine.Grapes.OrderBy(g => g.Position).Select(g => new PairingGrape(g.GrapeVariety.Name, g.Percent)).ToList(),
-        wine.Country?.Name,
-        wine.Region?.Name,
-        wine.DrinkFrom,
-        wine.DrinkUntil,
+        wine.Catalog.Name,
+        wine.Catalog.Vintage,
+        wine.Catalog.Producer,
+        wine.Catalog.Type,
+        wine.Catalog.Grapes.OrderBy(g => g.Position).Select(g => new PairingGrape(g.GrapeVariety.Name, g.Percent)).ToList(),
+        wine.Catalog.Country?.Name,
+        wine.Catalog.Region?.Name,
+        wine.Catalog.DrinkFrom,
+        wine.Catalog.DrinkUntil,
         wine.Quantity);
 }
 

@@ -278,14 +278,14 @@ namespace WineCellar.Specs.Features
             await this.ScenarioCleanupAsync();
         }
         
-        [Xunit.SkippableFactAttribute(DisplayName="Derselbe Barcode kann nicht doppelt angelegt werden")]
+        [Xunit.SkippableFactAttribute(DisplayName="Derselbe Barcode bei einem anderen Wein ist erlaubt")]
         [Xunit.TraitAttribute("FeatureTitle", "Wein per Barcode hinzufügen")]
-        [Xunit.TraitAttribute("Description", "Derselbe Barcode kann nicht doppelt angelegt werden")]
-        public async global::System.Threading.Tasks.Task DerselbeBarcodeKannNichtDoppeltAngelegtWerden()
+        [Xunit.TraitAttribute("Description", "Derselbe Barcode bei einem anderen Wein ist erlaubt")]
+        public async global::System.Threading.Tasks.Task DerselbeBarcodeBeiEinemAnderenWeinIstErlaubt()
         {
             string[] tagsOfScenario = ((string[])(null));
             global::System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new global::System.Collections.Specialized.OrderedDictionary();
-            global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Derselbe Barcode kann nicht doppelt angelegt werden", null, tagsOfScenario, argumentsOfScenario, featureTags);
+            global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Derselbe Barcode bei einem anderen Wein ist erlaubt", null, tagsOfScenario, argumentsOfScenario, featureTags);
 #line 30
   this.ScenarioInitialize(scenarioInfo);
 #line hidden
@@ -307,7 +307,10 @@ namespace WineCellar.Specs.Features
                         "ege", ((string)(null)), ((global::Reqnroll.Table)(null)), "Wenn ");
 #line hidden
 #line 33
-    await testRunner.ThenAsync("wird die Aktion abgelehnt mit \"Barcode\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Dann ");
+    await testRunner.ThenAsync("enthält mein Keller 1 Flasche \"Zweigelt Reserve\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Dann ");
+#line hidden
+#line 34
+    await testRunner.AndAsync("enthält mein Keller 1 Flasche \"Zweigelt\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Und ");
 #line hidden
             }
             await this.ScenarioCleanupAsync();
@@ -321,7 +324,7 @@ namespace WineCellar.Specs.Features
             string[] tagsOfScenario = ((string[])(null));
             global::System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new global::System.Collections.Specialized.OrderedDictionary();
             global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Ungültiger Barcode", null, tagsOfScenario, argumentsOfScenario, featureTags);
-#line 35
+#line 36
   this.ScenarioInitialize(scenarioInfo);
 #line hidden
             if ((global::Reqnroll.TagHelper.ContainsIgnoreTag(scenarioInfo.CombinedTags) || global::Reqnroll.TagHelper.ContainsIgnoreTag(featureTags)))
@@ -334,10 +337,10 @@ namespace WineCellar.Specs.Features
 #line 6
   await this.FeatureBackgroundAsync();
 #line hidden
-#line 36
+#line 37
     await testRunner.WhenAsync("ich den Barcode \"abc\" nachschlage", ((string)(null)), ((global::Reqnroll.Table)(null)), "Wenn ");
 #line hidden
-#line 37
+#line 38
     await testRunner.ThenAsync("wird die Aktion abgelehnt mit \"Barcode\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Dann ");
 #line hidden
             }
@@ -352,7 +355,7 @@ namespace WineCellar.Specs.Features
             string[] tagsOfScenario = ((string[])(null));
             global::System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new global::System.Collections.Specialized.OrderedDictionary();
             global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Jeder Nutzer sieht nur seinen eigenen Keller", null, tagsOfScenario, argumentsOfScenario, featureTags);
-#line 39
+#line 40
   this.ScenarioInitialize(scenarioInfo);
 #line hidden
             if ((global::Reqnroll.TagHelper.ContainsIgnoreTag(scenarioInfo.CombinedTags) || global::Reqnroll.TagHelper.ContainsIgnoreTag(featureTags)))
@@ -365,13 +368,13 @@ namespace WineCellar.Specs.Features
 #line 6
   await this.FeatureBackgroundAsync();
 #line hidden
-#line 40
+#line 41
     await testRunner.GivenAsync("mein Keller enthält 2 Flaschen \"Blaufränkisch\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Angenommen ");
 #line hidden
-#line 41
+#line 42
     await testRunner.AndAsync("ich bin als \"ben\" angemeldet", ((string)(null)), ((global::Reqnroll.Table)(null)), "Und ");
 #line hidden
-#line 42
+#line 43
     await testRunner.ThenAsync("zeigt die Kelleransicht keine Weine", ((string)(null)), ((global::Reqnroll.Table)(null)), "Dann ");
 #line hidden
             }

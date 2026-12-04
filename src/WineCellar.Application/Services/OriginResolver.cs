@@ -34,14 +34,14 @@ public class OriginResolver(IAppDbContext db, ICurrentUser user)
         string? newCountry = null;
         if (countryId is { } cid)
         {
-            country = await db.Countries.FirstOrDefaultAsync(c => c.Id == cid && c.OwnerId == user.UserId, ct)
+            country = await db.Countries.FirstOrDefaultAsync(c => c.Id == cid, ct)
                       ?? throw new NotFoundException("Land nicht gefunden.");
         }
         else if (countryText is not null)
         {
-            var countries = await db.Countries.Where(c => c.OwnerId == user.UserId).ToListAsync(ct);
+            var countries = await db.Countries.ToListAsync(ct);
             var aliases = await db.OriginAliases
-                .Where(a => a.OwnerId == user.UserId && a.RegionId == null).ToListAsync(ct);
+                .Where(a => a.RegionId == null).ToListAsync(ct);
             var match = OriginMatcher.Find(countryText, countries.Select(c =>
                 new OriginCandidate(c.Id, c.Name, aliases.Where(a => a.CountryId == c.Id).Select(a => a.Name).ToList())));
             country = countries.FirstOrDefault(c => c.Id == match.Certain?.Id);

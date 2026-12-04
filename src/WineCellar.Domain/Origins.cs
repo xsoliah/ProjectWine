@@ -3,7 +3,7 @@ using System.Text;
 
 namespace WineCellar.Domain;
 
-/// <summary>A wine-producing country in a user's own origin list.</summary>
+/// <summary>A wine-producing country in the shared origin list (all users).</summary>
 public class Country
 {
     public const int MaxNameLength = 100;
@@ -12,7 +12,7 @@ public class Country
     public string OwnerId { get; set; } = string.Empty;
     public string Name { get; private set; } = string.Empty;
 
-    /// <summary>Folded name (see <see cref="OriginName.Fold"/>); unique per owner.</summary>
+    /// <summary>Folded name (see <see cref="OriginName.Fold"/>); unique over the shared list.</summary>
     public string NormalizedName { get; private set; } = string.Empty;
 
     public List<Region> Regions { get; } = [];

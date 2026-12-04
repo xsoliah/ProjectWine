@@ -21,7 +21,7 @@ public class PairingSteps(TestWorld world)
     public async Task WhenDishes(string wineName)
     {
         // Looked up by name across all users on purpose: a foreign wine must still be refused by the service.
-        var id = (await world.Db.Wines.AsNoTracking().SingleAsync(w => w.Name == wineName)).Id;
+        var id = (await world.Db.Wines.AsNoTracking().SingleAsync(w => w.Catalog.Name == wineName)).Id;
         await world.TryAsync(async () => _dishes = await world.Pairing.DishesForWineAsync(id));
     }
 

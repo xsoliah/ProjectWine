@@ -110,10 +110,31 @@ export class DraftReview {
     this.busy.set(true);
     try {
       const wine = await this.api.createWine(request);
-      await this.api.acceptCapture(this.id(), { wineId: wine.id });
+      const accepted = await this.api.acceptCapture(this.id(), { wineId: wine.id });
       void this.counts.refresh();
-      this.toast.info('Wein zum Keller hinzugefügt.');
+      this.toast.info(accepted.submission && !accepted.submission.accepted
+        ? `Wein zum Keller hinzugefügt. ${accepted.submission.message}`
+        : 'Wein zum Keller hinzugefügt.');
       await this.afterSaved(wine, wine.quantity);
+    } catch (error) {
+      this.toast.error(errorMessage(error));
+    } finally {
+      this.busy.set(false);
+    }
+  }
+
+  /** Takes the matching catalog wine into the cellar; the draft's label competes with the catalog label. */
+  protected async takeFromCatalog(catalogWineId: string): Promise<void> {
+    this.busy.set(true);
+    try {
+      const added = this.bottles();
+      const wine = await this.api.addCatalogWineToCellar(catalogWineId, { quantity: added, purchasePrice: null, notes: null });
+      const accepted = await this.api.acceptCapture(this.id(), { wineId: wine.id });
+      void this.counts.refresh();
+      this.toast.info(accepted.submission && !accepted.submission.accepted
+        ? `Wein aus dem Katalog übernommen. ${accepted.submission.message}`
+        : 'Wein aus dem Katalog übernommen.');
+      await this.afterSaved(accepted, added);
     } catch (error) {
       this.toast.error(errorMessage(error));
     } finally {

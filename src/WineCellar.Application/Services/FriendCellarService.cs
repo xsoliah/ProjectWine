@@ -64,8 +64,8 @@ public class FriendCellarService(IAppDbContext db, ICurrentUser user, IFriendAcc
                    ?? throw new NotFoundException("Regal nicht gefunden.");
         var slots = rack.Slots.OrderBy(s => s.Row).ThenBy(s => s.Column)
             .Select(s => new FriendRackSlotDto(s.Row, s.Column, new FriendRackWineDto(
-                s.Wine.Id, s.Wine.Name, s.Wine.Producer, s.Wine.Vintage, s.Wine.Type,
-                s.Wine.LabelImageId is not null, s.Wine.BottleSizeMl, s.Wine.BottleForm)))
+                s.Wine.Id, s.Wine.Catalog.Name, s.Wine.Catalog.Producer, s.Wine.Catalog.Vintage, s.Wine.Catalog.Type,
+                s.Wine.Catalog.LabelImageId is not null, s.Wine.Catalog.BottleSizeMl, s.Wine.Catalog.BottleForm)))
             .ToList();
         return new FriendRackDto(rack.Id, rack.Name, rack.Height, rack.Width, slots.Count, rack.Capacity - slots.Count, slots, rack.Type, rack.BarrelSize);
     }
@@ -76,9 +76,9 @@ public class FriendCellarService(IAppDbContext db, ICurrentUser user, IFriendAcc
         await access.RequireCellarAccessAsync(userId, allowSelf: true, ct);
 
         var wines = await db.Wines.AsNoTracking()
-            .Include(w => w.Country).Include(w => w.Region)
+            
             .Where(w => w.OwnerId == userId && w.Quantity > 0)
-            .OrderBy(w => w.Name).ThenBy(w => w.Vintage)
+            .OrderBy(w => w.Catalog.Name).ThenBy(w => w.Catalog.Vintage)
             .ToListAsync(ct);
         return wines.Select(ToDto).ToList();
     }
@@ -96,9 +96,9 @@ public class FriendCellarService(IAppDbContext db, ICurrentUser user, IFriendAcc
         var wine = await FindWineAsync(userId, wineId, ct);
         var imageId = kind switch
         {
-            FriendImageKind.Label => wine.LabelImageId,
-            FriendImageKind.Back => wine.BackImageId,
-            _ => wine.BottleImageId
+            FriendImageKind.Label => wine.Catalog.LabelImageId,
+            FriendImageKind.Back => wine.Catalog.BackImageId,
+            _ => wine.Catalog.BottleImageId
         };
         return await db.StoredImages.AsNoTracking().FirstOrDefaultAsync(i => i.Id == imageId && i.OwnerId == userId, ct)
                ?? throw new NotFoundException("Bild nicht gefunden.");
@@ -119,14 +119,14 @@ public class FriendCellarService(IAppDbContext db, ICurrentUser user, IFriendAcc
     }
 
     private async Task<Wine> FindWineAsync(string userId, Guid wineId, CancellationToken ct) =>
-        await db.Wines.AsNoTracking().Include(w => w.Country).Include(w => w.Region)
+        await db.Wines.AsNoTracking()
             .FirstOrDefaultAsync(w => w.Id == wineId && w.OwnerId == userId && w.Quantity > 0, ct)
         ?? throw new NotFoundException("Wein nicht gefunden.");
 
     private static FriendWineDto ToDto(Wine w) => new(
-        w.Id, w.Name, w.Producer, w.Vintage, w.Type, w.Country?.Name, w.Region?.Name,
-        w.Grapes.OrderBy(g => g.Position).Select(g => new WineGrapeDto(g.GrapeVarietyId, g.GrapeVariety.Name, g.Percent)).ToList(),
-        w.BottleSizeMl, w.Quantity, w.DrinkFrom, w.DrinkUntil, w.DrinkPeak, w.DrinkSpread,
-        w.LabelImageId is not null, w.BackImageId is not null, w.BottleImageId is not null,
-        w.BottleForm, Capture.BottleShapeJson.Deserialize(w.BottleShapeJson));
+        w.Id, w.Catalog.Name, w.Catalog.Producer, w.Catalog.Vintage, w.Catalog.Type, w.Catalog.Country?.Name, w.Catalog.Region?.Name,
+        w.Catalog.Grapes.OrderBy(g => g.Position).Select(g => new WineGrapeDto(g.GrapeVarietyId, g.GrapeVariety.Name, g.Percent)).ToList(),
+        w.Catalog.BottleSizeMl, w.Quantity, w.Catalog.DrinkFrom, w.Catalog.DrinkUntil, w.Catalog.DrinkPeak, w.Catalog.DrinkSpread,
+        w.Catalog.LabelImageId is not null, w.Catalog.BackImageId is not null, w.Catalog.BottleImageId is not null,
+        w.Catalog.BottleForm, Capture.BottleShapeJson.Deserialize(w.Catalog.BottleShapeJson));
 }

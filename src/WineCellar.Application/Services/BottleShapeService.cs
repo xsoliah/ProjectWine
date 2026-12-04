@@ -22,8 +22,8 @@ public class BottleShapeService(
         var wine = await FindWineAsync(wineId, ct);
         var source = await LoadSourceAsync(wine, ct);
         var placement = request.Label ?? throw new DomainException("Bitte die Lage des Etiketts angeben.");
-        var analysis = bottles.Adjust(source.Data, BottleShapeJson.Deserialize(wine.BottleShapeJson),
-            CaptureService.ToOutline(request.Outline), placement, wine.Type, wine.BottleForm);
+        var analysis = bottles.Adjust(source.Data, BottleShapeJson.Deserialize(wine.Catalog.BottleShapeJson),
+            CaptureService.ToOutline(request.Outline), placement, wine.Catalog.Type, wine.Catalog.BottleForm);
         await ApplyAsync(wine, analysis, ct);
         await db.SaveChangesAsync(ct);
         return wine.ToDto();
@@ -48,9 +48,9 @@ public class BottleShapeService(
         }
 
         // The corners the user confirmed belong to the same photo and win over the agent's.
-        var corners = LabelCornersJson.Deserialize(wine.LabelCornersJson) ?? result.LabelCorners;
+        var corners = LabelCornersJson.Deserialize(wine.Catalog.LabelCornersJson) ?? result.LabelCorners;
         var sanitized = CaptureProcessor.Sanitize(result, DateTime.UtcNow.Year);
-        var analysis = bottles.Analyze(source.Data, sanitized.Bottle, corners is { } c && c.IsPlausible() ? c : null, wine.Type, wine.BottleForm);
+        var analysis = bottles.Analyze(source.Data, sanitized.Bottle, corners is { } c && c.IsPlausible() ? c : null, wine.Catalog.Type, wine.Catalog.BottleForm);
         await ApplyAsync(wine, analysis, ct);
         await captures.ConsumeQuotaAndSaveAsync(ct);
         return wine.ToDto();
@@ -58,21 +58,21 @@ public class BottleShapeService(
 
     private async Task ApplyAsync(Wine wine, BottleAnalysis analysis, CancellationToken ct)
     {
-        await images.RemoveAsync([wine.BottleImageId], ct);
-        wine.BottleImageId = analysis.Image is { } png
+        await images.RemoveAsync([wine.Catalog.BottleImageId], ct);
+        wine.Catalog.BottleImageId = analysis.Image is { } png
             ? images.AddGenerated(png, BottleImageFormat.ContentType, user.UserId).Id
             : null;
-        wine.BottleShapeJson = BottleShapeJson.Serialize(analysis.Shape);
+        wine.Catalog.BottleShapeJson = BottleShapeJson.Serialize(analysis.Shape);
     }
 
     private async Task<StoredImage> LoadSourceAsync(Wine wine, CancellationToken ct) =>
-        wine.LabelSourceImageId is { } id
+        wine.Catalog.LabelSourceImageId is { } id
             ? await images.GetAsync(id, ct)
             : throw new DomainException("Für diesen Wein ist kein Originalfoto gespeichert. Bitte zuerst ein Foto des Etiketts aufnehmen.");
 
     private async Task<Wine> FindWineAsync(Guid id, CancellationToken ct) =>
         await db.Wines
-            .Include(w => w.Country).Include(w => w.Region).Include(w => w.Slots).ThenInclude(s => s.Rack)
+            .Include(w => w.Slots).ThenInclude(s => s.Rack)
             .FirstOrDefaultAsync(w => w.Id == id && w.OwnerId == user.UserId, ct)
         ?? throw new NotFoundException("Wein nicht gefunden.");
 }

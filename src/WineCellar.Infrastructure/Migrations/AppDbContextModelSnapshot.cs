@@ -261,6 +261,123 @@ namespace WineCellar.Infrastructure.Migrations
                     b.ToTable("capture_usage", (string)null);
                 });
 
+            modelBuilder.Entity("WineCellar.Domain.CatalogWine", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("BackCornersJson")
+                        .HasMaxLength(1000)
+                        .HasColumnType("nvarchar(1000)");
+
+                    b.Property<Guid?>("BackImageId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<int?>("BackScore")
+                        .HasColumnType("int");
+
+                    b.Property<Guid?>("BackSourceImageId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("Barcode")
+                        .HasMaxLength(14)
+                        .HasColumnType("nvarchar(14)");
+
+                    b.Property<string>("BottleForm")
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
+
+                    b.Property<Guid?>("BottleImageId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("BottleShapeJson")
+                        .HasMaxLength(8000)
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("BottleSizeMl")
+                        .HasColumnType("int");
+
+                    b.Property<Guid?>("CountryId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int?>("DrinkFrom")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("DrinkPeak")
+                        .HasColumnType("int");
+
+                    b.Property<double?>("DrinkSpread")
+                        .HasColumnType("float");
+
+                    b.Property<int?>("DrinkUntil")
+                        .HasColumnType("int");
+
+                    b.Property<string>("LabelCornersJson")
+                        .HasMaxLength(1000)
+                        .HasColumnType("nvarchar(1000)");
+
+                    b.Property<Guid?>("LabelImageId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<int?>("LabelScore")
+                        .HasColumnType("int");
+
+                    b.Property<Guid?>("LabelSourceImageId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<string>("NormalizedKey")
+                        .IsRequired()
+                        .HasMaxLength(450)
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<string>("Producer")
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<Guid?>("RegionId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("Type")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
+
+                    b.Property<DateTime>("UpdatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("UpdatedBy")
+                        .HasMaxLength(450)
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<int?>("Vintage")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Barcode");
+
+                    b.HasIndex("CountryId");
+
+                    b.HasIndex("LabelImageId");
+
+                    b.HasIndex("Name");
+
+                    b.HasIndex("NormalizedKey")
+                        .IsUnique();
+
+                    b.HasIndex("RegionId");
+
+                    b.ToTable("catalog_wines", (string)null);
+                });
+
             modelBuilder.Entity("WineCellar.Domain.CellarRoom", b =>
                 {
                     b.Property<string>("OwnerId")
@@ -360,8 +477,7 @@ namespace WineCellar.Infrastructure.Migrations
 
                     b.HasKey("Id");
 
-                    b.HasIndex("OwnerId", "NormalizedName")
-                        .IsUnique();
+                    b.HasIndex("NormalizedName");
 
                     b.ToTable("countries", (string)null);
                 });
@@ -498,8 +614,7 @@ namespace WineCellar.Infrastructure.Migrations
 
                     b.HasKey("Id");
 
-                    b.HasIndex("OwnerId", "NormalizedName")
-                        .IsUnique();
+                    b.HasIndex("NormalizedName");
 
                     b.ToTable("grape_varieties", (string)null);
                 });
@@ -661,8 +776,7 @@ namespace WineCellar.Infrastructure.Migrations
 
                     b.HasIndex("ParentRegionId");
 
-                    b.HasIndex("CountryId", "NormalizedName")
-                        .IsUnique();
+                    b.HasIndex("CountryId", "NormalizedName");
 
                     b.ToTable("regions", (string)null);
                 });
@@ -705,6 +819,9 @@ namespace WineCellar.Infrastructure.Migrations
                         .HasPrecision(4, 1)
                         .HasColumnType("decimal(4,1)");
 
+                    b.Property<Guid?>("CatalogWineId")
+                        .HasColumnType("uniqueidentifier");
+
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("datetime2");
 
@@ -739,6 +856,8 @@ namespace WineCellar.Infrastructure.Migrations
                         .HasColumnType("int");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("CatalogWineId");
 
                     b.HasIndex("OwnerId", "TastedAt");
 
@@ -804,66 +923,11 @@ namespace WineCellar.Infrastructure.Migrations
                     b.Property<Guid>("Id")
                         .HasColumnType("uniqueidentifier");
 
-                    b.Property<string>("BackCornersJson")
-                        .HasMaxLength(1000)
-                        .HasColumnType("nvarchar(1000)");
-
-                    b.Property<Guid?>("BackImageId")
-                        .HasColumnType("uniqueidentifier");
-
-                    b.Property<Guid?>("BackSourceImageId")
-                        .HasColumnType("uniqueidentifier");
-
-                    b.Property<string>("Barcode")
-                        .HasMaxLength(14)
-                        .HasColumnType("nvarchar(14)");
-
-                    b.Property<string>("BottleForm")
-                        .HasMaxLength(20)
-                        .HasColumnType("nvarchar(20)");
-
-                    b.Property<Guid?>("BottleImageId")
-                        .HasColumnType("uniqueidentifier");
-
-                    b.Property<string>("BottleShapeJson")
-                        .HasMaxLength(8000)
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<int>("BottleSizeMl")
-                        .HasColumnType("int");
-
-                    b.Property<Guid?>("CountryId")
+                    b.Property<Guid>("CatalogWineId")
                         .HasColumnType("uniqueidentifier");
 
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("datetime2");
-
-                    b.Property<int?>("DrinkFrom")
-                        .HasColumnType("int");
-
-                    b.Property<int?>("DrinkPeak")
-                        .HasColumnType("int");
-
-                    b.Property<double?>("DrinkSpread")
-                        .HasColumnType("float");
-
-                    b.Property<int?>("DrinkUntil")
-                        .HasColumnType("int");
-
-                    b.Property<string>("LabelCornersJson")
-                        .HasMaxLength(1000)
-                        .HasColumnType("nvarchar(1000)");
-
-                    b.Property<Guid?>("LabelImageId")
-                        .HasColumnType("uniqueidentifier");
-
-                    b.Property<Guid?>("LabelSourceImageId")
-                        .HasColumnType("uniqueidentifier");
-
-                    b.Property<string>("Name")
-                        .IsRequired()
-                        .HasMaxLength(200)
-                        .HasColumnType("nvarchar(200)");
 
                     b.Property<string>("Notes")
                         .HasMaxLength(4000)
@@ -874,10 +938,6 @@ namespace WineCellar.Infrastructure.Migrations
                         .HasMaxLength(450)
                         .HasColumnType("nvarchar(450)");
 
-                    b.Property<string>("Producer")
-                        .HasMaxLength(200)
-                        .HasColumnType("nvarchar(200)");
-
                     b.Property<decimal?>("PurchasePrice")
                         .HasPrecision(10, 2)
                         .HasColumnType("decimal(10,2)");
@@ -885,37 +945,19 @@ namespace WineCellar.Infrastructure.Migrations
                     b.Property<int>("Quantity")
                         .HasColumnType("int");
 
-                    b.Property<Guid?>("RegionId")
-                        .HasColumnType("uniqueidentifier");
-
-                    b.Property<string>("Type")
-                        .IsRequired()
-                        .HasMaxLength(20)
-                        .HasColumnType("nvarchar(20)");
-
-                    b.Property<int?>("Vintage")
-                        .HasColumnType("int");
-
                     b.HasKey("Id");
 
-                    b.HasIndex("CountryId");
+                    b.HasIndex("CatalogWineId");
 
-                    b.HasIndex("LabelImageId");
-
-                    b.HasIndex("RegionId");
-
-                    b.HasIndex("OwnerId", "Barcode")
-                        .IsUnique()
-                        .HasFilter("[Barcode] IS NOT NULL");
-
-                    b.HasIndex("OwnerId", "Name");
+                    b.HasIndex("OwnerId", "CatalogWineId")
+                        .IsUnique();
 
                     b.ToTable("wines", (string)null);
                 });
 
             modelBuilder.Entity("WineCellar.Domain.WineGrape", b =>
                 {
-                    b.Property<Guid>("WineId")
+                    b.Property<Guid>("CatalogWineId")
                         .HasColumnType("uniqueidentifier");
 
                     b.Property<Guid>("GrapeVarietyId")
@@ -927,7 +969,7 @@ namespace WineCellar.Infrastructure.Migrations
                     b.Property<int>("Position")
                         .HasColumnType("int");
 
-                    b.HasKey("WineId", "GrapeVarietyId");
+                    b.HasKey("CatalogWineId", "GrapeVarietyId");
 
                     b.HasIndex("GrapeVarietyId");
 
@@ -1068,6 +1110,23 @@ namespace WineCellar.Infrastructure.Migrations
                         .IsRequired();
                 });
 
+            modelBuilder.Entity("WineCellar.Domain.CatalogWine", b =>
+                {
+                    b.HasOne("WineCellar.Domain.Country", "Country")
+                        .WithMany()
+                        .HasForeignKey("CountryId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("WineCellar.Domain.Region", "Region")
+                        .WithMany()
+                        .HasForeignKey("RegionId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.Navigation("Country");
+
+                    b.Navigation("Region");
+                });
+
             modelBuilder.Entity("WineCellar.Domain.CellarRoom", b =>
                 {
                     b.HasOne("WineCellar.Infrastructure.AppUser", null)
@@ -1086,15 +1145,6 @@ namespace WineCellar.Infrastructure.Migrations
                         .IsRequired();
 
                     b.Navigation("Wine");
-                });
-
-            modelBuilder.Entity("WineCellar.Domain.Country", b =>
-                {
-                    b.HasOne("WineCellar.Infrastructure.AppUser", null)
-                        .WithMany()
-                        .HasForeignKey("OwnerId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
                 });
 
             modelBuilder.Entity("WineCellar.Domain.FeedEvent", b =>
@@ -1117,15 +1167,6 @@ namespace WineCellar.Infrastructure.Migrations
                     b.HasOne("WineCellar.Infrastructure.AppUser", null)
                         .WithMany()
                         .HasForeignKey("RequesterId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-                });
-
-            modelBuilder.Entity("WineCellar.Domain.GrapeVariety", b =>
-                {
-                    b.HasOne("WineCellar.Infrastructure.AppUser", null)
-                        .WithMany()
-                        .HasForeignKey("OwnerId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
                 });
@@ -1201,6 +1242,11 @@ namespace WineCellar.Infrastructure.Migrations
 
             modelBuilder.Entity("WineCellar.Domain.Tasting", b =>
                 {
+                    b.HasOne("WineCellar.Domain.CatalogWine", null)
+                        .WithMany()
+                        .HasForeignKey("CatalogWineId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
                     b.HasOne("WineCellar.Infrastructure.AppUser", null)
                         .WithMany()
                         .HasForeignKey("OwnerId")
@@ -1236,10 +1282,11 @@ namespace WineCellar.Infrastructure.Migrations
 
             modelBuilder.Entity("WineCellar.Domain.Wine", b =>
                 {
-                    b.HasOne("WineCellar.Domain.Country", "Country")
+                    b.HasOne("WineCellar.Domain.CatalogWine", "Catalog")
                         .WithMany()
-                        .HasForeignKey("CountryId")
-                        .OnDelete(DeleteBehavior.Restrict);
+                        .HasForeignKey("CatalogWineId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
 
                     b.HasOne("WineCellar.Infrastructure.AppUser", null)
                         .WithMany()
@@ -1247,31 +1294,29 @@ namespace WineCellar.Infrastructure.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("WineCellar.Domain.Region", "Region")
-                        .WithMany()
-                        .HasForeignKey("RegionId")
-                        .OnDelete(DeleteBehavior.Restrict);
-
-                    b.Navigation("Country");
-
-                    b.Navigation("Region");
+                    b.Navigation("Catalog");
                 });
 
             modelBuilder.Entity("WineCellar.Domain.WineGrape", b =>
                 {
+                    b.HasOne("WineCellar.Domain.CatalogWine", null)
+                        .WithMany("Grapes")
+                        .HasForeignKey("CatalogWineId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
                     b.HasOne("WineCellar.Domain.GrapeVariety", "GrapeVariety")
                         .WithMany()
                         .HasForeignKey("GrapeVarietyId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("WineCellar.Domain.Wine", null)
-                        .WithMany("Grapes")
-                        .HasForeignKey("WineId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
                     b.Navigation("GrapeVariety");
+                });
+
+            modelBuilder.Entity("WineCellar.Domain.CatalogWine", b =>
+                {
+                    b.Navigation("Grapes");
                 });
 
             modelBuilder.Entity("WineCellar.Domain.Country", b =>
@@ -1291,8 +1336,6 @@ namespace WineCellar.Infrastructure.Migrations
 
             modelBuilder.Entity("WineCellar.Domain.Wine", b =>
                 {
-                    b.Navigation("Grapes");
-
                     b.Navigation("Records");
 
                     b.Navigation("Slots");

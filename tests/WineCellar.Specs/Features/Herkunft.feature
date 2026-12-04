@@ -35,12 +35,18 @@ Funktionalität: Herkunft der Weine (Länder und Regionen)
     Wenn ich unter "Frankreich" die Region "Piemont" anlege
     Dann zeigt meine Herkunftsliste "Frankreich (Piemont); Italien (Piemont)"
 
-  Szenario: Länder und Regionen anderer Nutzer sind nicht sichtbar
+  Szenario: Länder anderer Nutzer sind gemeinsam nutzbar
     Angenommen ich habe das Land "Spanien"
     Und ich bin als "ben" angemeldet
-    Dann enthält meine Länderliste nicht "Spanien"
+    Dann enthält meine Länderliste "Spanien"
     Wenn ich einem Wein "Rioja" das Land "Spanien" zuweise
-    Dann wird die Aktion abgelehnt mit "nicht gefunden"
+    Dann hat mein Wein "Rioja" das Land "Spanien"
+
+  Szenario: Kein zweites gleiches Land
+    Angenommen ich habe das Land "Österreich"
+    Und ich bin als "ben" angemeldet
+    Wenn ich einen Wein "Zweigelt" nur mit dem Landesnamen "österreich" speichere
+    Dann enthält meine Länderliste genau einmal "Österreich"
 
   Szenario: Herkunftsliste sortiert mit Regionen
     Angenommen "Österreich" hat die Regionen "Wachau" und "Burgenland"
