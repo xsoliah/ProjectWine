@@ -52,7 +52,7 @@ export function friendWineDetails(wine: FriendWine): SheetDetails {
         </p>
         @if (position(); as pos) {
           <p class="muted small">
-            @if (rackName()) { {{ rackName() }} · }Spalte {{ f.column }} von {{ rackWidth() }} · Flasche {{ pos.rank }} von {{ pos.count }}
+            @if (rackName()) { {{ rackName() }} · }{{ columnWord() }} {{ f.column }} von {{ rackWidth() }} · Flasche {{ pos.rank }} von {{ pos.count }}
           </p>
         }
         @if (wine(); as w) {
@@ -186,7 +186,10 @@ export class BottleSheet {
   readonly slot = input.required<RackSlot>();
   /** Longer details (origin, grapes, drinking window, note); null while loading or when it failed. */
   readonly wine = input<SheetDetails | null>(null);
+  /** Number of places in the bottle's row (barrel layers differ). */
   readonly rackWidth = input.required<number>();
+  /** "Spalte" in a rack, "Position" in a barrel layer. */
+  readonly columnWord = input('Spalte');
   /** Shown before the position when the rack is not obvious from the page (cellar room). */
   readonly rackName = input<string | null>(null);
   /** Rank of the bottle among the occupied slots of its row. */

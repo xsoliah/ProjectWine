@@ -1,3 +1,4 @@
+import { rackTypeLabel } from '../../core/rack-types';
 import { wineTitle } from '../../core/format';
 import { wineTypeLabel } from '../../core/labels';
 import { ListField } from '../../core/list-model';
@@ -34,6 +35,7 @@ export function rackRows(racks: readonly RackSummary[], details: ReadonlyMap<str
 export function rackFields(): ListField<RackRow>[] {
   return [
     { key: 'name', title: 'Name', type: 'string', value: (r) => r.name, column: 'default' },
+    { key: 'type', title: 'Typ', type: 'string', value: (r) => rackTypeLabel(r.type), column: 'default' },
     { key: 'height', title: 'Reihen', type: 'number', value: (r) => r.height, column: 'default' },
     { key: 'width', title: 'Spalten', type: 'number', value: (r) => r.width, column: 'default' },
     { key: 'capacity', title: 'Kapazität', type: 'number', value: (r) => r.capacity, column: 'default' },

@@ -19,6 +19,15 @@ public class Rack
     /// <summary>Number of columns (column 1 is the left column).</summary>
     public int Width { get; private set; }
 
+    /// <summary>How the rack is built (closed, open, metal, barrel).</summary>
+    public RackType Type { get; private set; } = RackType.Closed;
+
+    /// <summary>Size of a barrel; only set when <see cref="Type"/> is <see cref="RackType.Barrel"/>.</summary>
+    public BarrelSize? BarrelSize { get; private set; }
+
+    public bool IsBarrel => Type == RackType.Barrel;
+
+
     public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
 
     /// <summary>Distance of the left edge of the footprint from the left wall in cm; null = not placed in the room.</summary>
@@ -35,7 +44,20 @@ public class Rack
 
     public List<RackSlot> Slots { get; } = [];
 
-    public int Capacity => Height * Width;
+    public int Capacity => IsBarrel ? BarrelLayout.Capacity(BarrelSize!.Value) : Height * Width;
+
+    /// <summary>Width of the rack in the room in cm.</summary>
+    public int WidthCm => IsBarrel ? BarrelLayout.OuterDiameterCm(BarrelSize!.Value) : Width * CellarRoom.CellCm;
+
+    /// <summary>Height of the rack in cm.</summary>
+    public int HeightCm => IsBarrel ? BarrelLayout.OuterDiameterCm(BarrelSize!.Value) : Height * CellarRoom.CellCm;
+
+    /// <summary>Depth of the rack in the room in cm.</summary>
+    public int DepthCm => IsBarrel ? BarrelLayout.DepthCm : CellarRoom.RackDepthCm;
+
+    /// <summary>Human readable name of a slot ("Reihe 2, Spalte 3" or "oben, Lage 1, Position 2").</summary>
+    public string DescribeSlot(int row, int column) =>
+        IsBarrel ? BarrelLayout.Describe(BarrelSize!.Value, row, column) : $"Reihe {row}, Spalte {column}";
 
     public bool IsPlaced => PosX.HasValue && PosZ.HasValue && Rotation.HasValue;
 
@@ -45,8 +67,8 @@ public class Rack
     /// <summary>The floor area for the given position and rotation, using the current size.</summary>
     public Footprint FootprintAt(int x, int z, int rotation)
     {
-        var w = Width * CellarRoom.CellCm;
-        var d = CellarRoom.RackDepthCm;
+        var w = WidthCm;
+        var d = DepthCm;
         return rotation % 2 == 0 ? new Footprint(x, z, w, d) : new Footprint(x, z, d, w);
     }
 
@@ -71,8 +93,18 @@ public class Rack
         ElevationCm = 0;
     }
 
-    public void Set(string? name, int height, int width)
+    public void Set(string? name, int height, int width, RackType type = RackType.Closed, BarrelSize? barrelSize = null)
     {
+        if (!Enum.IsDefined(type)) throw new DomainException("Unbekannter Regaltyp.");
+        if (type == RackType.Barrel)
+        {
+            var size = barrelSize ?? throw new DomainException("Bitte die Größe des Weinfasses wählen.");
+            if (!Enum.IsDefined(size)) throw new DomainException("Unbekannte Fassgröße.");
+            var widths = BarrelLayout.RowWidths(size);
+            height = widths.Count;
+            width = widths.Max();
+        }
+
         var trimmed = name?.Trim() ?? string.Empty;
         if (trimmed.Length == 0) throw new DomainException("Der Name des Regals darf nicht leer sein.");
         if (trimmed.Length > MaxNameLength)
@@ -86,15 +118,26 @@ public class Rack
         NormalizedName = OriginName.Normalize(trimmed);
         Height = height;
         Width = width;
+        Type = type;
+        BarrelSize = type == RackType.Barrel ? barrelSize : null;
     }
 
-    public bool Contains(int row, int column) => row >= 1 && row <= Height && column >= 1 && column <= Width;
+    public bool Contains(int row, int column) => IsBarrel
+        ? BarrelLayout.Contains(BarrelSize!.Value, row, column)
+        : row >= 1 && row <= Height && column >= 1 && column <= Width;
+
+    /// <summary>Number of slots in a row (the same for every row except in a barrel).</summary>
+    public int RowWidth(int row) => IsBarrel
+        ? (row >= 1 && row <= Height ? BarrelLayout.RowWidths(BarrelSize!.Value)[row - 1] : 0)
+        : Width;
 
     public void EnsureContains(int row, int column)
     {
         if (!Contains(row, column))
             throw new DomainException(
-                $"Das Fach Reihe {row}, Spalte {column} liegt außerhalb des Regals „{Name}“ ({Height} × {Width}).");
+                IsBarrel
+                    ? $"Den Platz Reihe {row}, Position {column} gibt es im Weinfass „{Name}“ nicht."
+                    : $"Das Fach Reihe {row}, Spalte {column} liegt außerhalb des Regals „{Name}“ ({Height} × {Width}).");
     }
 }
 

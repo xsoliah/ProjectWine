@@ -81,6 +81,7 @@ import {
   rackAhead,
   rackDistance,
   resolveWalk,
+  rowViewPose,
   standInFront,
   startPose,
   walkDelta,
@@ -102,6 +103,8 @@ import {
   tapAction,
 } from './rack-3d-look';
 import { RackKit, RackModel } from './rack-model';
+import { FrameMaterials, buildRackFrame, frameHeight } from './rack-frame';
+import { isBarrel, rackDepthCm, rackHeightCm, rackWidthCm, rowAtHeight, rowWidth, slotCenter } from '../core/rack-types';
 import { allowsArrange } from './read-only';
 
 /** Live state of a rack being dragged in the arrange mode. */
@@ -169,6 +172,8 @@ interface RackNode {
   group: Group;
   hit: Mesh;
   instanced: InstancedMesh[];
+  /** Geometries of the type-dependent frame. */
+  disposables: { dispose(): void }[];
 }
 
 interface Walls {
@@ -234,7 +239,7 @@ type RackEntry = { status: 'loading' } | { status: 'ready'; rack: Rack } | { sta
     </button>
 
     @if (focused(); as f) {
-      <app-bottle-sheet #sheet [slot]="f.slot" [wine]="focusedDetails()" [rackWidth]="f.rack.width" [rackName]="f.rack.name"
+      <app-bottle-sheet #sheet [slot]="f.slot" [wine]="focusedDetails()" [rackWidth]="rowWidthOf(f.rack, f.slot.row)" [columnWord]="isBarrelRack(f.rack) ? 'Position' : 'Spalte'" [rackName]="f.rack.name"
         [position]="focusedPosition()" [hasPrev]="hasNeighbor('prev')" [hasNext]="hasNeighbor('next')" [readonly]="readonly()"
         [wineLink]="wineLinkFor(f.slot)" (step)="stepFocus($event)" (slotActions)="slotActions.emit({ rack: f.rack, slot: $event })"
         (closed)="clearFocus()" (wineRequested)="wineRequested.emit($event)" />
@@ -429,6 +434,9 @@ export class CellarRoom3d {
   private readonly bottleGeometry = new CylinderGeometry(BOTTLE_RADIUS, BOTTLE_RADIUS, BOTTLE_LENGTH, 14).rotateX(Math.PI / 2);
   private readonly wood = new MeshStandardMaterial({ color: '#8b5e34', roughness: 0.8 });
   private readonly backWood = new MeshStandardMaterial({ color: '#7a5230', roughness: 0.9 });
+  private readonly frameMaterials = new FrameMaterials();
+  protected readonly rowWidthOf = rowWidth;
+  protected readonly isBarrelRack = isBarrel;
   private readonly glass = new MeshStandardMaterial({ roughness: 0.25, metalness: 0, envMapIntensity: 1.2 });
   private readonly podiumMaterial = new MeshStandardMaterial({ color: '#8f8c86', roughness: 0.9 });
   private readonly hitMaterial = new MeshBasicMaterial({ visible: false });
@@ -457,6 +465,12 @@ export class CellarRoom3d {
   // ----- Walking -----
 
   private walk: WalkPose = { x: 200, z: 150, yaw: 0 };
+  /** Camera height while walking; lowered or raised to look at a pulled-out row straight on. */
+  private eyeCm = EYE_HEIGHT_CM;
+  /** Walking pose before a row was pulled out (back there when the row goes in again). */
+  private beforeRow: { pose: WalkPose; pitch: number } | null = null;
+  /** Where the camera went for the pulled-out row. */
+  private rowPose: WalkPose | null = null;
   private pitch = 0;
   /** Where the walk was left (back there when walking again). */
   private lastWalk: WalkPose | null = null;
@@ -638,7 +652,7 @@ export class CellarRoom3d {
     for (const rack of room.racks) {
       if (!rack.placement) continue;
       alive.add(rack.id);
-      const key = `${tint}|${rack.height}x${rack.width}x${rack.placement.elevationCm ?? 0}|${rack.slots.map((s) => `${s.row},${s.column},${s.type}`).join(';')}`;
+      const key = `${tint}|${rack.type ?? 'Closed'}:${rack.barrelSize ?? ''}|${rack.height}x${rack.width}x${rack.placement.elevationCm ?? 0}|${rack.slots.map((s) => `${s.row},${s.column},${s.type}`).join(';')}`;
       let node = this.nodes.get(rack.id);
       if (node?.key !== key) {
         if (node) this.removeNode(rack.id);
@@ -753,38 +767,33 @@ export class CellarRoom3d {
 
   private buildNode(rack: RoomRack, key: string, tint: GlassTint): RackNode {
     const group = new Group();
-    const w = rack.width * CELL;
-    const h = rack.height * CELL;
-    const d = RACK_DEPTH_CM * CM;
+    const w = rackWidthCm(rack) * CM;
+    const h = rackHeightCm(rack) * CM;
+    const d = rackDepthCm(rack) * CM;
     const instanced: InstancedMesh[] = [];
     const matrix = new Matrix4();
     const scale = new Vector3();
     const position = new Vector3();
 
-    const boards = new InstancedMesh(this.boxGeometry, this.wood, rack.height + 1 + rack.width + 1);
-    let index = 0;
-    for (let i = 0; i <= rack.height; i++) {
-      matrix.compose(position.set(0, i * CELL + BOARD / 2, 0), IDENTITY, scale.set(w + BOARD, BOARD, d));
-      boards.setMatrixAt(index++, matrix);
+    // The frame of the rack type, built in rack units (one cell) and centred: scaled to metres, lifted onto the floor.
+    const middle = (frameHeight(rack) * CELL) / 2;
+    const frame = buildRackFrame(rack, this.frameMaterials);
+    const frameGroup = new Group();
+    frameGroup.scale.setScalar(CELL);
+    frameGroup.position.y = middle;
+    for (const object of frame.objects) {
+      frameGroup.add(object);
+      if (object instanceof InstancedMesh) instanced.push(object);
     }
-    for (let j = 0; j <= rack.width; j++) {
-      matrix.compose(position.set(-w / 2 + j * CELL, h / 2 + BOARD / 2, 0), IDENTITY, scale.set(BOARD, h, d));
-      boards.setMatrixAt(index++, matrix);
-    }
-    instanced.push(boards);
-    group.add(boards);
-
-    const back = new Mesh(this.boxGeometry, this.backWood);
-    back.scale.set(w, h, 0.01);
-    back.position.set(0, h / 2 + BOARD / 2, -d / 2 + 0.005);
-    group.add(back);
+    group.add(frameGroup);
 
     if (rack.slots.length > 0) {
       const bottles = new InstancedMesh(this.bottleGeometry, this.glass, rack.slots.length);
       const color = new Color();
       rack.slots.forEach((slot, i) => {
-        const x = -w / 2 + (slot.column - 0.5) * CELL;
-        const y = (rack.height - slot.row + 0.5) * CELL + BOARD / 2;
+        const center = slotCenter(rack, slot.row, slot.column);
+        const x = center.x * CELL;
+        const y = middle + center.y * CELL;
         matrix.compose(position.set(x, y, d / 2 - BOTTLE_LENGTH / 2 - 0.015), IDENTITY, scale.set(1, 1, 1));
         bottles.setMatrixAt(i, matrix);
         bottles.setColorAt(i, color.set(glassColor(slot.type, tint)));
@@ -808,7 +817,7 @@ export class CellarRoom3d {
     hit.userData['rackId'] = rack.id;
     group.add(hit);
 
-    return { key, group, hit, instanced };
+    return { key, group, hit, instanced, disposables: frame.disposables };
   }
 
   private removeNode(id: string): void {
@@ -816,6 +825,7 @@ export class CellarRoom3d {
     if (!node) return;
     this.scene.remove(node.group);
     for (const mesh of node.instanced) mesh.dispose();
+    for (const item of node.disposables) item.dispose();
     this.nodes.delete(id);
   }
 
@@ -839,7 +849,7 @@ export class CellarRoom3d {
     const rack = this.room().racks.find((r) => r.id === id);
     if (!rack?.placement) return;
     const box = rect ?? footprint(rack, rack.placement);
-    const height = rack.height * CELL + BOARD;
+    const height = frameHeight(rack) * CELL;
     const edges = new EdgesGeometry(new BoxGeometry(box.w * CM + 0.04, height + 0.04, box.d * CM + 0.04));
     this.outlineMaterial.color.set(color);
     this.outline = new LineSegments(edges, this.outlineMaterial);
@@ -949,7 +959,7 @@ export class CellarRoom3d {
     const lift = (rack.placement.elevationCm ?? 0) * CM;
     rackModel.visible = true;
     rackModel.scale.setScalar(CELL);
-    rackModel.position.set((rect.x + rect.w / 2) * CM, lift + BOARD / 2 + (rack.height * CELL) / 2, (rect.z + rect.d / 2) * CM);
+    rackModel.position.set((rect.x + rect.w / 2) * CM, lift + (frameHeight(rack) * CELL) / 2, (rect.z + rect.d / 2) * CM);
     rackModel.rotation.y = -rack.placement.rotation * (Math.PI / 2);
     rackModel.updateMatrixWorld(true);
     // The simple rack stays as tap target (its hit box), only its look is replaced.
@@ -961,6 +971,7 @@ export class CellarRoom3d {
   private selectRow(rackId: string, row: number): void {
     this.clearFocus();
     this.selectedRow.set({ rackId, row });
+    this.lookAtRow(rackId, row);
     const name = this.room().racks.find((r) => r.id === rackId)?.name ?? '';
     this.announcement.set(`Reihe ${row} von „${name}“ ausgefahren.`);
     this.updateDetailSet();
@@ -970,8 +981,44 @@ export class CellarRoom3d {
     this.clearFocus();
     if (!this.selectedRow()) return;
     this.selectedRow.set(null);
+    this.leaveRow();
     this.announcement.set('Reihe eingefahren.');
     this.updateDetailSet();
+  }
+
+  /**
+   * Looks at a pulled-out row straight on: the camera goes to the height of the standing bottles (lower for low rows,
+   * higher for racks on a podium) and steps back far enough to show the whole row.
+   */
+  private lookAtRow(rackId: string, row: number): void {
+    if (!this.camera) return;
+    const view = rowViewPose(this.room(), rackId, row, WALK_FOV, this.camera.aspect);
+    if (!view) return;
+    if (!this.beforeRow) this.beforeRow = { pose: { ...this.walk }, pitch: this.pitch };
+    this.eyeCm = view.eyeCm;
+    this.rowPose = { ...view.pose };
+    if (this.view() !== 'walk') {
+      this.lastWalk = view.pose;
+      this.nextPitch = 0;
+      this.view.set('walk');
+      return;
+    }
+    this.walkTo(view.pose, 0);
+  }
+
+  /** Back to eye height (and to where one stood) when the row goes in again. */
+  private leaveRow(): void {
+    const before = this.beforeRow;
+    const rowPose = this.rowPose;
+    this.beforeRow = null;
+    this.rowPose = null;
+    if (this.eyeCm === EYE_HEIGHT_CM && !before) return;
+    this.eyeCm = EYE_HEIGHT_CM;
+    if (this.view() !== 'walk') return;
+    // Still where the row view put us: back to where one stood; walked on since: stand up where one is now.
+    const stayed = rowPose && Math.hypot(rowPose.x - this.walk.x, rowPose.z - this.walk.z) < 1;
+    if (before && stayed) this.walkTo(before.pose, before.pitch);
+    else this.walkTo(this.walk, WALK_PITCH);
   }
 
   private focusSlot(rackId: string, slot: RackSlot): void {
@@ -985,9 +1032,10 @@ export class CellarRoom3d {
     this.autoWalk = null;
     void this.loadDetails(slot.wine.id);
 
-    const { x, y } = rackModel.cellCenter(slot.row, slot.column);
+    const { x, y, zShift } = rackModel.pulledCenter(slot.row, slot.column);
     const scale = rackBottleScale(slot.wine.bottleSizeMl);
     const t = focusTarget(x, y, scale);
+    t.z += zShift;
     const target = rackModel.localToWorld(new Vector3(t.x, t.y, t.z));
     const direction = new Vector3(0, 0, 1).applyQuaternion(rackModel.quaternion);
     const distance = focusDistance(this.camera.fov, scale, FOCUS_INSET) * CELL;
@@ -1094,6 +1142,9 @@ export class CellarRoom3d {
       this.focusedDetails.set(null);
       this.savedCamera = null;
       this.selectedRow.set(null);
+      this.eyeCm = EYE_HEIGHT_CM;
+      this.beforeRow = null;
+      this.rowPose = null;
       this.showOutline(this.selectedId(), COLOR_SELECTED);
       if (first) this.fitCamera(true);
       else this.flyToOverview();
@@ -1111,7 +1162,7 @@ export class CellarRoom3d {
 
   /** Camera of the current walking pose. */
   private walkCamera(): CameraState {
-    const position = new Vector3(this.walk.x * CM, EYE_HEIGHT_CM * CM, this.walk.z * CM);
+    const position = new Vector3(this.walk.x * CM, this.eyeCm * CM, this.walk.z * CM);
     const quaternion = new Quaternion().setFromEuler(new Object3D().rotation.set(this.pitch, this.walk.yaw, 0, 'YXZ'));
     return { position, quaternion, inset: 0, fov: WALK_FOV };
   }
@@ -1637,9 +1688,7 @@ export class CellarRoom3d {
     const hit = this.raycaster.intersectObject(node.hit, false)[0];
     if (!hit) return null;
     const local = node.group.worldToLocal(hit.point.clone());
-    const fromBottom = Math.floor((local.y - BOARD / 2) / CELL);
-    const row = rack.height - fromBottom;
-    return row >= 1 && row <= rack.height ? row : null;
+    return rowAtHeight(rack, (local.y - (frameHeight(rack) * CELL) / 2) / CELL);
   }
 
   private readonly onPointerCancel = (event: PointerEvent) => {
@@ -1705,6 +1754,7 @@ export class CellarRoom3d {
     for (const id of [...this.nodes.keys()]) this.removeNode(id);
     this.clearWalls();
     this.showOutline(null, COLOR_SELECTED);
+    this.frameMaterials.dispose();
     for (const item of [this.boxGeometry, this.bottleGeometry, this.decalGeometry, this.wood, this.backWood, this.glass, this.podiumMaterial, this.hitMaterial, this.outlineMaterial, this.decalMaterial]) {
       item.dispose();
     }

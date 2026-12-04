@@ -12,6 +12,7 @@ import {
   slotAt,
   webglAvailable,
 } from '../../core/racks';
+import { isBarrel, rackTypeLabel, rowName, rowWidth, sizeText, slotName } from '../../core/rack-types';
 import { StorageService } from '../../core/storage.service';
 import { ToastService } from '../../core/toast.service';
 import { ConsumeDialog } from '../../shared/consume-dialog';
@@ -137,13 +138,53 @@ export class RackDetail {
     return rack ? slotAt(rack, row, column) : null;
   }
 
+  /** "Reihe 2, Spalte 3" or, in a barrel, "oben, Lage 1, Position 2". */
+  protected slotName(row: number, column: number): string {
+    const rack = this.rack();
+    return rack ? slotName(rack, row, column) : `Reihe ${row}, Spalte ${column}`;
+  }
+
+  protected rowName(row: number): string {
+    const rack = this.rack();
+    return rack ? rowName(rack, row) : `Reihe ${row}`;
+  }
+
+  protected rowWidth(row: number): number {
+    const rack = this.rack();
+    return rack ? rowWidth(rack, row) : 0;
+  }
+
+  protected readonly barrel = computed(() => {
+    const rack = this.rack();
+    return !!rack && isBarrel(rack);
+  });
+
+  protected readonly sizeText = computed(() => {
+    const rack = this.rack();
+    if (!rack) return '';
+    return isBarrel(rack) ? sizeText(rack) : `${rackTypeLabel(rack.type)} · ${sizeText(rack)}`;
+  });
+
+  /** Barrel layers as rows of their own length; `shelfBefore` marks the first layer under the shelf board. */
+  protected readonly barrelRows = computed(() => {
+    const rack = this.rack();
+    if (!rack || !isBarrel(rack)) return [];
+    const half = rack.height / 2;
+    return Array.from({ length: rack.height }, (_, i) => ({
+      row: i + 1,
+      name: rowName(rack, i + 1),
+      shelfBefore: i === half,
+      columns: Array.from({ length: rowWidth(rack, i + 1) }, (_, c) => c + 1),
+    }));
+  });
+
   protected wineLabel(slot: RackSlot): string {
     return wineTitle(slot.wine);
   }
 
   protected cellLabel(row: number, column: number): string {
     const slot = this.slotAt(row, column);
-    return `Reihe ${row}, Spalte ${column}: ${slot ? wineTitle(slot.wine) : 'frei'}`;
+    return `${this.slotName(row, column)}: ${slot ? wineTitle(slot.wine) : 'frei'}`;
   }
 
   protected setView(view: View): void {
@@ -231,13 +272,13 @@ export class RackDetail {
     if (moving) {
       if (slot?.id === moving.slot.id) return;
       if (slot) {
-        this.toast.error(`Reihe ${row}, Spalte ${column} ist bereits belegt. Bitte ein freies Fach wählen.`);
+        this.toast.error(`${this.slotName(row, column)} ist bereits belegt. Bitte ein freies Fach wählen.`);
         return;
       }
       await this.run(async () => {
         this.rack.set(await this.api.moveBottle(moving.slot.id, rack.id, row, column));
         this.moving.set(null);
-        this.toast.info(`Umgelagert nach Reihe ${row}, Spalte ${column}.`);
+        this.toast.info(`Umgelagert nach ${this.slotName(row, column)}.`);
         void this.loadRacks();
       });
       return;
@@ -259,7 +300,7 @@ export class RackDetail {
     await this.run(async () => {
       this.rack.set(await this.api.placeBottle(rack.id, wine.id, row, column));
       this.active.set(null);
-      this.toast.info(`„${wine.name}“ in Reihe ${row}, Spalte ${column} eingelagert.`);
+      this.toast.info(`„${wine.name}“ in ${this.slotName(row, column)} eingelagert.`);
       void this.loadRacks();
       if (this.placing()?.id === wine.id) {
         const updated = await this.api.getWine(wine.id);
@@ -287,7 +328,7 @@ export class RackDetail {
   }
 
   protected startConsume(slot: RackSlot): void {
-    this.consuming.set({ slot, label: `${this.rack()?.name} – Reihe ${slot.row}, Spalte ${slot.column}` });
+    this.consuming.set({ slot, label: `${this.rack()?.name} – ${this.slotName(slot.row, slot.column)}` });
     this.active.set(null);
   }
 

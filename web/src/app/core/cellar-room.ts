@@ -1,4 +1,6 @@
 import { WineType } from './models';
+import { RackShape, rackDepthCm, rackHeightCm, rackWidthCm } from './rack-types';
+import { BarrelSize, RackType } from './rack-types';
 
 /** One slot is 12 x 12 cm, a rack is 38 cm deep (same rules as the server). */
 export const CELL_CM = 12;
@@ -31,6 +33,8 @@ export interface RoomRack {
   name: string;
   height: number;
   width: number;
+  type?: RackType;
+  barrelSize?: BarrelSize | null;
   occupied: number;
   free: number;
   placement: RackPlacement | null;
@@ -64,9 +68,10 @@ export interface RoomSize {
 }
 
 /** Floor area of a rack at the given placement (min corner plus size, depending on the rotation). */
-export function footprint(rack: { width: number }, p: RackPlacement): Rect {
-  const w = rack.width * CELL_CM;
-  return p.rotation % 2 === 0 ? { x: p.x, z: p.z, w, d: RACK_DEPTH_CM } : { x: p.x, z: p.z, w: RACK_DEPTH_CM, d: w };
+export function footprint(rack: RackShape, p: RackPlacement): Rect {
+  const w = rackWidthCm(rack);
+  const d = rackDepthCm(rack);
+  return p.rotation % 2 === 0 ? { x: p.x, z: p.z, w, d } : { x: p.x, z: p.z, w: d, d: w };
 }
 
 /** Whether two areas share more than an edge (touching is allowed). */
@@ -94,7 +99,7 @@ export function checkFit(room: RoomSize, rack: RoomRack, p: RackPlacement, all: 
 }
 
 /** Turns the rack by 90° around its centre (the centre is rounded to whole cm). */
-export function rotateAround(rack: { width: number }, p: RackPlacement): RackPlacement {
+export function rotateAround(rack: RackShape, p: RackPlacement): RackPlacement {
   const before = footprint(rack, p);
   const rotation = (p.rotation + 1) % 4;
   const after = footprint(rack, { ...p, rotation });
@@ -207,8 +212,8 @@ export function projectToWall(room: RoomSize, point: { x: number; z: number }, t
 }
 
 /** Whether the rack, lifted by `elevationCm`, still fits under the ceiling (no check at 0, like the server). */
-export function checkHeight(roomHeightCm: number, rack: { name: string; height: number }, elevationCm: number): FitResult {
-  if (elevationCm > 0 && elevationCm + rack.height * CELL_CM > roomHeightCm) {
+export function checkHeight(roomHeightCm: number, rack: RackShape & { name: string }, elevationCm: number): FitResult {
+  if (elevationCm > 0 && elevationCm + rackHeightCm(rack) > roomHeightCm) {
     return { ok: false, reason: `„${rack.name}“ passt auf ${elevationCm} cm Höhe nicht unter die Decke.` };
   }
   return { ok: true };

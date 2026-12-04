@@ -32,7 +32,8 @@ public class PlacementSuggestionService(IAppDbContext db, ICurrentUser user)
 
         var planned = racks
             .Select(r => new PlacementRack(r.Id, r.Name, r.Height, r.Width,
-                r.Slots.ToDictionary(s => (s.Row, s.Column), s => PlacementWine.From(s.Wine))))
+                r.Slots.ToDictionary(s => (s.Row, s.Column), s => PlacementWine.From(s.Wine)),
+                r.IsBarrel ? Enumerable.Range(1, r.Height).Select(r.RowWidth).ToList() : null))
             .ToList();
 
         return PlacementPlanner.Plan(PlacementWine.From(wine), planned, requested);
@@ -63,7 +64,14 @@ public sealed record PlacementRack(
     string Name,
     int Height,
     int Width,
-    IReadOnlyDictionary<(int Row, int Column), PlacementWine> Occupied);
+    IReadOnlyDictionary<(int Row, int Column), PlacementWine> Occupied,
+    IReadOnlyList<int>? RowWidths = null)
+{
+    /// <summary>Slots in a row: Width, or the width of that layer in a barrel.</summary>
+    public int RowWidth(int row) => RowWidths is null ? Width : row >= 1 && row <= RowWidths.Count ? RowWidths[row - 1] : 0;
+
+    public int Capacity => RowWidths?.Sum() ?? Height * Width;
+}
 
 /// <summary>Why two wines count as similar - the strongest shared trait, in ranking order.</summary>
 public enum SimilarityKind { None, Window, Type, Country, Region, Producer, SameWine }
@@ -127,7 +135,7 @@ public static class PlacementPlanner
     {
         public PlacementRack Rack { get; } = rack;
         public Dictionary<(int Row, int Column), PlacementWine> Cells { get; } = new(rack.Occupied);
-        public int Free => Rack.Height * Rack.Width - Cells.Count;
+        public int Free => Rack.Capacity - Cells.Count;
     }
 
     /// <summary>Value of one free slot from its neighbours; also names the wine that mattered most.</summary>
@@ -212,7 +220,7 @@ public static class PlacementPlanner
         foreach (var grid in grids)
         {
             for (var row = 1; row <= grid.Rack.Height; row++)
-            for (var start = 1; start + length - 1 <= grid.Rack.Width; start++)
+            for (var start = 1; start + length - 1 <= grid.Rack.RowWidth(row); start++)
             {
                 if (!IsFree(grid, row, start, length)) continue;
                 var scores = Enumerable.Range(start, length).Select(c => Score(grid, wine, row, c)).ToList();
@@ -248,7 +256,7 @@ public static class PlacementPlanner
         for (var row = 1; row <= grid.Rack.Height; row++)
         {
             var run = 0;
-            for (var column = 1; column <= grid.Rack.Width; column++)
+            for (var column = 1; column <= grid.Rack.RowWidth(row); column++)
             {
                 run = grid.Cells.ContainsKey((row, column)) ? 0 : run + 1;
                 longest = Math.Max(longest, run);

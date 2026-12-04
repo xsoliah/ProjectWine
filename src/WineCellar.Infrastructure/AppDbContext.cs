@@ -143,6 +143,8 @@ public class AppDbContext(DbContextOptions<AppDbContext> options)
             e.Property(x => x.Name).IsRequired().HasMaxLength(Rack.MaxNameLength);
             e.Property(x => x.NormalizedName).IsRequired().HasMaxLength(Rack.MaxNameLength);
             e.Ignore(x => x.Capacity);
+            e.Property(x => x.Type).HasConversion<string>().HasMaxLength(20);
+            e.Property(x => x.BarrelSize).HasConversion<string>().HasMaxLength(20);
             e.HasIndex(x => new { x.OwnerId, x.NormalizedName }).IsUnique();
             e.HasOne<AppUser>().WithMany().HasForeignKey(x => x.OwnerId).OnDelete(DeleteBehavior.Cascade);
             // Deleting a rack frees its slots; the wines stay (their bottles are then not placed).

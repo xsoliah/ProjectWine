@@ -1,4 +1,5 @@
 import { Rack, RackSlot, RackSummary, SlotLocation } from './models';
+import { RackShape, rowWidth } from './rack-types';
 
 /** Storage key of the rack opened last (used by "In 3D ansehen" in the cellar list). */
 export const LAST_RACK_KEY = 'lastRackId';
@@ -24,8 +25,8 @@ export interface RowEntry {
 }
 
 /** All slots of one row from left to right, free ones with `slot: null`. */
-export function rowEntries(rack: Pick<Rack, 'width' | 'slots'>, row: number): RowEntry[] {
-  return Array.from({ length: rack.width }, (_, i) => ({
+export function rowEntries(rack: RackShape & Pick<Rack, 'slots'>, row: number): RowEntry[] {
+  return Array.from({ length: rowWidth(rack, row) }, (_, i) => ({
     column: i + 1,
     slot: rack.slots.find((s) => s.row === row && s.column === i + 1) ?? null,
   }));

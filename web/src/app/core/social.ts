@@ -1,3 +1,4 @@
+import { BarrelSize, RackType, capacityOf } from './rack-types';
 import { BottleForm, BottleShape, Rack, RackSlot, WineType } from './models';
 import { CellarRoom } from './cellar-room';
 import { friendImagePath } from '../shared/read-only';
@@ -109,6 +110,8 @@ export interface FriendRack {
   name: string;
   height: number;
   width: number;
+  type?: RackType;
+  barrelSize?: BarrelSize | null;
   occupied: number;
   free: number;
   slots: { row: number; column: number; wine: FriendRackWine }[];
@@ -230,7 +233,9 @@ export function toRack(userId: string, rack: FriendRack): Rack {
     name: rack.name,
     height: rack.height,
     width: rack.width,
-    capacity: rack.height * rack.width,
+    capacity: capacityOf(rack),
+    type: rack.type,
+    barrelSize: rack.barrelSize,
     occupied: rack.occupied,
     free: rack.free,
     slots,
