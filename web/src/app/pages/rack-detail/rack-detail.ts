@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, ElementRef, computed, effect, inject, input, signal, viewChild } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, effect, inject, input, signal, viewChild } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { ApiService } from '../../core/api.service';
 import { errorMessage } from '../../core/errors';
@@ -17,6 +17,7 @@ import { ToastService } from '../../core/toast.service';
 import { ConsumeDialog } from '../../shared/consume-dialog';
 import { Icon } from '../../shared/icon';
 import { Modal } from '../../shared/modal';
+import { BottleSheet, wineDetails } from '../../shared/bottle-sheet';
 import { Rack3d } from '../../shared/rack-3d';
 import { focusKeyAction, neighborSlot, rowPosition } from '../../shared/rack-3d-look';
 import { TypeBadge } from '../../shared/type-badge';
@@ -30,7 +31,7 @@ type View = 'grid' | '3d';
  */
 @Component({
   selector: 'app-rack-detail',
-  imports: [RouterLink, Icon, Modal, TypeBadge, ConsumeDialog, Rack3d],
+  imports: [RouterLink, Icon, Modal, TypeBadge, ConsumeDialog, Rack3d, BottleSheet],
   host: { '(document:keydown)': 'onKey($event)' },
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './rack-detail.html',
@@ -78,6 +79,10 @@ export class RackDetail {
   });
   /** Full wine of the focused bottle (origin, grapes, drinking window, note); loaded after the zoom starts. */
   protected readonly focusedWine = signal<Wine | null>(null);
+  protected readonly focusedDetails = computed(() => {
+    const wine = this.focusedWine();
+    return wine ? wineDetails(wine) : null;
+  });
   protected readonly focusedPosition = computed(() => {
     const rack = this.rack();
     const slot = this.focusedSlot();
@@ -86,7 +91,7 @@ export class RackDetail {
   protected readonly hasPrev = computed(() => this.neighbor('prev') !== null);
   protected readonly hasNext = computed(() => this.neighbor('next') !== null);
   private readonly wineRequest = new LatestRequest();
-  private readonly sheetTitle = viewChild<ElementRef<HTMLElement>>('sheetTitle');
+  private readonly sheet = viewChild<BottleSheet>('sheet');
 
   protected readonly rows = computed(() => {
     const rack = this.rack();
@@ -178,7 +183,7 @@ export class RackDetail {
     this.focusedId.set(slot.id);
     void this.loadFocusedWine(slot.wine.id);
     // Opening the sheet moves the keyboard focus to its heading; moving between bottles keeps it on the pressed button.
-    if (opening) setTimeout(() => this.sheetTitle()?.nativeElement.focus());
+    if (opening) setTimeout(() => this.sheet()?.focusTitle());
   }
 
   protected clearFocus(): void {

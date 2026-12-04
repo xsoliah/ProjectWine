@@ -208,6 +208,15 @@ zwischen beiden um) sowie das Nutzerprofil (`/users/:id`) sind neu; die Einstell
   (SQL Server erlaubt nur einen Kaskadenpfad, daher kaskadiert nur die Anfragenden-Seite der Freundschaft).
 - **Migration:** `AddSocialFeatures` ist rein additiv (Tabellen `user_profiles`, `friendships`, `feed_events`).
 
+## Kellerraum begehen
+
+Die 3D-Ansicht unter **Kellerraum** hat oben links einen Umschalter **Übersicht / Begehen**:
+
+- **Übersicht:** der ganze Raum von schräg oben (Drehen, Zoomen); ein Tipp auf ein Regal (oder in der Regalliste) wechselt zu „Begehen“ und stellt die Kamera vor dieses Regal.
+- **Begehen:** Ego-Perspektive auf 1,60 m Augenhöhe. Gehen mit **W/A/S/D** oder den **Pfeiltasten**, Umsehen durch **Ziehen** mit der Maus; ein **Klick auf den Boden** geht dorthin. Auf Touch-Geräten unten links ein **Joystick**, Umsehen durch Wischen. Wände und Regale halten 25 cm Abstand, man gleitet an ihnen entlang.
+- **Regale aus der Nähe** (bis 3 m) zeigen Flaschen wie in der Regal-Einzelansicht: ein Tipp auf ein Fach fährt die Reihe aus („Reihe einfahren“, Escape oder Tipp ins Leere fährt sie ein), ein Tipp auf eine ausgefahrene Flasche zoomt sie mit Weinbeschreibung, Vor/Zurück-Blättern, **Fach-Aktionen** (Trinken/Verkaufen/Verschenken, Aus dem Fach nehmen, Im Regal öffnen) und „Zum Wein“. Ein fernes Regal antippen geht davor.
+- Im Keller eines Freundes funktioniert „Begehen“ genauso, nur ohne Fach-Aktionen. Mit „Bewegung reduzieren“ springt die Kamera statt zu fliegen.
+
 ## Einlagerungsvorschlag
 
 Nach dem Anlegen eines Weins (Barcode, Foto oder von Hand) und nach „Flaschen hinzufügen“ bietet die App den Schritt

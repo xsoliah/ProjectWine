@@ -17,6 +17,7 @@ import {
 import { ToastService } from '../../core/toast.service';
 import { hasWebGl } from '../../core/webgl';
 import { Bottle3d } from '../../shared/bottle-3d';
+import { SheetDetails, friendWineDetails } from '../../shared/bottle-sheet';
 import { CellarRoom3d } from '../../shared/cellar-room-3d';
 import { Rack3d } from '../../shared/rack-3d';
 import { TypeBadge } from '../../shared/type-badge';
@@ -167,14 +168,15 @@ import { TypeBadge } from '../../shared/type-badge';
                 <div class="stage">
                   @defer (on immediate) {
                     <app-cellar-room-3d [room]="c.room" [readonly]="true" [selectedId]="openRackId()"
-                      (rackTapped)="openRack($event)" (contextLost)="can3d.set(false)" />
+                      [rackLoader]="loadFriendRack" [detailsLoader]="loadFriendDetails"
+                      (rackTapped)="openRack($event)" (wineRequested)="showWine($event)" (contextLost)="can3d.set(false)" />
                   } @loading (minimum 200ms) {
                     <p class="muted" role="status">3D-Ansicht wird geladen …</p>
                   } @error {
                     <p class="banner error" role="alert">Die 3D-Ansicht konnte nicht geladen werden.</p>
                   }
                 </div>
-                <p class="muted small">Ein Regal antippen zeigt seine Fächer.</p>
+                <p class="muted small">Ein Regal antippen zeigt seine Fächer. Mit „Begehen“ kannst du durch den Keller gehen.</p>
               </section>
             }
 
@@ -285,6 +287,9 @@ export class UserProfile {
   protected readonly error = signal<string | null>(null);
   protected readonly can3d = signal(hasWebGl());
   protected readonly hasCellar = computed(() => this.view()?.cellarShared === true);
+  protected readonly loadFriendRack = async (rackId: string): Promise<Rack> => toRack(this.id(), await this.api.getFriendRack(this.id(), rackId));
+  protected readonly loadFriendDetails = async (wineId: string): Promise<SheetDetails> =>
+    friendWineDetails(await this.api.getFriendWine(this.id(), wineId));
 
   constructor() {
     effect(() => {

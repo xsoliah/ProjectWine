@@ -112,3 +112,18 @@
 .info h2 {
   margin: 0 0 var(--space-1);
 }
+
+/* Slot actions of a bottle zoomed in the room */
+
+.slot-wine {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-1);
+  padding-left: var(--space-3);
+  border-left: 5px solid var(--type-color);
+}
+
+.slot-actions {
+  display: grid;
+  gap: var(--space-2);
+}
