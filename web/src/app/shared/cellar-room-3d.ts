@@ -857,15 +857,16 @@ export class CellarRoom3d {
   /** Walls between the camera and the middle of the room become see-through (overview only; walking, all are solid). */
   private updateWalls(): void {
     if (!this.walls || !this.camera) return;
-    const walking = this.view() === 'walk';
+    // While walking and during every camera flight a wall turns see-through only once the camera is outside it, so
+    // flying out of the room back to the overview does not open a side wall on the way.
+    const strict = this.view() === 'walk' || this.cameraMove !== null;
     const { widthCm, depthCm } = this.roomSize;
     const fromCenter = this.camera.position.clone().sub(new Vector3((widthCm * CM) / 2, 0, (depthCm * CM) / 2));
     for (const { mesh, outward } of this.walls.meshes) {
       const material = mesh.material as MeshStandardMaterial;
-      // Overview: walls on the camera side see-through. Walking: a wall stays see-through while the camera is still
-      // outside it (flying in from the overview) and becomes solid once the camera is inside the room.
+      // Overview at rest: walls on the camera side see-through. Otherwise only while the camera is outside the wall.
       const half = Math.abs(outward.x) > 0.5 ? (widthCm * CM) / 2 : (depthCm * CM) / 2;
-      const facing = fromCenter.dot(outward) > (walking ? half : 0);
+      const facing = fromCenter.dot(outward) > (strict ? half : 0);
       material.opacity = facing ? 0.1 : 1;
       material.depthWrite = !facing;
     }
@@ -1177,6 +1178,7 @@ export class CellarRoom3d {
     });
     if (t >= 1) {
       this.cameraMove = null;
+      this.updateWalls();
       move.done?.();
     }
   }
