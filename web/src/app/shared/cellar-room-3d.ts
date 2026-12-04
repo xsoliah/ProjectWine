@@ -917,7 +917,7 @@ export class CellarRoom3d {
         rackModel.dispose();
         this.models.delete(id);
         const node = this.nodes.get(id);
-        if (node) node.group.visible = true;
+        if (node) for (const child of node.group.children) child.visible = true;
       }
     }
     for (const id of this.detailIds) {
