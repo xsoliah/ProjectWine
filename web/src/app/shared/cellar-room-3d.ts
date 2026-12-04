@@ -862,7 +862,10 @@ export class CellarRoom3d {
     const fromCenter = this.camera.position.clone().sub(new Vector3((widthCm * CM) / 2, 0, (depthCm * CM) / 2));
     for (const { mesh, outward } of this.walls.meshes) {
       const material = mesh.material as MeshStandardMaterial;
-      const facing = !walking && fromCenter.dot(outward) > 0;
+      // Overview: walls on the camera side see-through. Walking: a wall stays see-through while the camera is still
+      // outside it (flying in from the overview) and becomes solid once the camera is inside the room.
+      const half = Math.abs(outward.x) > 0.5 ? (widthCm * CM) / 2 : (depthCm * CM) / 2;
+      const facing = fromCenter.dot(outward) > (walking ? half : 0);
       material.opacity = facing ? 0.1 : 1;
       material.depthWrite = !facing;
     }
