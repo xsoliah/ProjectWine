@@ -49,7 +49,7 @@ public class StatisticsService(IAppDbContext db, ICurrentUser user)
         if (countryId is { } cid)
         {
             var country = await db.Countries.AsNoTracking()
-                              .FirstOrDefaultAsync(c => c.Id == cid && c.OwnerId == user.UserId, ct)
+                              .FirstOrDefaultAsync(c => c.Id == cid, ct)
                           ?? throw new NotFoundException("Land nicht gefunden.");
             drillCountry = new OriginRefDto(country.Id, country.Name);
             wines = wines.Where(w => w.CountryId == cid).ToList();

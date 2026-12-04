@@ -49,14 +49,14 @@ Funktionalität: Verkostungsbuch
       | Bewertung | 5,3       |
     Dann wird die Aktion abgelehnt mit "Bewertung"
 
-  Szenario: Rebsorte eines anderen Nutzers
+  Szenario: Rebsorte eines anderen Nutzers ist nutzbar
     Angenommen ich habe die Rebsorte "Furmint"
     Und ich bin als "ben" angemeldet
     Wenn ich eine Verkostung speichere:
       | Feld      | Wert     |
       | Name      | Tokajer  |
       | Rebsorten | Furmint  |
-    Dann wird die Aktion abgelehnt mit "nicht gefunden"
+    Dann zeigt der Eintrag "Tokajer" die Rebsorten "Furmint"
 
   Szenario: Bewertung Hammer zählt als höchste Stufe
     Wenn ich eine Verkostung speichere:

@@ -107,7 +107,7 @@ public class CaptureService(
             null, result?.Country?.Value, result?.Country?.Value is null ? null : result.Region?.Value, create: false, ct);
         Guid? countryId = resolved.Country?.Id, regionId = resolved.Region?.Id;
 
-        var ownGrapes = await db.GrapeVarieties.Where(g => g.OwnerId == user.UserId)
+        var ownGrapes = await db.GrapeVarieties
             .Select(g => new { g.Id, g.NormalizedName }).ToListAsync(ct);
         var grapes = (result?.Grapes ?? [])
             .Select(g => new CaptureGrapeDto(g.Name, g.Percent, g.Source,

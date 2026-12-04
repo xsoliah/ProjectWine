@@ -9,12 +9,10 @@ public class GrapeService(IAppDbContext db, ICurrentUser user)
     public async Task<IReadOnlyList<GrapeVarietyDto>> ListAsync(CancellationToken ct = default)
     {
         var grapes = await db.GrapeVarieties.AsNoTracking()
-            .Where(g => g.OwnerId == user.UserId)
             .ToListAsync(ct);
 
         // Counts include wines that are only left in the archive: they still reference the grape.
         var usage = await db.WineGrapes
-            .Where(wg => wg.GrapeVariety.OwnerId == user.UserId)
             .GroupBy(wg => wg.GrapeVarietyId)
             .Select(g => new { Id = g.Key, Count = g.Count() })
             .ToDictionaryAsync(x => x.Id, x => x.Count, ct);
@@ -67,17 +65,17 @@ public class GrapeService(IAppDbContext db, ICurrentUser user)
         var source = await FindAsync(sourceId, ct);
         var target = await FindAsync(targetId, ct);
 
-        var wines = await db.Wines
-            .Where(w => w.OwnerId == user.UserId && w.Catalog.Grapes.Any(g => g.GrapeVarietyId == sourceId))
+        var wines = await db.CatalogWines
+            .Where(w => w.Grapes.Any(g => g.GrapeVarietyId == sourceId))
             .ToListAsync(ct);
 
         foreach (var wine in wines)
         {
-            wine.Catalog.SetGrapes(MergeShares(wine.Catalog.Grapes.Select(g => (g.GrapeVarietyId, g.Position, g.Percent)), sourceId, targetId));
+            wine.SetGrapes(MergeShares(wine.Grapes.Select(g => (g.GrapeVarietyId, g.Position, g.Percent)), sourceId, targetId));
         }
 
         var tastings = await db.Tastings
-            .Where(t => t.OwnerId == user.UserId && t.Grapes.Any(g => g.GrapeVarietyId == sourceId))
+            .Where(t => t.Grapes.Any(g => g.GrapeVarietyId == sourceId))
             .ToListAsync(ct);
         foreach (var tasting in tastings)
         {
@@ -132,13 +130,13 @@ public class GrapeService(IAppDbContext db, ICurrentUser user)
         + await db.TastingGrapes.CountAsync(tg => tg.GrapeVarietyId == id, ct);
 
     private async Task<GrapeVariety> FindAsync(Guid id, CancellationToken ct) =>
-        await db.GrapeVarieties.FirstOrDefaultAsync(g => g.Id == id && g.OwnerId == user.UserId, ct)
+        await db.GrapeVarieties.FirstOrDefaultAsync(g => g.Id == id, ct)
         ?? throw new NotFoundException("Rebsorte nicht gefunden.");
 
     private async Task EnsureNameFreeAsync(GrapeVariety grape, Guid? exceptId, CancellationToken ct)
     {
         var taken = await db.GrapeVarieties.AnyAsync(
-            g => g.OwnerId == user.UserId && g.NormalizedName == grape.NormalizedName && g.Id != exceptId, ct);
+            g => g.NormalizedName == grape.NormalizedName && g.Id != exceptId, ct);
         if (taken) throw new ConflictException($"Die Rebsorte „{grape.Name}“ gibt es bereits.");
     }
 }

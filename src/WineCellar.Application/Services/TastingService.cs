@@ -134,7 +134,7 @@ public class TastingService(
         var requested = request.Grapes ?? [];
         var ids = requested.Select(g => g.GrapeId).Distinct().ToList();
         var own = await db.GrapeVarieties
-            .Where(g => g.OwnerId == user.UserId && ids.Contains(g.Id))
+            .Where(g => ids.Contains(g.Id))
             .ToDictionaryAsync(g => g.Id, ct);
         if (own.Count != ids.Count) throw new NotFoundException("Rebsorte nicht gefunden.");
 

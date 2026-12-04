@@ -357,14 +357,14 @@ namespace WineCellar.Specs.Features
             await this.ScenarioCleanupAsync();
         }
         
-        [Xunit.SkippableFactAttribute(DisplayName="Rebsorte eines anderen Nutzers")]
+        [Xunit.SkippableFactAttribute(DisplayName="Rebsorte eines anderen Nutzers ist nutzbar")]
         [Xunit.TraitAttribute("FeatureTitle", "Verkostungsbuch")]
-        [Xunit.TraitAttribute("Description", "Rebsorte eines anderen Nutzers")]
-        public async global::System.Threading.Tasks.Task RebsorteEinesAnderenNutzers()
+        [Xunit.TraitAttribute("Description", "Rebsorte eines anderen Nutzers ist nutzbar")]
+        public async global::System.Threading.Tasks.Task RebsorteEinesAnderenNutzersIstNutzbar()
         {
             string[] tagsOfScenario = ((string[])(null));
             global::System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new global::System.Collections.Specialized.OrderedDictionary();
-            global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Rebsorte eines anderen Nutzers", null, tagsOfScenario, argumentsOfScenario, featureTags);
+            global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Rebsorte eines anderen Nutzers ist nutzbar", null, tagsOfScenario, argumentsOfScenario, featureTags);
 #line 52
   this.ScenarioInitialize(scenarioInfo);
 #line hidden
@@ -397,7 +397,7 @@ namespace WineCellar.Specs.Features
     await testRunner.WhenAsync("ich eine Verkostung speichere:", ((string)(null)), table96, "Wenn ");
 #line hidden
 #line 59
-    await testRunner.ThenAsync("wird die Aktion abgelehnt mit \"nicht gefunden\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Dann ");
+    await testRunner.ThenAsync("zeigt der Eintrag \"Tokajer\" die Rebsorten \"Furmint\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Dann ");
 #line hidden
             }
             await this.ScenarioCleanupAsync();

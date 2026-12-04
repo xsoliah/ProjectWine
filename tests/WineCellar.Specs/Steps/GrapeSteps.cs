@@ -79,6 +79,13 @@ public partial class GrapeSteps(TestWorld world)
     public async Task ThenListed(string name) =>
         Assert.Contains(await world.Grapes.ListAsync(), g => g.Name == name);
 
+    [Then(@"hat mein Wein ""([^""]*)"" die Rebsorte ""([^""]*)""")]
+    public async Task ThenWineHasGrape(string wine, string grape)
+    {
+        Assert.Null(world.LastError);
+        Assert.Contains((await world.FindWineAsync(wine)).Grapes, g => g.Name == grape);
+    }
+
     [Then(@"zeigt meine Rebsortenliste ""([^""]*)""")]
     public async Task ThenList(string expected) =>
         Assert.Equal(expected, string.Join(", ", (await world.Grapes.ListAsync()).Select(g => $"{g.Name} ({g.WineCount})")));

@@ -147,6 +147,13 @@ public class TastingSteps(TestWorld world)
         AssertDetails(t, vintage, alcohol, rating);
     }
 
+    [Then(@"zeigt der Eintrag ""([^""]*)"" die Rebsorten ""([^""]*)""")]
+    public async Task ThenShowsGrapes(string name, string grapes)
+    {
+        Assert.Null(world.LastError);
+        Assert.Equal(grapes, string.Join(", ", (await FindAsync(name)).Grapes.Select(g => g.Name)));
+    }
+
     [Then(@"der Eintrag ""([^""]*)"" hat Jahrgang (\d+), Alkohol ([\d,]+) und Bewertung ""([^""]*)""")]
     public async Task ThenHas(string name, int vintage, string alcohol, string rating) =>
         AssertDetails(await FindAsync(name), vintage, alcohol, rating);
