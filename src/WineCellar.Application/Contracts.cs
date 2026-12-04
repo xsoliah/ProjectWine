@@ -319,7 +319,8 @@ public record CaptureDetailDto(
     WineDto? ExistingWine,
     Guid? BottleImageId = null,
     BottleShape? BottleShape = null,
-    FieldDto<double>? AlcoholPercent = null);
+    FieldDto<double>? AlcoholPercent = null,
+    CatalogWineDto? CatalogMatch = null);
 
 /// <summary>
 /// Adjusts the bottle: a new <c>Outline</c> on the original photo (optional; the profile follows it) and the

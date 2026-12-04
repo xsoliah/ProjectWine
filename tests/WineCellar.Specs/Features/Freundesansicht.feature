@@ -107,7 +107,7 @@ Funktionalität: Profil und Keller eines Freundes
     Angenommen "anna" hat Etiketten- und Rückseitenbild für "Sassicaia"
     Und ich bin als "nutzer" angemeldet
     Dann kann "nutzer" das Etikett von Annas Wein "Sassicaia" abrufen
-    Und der bestehende Bildabruf von "nutzer" liefert Annas Bild nicht
+    Und der bestehende Bildabruf von "nutzer" liefert Annas Originalfoto nicht
 
   Szenario: Falsche Besitzer-ID in der Adresse
     Angenommen "ben" hat den Anzeigenamen "Benno"

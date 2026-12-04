@@ -428,7 +428,9 @@ public partial class SocialSteps(TestWorld world)
         var (photo, _) = TestImages.LabelPhoto();
         var label = new StoredImage { OwnerId = userId, ContentType = "image/png", Data = photo };
         var back = new StoredImage { OwnerId = userId, ContentType = "image/png", Data = photo };
-        world.Db.StoredImages.AddRange(label, back);
+        var source = new StoredImage { OwnerId = userId, ContentType = "image/png", Data = photo };
+        world.Db.StoredImages.AddRange(label, back, source);
+        wine.Catalog.LabelSourceImageId = source.Id;
         wine.Catalog.LabelImageId = label.Id;
         wine.Catalog.BackImageId = back.Id;
         await world.Db.SaveChangesAsync();
@@ -727,10 +729,10 @@ public partial class SocialSteps(TestWorld world)
         Assert.NotEmpty(back.Data);
     }
 
-    [Then(@"^der bestehende Bildabruf von ""([^""]*)"" liefert Annas Bild nicht$")]
+    [Then(@"^der bestehende Bildabruf von ""([^""]*)"" liefert Annas Originalfoto nicht$")]
     public async Task ThenOwnImageRouteStaysPrivate(string viewer)
     {
-        var labelId = await world.Db.Wines.Where(w => w.OwnerId == "anna" && w.Catalog.LabelImageId != null).Select(w => w.Catalog.LabelImageId!.Value).FirstAsync();
+        var labelId = await world.Db.Wines.Where(w => w.OwnerId == "anna" && w.Catalog.LabelSourceImageId != null).Select(w => w.Catalog.LabelSourceImageId!.Value).FirstAsync();
         await AssertNotFound("nicht gefunden", () => world.Images.GetAsync(labelId));
     }
 

@@ -489,14 +489,14 @@ namespace WineCellar.Specs.Features
             await this.ScenarioCleanupAsync();
         }
         
-        [Xunit.SkippableFactAttribute(DisplayName="Fremdes Flaschenbild")]
+        [Xunit.SkippableFactAttribute(DisplayName="Flaschenbild des Katalogweins ist für alle sichtbar")]
         [Xunit.TraitAttribute("FeatureTitle", "Flaschenerkennung und Flaschenmaß eines Weins")]
-        [Xunit.TraitAttribute("Description", "Fremdes Flaschenbild")]
-        public async global::System.Threading.Tasks.Task FremdesFlaschenbild()
+        [Xunit.TraitAttribute("Description", "Flaschenbild des Katalogweins ist für alle sichtbar")]
+        public async global::System.Threading.Tasks.Task FlaschenbildDesKatalogweinsIstFurAlleSichtbar()
         {
             string[] tagsOfScenario = ((string[])(null));
             global::System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new global::System.Collections.Specialized.OrderedDictionary();
-            global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Fremdes Flaschenbild", null, tagsOfScenario, argumentsOfScenario, featureTags);
+            global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Flaschenbild des Katalogweins ist für alle sichtbar", null, tagsOfScenario, argumentsOfScenario, featureTags);
 #line 76
   this.ScenarioInitialize(scenarioInfo);
 #line hidden
@@ -526,7 +526,7 @@ namespace WineCellar.Specs.Features
     await testRunner.WhenAsync("ich Annas Flaschenbild abrufe", ((string)(null)), ((global::Reqnroll.Table)(null)), "Wenn ");
 #line hidden
 #line 82
-    await testRunner.ThenAsync("wird die Aktion abgelehnt mit \"nicht gefunden\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Dann ");
+    await testRunner.ThenAsync("gelingt die Aktion", ((string)(null)), ((global::Reqnroll.Table)(null)), "Dann ");
 #line hidden
             }
             await this.ScenarioCleanupAsync();

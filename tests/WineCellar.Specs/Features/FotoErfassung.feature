@@ -287,6 +287,17 @@ Funktionalität: Foto-Erfassung und Etikettenbild
     Dann hat der Entwurf den Status "fertig"
     Und zeigt die Kelleransicht keine Weine
 
+  Szenario: Wein schon im Katalog eines anderen Benutzers
+    Angenommen mein Keller enthält 1 Flasche "Sassicaia"
+    Und ich bin als "ben" angemeldet
+    Und der Agent erkennt:
+      | Feld | Wert      | Herkunft |
+      | Name | Sassicaia | Etikett  |
+    Und ich habe ein Foto des Etiketts aufgenommen und 2 Flaschen angegeben
+    Und der Agent hat die Recherche abgeschlossen
+    Wenn ich den Entwurf öffne
+    Dann bietet der Entwurf den Katalogwein "Sassicaia" an
+
   Szenario: Wein schon im Keller
     Angenommen mein Keller enthält 1 Flasche "Sassicaia"
     Und der Agent erkennt:
@@ -367,12 +378,12 @@ Funktionalität: Foto-Erfassung und Etikettenbild
     Wenn ich den Wein "Sassicaia" lösche
     Dann die Bilder des Katalogweins "Sassicaia" sind weiterhin gespeichert
 
-  Szenario: Fremdes Bild
+  Szenario: Etikett des Katalogweins ist für alle sichtbar, das Originalfoto nicht
     Angenommen mein Keller enthält 1 Flasche "Sassicaia"
     Und "Sassicaia" hat ein Etikettenbild
     Und ich bin als "ben" angemeldet
     Wenn ich Annas Etikettenbild abrufe
-    Dann wird die Aktion abgelehnt mit "nicht gefunden"
+    Dann gelingt die Aktion
     Wenn ich Annas Originalfoto abrufe
     Dann wird die Aktion abgelehnt mit "nicht gefunden"
 

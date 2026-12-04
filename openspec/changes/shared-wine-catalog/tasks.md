@@ -2,26 +2,26 @@
 
 ## 1. Domain und Datenmodell
 
-- [ ] 1.1 `CatalogWine` mit allen Stammdaten-, Bild-, Trinkkurven- und Score-Feldern, `NormalizedKey`, `UpdatedBy` und `UpdatedAt` anlegen; Validierung aus `Wine.EnsureValid` dorthin verschieben; Unit-Tests für Validierung und Schlüsselbildung (Groß-/Kleinschreibung, Akzente, Satzzeichen) grün
-- [ ] 1.2 `Wine` auf den Kellereintrag reduzieren (Verweis `CatalogWineId`, Anzahl, Preis, Notizen, Slots, Records); vorhandene Domain-Tests anpassen und grün
-- [ ] 1.3 `Tasting.CatalogWineId` (optional) ergänzen; Tests für die Verkostung grün
-- [ ] 1.4 `AppDbContext` konfigurieren (Unique-Index auf `NormalizedKey`, Unique-Index auf (`OwnerId`, `CatalogWineId`)) und die erste EF-Migration erzeugen; `dotnet ef migrations list` zeigt sie
+- [x] 1.1 `CatalogWine` mit allen Stammdaten-, Bild-, Trinkkurven- und Score-Feldern, `NormalizedKey`, `UpdatedBy` und `UpdatedAt` anlegen; Validierung aus `Wine.EnsureValid` dorthin verschieben; Unit-Tests für Validierung und Schlüsselbildung (Groß-/Kleinschreibung, Akzente, Satzzeichen) grün
+- [x] 1.2 `Wine` auf den Kellereintrag reduzieren (Verweis `CatalogWineId`, Anzahl, Preis, Notizen, Slots, Records); vorhandene Domain-Tests anpassen und grün
+- [x] 1.3 `Tasting.CatalogWineId` (optional) ergänzen; Tests für die Verkostung grün
+- [x] 1.4 `AppDbContext` konfigurieren (Unique-Index auf `NormalizedKey`, Unique-Index auf (`OwnerId`, `CatalogWineId`)) und die erste EF-Migration erzeugen; `dotnet ef migrations list` zeigt sie
 
 ## 2. Migration bestehender Daten
 
-- [ ] 2.0 Länder, Regionen, Aliase und Rebsorten global machen (Besitzerfilter aus OriginService, OriginResolver, GrapeService, Capture, Statistik und Tasting entfernen; neue Unique-Indizes) und vorhandene gleichnamige Einträge zusammenführen; Gherkin-Szenarien für „Herkunft ist gemeinsam“, „Rebsorten sind gemeinsam“ und das Zusammenführen grün
+- [x] 2.0 Länder, Regionen, Aliase und Rebsorten global machen (Besitzerfilter aus OriginService, OriginResolver, GrapeService, Capture, Statistik und Tasting entfernen; neue Unique-Indizes) und vorhandene gleichnamige Einträge zusammenführen; Gherkin-Szenarien für „Herkunft ist gemeinsam“, „Rebsorten sind gemeinsam“ und das Zusammenführen grün
 
-- [ ] 2.1 Idempotenten Zusammenführungsschritt umsetzen (Gruppieren, Gewinner je Feld, Kellereinträge je Benutzer zusammenlegen, Slots, Records und Feed umhängen); Integrationstest mit zwei Benutzern und doppelten Weinen prüft Anzahlen, Slots und Archiv
-- [ ] 2.2 Verkostungen eindeutig verknüpfen; Test für die Fälle eindeutig, kein Treffer und mehrdeutig
+- [x] 2.1 Idempotenten Zusammenführungsschritt umsetzen (Gruppieren, Gewinner je Feld, Kellereinträge je Benutzer zusammenlegen, Slots, Records und Feed umhängen); Integrationstest mit zwei Benutzern und doppelten Weinen prüft Anzahlen, Slots und Archiv
+- [x] 2.2 Verkostungen eindeutig verknüpfen; Test für die Fälle eindeutig, kein Treffer und mehrdeutig
 - [ ] 2.3 Zweite Migration entfernt die alten Spalten und setzt `CatalogWineId` auf NOT NULL; Lauf gegen eine Kopie der Entwicklungsdatenbank ist erfolgreich und die App startet
 
 ## 3. Application und API
 
-- [ ] 3.1 `WineService` auf Katalog und Keller umstellen (Anlegen sucht den Katalogwein per Schlüssel oder legt ihn an, Stammdaten-Updates gehen an den Katalogwein, Ablehnung bei Dublette); Service-Tests grün
-- [ ] 3.2 Katalogsuche (Text unscharf, Barcode exakt, eigene Weine zuerst) und die Endpunkte `GET /api/catalog/search` und `POST /api/catalog/{id}/cellar`; API-Tests grün
-- [ ] 3.3 `CaptureService`: vor der Recherche im Katalog suchen und den Treffer anbieten; nach der Recherche keinen doppelten Katalogwein anlegen; Tests grün
-- [ ] 3.4 Bild-Endpunkte: Katalogbilder für alle Angemeldeten, sonst nur für den Besitzer; Tests für fremdes Original, fremdes Katalogetikett und Abruf ohne Anmeldung
-- [ ] 3.5 `DrinkingCurveService`, `BottleShapeService`, `BackImageService`, `FriendCellarService`, Statistik und Pairing auf den Katalogwein umstellen; die gesamte Testsuite (`dotnet test`) ist grün
+- [x] 3.1 `WineService` auf Katalog und Keller umstellen (Anlegen sucht den Katalogwein per Schlüssel oder legt ihn an, Stammdaten-Updates gehen an den Katalogwein, Ablehnung bei Dublette); Service-Tests grün
+- [x] 3.2 Katalogsuche (Text unscharf, Barcode exakt, eigene Weine zuerst) und die Endpunkte `GET /api/catalog/search` und `POST /api/catalog/{id}/cellar`; API-Tests grün
+- [x] 3.3 `CaptureService`: vor der Recherche im Katalog suchen und den Treffer anbieten; nach der Recherche keinen doppelten Katalogwein anlegen; Tests grün
+- [x] 3.4 Bild-Endpunkte: Katalogbilder für alle Angemeldeten, sonst nur für den Besitzer; Tests für fremdes Original, fremdes Katalogetikett und Abruf ohne Anmeldung
+- [x] 3.5 `DrinkingCurveService`, `BottleShapeService`, `BackImageService`, `FriendCellarService`, Statistik und Pairing auf den Katalogwein umstellen; die gesamte Testsuite (`dotnet test`) ist grün
 
 ## 4. Etikettenbewertung
 

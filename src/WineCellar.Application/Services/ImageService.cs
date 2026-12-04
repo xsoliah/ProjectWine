@@ -33,7 +33,9 @@ public class ImageService(IAppDbContext db, ICurrentUser user)
     }
 
     public async Task<StoredImage> GetAsync(Guid id, CancellationToken ct = default) =>
-        await db.StoredImages.AsNoTracking().FirstOrDefaultAsync(i => i.Id == id && i.OwnerId == user.UserId, ct)
+        await db.StoredImages.AsNoTracking().FirstOrDefaultAsync(i => i.Id == id && (i.OwnerId == user.UserId
+            // Prepared label, back label and bottle images of the shared catalog are visible to every signed-in user.
+            || db.CatalogWines.Any(c => c.LabelImageId == id || c.BackImageId == id || c.BottleImageId == id)), ct)
         ?? throw new NotFoundException("Bild nicht gefunden.");
 
     /// <summary>Marks the images for deletion (saved with the caller's next SaveChanges). Missing ids are ignored.</summary>

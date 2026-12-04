@@ -671,7 +671,7 @@ namespace WineCellar.Specs.Features
     await testRunner.ThenAsync("kann \"nutzer\" das Etikett von Annas Wein \"Sassicaia\" abrufen", ((string)(null)), ((global::Reqnroll.Table)(null)), "Dann ");
 #line hidden
 #line 110
-    await testRunner.AndAsync("der bestehende Bildabruf von \"nutzer\" liefert Annas Bild nicht", ((string)(null)), ((global::Reqnroll.Table)(null)), "Und ");
+    await testRunner.AndAsync("der bestehende Bildabruf von \"nutzer\" liefert Annas Originalfoto nicht", ((string)(null)), ((global::Reqnroll.Table)(null)), "Und ");
 #line hidden
             }
             await this.ScenarioCleanupAsync();

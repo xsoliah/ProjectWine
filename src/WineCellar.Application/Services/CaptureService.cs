@@ -17,7 +17,8 @@ public class CaptureService(
     ICaptureQueue queue,
     IOptions<PhotoCaptureOptions> options,
     TimeProvider time,
-    FeedPublisher feed)
+    FeedPublisher feed,
+    CatalogService catalog)
 {
     private int Limit => options.Value.DailyLimitPerUser;
 
@@ -115,6 +116,10 @@ public class CaptureService(
             .ToList();
 
         var existing = result is null ? null : await FindExistingWineAsync(result, ct);
+        // Not in the own cellar: the shared catalog may know the wine already, so it is offered instead of a new one.
+        var catalogMatch = result is null || existing is not null ? null : await catalog.MatchAsync(
+            result.Producer?.Value, result.Name?.Value, result.Vintage?.Value,
+            result.BottleSizeMl?.Value ?? 750, result.Barcode?.Value, ct);
         var corners = LabelCornersJson.Deserialize(draft.LabelCornersJson);
         var webFound = result is not null && FieldsOf(result).Any(s => s == FieldSource.Web);
 
@@ -130,7 +135,7 @@ public class CaptureService(
             F(result?.Region), F(result?.BottleSizeMl), F(result?.DrinkFrom), F(result?.DrinkUntil), F(result?.DrinkPeak), F(result?.DrinkSpread),
             F(result?.Barcode), F(result?.Notes),
             grapes, sources, countryId, regionId, existing?.ToDto(),
-            draft.BottleImageId, BottleShapeJson.Deserialize(draft.BottleShapeJson), F(result?.AlcoholPercent));
+            draft.BottleImageId, BottleShapeJson.Deserialize(draft.BottleShapeJson), F(result?.AlcoholPercent), catalogMatch);
     }
 
     /// <summary>Researches the draft again (failed or finished); counts towards the daily limit.</summary>

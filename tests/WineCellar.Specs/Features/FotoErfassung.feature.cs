@@ -1582,14 +1582,14 @@ namespace WineCellar.Specs.Features
             await this.ScenarioCleanupAsync();
         }
         
-        [Xunit.SkippableFactAttribute(DisplayName="Wein schon im Keller")]
+        [Xunit.SkippableFactAttribute(DisplayName="Wein schon im Katalog eines anderen Benutzers")]
         [Xunit.TraitAttribute("FeatureTitle", "Foto-Erfassung und Etikettenbild")]
-        [Xunit.TraitAttribute("Description", "Wein schon im Keller")]
-        public async global::System.Threading.Tasks.Task WeinSchonImKeller()
+        [Xunit.TraitAttribute("Description", "Wein schon im Katalog eines anderen Benutzers")]
+        public async global::System.Threading.Tasks.Task WeinSchonImKatalogEinesAnderenBenutzers()
         {
             string[] tagsOfScenario = ((string[])(null));
             global::System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new global::System.Collections.Specialized.OrderedDictionary();
-            global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Wein schon im Keller", null, tagsOfScenario, argumentsOfScenario, featureTags);
+            global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Wein schon im Katalog eines anderen Benutzers", null, tagsOfScenario, argumentsOfScenario, featureTags);
 #line 290
   this.ScenarioInitialize(scenarioInfo);
 #line hidden
@@ -1606,6 +1606,9 @@ namespace WineCellar.Specs.Features
 #line 291
     await testRunner.GivenAsync("mein Keller enthält 1 Flasche \"Sassicaia\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Angenommen ");
 #line hidden
+#line 292
+    await testRunner.AndAsync("ich bin als \"ben\" angemeldet", ((string)(null)), ((global::Reqnroll.Table)(null)), "Und ");
+#line hidden
                 global::Reqnroll.Table table45 = new global::Reqnroll.Table(new string[] {
                             "Feld",
                             "Wert",
@@ -1614,28 +1617,79 @@ namespace WineCellar.Specs.Features
                             "Name",
                             "Sassicaia",
                             "Etikett"});
-#line 292
+#line 293
     await testRunner.AndAsync("der Agent erkennt:", ((string)(null)), table45, "Und ");
 #line hidden
-#line 295
+#line 296
     await testRunner.AndAsync("ich habe ein Foto des Etiketts aufgenommen und 2 Flaschen angegeben", ((string)(null)), ((global::Reqnroll.Table)(null)), "Und ");
 #line hidden
-#line 296
+#line 297
     await testRunner.AndAsync("der Agent hat die Recherche abgeschlossen", ((string)(null)), ((global::Reqnroll.Table)(null)), "Und ");
 #line hidden
-#line 297
+#line 298
     await testRunner.WhenAsync("ich den Entwurf öffne", ((string)(null)), ((global::Reqnroll.Table)(null)), "Wenn ");
 #line hidden
-#line 298
+#line 299
+    await testRunner.ThenAsync("bietet der Entwurf den Katalogwein \"Sassicaia\" an", ((string)(null)), ((global::Reqnroll.Table)(null)), "Dann ");
+#line hidden
+            }
+            await this.ScenarioCleanupAsync();
+        }
+        
+        [Xunit.SkippableFactAttribute(DisplayName="Wein schon im Keller")]
+        [Xunit.TraitAttribute("FeatureTitle", "Foto-Erfassung und Etikettenbild")]
+        [Xunit.TraitAttribute("Description", "Wein schon im Keller")]
+        public async global::System.Threading.Tasks.Task WeinSchonImKeller()
+        {
+            string[] tagsOfScenario = ((string[])(null));
+            global::System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new global::System.Collections.Specialized.OrderedDictionary();
+            global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Wein schon im Keller", null, tagsOfScenario, argumentsOfScenario, featureTags);
+#line 301
+  this.ScenarioInitialize(scenarioInfo);
+#line hidden
+            if ((global::Reqnroll.TagHelper.ContainsIgnoreTag(scenarioInfo.CombinedTags) || global::Reqnroll.TagHelper.ContainsIgnoreTag(featureTags)))
+            {
+                testRunner.SkipScenario();
+            }
+            else
+            {
+                await this.ScenarioStartAsync();
+#line 6
+  await this.FeatureBackgroundAsync();
+#line hidden
+#line 302
+    await testRunner.GivenAsync("mein Keller enthält 1 Flasche \"Sassicaia\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Angenommen ");
+#line hidden
+                global::Reqnroll.Table table46 = new global::Reqnroll.Table(new string[] {
+                            "Feld",
+                            "Wert",
+                            "Herkunft"});
+                table46.AddRow(new string[] {
+                            "Name",
+                            "Sassicaia",
+                            "Etikett"});
+#line 303
+    await testRunner.AndAsync("der Agent erkennt:", ((string)(null)), table46, "Und ");
+#line hidden
+#line 306
+    await testRunner.AndAsync("ich habe ein Foto des Etiketts aufgenommen und 2 Flaschen angegeben", ((string)(null)), ((global::Reqnroll.Table)(null)), "Und ");
+#line hidden
+#line 307
+    await testRunner.AndAsync("der Agent hat die Recherche abgeschlossen", ((string)(null)), ((global::Reqnroll.Table)(null)), "Und ");
+#line hidden
+#line 308
+    await testRunner.WhenAsync("ich den Entwurf öffne", ((string)(null)), ((global::Reqnroll.Table)(null)), "Wenn ");
+#line hidden
+#line 309
     await testRunner.ThenAsync("erkennt der Entwurf den vorhandenen Wein \"Sassicaia\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Dann ");
 #line hidden
-#line 299
+#line 310
     await testRunner.WhenAsync("ich die Flaschen zum vorhandenen Wein hinzufüge", ((string)(null)), ((global::Reqnroll.Table)(null)), "Wenn ");
 #line hidden
-#line 300
+#line 311
     await testRunner.ThenAsync("enthält mein Keller 3 Flaschen \"Sassicaia\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Dann ");
 #line hidden
-#line 301
+#line 312
     await testRunner.AndAsync("es gibt keinen Entwurf", ((string)(null)), ((global::Reqnroll.Table)(null)), "Und ");
 #line hidden
             }
@@ -1650,7 +1704,7 @@ namespace WineCellar.Specs.Features
             string[] tagsOfScenario = ((string[])(null));
             global::System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new global::System.Collections.Specialized.OrderedDictionary();
             global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Laufenden Entwurf verwerfen", null, tagsOfScenario, argumentsOfScenario, featureTags);
-#line 303
+#line 314
   this.ScenarioInitialize(scenarioInfo);
 #line hidden
             if ((global::Reqnroll.TagHelper.ContainsIgnoreTag(scenarioInfo.CombinedTags) || global::Reqnroll.TagHelper.ContainsIgnoreTag(featureTags)))
@@ -1663,19 +1717,19 @@ namespace WineCellar.Specs.Features
 #line 6
   await this.FeatureBackgroundAsync();
 #line hidden
-#line 304
+#line 315
     await testRunner.GivenAsync("ich habe ein Foto des Etiketts aufgenommen", ((string)(null)), ((global::Reqnroll.Table)(null)), "Angenommen ");
 #line hidden
-#line 305
+#line 316
     await testRunner.AndAsync("ich verwerfe den Entwurf, während recherchiert wird", ((string)(null)), ((global::Reqnroll.Table)(null)), "Und ");
 #line hidden
-#line 306
+#line 317
     await testRunner.WhenAsync("der Agent die Recherche abschließt", ((string)(null)), ((global::Reqnroll.Table)(null)), "Wenn ");
 #line hidden
-#line 307
+#line 318
     await testRunner.ThenAsync("es gibt keinen Entwurf", ((string)(null)), ((global::Reqnroll.Table)(null)), "Dann ");
 #line hidden
-#line 308
+#line 319
     await testRunner.AndAsync("es sind keine Bilder mehr gespeichert", ((string)(null)), ((global::Reqnroll.Table)(null)), "Und ");
 #line hidden
             }
@@ -1690,7 +1744,7 @@ namespace WineCellar.Specs.Features
             string[] tagsOfScenario = ((string[])(null));
             global::System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new global::System.Collections.Specialized.OrderedDictionary();
             global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Limit erreicht", null, tagsOfScenario, argumentsOfScenario, featureTags);
-#line 312
+#line 323
   this.ScenarioInitialize(scenarioInfo);
 #line hidden
             if ((global::Reqnroll.TagHelper.ContainsIgnoreTag(scenarioInfo.CombinedTags) || global::Reqnroll.TagHelper.ContainsIgnoreTag(featureTags)))
@@ -1703,13 +1757,13 @@ namespace WineCellar.Specs.Features
 #line 6
   await this.FeatureBackgroundAsync();
 #line hidden
-#line 313
+#line 324
     await testRunner.GivenAsync("das Tageslimit ist 20 und ich habe heute 20 Recherchen gestartet", ((string)(null)), ((global::Reqnroll.Table)(null)), "Angenommen ");
 #line hidden
-#line 314
+#line 325
     await testRunner.WhenAsync("ich ein Foto des Etiketts aufnehme und 1 Flaschen angebe", ((string)(null)), ((global::Reqnroll.Table)(null)), "Wenn ");
 #line hidden
-#line 315
+#line 326
     await testRunner.ThenAsync("wird die Aktion abgelehnt mit \"Tageslimit\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Dann ");
 #line hidden
             }
@@ -1724,7 +1778,7 @@ namespace WineCellar.Specs.Features
             string[] tagsOfScenario = ((string[])(null));
             global::System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new global::System.Collections.Specialized.OrderedDictionary();
             global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Verbleibende Recherchen", null, tagsOfScenario, argumentsOfScenario, featureTags);
-#line 317
+#line 328
   this.ScenarioInitialize(scenarioInfo);
 #line hidden
             if ((global::Reqnroll.TagHelper.ContainsIgnoreTag(scenarioInfo.CombinedTags) || global::Reqnroll.TagHelper.ContainsIgnoreTag(featureTags)))
@@ -1737,10 +1791,10 @@ namespace WineCellar.Specs.Features
 #line 6
   await this.FeatureBackgroundAsync();
 #line hidden
-#line 318
+#line 329
     await testRunner.GivenAsync("das Tageslimit ist 20 und ich habe heute 3 Recherchen gestartet", ((string)(null)), ((global::Reqnroll.Table)(null)), "Angenommen ");
 #line hidden
-#line 319
+#line 330
     await testRunner.ThenAsync("habe ich heute noch 17 Recherchen", ((string)(null)), ((global::Reqnroll.Table)(null)), "Dann ");
 #line hidden
             }
@@ -1755,7 +1809,7 @@ namespace WineCellar.Specs.Features
             string[] tagsOfScenario = ((string[])(null));
             global::System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new global::System.Collections.Specialized.OrderedDictionary();
             global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Kein Schlüssel konfiguriert", null, tagsOfScenario, argumentsOfScenario, featureTags);
-#line 321
+#line 332
   this.ScenarioInitialize(scenarioInfo);
 #line hidden
             if ((global::Reqnroll.TagHelper.ContainsIgnoreTag(scenarioInfo.CombinedTags) || global::Reqnroll.TagHelper.ContainsIgnoreTag(featureTags)))
@@ -1768,16 +1822,16 @@ namespace WineCellar.Specs.Features
 #line 6
   await this.FeatureBackgroundAsync();
 #line hidden
-#line 322
+#line 333
     await testRunner.GivenAsync("der Server hat keinen API-Schlüssel für den KI-Dienst", ((string)(null)), ((global::Reqnroll.Table)(null)), "Angenommen ");
 #line hidden
-#line 323
+#line 334
     await testRunner.WhenAsync("ich ein Foto des Etiketts aufnehme und 1 Flaschen angebe", ((string)(null)), ((global::Reqnroll.Table)(null)), "Wenn ");
 #line hidden
-#line 324
+#line 335
     await testRunner.ThenAsync("wird die Aktion abgelehnt mit \"nicht verfügbar\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Dann ");
 #line hidden
-#line 325
+#line 336
     await testRunner.AndAsync("die Foto-Erfassung wird als nicht verfügbar gemeldet", ((string)(null)), ((global::Reqnroll.Table)(null)), "Und ");
 #line hidden
             }
@@ -1792,7 +1846,7 @@ namespace WineCellar.Specs.Features
             string[] tagsOfScenario = ((string[])(null));
             global::System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new global::System.Collections.Specialized.OrderedDictionary();
             global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Zuschnitt im Entwurf anpassen", null, tagsOfScenario, argumentsOfScenario, featureTags);
-#line 329
+#line 340
   this.ScenarioInitialize(scenarioInfo);
 #line hidden
             if ((global::Reqnroll.TagHelper.ContainsIgnoreTag(scenarioInfo.CombinedTags) || global::Reqnroll.TagHelper.ContainsIgnoreTag(featureTags)))
@@ -1805,22 +1859,22 @@ namespace WineCellar.Specs.Features
 #line 6
   await this.FeatureBackgroundAsync();
 #line hidden
-#line 330
+#line 341
     await testRunner.GivenAsync("der Agent erkennt die Ecken des Etiketts", ((string)(null)), ((global::Reqnroll.Table)(null)), "Angenommen ");
 #line hidden
-#line 331
+#line 342
     await testRunner.AndAsync("ich habe ein Foto des Etiketts aufgenommen", ((string)(null)), ((global::Reqnroll.Table)(null)), "Und ");
 #line hidden
-#line 332
+#line 343
     await testRunner.AndAsync("der Agent hat die Recherche abgeschlossen", ((string)(null)), ((global::Reqnroll.Table)(null)), "Und ");
 #line hidden
-#line 333
+#line 344
     await testRunner.WhenAsync("ich den Zuschnitt des Entwurfs anpasse", ((string)(null)), ((global::Reqnroll.Table)(null)), "Wenn ");
 #line hidden
-#line 334
+#line 345
     await testRunner.ThenAsync("zeigt der Entwurf ein neues ausgeschnittenes Etikett", ((string)(null)), ((global::Reqnroll.Table)(null)), "Dann ");
 #line hidden
-#line 335
+#line 346
     await testRunner.AndAsync("ich habe heute 1 Recherchen verbraucht", ((string)(null)), ((global::Reqnroll.Table)(null)), "Und ");
 #line hidden
             }
@@ -1835,7 +1889,7 @@ namespace WineCellar.Specs.Features
             string[] tagsOfScenario = ((string[])(null));
             global::System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new global::System.Collections.Specialized.OrderedDictionary();
             global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Bild nachträglich setzen und ersetzen", null, tagsOfScenario, argumentsOfScenario, featureTags);
-#line 337
+#line 348
   this.ScenarioInitialize(scenarioInfo);
 #line hidden
             if ((global::Reqnroll.TagHelper.ContainsIgnoreTag(scenarioInfo.CombinedTags) || global::Reqnroll.TagHelper.ContainsIgnoreTag(featureTags)))
@@ -1848,22 +1902,22 @@ namespace WineCellar.Specs.Features
 #line 6
   await this.FeatureBackgroundAsync();
 #line hidden
-#line 338
+#line 349
     await testRunner.GivenAsync("mein Keller enthält 1 Flasche \"Sassicaia\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Angenommen ");
 #line hidden
-#line 339
+#line 350
     await testRunner.AndAsync("\"Sassicaia\" hat ein Etikettenbild", ((string)(null)), ((global::Reqnroll.Table)(null)), "Und ");
 #line hidden
-#line 340
+#line 351
     await testRunner.WhenAsync("ich für \"Sassicaia\" ein neues Foto wähle und die Ecken des Etiketts bestätige", ((string)(null)), ((global::Reqnroll.Table)(null)), "Wenn ");
 #line hidden
-#line 341
+#line 352
     await testRunner.ThenAsync("zeigt \"Sassicaia\" das neu ausgeschnittene Etikett", ((string)(null)), ((global::Reqnroll.Table)(null)), "Dann ");
 #line hidden
-#line 342
+#line 353
     await testRunner.AndAsync("das alte Etikettenbild samt Originalfoto ist gelöscht", ((string)(null)), ((global::Reqnroll.Table)(null)), "Und ");
 #line hidden
-#line 343
+#line 354
     await testRunner.AndAsync("ich habe heute 0 Recherchen verbraucht", ((string)(null)), ((global::Reqnroll.Table)(null)), "Und ");
 #line hidden
             }
@@ -1878,7 +1932,7 @@ namespace WineCellar.Specs.Features
             string[] tagsOfScenario = ((string[])(null));
             global::System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new global::System.Collections.Specialized.OrderedDictionary();
             global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Ecken eines Weins korrigieren", null, tagsOfScenario, argumentsOfScenario, featureTags);
-#line 345
+#line 356
   this.ScenarioInitialize(scenarioInfo);
 #line hidden
             if ((global::Reqnroll.TagHelper.ContainsIgnoreTag(scenarioInfo.CombinedTags) || global::Reqnroll.TagHelper.ContainsIgnoreTag(featureTags)))
@@ -1891,19 +1945,19 @@ namespace WineCellar.Specs.Features
 #line 6
   await this.FeatureBackgroundAsync();
 #line hidden
-#line 346
+#line 357
     await testRunner.GivenAsync("mein Keller enthält 1 Flasche \"Sassicaia\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Angenommen ");
 #line hidden
-#line 347
+#line 358
     await testRunner.AndAsync("\"Sassicaia\" hat ein Etikettenbild", ((string)(null)), ((global::Reqnroll.Table)(null)), "Und ");
 #line hidden
-#line 348
+#line 359
     await testRunner.WhenAsync("ich bei \"Sassicaia\" den Zuschnitt anpasse", ((string)(null)), ((global::Reqnroll.Table)(null)), "Wenn ");
 #line hidden
-#line 349
+#line 360
     await testRunner.ThenAsync("zeigt \"Sassicaia\" das neu ausgeschnittene Etikett", ((string)(null)), ((global::Reqnroll.Table)(null)), "Dann ");
 #line hidden
-#line 350
+#line 361
     await testRunner.AndAsync("das Originalfoto von \"Sassicaia\" ist unverändert", ((string)(null)), ((global::Reqnroll.Table)(null)), "Und ");
 #line hidden
             }
@@ -1918,7 +1972,7 @@ namespace WineCellar.Specs.Features
             string[] tagsOfScenario = ((string[])(null));
             global::System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new global::System.Collections.Specialized.OrderedDictionary();
             global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Ungültige Ecken", null, tagsOfScenario, argumentsOfScenario, featureTags);
-#line 352
+#line 363
   this.ScenarioInitialize(scenarioInfo);
 #line hidden
             if ((global::Reqnroll.TagHelper.ContainsIgnoreTag(scenarioInfo.CombinedTags) || global::Reqnroll.TagHelper.ContainsIgnoreTag(featureTags)))
@@ -1931,13 +1985,13 @@ namespace WineCellar.Specs.Features
 #line 6
   await this.FeatureBackgroundAsync();
 #line hidden
-#line 353
+#line 364
     await testRunner.GivenAsync("mein Keller enthält 1 Flasche \"Sassicaia\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Angenommen ");
 #line hidden
-#line 354
+#line 365
     await testRunner.WhenAsync("ich für \"Sassicaia\" ein Foto mit Ecken außerhalb des Bildes wähle", ((string)(null)), ((global::Reqnroll.Table)(null)), "Wenn ");
 #line hidden
-#line 355
+#line 366
     await testRunner.ThenAsync("wird die Aktion abgelehnt mit \"Ecken\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Dann ");
 #line hidden
             }
@@ -1952,7 +2006,7 @@ namespace WineCellar.Specs.Features
             string[] tagsOfScenario = ((string[])(null));
             global::System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new global::System.Collections.Specialized.OrderedDictionary();
             global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Bild entfernen", null, tagsOfScenario, argumentsOfScenario, featureTags);
-#line 357
+#line 368
   this.ScenarioInitialize(scenarioInfo);
 #line hidden
             if ((global::Reqnroll.TagHelper.ContainsIgnoreTag(scenarioInfo.CombinedTags) || global::Reqnroll.TagHelper.ContainsIgnoreTag(featureTags)))
@@ -1965,19 +2019,19 @@ namespace WineCellar.Specs.Features
 #line 6
   await this.FeatureBackgroundAsync();
 #line hidden
-#line 358
+#line 369
     await testRunner.GivenAsync("mein Keller enthält 1 Flasche \"Sassicaia\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Angenommen ");
 #line hidden
-#line 359
+#line 370
     await testRunner.AndAsync("\"Sassicaia\" hat ein Etikettenbild", ((string)(null)), ((global::Reqnroll.Table)(null)), "Und ");
 #line hidden
-#line 360
+#line 371
     await testRunner.WhenAsync("ich bei \"Sassicaia\" das Etikettenbild entferne", ((string)(null)), ((global::Reqnroll.Table)(null)), "Wenn ");
 #line hidden
-#line 361
+#line 372
     await testRunner.ThenAsync("hat \"Sassicaia\" kein Etikettenbild mehr", ((string)(null)), ((global::Reqnroll.Table)(null)), "Dann ");
 #line hidden
-#line 362
+#line 373
     await testRunner.AndAsync("es sind keine Bilder mehr gespeichert", ((string)(null)), ((global::Reqnroll.Table)(null)), "Und ");
 #line hidden
             }
@@ -1992,7 +2046,7 @@ namespace WineCellar.Specs.Features
             string[] tagsOfScenario = ((string[])(null));
             global::System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new global::System.Collections.Specialized.OrderedDictionary();
             global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Kellereintrag löschen behält das Etikettenbild des Katalogweins", null, tagsOfScenario, argumentsOfScenario, featureTags);
-#line 364
+#line 375
   this.ScenarioInitialize(scenarioInfo);
 #line hidden
             if ((global::Reqnroll.TagHelper.ContainsIgnoreTag(scenarioInfo.CombinedTags) || global::Reqnroll.TagHelper.ContainsIgnoreTag(featureTags)))
@@ -2005,76 +2059,30 @@ namespace WineCellar.Specs.Features
 #line 6
   await this.FeatureBackgroundAsync();
 #line hidden
-#line 365
+#line 376
     await testRunner.GivenAsync("mein Keller enthält 1 Flasche \"Sassicaia\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Angenommen ");
 #line hidden
-#line 366
+#line 377
     await testRunner.AndAsync("\"Sassicaia\" hat ein Etikettenbild", ((string)(null)), ((global::Reqnroll.Table)(null)), "Und ");
 #line hidden
-#line 367
+#line 378
     await testRunner.WhenAsync("ich den Wein \"Sassicaia\" lösche", ((string)(null)), ((global::Reqnroll.Table)(null)), "Wenn ");
 #line hidden
-#line 368
+#line 379
     await testRunner.ThenAsync("die Bilder des Katalogweins \"Sassicaia\" sind weiterhin gespeichert", ((string)(null)), ((global::Reqnroll.Table)(null)), "Dann ");
 #line hidden
             }
             await this.ScenarioCleanupAsync();
         }
         
-        [Xunit.SkippableFactAttribute(DisplayName="Fremdes Bild")]
+        [Xunit.SkippableFactAttribute(DisplayName="Etikett des Katalogweins ist für alle sichtbar, das Originalfoto nicht")]
         [Xunit.TraitAttribute("FeatureTitle", "Foto-Erfassung und Etikettenbild")]
-        [Xunit.TraitAttribute("Description", "Fremdes Bild")]
-        public async global::System.Threading.Tasks.Task FremdesBild()
+        [Xunit.TraitAttribute("Description", "Etikett des Katalogweins ist für alle sichtbar, das Originalfoto nicht")]
+        public async global::System.Threading.Tasks.Task EtikettDesKatalogweinsIstFurAlleSichtbarDasOriginalfotoNicht()
         {
             string[] tagsOfScenario = ((string[])(null));
             global::System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new global::System.Collections.Specialized.OrderedDictionary();
-            global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Fremdes Bild", null, tagsOfScenario, argumentsOfScenario, featureTags);
-#line 370
-  this.ScenarioInitialize(scenarioInfo);
-#line hidden
-            if ((global::Reqnroll.TagHelper.ContainsIgnoreTag(scenarioInfo.CombinedTags) || global::Reqnroll.TagHelper.ContainsIgnoreTag(featureTags)))
-            {
-                testRunner.SkipScenario();
-            }
-            else
-            {
-                await this.ScenarioStartAsync();
-#line 6
-  await this.FeatureBackgroundAsync();
-#line hidden
-#line 371
-    await testRunner.GivenAsync("mein Keller enthält 1 Flasche \"Sassicaia\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Angenommen ");
-#line hidden
-#line 372
-    await testRunner.AndAsync("\"Sassicaia\" hat ein Etikettenbild", ((string)(null)), ((global::Reqnroll.Table)(null)), "Und ");
-#line hidden
-#line 373
-    await testRunner.AndAsync("ich bin als \"ben\" angemeldet", ((string)(null)), ((global::Reqnroll.Table)(null)), "Und ");
-#line hidden
-#line 374
-    await testRunner.WhenAsync("ich Annas Etikettenbild abrufe", ((string)(null)), ((global::Reqnroll.Table)(null)), "Wenn ");
-#line hidden
-#line 375
-    await testRunner.ThenAsync("wird die Aktion abgelehnt mit \"nicht gefunden\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Dann ");
-#line hidden
-#line 376
-    await testRunner.WhenAsync("ich Annas Originalfoto abrufe", ((string)(null)), ((global::Reqnroll.Table)(null)), "Wenn ");
-#line hidden
-#line 377
-    await testRunner.ThenAsync("wird die Aktion abgelehnt mit \"nicht gefunden\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Dann ");
-#line hidden
-            }
-            await this.ScenarioCleanupAsync();
-        }
-        
-        [Xunit.SkippableFactAttribute(DisplayName="Barcode wird mit dem Entwurf gespeichert")]
-        [Xunit.TraitAttribute("FeatureTitle", "Foto-Erfassung und Etikettenbild")]
-        [Xunit.TraitAttribute("Description", "Barcode wird mit dem Entwurf gespeichert")]
-        public async global::System.Threading.Tasks.Task BarcodeWirdMitDemEntwurfGespeichert()
-        {
-            string[] tagsOfScenario = ((string[])(null));
-            global::System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new global::System.Collections.Specialized.OrderedDictionary();
-            global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Barcode wird mit dem Entwurf gespeichert", null, tagsOfScenario, argumentsOfScenario, featureTags);
+            global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Etikett des Katalogweins ist für alle sichtbar, das Originalfoto nicht", null, tagsOfScenario, argumentsOfScenario, featureTags);
 #line 381
   this.ScenarioInitialize(scenarioInfo);
 #line hidden
@@ -2089,15 +2097,61 @@ namespace WineCellar.Specs.Features
   await this.FeatureBackgroundAsync();
 #line hidden
 #line 382
-    await testRunner.WhenAsync("ich ein Foto des Etiketts mit dem Barcode \"4006381333931\" aufnehme", ((string)(null)), ((global::Reqnroll.Table)(null)), "Wenn ");
+    await testRunner.GivenAsync("mein Keller enthält 1 Flasche \"Sassicaia\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Angenommen ");
 #line hidden
 #line 383
-    await testRunner.AndAsync("der Agent die Recherche abschließt", ((string)(null)), ((global::Reqnroll.Table)(null)), "Und ");
+    await testRunner.AndAsync("\"Sassicaia\" hat ein Etikettenbild", ((string)(null)), ((global::Reqnroll.Table)(null)), "Und ");
 #line hidden
 #line 384
-    await testRunner.ThenAsync("hat der Entwurf den Barcode \"4006381333931\" vom Etikett", ((string)(null)), ((global::Reqnroll.Table)(null)), "Dann ");
+    await testRunner.AndAsync("ich bin als \"ben\" angemeldet", ((string)(null)), ((global::Reqnroll.Table)(null)), "Und ");
 #line hidden
 #line 385
+    await testRunner.WhenAsync("ich Annas Etikettenbild abrufe", ((string)(null)), ((global::Reqnroll.Table)(null)), "Wenn ");
+#line hidden
+#line 386
+    await testRunner.ThenAsync("gelingt die Aktion", ((string)(null)), ((global::Reqnroll.Table)(null)), "Dann ");
+#line hidden
+#line 387
+    await testRunner.WhenAsync("ich Annas Originalfoto abrufe", ((string)(null)), ((global::Reqnroll.Table)(null)), "Wenn ");
+#line hidden
+#line 388
+    await testRunner.ThenAsync("wird die Aktion abgelehnt mit \"nicht gefunden\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Dann ");
+#line hidden
+            }
+            await this.ScenarioCleanupAsync();
+        }
+        
+        [Xunit.SkippableFactAttribute(DisplayName="Barcode wird mit dem Entwurf gespeichert")]
+        [Xunit.TraitAttribute("FeatureTitle", "Foto-Erfassung und Etikettenbild")]
+        [Xunit.TraitAttribute("Description", "Barcode wird mit dem Entwurf gespeichert")]
+        public async global::System.Threading.Tasks.Task BarcodeWirdMitDemEntwurfGespeichert()
+        {
+            string[] tagsOfScenario = ((string[])(null));
+            global::System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new global::System.Collections.Specialized.OrderedDictionary();
+            global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Barcode wird mit dem Entwurf gespeichert", null, tagsOfScenario, argumentsOfScenario, featureTags);
+#line 392
+  this.ScenarioInitialize(scenarioInfo);
+#line hidden
+            if ((global::Reqnroll.TagHelper.ContainsIgnoreTag(scenarioInfo.CombinedTags) || global::Reqnroll.TagHelper.ContainsIgnoreTag(featureTags)))
+            {
+                testRunner.SkipScenario();
+            }
+            else
+            {
+                await this.ScenarioStartAsync();
+#line 6
+  await this.FeatureBackgroundAsync();
+#line hidden
+#line 393
+    await testRunner.WhenAsync("ich ein Foto des Etiketts mit dem Barcode \"4006381333931\" aufnehme", ((string)(null)), ((global::Reqnroll.Table)(null)), "Wenn ");
+#line hidden
+#line 394
+    await testRunner.AndAsync("der Agent die Recherche abschließt", ((string)(null)), ((global::Reqnroll.Table)(null)), "Und ");
+#line hidden
+#line 395
+    await testRunner.ThenAsync("hat der Entwurf den Barcode \"4006381333931\" vom Etikett", ((string)(null)), ((global::Reqnroll.Table)(null)), "Dann ");
+#line hidden
+#line 396
     await testRunner.AndAsync("der Agent kannte den Barcode \"4006381333931\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Und ");
 #line hidden
             }
@@ -2112,7 +2166,7 @@ namespace WineCellar.Specs.Features
             string[] tagsOfScenario = ((string[])(null));
             global::System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new global::System.Collections.Specialized.OrderedDictionary();
             global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Falsche Prüfziffer eingegeben", null, tagsOfScenario, argumentsOfScenario, featureTags);
-#line 387
+#line 398
   this.ScenarioInitialize(scenarioInfo);
 #line hidden
             if ((global::Reqnroll.TagHelper.ContainsIgnoreTag(scenarioInfo.CombinedTags) || global::Reqnroll.TagHelper.ContainsIgnoreTag(featureTags)))
@@ -2125,16 +2179,16 @@ namespace WineCellar.Specs.Features
 #line 6
   await this.FeatureBackgroundAsync();
 #line hidden
-#line 388
+#line 399
     await testRunner.WhenAsync("ich ein Foto des Etiketts mit dem Barcode \"4006381333932\" aufnehme", ((string)(null)), ((global::Reqnroll.Table)(null)), "Wenn ");
 #line hidden
-#line 389
+#line 400
     await testRunner.ThenAsync("wird die Aktion abgelehnt mit \"Prüfziffer\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Dann ");
 #line hidden
-#line 390
+#line 401
     await testRunner.AndAsync("es gibt keinen Entwurf", ((string)(null)), ((global::Reqnroll.Table)(null)), "Und ");
 #line hidden
-#line 391
+#line 402
     await testRunner.AndAsync("ich habe heute 0 Recherchen verbraucht", ((string)(null)), ((global::Reqnroll.Table)(null)), "Und ");
 #line hidden
             }
@@ -2149,58 +2203,7 @@ namespace WineCellar.Specs.Features
             string[] tagsOfScenario = ((string[])(null));
             global::System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new global::System.Collections.Specialized.OrderedDictionary();
             global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Wein aus Entwurf mit Rückseite", null, tagsOfScenario, argumentsOfScenario, featureTags);
-#line 395
-  this.ScenarioInitialize(scenarioInfo);
-#line hidden
-            if ((global::Reqnroll.TagHelper.ContainsIgnoreTag(scenarioInfo.CombinedTags) || global::Reqnroll.TagHelper.ContainsIgnoreTag(featureTags)))
-            {
-                testRunner.SkipScenario();
-            }
-            else
-            {
-                await this.ScenarioStartAsync();
-#line 6
-  await this.FeatureBackgroundAsync();
-#line hidden
-                global::Reqnroll.Table table46 = new global::Reqnroll.Table(new string[] {
-                            "Feld",
-                            "Wert",
-                            "Herkunft"});
-                table46.AddRow(new string[] {
-                            "Name",
-                            "Sassicaia",
-                            "Etikett"});
-#line 396
-    await testRunner.GivenAsync("der Agent erkennt:", ((string)(null)), table46, "Angenommen ");
-#line hidden
-#line 399
-    await testRunner.AndAsync("ich habe ein Foto des Etiketts und ein Foto des Rückenetiketts aufgenommen", ((string)(null)), ((global::Reqnroll.Table)(null)), "Und ");
-#line hidden
-#line 400
-    await testRunner.AndAsync("der Agent hat die Recherche abgeschlossen", ((string)(null)), ((global::Reqnroll.Table)(null)), "Und ");
-#line hidden
-#line 401
-    await testRunner.WhenAsync("ich den Entwurf als neuen Wein speichere", ((string)(null)), ((global::Reqnroll.Table)(null)), "Wenn ");
-#line hidden
-#line 402
-    await testRunner.ThenAsync("hat der Wein \"Sassicaia\" ein Rückseitenbild", ((string)(null)), ((global::Reqnroll.Table)(null)), "Dann ");
-#line hidden
-#line 403
-    await testRunner.AndAsync("das Rückseitenbild von \"Sassicaia\" ist das Rückenfoto des Entwurfs", ((string)(null)), ((global::Reqnroll.Table)(null)), "Und ");
-#line hidden
-            }
-            await this.ScenarioCleanupAsync();
-        }
-        
-        [Xunit.SkippableFactAttribute(DisplayName="Entwurf ohne Rückseite")]
-        [Xunit.TraitAttribute("FeatureTitle", "Foto-Erfassung und Etikettenbild")]
-        [Xunit.TraitAttribute("Description", "Entwurf ohne Rückseite")]
-        public async global::System.Threading.Tasks.Task EntwurfOhneRuckseite()
-        {
-            string[] tagsOfScenario = ((string[])(null));
-            global::System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new global::System.Collections.Specialized.OrderedDictionary();
-            global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Entwurf ohne Rückseite", null, tagsOfScenario, argumentsOfScenario, featureTags);
-#line 405
+#line 406
   this.ScenarioInitialize(scenarioInfo);
 #line hidden
             if ((global::Reqnroll.TagHelper.ContainsIgnoreTag(scenarioInfo.CombinedTags) || global::Reqnroll.TagHelper.ContainsIgnoreTag(featureTags)))
@@ -2221,19 +2224,70 @@ namespace WineCellar.Specs.Features
                             "Name",
                             "Sassicaia",
                             "Etikett"});
-#line 406
+#line 407
     await testRunner.GivenAsync("der Agent erkennt:", ((string)(null)), table47, "Angenommen ");
 #line hidden
-#line 409
-    await testRunner.AndAsync("ich habe ein Foto des Etiketts aufgenommen", ((string)(null)), ((global::Reqnroll.Table)(null)), "Und ");
-#line hidden
 #line 410
-    await testRunner.AndAsync("der Agent hat die Recherche abgeschlossen", ((string)(null)), ((global::Reqnroll.Table)(null)), "Und ");
+    await testRunner.AndAsync("ich habe ein Foto des Etiketts und ein Foto des Rückenetiketts aufgenommen", ((string)(null)), ((global::Reqnroll.Table)(null)), "Und ");
 #line hidden
 #line 411
-    await testRunner.WhenAsync("ich den Entwurf als neuen Wein speichere", ((string)(null)), ((global::Reqnroll.Table)(null)), "Wenn ");
+    await testRunner.AndAsync("der Agent hat die Recherche abgeschlossen", ((string)(null)), ((global::Reqnroll.Table)(null)), "Und ");
 #line hidden
 #line 412
+    await testRunner.WhenAsync("ich den Entwurf als neuen Wein speichere", ((string)(null)), ((global::Reqnroll.Table)(null)), "Wenn ");
+#line hidden
+#line 413
+    await testRunner.ThenAsync("hat der Wein \"Sassicaia\" ein Rückseitenbild", ((string)(null)), ((global::Reqnroll.Table)(null)), "Dann ");
+#line hidden
+#line 414
+    await testRunner.AndAsync("das Rückseitenbild von \"Sassicaia\" ist das Rückenfoto des Entwurfs", ((string)(null)), ((global::Reqnroll.Table)(null)), "Und ");
+#line hidden
+            }
+            await this.ScenarioCleanupAsync();
+        }
+        
+        [Xunit.SkippableFactAttribute(DisplayName="Entwurf ohne Rückseite")]
+        [Xunit.TraitAttribute("FeatureTitle", "Foto-Erfassung und Etikettenbild")]
+        [Xunit.TraitAttribute("Description", "Entwurf ohne Rückseite")]
+        public async global::System.Threading.Tasks.Task EntwurfOhneRuckseite()
+        {
+            string[] tagsOfScenario = ((string[])(null));
+            global::System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new global::System.Collections.Specialized.OrderedDictionary();
+            global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Entwurf ohne Rückseite", null, tagsOfScenario, argumentsOfScenario, featureTags);
+#line 416
+  this.ScenarioInitialize(scenarioInfo);
+#line hidden
+            if ((global::Reqnroll.TagHelper.ContainsIgnoreTag(scenarioInfo.CombinedTags) || global::Reqnroll.TagHelper.ContainsIgnoreTag(featureTags)))
+            {
+                testRunner.SkipScenario();
+            }
+            else
+            {
+                await this.ScenarioStartAsync();
+#line 6
+  await this.FeatureBackgroundAsync();
+#line hidden
+                global::Reqnroll.Table table48 = new global::Reqnroll.Table(new string[] {
+                            "Feld",
+                            "Wert",
+                            "Herkunft"});
+                table48.AddRow(new string[] {
+                            "Name",
+                            "Sassicaia",
+                            "Etikett"});
+#line 417
+    await testRunner.GivenAsync("der Agent erkennt:", ((string)(null)), table48, "Angenommen ");
+#line hidden
+#line 420
+    await testRunner.AndAsync("ich habe ein Foto des Etiketts aufgenommen", ((string)(null)), ((global::Reqnroll.Table)(null)), "Und ");
+#line hidden
+#line 421
+    await testRunner.AndAsync("der Agent hat die Recherche abgeschlossen", ((string)(null)), ((global::Reqnroll.Table)(null)), "Und ");
+#line hidden
+#line 422
+    await testRunner.WhenAsync("ich den Entwurf als neuen Wein speichere", ((string)(null)), ((global::Reqnroll.Table)(null)), "Wenn ");
+#line hidden
+#line 423
     await testRunner.ThenAsync("hat der Wein \"Sassicaia\" kein Rückseitenbild", ((string)(null)), ((global::Reqnroll.Table)(null)), "Dann ");
 #line hidden
             }
@@ -2248,7 +2302,7 @@ namespace WineCellar.Specs.Features
             string[] tagsOfScenario = ((string[])(null));
             global::System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new global::System.Collections.Specialized.OrderedDictionary();
             global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Flaschen zu vorhandenem Wein ohne Rückseite", null, tagsOfScenario, argumentsOfScenario, featureTags);
-#line 414
+#line 425
   this.ScenarioInitialize(scenarioInfo);
 #line hidden
             if ((global::Reqnroll.TagHelper.ContainsIgnoreTag(scenarioInfo.CombinedTags) || global::Reqnroll.TagHelper.ContainsIgnoreTag(featureTags)))
@@ -2261,36 +2315,36 @@ namespace WineCellar.Specs.Features
 #line 6
   await this.FeatureBackgroundAsync();
 #line hidden
-#line 415
+#line 426
     await testRunner.GivenAsync("mein Keller enthält 1 Flasche \"Sassicaia\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Angenommen ");
 #line hidden
-                global::Reqnroll.Table table48 = new global::Reqnroll.Table(new string[] {
+                global::Reqnroll.Table table49 = new global::Reqnroll.Table(new string[] {
                             "Feld",
                             "Wert",
                             "Herkunft"});
-                table48.AddRow(new string[] {
+                table49.AddRow(new string[] {
                             "Name",
                             "Sassicaia",
                             "Etikett"});
-#line 416
-    await testRunner.AndAsync("der Agent erkennt:", ((string)(null)), table48, "Und ");
+#line 427
+    await testRunner.AndAsync("der Agent erkennt:", ((string)(null)), table49, "Und ");
 #line hidden
-#line 419
+#line 430
     await testRunner.AndAsync("ich habe ein Foto des Etiketts und ein Foto des Rückenetiketts aufgenommen", ((string)(null)), ((global::Reqnroll.Table)(null)), "Und ");
 #line hidden
-#line 420
+#line 431
     await testRunner.AndAsync("der Agent hat die Recherche abgeschlossen", ((string)(null)), ((global::Reqnroll.Table)(null)), "Und ");
 #line hidden
-#line 421
+#line 432
     await testRunner.WhenAsync("ich den Entwurf öffne", ((string)(null)), ((global::Reqnroll.Table)(null)), "Wenn ");
 #line hidden
-#line 422
+#line 433
     await testRunner.AndAsync("ich die Flaschen zum vorhandenen Wein hinzufüge", ((string)(null)), ((global::Reqnroll.Table)(null)), "Und ");
 #line hidden
-#line 423
+#line 434
     await testRunner.ThenAsync("hat der Wein \"Sassicaia\" ein Rückseitenbild", ((string)(null)), ((global::Reqnroll.Table)(null)), "Dann ");
 #line hidden
-#line 424
+#line 435
     await testRunner.AndAsync("das Rückseitenbild von \"Sassicaia\" ist das Rückenfoto des Entwurfs", ((string)(null)), ((global::Reqnroll.Table)(null)), "Und ");
 #line hidden
             }
@@ -2305,7 +2359,7 @@ namespace WineCellar.Specs.Features
             string[] tagsOfScenario = ((string[])(null));
             global::System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new global::System.Collections.Specialized.OrderedDictionary();
             global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Flaschen zu vorhandenem Wein mit Rückseite", null, tagsOfScenario, argumentsOfScenario, featureTags);
-#line 426
+#line 437
   this.ScenarioInitialize(scenarioInfo);
 #line hidden
             if ((global::Reqnroll.TagHelper.ContainsIgnoreTag(scenarioInfo.CombinedTags) || global::Reqnroll.TagHelper.ContainsIgnoreTag(featureTags)))
@@ -2318,39 +2372,39 @@ namespace WineCellar.Specs.Features
 #line 6
   await this.FeatureBackgroundAsync();
 #line hidden
-#line 427
+#line 438
     await testRunner.GivenAsync("mein Keller enthält 1 Flasche \"Sassicaia\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Angenommen ");
 #line hidden
-#line 428
+#line 439
     await testRunner.AndAsync("\"Sassicaia\" hat ein Rückseitenbild", ((string)(null)), ((global::Reqnroll.Table)(null)), "Und ");
 #line hidden
-                global::Reqnroll.Table table49 = new global::Reqnroll.Table(new string[] {
+                global::Reqnroll.Table table50 = new global::Reqnroll.Table(new string[] {
                             "Feld",
                             "Wert",
                             "Herkunft"});
-                table49.AddRow(new string[] {
+                table50.AddRow(new string[] {
                             "Name",
                             "Sassicaia",
                             "Etikett"});
-#line 429
-    await testRunner.AndAsync("der Agent erkennt:", ((string)(null)), table49, "Und ");
+#line 440
+    await testRunner.AndAsync("der Agent erkennt:", ((string)(null)), table50, "Und ");
 #line hidden
-#line 432
+#line 443
     await testRunner.AndAsync("ich habe ein Foto des Etiketts und ein Foto des Rückenetiketts aufgenommen", ((string)(null)), ((global::Reqnroll.Table)(null)), "Und ");
 #line hidden
-#line 433
+#line 444
     await testRunner.AndAsync("der Agent hat die Recherche abgeschlossen", ((string)(null)), ((global::Reqnroll.Table)(null)), "Und ");
 #line hidden
-#line 434
+#line 445
     await testRunner.WhenAsync("ich den Entwurf öffne", ((string)(null)), ((global::Reqnroll.Table)(null)), "Wenn ");
 #line hidden
-#line 435
+#line 446
     await testRunner.AndAsync("ich die Flaschen zum vorhandenen Wein hinzufüge", ((string)(null)), ((global::Reqnroll.Table)(null)), "Und ");
 #line hidden
-#line 436
+#line 447
     await testRunner.ThenAsync("bleibt das bisherige Rückseitenbild von \"Sassicaia\" erhalten", ((string)(null)), ((global::Reqnroll.Table)(null)), "Dann ");
 #line hidden
-#line 437
+#line 448
     await testRunner.AndAsync("das Rückenfoto des Entwurfs ist gelöscht", ((string)(null)), ((global::Reqnroll.Table)(null)), "Und ");
 #line hidden
             }
@@ -2365,56 +2419,7 @@ namespace WineCellar.Specs.Features
             string[] tagsOfScenario = ((string[])(null));
             global::System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new global::System.Collections.Specialized.OrderedDictionary();
             global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Angegebener Code hat Vorrang", null, tagsOfScenario, argumentsOfScenario, featureTags);
-#line 439
-  this.ScenarioInitialize(scenarioInfo);
-#line hidden
-            if ((global::Reqnroll.TagHelper.ContainsIgnoreTag(scenarioInfo.CombinedTags) || global::Reqnroll.TagHelper.ContainsIgnoreTag(featureTags)))
-            {
-                testRunner.SkipScenario();
-            }
-            else
-            {
-                await this.ScenarioStartAsync();
-#line 6
-  await this.FeatureBackgroundAsync();
-#line hidden
-                global::Reqnroll.Table table50 = new global::Reqnroll.Table(new string[] {
-                            "Feld",
-                            "Wert",
-                            "Herkunft"});
-                table50.AddRow(new string[] {
-                            "Name",
-                            "Hauswein",
-                            "Etikett"});
-                table50.AddRow(new string[] {
-                            "Barcode",
-                            "4001234567891",
-                            "Web"});
-#line 440
-    await testRunner.GivenAsync("der Agent erkennt:", ((string)(null)), table50, "Angenommen ");
-#line hidden
-#line 444
-    await testRunner.WhenAsync("ich ein Foto des Etiketts mit dem Barcode \"4006381333931\" aufnehme", ((string)(null)), ((global::Reqnroll.Table)(null)), "Wenn ");
-#line hidden
-#line 445
-    await testRunner.AndAsync("der Agent die Recherche abschließt", ((string)(null)), ((global::Reqnroll.Table)(null)), "Und ");
-#line hidden
-#line 446
-    await testRunner.ThenAsync("hat der Entwurf den Barcode \"4006381333931\" vom Etikett", ((string)(null)), ((global::Reqnroll.Table)(null)), "Dann ");
-#line hidden
-            }
-            await this.ScenarioCleanupAsync();
-        }
-        
-        [Xunit.SkippableFactAttribute(DisplayName="Agent liest Barcode vom Foto")]
-        [Xunit.TraitAttribute("FeatureTitle", "Foto-Erfassung und Etikettenbild")]
-        [Xunit.TraitAttribute("Description", "Agent liest Barcode vom Foto")]
-        public async global::System.Threading.Tasks.Task AgentLiestBarcodeVomFoto()
-        {
-            string[] tagsOfScenario = ((string[])(null));
-            global::System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new global::System.Collections.Specialized.OrderedDictionary();
-            global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Agent liest Barcode vom Foto", null, tagsOfScenario, argumentsOfScenario, featureTags);
-#line 448
+#line 450
   this.ScenarioInitialize(scenarioInfo);
 #line hidden
             if ((global::Reqnroll.TagHelper.ContainsIgnoreTag(scenarioInfo.CombinedTags) || global::Reqnroll.TagHelper.ContainsIgnoreTag(featureTags)))
@@ -2438,32 +2443,32 @@ namespace WineCellar.Specs.Features
                 table51.AddRow(new string[] {
                             "Barcode",
                             "4001234567891",
-                            "Etikett"});
-#line 449
+                            "Web"});
+#line 451
     await testRunner.GivenAsync("der Agent erkennt:", ((string)(null)), table51, "Angenommen ");
 #line hidden
-#line 453
-    await testRunner.AndAsync("ich habe ein Foto des Etiketts aufgenommen", ((string)(null)), ((global::Reqnroll.Table)(null)), "Und ");
-#line hidden
-#line 454
-    await testRunner.WhenAsync("der Agent die Recherche abschließt", ((string)(null)), ((global::Reqnroll.Table)(null)), "Wenn ");
-#line hidden
 #line 455
-    await testRunner.ThenAsync("hat der Entwurf den Barcode \"4001234567891\" vom Etikett", ((string)(null)), ((global::Reqnroll.Table)(null)), "Dann ");
+    await testRunner.WhenAsync("ich ein Foto des Etiketts mit dem Barcode \"4006381333931\" aufnehme", ((string)(null)), ((global::Reqnroll.Table)(null)), "Wenn ");
+#line hidden
+#line 456
+    await testRunner.AndAsync("der Agent die Recherche abschließt", ((string)(null)), ((global::Reqnroll.Table)(null)), "Und ");
+#line hidden
+#line 457
+    await testRunner.ThenAsync("hat der Entwurf den Barcode \"4006381333931\" vom Etikett", ((string)(null)), ((global::Reqnroll.Table)(null)), "Dann ");
 #line hidden
             }
             await this.ScenarioCleanupAsync();
         }
         
-        [Xunit.SkippableFactAttribute(DisplayName="Gelesener Code mit falscher Prüfziffer")]
+        [Xunit.SkippableFactAttribute(DisplayName="Agent liest Barcode vom Foto")]
         [Xunit.TraitAttribute("FeatureTitle", "Foto-Erfassung und Etikettenbild")]
-        [Xunit.TraitAttribute("Description", "Gelesener Code mit falscher Prüfziffer")]
-        public async global::System.Threading.Tasks.Task GelesenerCodeMitFalscherPrufziffer()
+        [Xunit.TraitAttribute("Description", "Agent liest Barcode vom Foto")]
+        public async global::System.Threading.Tasks.Task AgentLiestBarcodeVomFoto()
         {
             string[] tagsOfScenario = ((string[])(null));
             global::System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new global::System.Collections.Specialized.OrderedDictionary();
-            global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Gelesener Code mit falscher Prüfziffer", null, tagsOfScenario, argumentsOfScenario, featureTags);
-#line 457
+            global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Agent liest Barcode vom Foto", null, tagsOfScenario, argumentsOfScenario, featureTags);
+#line 459
   this.ScenarioInitialize(scenarioInfo);
 #line hidden
             if ((global::Reqnroll.TagHelper.ContainsIgnoreTag(scenarioInfo.CombinedTags) || global::Reqnroll.TagHelper.ContainsIgnoreTag(featureTags)))
@@ -2486,18 +2491,67 @@ namespace WineCellar.Specs.Features
                             "Etikett"});
                 table52.AddRow(new string[] {
                             "Barcode",
-                            "4001234567892",
+                            "4001234567891",
                             "Etikett"});
-#line 458
+#line 460
     await testRunner.GivenAsync("der Agent erkennt:", ((string)(null)), table52, "Angenommen ");
 #line hidden
-#line 462
+#line 464
     await testRunner.AndAsync("ich habe ein Foto des Etiketts aufgenommen", ((string)(null)), ((global::Reqnroll.Table)(null)), "Und ");
 #line hidden
-#line 463
+#line 465
     await testRunner.WhenAsync("der Agent die Recherche abschließt", ((string)(null)), ((global::Reqnroll.Table)(null)), "Wenn ");
 #line hidden
-#line 464
+#line 466
+    await testRunner.ThenAsync("hat der Entwurf den Barcode \"4001234567891\" vom Etikett", ((string)(null)), ((global::Reqnroll.Table)(null)), "Dann ");
+#line hidden
+            }
+            await this.ScenarioCleanupAsync();
+        }
+        
+        [Xunit.SkippableFactAttribute(DisplayName="Gelesener Code mit falscher Prüfziffer")]
+        [Xunit.TraitAttribute("FeatureTitle", "Foto-Erfassung und Etikettenbild")]
+        [Xunit.TraitAttribute("Description", "Gelesener Code mit falscher Prüfziffer")]
+        public async global::System.Threading.Tasks.Task GelesenerCodeMitFalscherPrufziffer()
+        {
+            string[] tagsOfScenario = ((string[])(null));
+            global::System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new global::System.Collections.Specialized.OrderedDictionary();
+            global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Gelesener Code mit falscher Prüfziffer", null, tagsOfScenario, argumentsOfScenario, featureTags);
+#line 468
+  this.ScenarioInitialize(scenarioInfo);
+#line hidden
+            if ((global::Reqnroll.TagHelper.ContainsIgnoreTag(scenarioInfo.CombinedTags) || global::Reqnroll.TagHelper.ContainsIgnoreTag(featureTags)))
+            {
+                testRunner.SkipScenario();
+            }
+            else
+            {
+                await this.ScenarioStartAsync();
+#line 6
+  await this.FeatureBackgroundAsync();
+#line hidden
+                global::Reqnroll.Table table53 = new global::Reqnroll.Table(new string[] {
+                            "Feld",
+                            "Wert",
+                            "Herkunft"});
+                table53.AddRow(new string[] {
+                            "Name",
+                            "Hauswein",
+                            "Etikett"});
+                table53.AddRow(new string[] {
+                            "Barcode",
+                            "4001234567892",
+                            "Etikett"});
+#line 469
+    await testRunner.GivenAsync("der Agent erkennt:", ((string)(null)), table53, "Angenommen ");
+#line hidden
+#line 473
+    await testRunner.AndAsync("ich habe ein Foto des Etiketts aufgenommen", ((string)(null)), ((global::Reqnroll.Table)(null)), "Und ");
+#line hidden
+#line 474
+    await testRunner.WhenAsync("der Agent die Recherche abschließt", ((string)(null)), ((global::Reqnroll.Table)(null)), "Wenn ");
+#line hidden
+#line 475
     await testRunner.ThenAsync("hat der Entwurf keinen Barcode", ((string)(null)), ((global::Reqnroll.Table)(null)), "Dann ");
 #line hidden
             }

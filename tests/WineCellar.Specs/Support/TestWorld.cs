@@ -106,7 +106,7 @@ public sealed class TestWorld : IDisposable
         BackImages = new BackImageService(Db, User, Images, Extractor);
         var captureOptions = Options.Create(CaptureOptions);
         Bottles = new BottleAnalyzer(new SkiaBottleImageExtractor());
-        Captures = new CaptureService(Db, User, Images, Extractor, Bottles, Availability, Queue, captureOptions, TimeProvider.System, Feeds);
+        Captures = new CaptureService(Db, User, Images, Extractor, Bottles, Availability, Queue, captureOptions, TimeProvider.System, Feeds, Catalog);
         BottleShapes = new BottleShapeService(Db, User, Images, Bottles, Agent, Captures);
         DrinkingCurves = new DrinkingCurveService(Db, User, Agent, Captures, TimeProvider.System);
         Processor = new CaptureProcessor(Db, Agent, Extractor, Bottles, captureOptions, TimeProvider.System);

@@ -73,10 +73,10 @@ Funktionalität: Flaschenerkennung und Flaschenmaß eines Weins
     Wenn ich den Wein "Sassicaia" lösche
     Dann die Bilder des Katalogweins "Sassicaia" sind weiterhin gespeichert
 
-  Szenario: Fremdes Flaschenbild
+  Szenario: Flaschenbild des Katalogweins ist für alle sichtbar
     Angenommen mein Keller enthält 1 Flasche "Sassicaia"
     Und "Sassicaia" hat ein Originalfoto einer Flasche
     Und "Sassicaia" hat ein Flaschenmaß
     Und ich bin als "ben" angemeldet
     Wenn ich Annas Flaschenbild abrufe
-    Dann wird die Aktion abgelehnt mit "nicht gefunden"
+    Dann gelingt die Aktion

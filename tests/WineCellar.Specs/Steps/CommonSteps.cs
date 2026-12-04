@@ -22,6 +22,9 @@ public class CommonSteps(TestWorld world)
         Assert.Contains(fragment, world.LastError!.Message, StringComparison.OrdinalIgnoreCase);
     }
 
+    [Then(@"gelingt die Aktion")]
+    public void ThenSucceeded() => Assert.Null(world.LastError);
+
     public static double ParseStars(string text) => text switch
     {
         "Top" => 6,

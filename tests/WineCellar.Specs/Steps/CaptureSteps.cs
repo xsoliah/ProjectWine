@@ -391,6 +391,13 @@ public class CaptureSteps(TestWorld world)
         Assert.Equal(world.KnownGrapes[grape], _detail.Grapes.Single().GrapeId);
     }
 
+    [Then(@"bietet der Entwurf den Katalogwein ""([^""]*)"" an")]
+    public void ThenCatalogMatch(string name)
+    {
+        Assert.Null(_detail!.ExistingWine);
+        Assert.Equal(name, _detail.CatalogMatch?.Name);
+    }
+
     [Then(@"erkennt der Entwurf den vorhandenen Wein ""([^""]*)""")]
     public void ThenExisting(string name) => Assert.Equal(name, _detail!.ExistingWine?.Name);
 
