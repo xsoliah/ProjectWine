@@ -222,7 +222,7 @@ public class CaptureService(
             throw new DomainException("Bitte entweder den neuen Wein oder den Wein angeben, zu dem Flaschen hinzukommen.");
 
         var wine = await db.Wines
-            .Include(w => w.Country).Include(w => w.Region).Include(w => w.Slots).ThenInclude(s => s.Rack)
+            .Include(w => w.Slots).ThenInclude(s => s.Rack)
             .FirstOrDefaultAsync(w => w.Id == (request.WineId ?? request.AddToWineId) && w.OwnerId == user.UserId, ct)
             ?? throw new NotFoundException("Wein nicht gefunden.");
 
@@ -235,26 +235,26 @@ public class CaptureService(
 
         var keep = new HashSet<Guid>();
         // New wine, or an existing wine without a picture: the draft's photos become its label image.
-        if (request.WineId is not null || (wine.LabelImageId is null && wine.LabelSourceImageId is null))
+        if (request.WineId is not null || (wine.Catalog.LabelImageId is null && wine.Catalog.LabelSourceImageId is null))
         {
-            await images.RemoveAsync([wine.LabelImageId, wine.LabelSourceImageId, wine.BottleImageId], ct);
-            wine.BottleShapeJson = draft.BottleShapeJson;
-            wine.BottleImageId = draft.BottleImageId;
+            await images.RemoveAsync([wine.Catalog.LabelImageId, wine.Catalog.LabelSourceImageId, wine.Catalog.BottleImageId], ct);
+            wine.Catalog.BottleShapeJson = draft.BottleShapeJson;
+            wine.Catalog.BottleImageId = draft.BottleImageId;
             if (draft.BottleImageId is { } bottleId) keep.Add(bottleId);
-            wine.LabelSourceImageId = draft.FrontImageId;
-            wine.LabelImageId = draft.LabelPreviewImageId; // null when the corners were never confirmed
-            wine.LabelCornersJson = draft.LabelPreviewImageId is null ? null : draft.LabelCornersJson;
+            wine.Catalog.LabelSourceImageId = draft.FrontImageId;
+            wine.Catalog.LabelImageId = draft.LabelPreviewImageId; // null when the corners were never confirmed
+            wine.Catalog.LabelCornersJson = draft.LabelPreviewImageId is null ? null : draft.LabelCornersJson;
             keep.Add(draft.FrontImageId);
             if (draft.LabelPreviewImageId is { } previewId) keep.Add(previewId);
         }
 
         // The back photo is kept whole as the wine's back image, unless the wine already has one (never overwritten).
-        if (draft.BackImageId is { } backId && (request.WineId is not null || wine.BackImageId is null))
+        if (draft.BackImageId is { } backId && (request.WineId is not null || wine.Catalog.BackImageId is null))
         {
-            await images.RemoveAsync([wine.BackImageId, wine.BackSourceImageId], ct);
-            wine.BackImageId = backId;
-            wine.BackSourceImageId = null;
-            wine.BackCornersJson = null;
+            await images.RemoveAsync([wine.Catalog.BackImageId, wine.Catalog.BackSourceImageId], ct);
+            wine.Catalog.BackImageId = backId;
+            wine.Catalog.BackSourceImageId = null;
+            wine.Catalog.BackCornersJson = null;
             keep.Add(backId);
         }
 
@@ -340,11 +340,11 @@ public class CaptureService(
     private async Task<Wine?> FindExistingWineAsync(WineResearchResult result, CancellationToken ct)
     {
         var wines = db.Wines
-            .Include(w => w.Country).Include(w => w.Region).Include(w => w.Slots).ThenInclude(s => s.Rack)
+            .Include(w => w.Slots).ThenInclude(s => s.Rack)
             .Where(w => w.OwnerId == user.UserId);
 
         if (BarcodeNormalizer.TryNormalize(result.Barcode?.Value) is { } code &&
-            await wines.FirstOrDefaultAsync(w => w.Barcode == code, ct) is { } byBarcode)
+            await wines.FirstOrDefaultAsync(w => w.Catalog.Barcode == code, ct) is { } byBarcode)
             return byBarcode;
 
         if (result.Name?.Value is not { } name) return null;
@@ -352,9 +352,9 @@ public class CaptureService(
         var lowerProducer = result.Producer?.Value.Trim().ToLower();
         var vintage = result.Vintage?.Value;
         return await wines.FirstOrDefaultAsync(w =>
-            w.Name.ToLower() == lowerName &&
-            (lowerProducer == null ? w.Producer == null : w.Producer != null && w.Producer.ToLower() == lowerProducer) &&
-            w.Vintage == vintage, ct);
+            w.Catalog.Name.ToLower() == lowerName &&
+            (lowerProducer == null ? w.Catalog.Producer == null : w.Catalog.Producer != null && w.Catalog.Producer.ToLower() == lowerProducer) &&
+            w.Catalog.Vintage == vintage, ct);
     }
 
     internal static WineResearchResult? ReadResult(string? json) =>

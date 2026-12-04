@@ -23,6 +23,8 @@ Heute legt jeder Benutzer für jeden Wein einen eigenen Datensatz an. Haben zwei
 
 ### Modified Capabilities
 - `wine-label-image`: Etikettenbilder von Katalogweinen sind für alle angemeldeten Benutzer sichtbar; Originalfotos und Entwurfsfotos bleiben privat.
+- `wine-back-label-image`: Rückseitenbild gehört zum Katalogwein, bleibt beim Löschen eines Kellereintrags erhalten und ist für alle sichtbar.
+- `bottle-recognition`: Flaschenmaß und Flaschenbild gehören zum Katalogwein und sind für alle sichtbar.
 - `combined-wine-capture`: Die Prüfung „Wein bereits vorhanden“ sucht im ganzen Katalog statt nur im eigenen Keller.
 - `tasting-book`: Verkostungen können auf einen Katalogwein verweisen; die Suche schlägt Katalogweine vor.
 - `wine-origins`: Länder und Regionen sind gemeinsam statt privat; private Listen werden zusammengeführt.

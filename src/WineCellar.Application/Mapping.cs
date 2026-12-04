@@ -6,15 +6,20 @@ namespace WineCellar.Application;
 internal static class Mapping
 {
     public static WineDto ToDto(this Wine w) => new(
-        w.Id, w.Barcode, w.Name, w.Producer, w.Vintage, w.Type, w.Country?.ToRef(), w.Region?.ToRef(),
-        w.Grapes.OrderBy(g => g.Position).Select(g => new WineGrapeDto(g.GrapeVarietyId, g.GrapeVariety.Name, g.Percent)).ToList(),
-        w.IsCuvee,
-        w.BottleSizeMl, w.Quantity, w.Slots.ToLocations(), w.Quantity - w.Slots.Count,
-        w.DrinkFrom, w.DrinkUntil, w.PurchasePrice, w.Notes,
-        w.LabelImageId, w.LabelSourceImageId, Capture.LabelCornersJson.ToDto(w.LabelCornersJson),
-        w.BottleImageId, Capture.BottleShapeJson.Deserialize(w.BottleShapeJson),
-        w.BackImageId, w.BottleForm, w.BackSourceImageId, Capture.LabelCornersJson.ToDto(w.BackCornersJson),
-        w.DrinkPeak, w.DrinkSpread);
+        w.Id, w.Catalog.Barcode, w.Catalog.Name, w.Catalog.Producer, w.Catalog.Vintage, w.Catalog.Type, w.Catalog.Country?.ToRef(), w.Catalog.Region?.ToRef(),
+        w.Catalog.Grapes.OrderBy(g => g.Position).Select(g => new WineGrapeDto(g.GrapeVarietyId, g.GrapeVariety.Name, g.Percent)).ToList(),
+        w.Catalog.IsCuvee,
+        w.Catalog.BottleSizeMl, w.Quantity, w.Slots.ToLocations(), w.Quantity - w.Slots.Count,
+        w.Catalog.DrinkFrom, w.Catalog.DrinkUntil, w.PurchasePrice, w.Notes,
+        w.Catalog.LabelImageId, w.Catalog.LabelSourceImageId, Capture.LabelCornersJson.ToDto(w.Catalog.LabelCornersJson),
+        w.Catalog.BottleImageId, Capture.BottleShapeJson.Deserialize(w.Catalog.BottleShapeJson),
+        w.Catalog.BackImageId, w.Catalog.BottleForm, w.Catalog.BackSourceImageId, Capture.LabelCornersJson.ToDto(w.Catalog.BackCornersJson),
+        w.Catalog.DrinkPeak, w.Catalog.DrinkSpread, CatalogWineId: w.CatalogWineId);
+
+    public static CatalogWineDto ToDto(this CatalogWine c, Wine? own, double score = 1) => new(
+        c.Id, c.Barcode, c.Name, c.Producer, c.Vintage, c.Type, c.Country?.ToRef(), c.Region?.ToRef(),
+        c.Grapes.OrderBy(g => g.Position).Select(g => new WineGrapeDto(g.GrapeVarietyId, g.GrapeVariety.Name, g.Percent)).ToList(),
+        c.BottleSizeMl, c.BottleForm, c.DrinkFrom, c.DrinkUntil, c.LabelImageId, own?.Id, own?.Quantity ?? 0, score);
 
     /// <summary>Sorted by rack name, row, column (the order in which bottles are taken out automatically).</summary>
     public static IReadOnlyList<SlotLocationDto> ToLocations(this IEnumerable<RackSlot> slots) => slots
@@ -22,14 +27,14 @@ internal static class Mapping
         .Select(s => new SlotLocationDto(s.Id, s.RackId, s.Rack.Name, s.Row, s.Column))
         .ToList();
 
-    public static RackWineDto ToRackWine(this Wine w) => new(w.Id, w.Name, w.Producer, w.Vintage, w.Type, w.LabelImageId, w.BottleSizeMl, w.BottleForm);
+    public static RackWineDto ToRackWine(this Wine w) => new(w.Id, w.Catalog.Name, w.Catalog.Producer, w.Catalog.Vintage, w.Catalog.Type, w.Catalog.LabelImageId, w.Catalog.BottleSizeMl, w.Catalog.BottleForm);
 
     public static OriginRefDto ToRef(this Country c) => new(c.Id, c.Name);
 
     public static OriginRefDto ToRef(this Region r) => new(r.Id, r.Name);
 
     public static ArchiveEntryDto ToDto(this ConsumptionRecord r, Wine wine, IReadOnlyList<SlotLocationDto>? freedSlots = null) => new(
-        r.Id, r.WineId, wine.Name, wine.Producer, wine.Vintage, wine.Type,
+        r.Id, r.WineId, wine.Catalog.Name, wine.Catalog.Producer, wine.Catalog.Vintage, wine.Catalog.Type,
         r.Kind, r.Quantity, r.Date, r.Counterparty, r.Price, r.Rating, r.TastingNote, freedSlots);
 
     public static string? Clean(string? value) =>

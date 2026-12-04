@@ -16,6 +16,7 @@ public static class DependencyInjection
         services.AddScoped<FeedService>();
         services.AddScoped<FriendCellarService>();
         services.AddScoped<AccountCleanupService>();
+        services.AddScoped<CatalogService>();
         services.AddScoped<WineService>();
         services.AddScoped<ArchiveService>();
         services.AddScoped<TastingService>();

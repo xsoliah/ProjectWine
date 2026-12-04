@@ -12,6 +12,7 @@ public interface ICurrentUser
 public interface IAppDbContext
 {
     DbSet<Wine> Wines { get; }
+    DbSet<CatalogWine> CatalogWines { get; }
     DbSet<ConsumptionRecord> ConsumptionRecords { get; }
     DbSet<Country> Countries { get; }
     DbSet<Region> Regions { get; }

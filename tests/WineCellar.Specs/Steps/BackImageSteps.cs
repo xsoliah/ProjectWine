@@ -45,7 +45,7 @@ public class BackImageSteps(TestWorld world)
         var image = world.Images.Add(photo);
         var id = (await world.FindWineAsync(name)).Id;
         var wine = await world.Db.Wines.SingleAsync(w => w.Id == id);
-        wine.BackImageId = image.Id;
+        wine.Catalog.BackImageId = image.Id;
         await world.Db.SaveChangesAsync();
         _rawId = image.Id;
         _oldBackId = image.Id;

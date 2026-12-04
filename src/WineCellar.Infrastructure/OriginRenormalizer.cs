@@ -26,7 +26,7 @@ public static class OriginRenormalizer
             var keep = group.OrderBy(c => c.Name, StringComparer.Ordinal).First();
             foreach (var drop in group.Where(c => c != keep))
             {
-                foreach (var wine in await db.Wines.Where(w => w.CountryId == drop.Id).ToListAsync(ct))
+                foreach (var wine in await db.CatalogWines.Where(w => w.CountryId == drop.Id).ToListAsync(ct))
                     wine.CountryId = keep.Id;
                 foreach (var region in regions.Where(r => r.CountryId == drop.Id))
                     region.CountryId = keep.Id;
@@ -44,7 +44,7 @@ public static class OriginRenormalizer
             var keep = group.OrderBy(r => r.Name, StringComparer.Ordinal).First();
             foreach (var drop in group.Where(r => r != keep))
             {
-                foreach (var wine in await db.Wines.Where(w => w.RegionId == drop.Id).ToListAsync(ct))
+                foreach (var wine in await db.CatalogWines.Where(w => w.RegionId == drop.Id).ToListAsync(ct))
                     wine.RegionId = keep.Id;
                 foreach (var child in regions.Where(r => r.ParentRegionId == drop.Id))
                     child.ParentRegionId = keep.Id;

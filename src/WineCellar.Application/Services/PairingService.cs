@@ -19,8 +19,6 @@ public class PairingService(IAppDbContext db, ICurrentUser user, IFoodPairingAge
     public async Task<DishSuggestionsDto> DishesForWineAsync(Guid wineId, CancellationToken ct = default)
     {
         var wine = await db.Wines.AsNoTracking()
-            .Include(w => w.Country).Include(w => w.Region)
-            .Include(w => w.Grapes).ThenInclude(g => g.GrapeVariety)
             .FirstOrDefaultAsync(w => w.Id == wineId && w.OwnerId == user.UserId, ct)
             ?? throw new NotFoundException("Wein nicht gefunden.");
 
@@ -39,10 +37,8 @@ public class PairingService(IAppDbContext db, ICurrentUser user, IFoodPairingAge
         var pairing = RequireAgent();
 
         var wines = await db.Wines.AsNoTracking()
-            .Include(w => w.Country).Include(w => w.Region)
-            .Include(w => w.Grapes).ThenInclude(g => g.GrapeVariety)
             .Where(w => w.OwnerId == user.UserId && w.Quantity > 0)
-            .OrderBy(w => w.Name)
+            .OrderBy(w => w.Catalog.Name)
             .ToListAsync(ct);
         if (wines.Count == 0) return new WineSuggestionsDto([], EmptyCellarNote);
 

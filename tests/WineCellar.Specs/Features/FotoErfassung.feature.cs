@@ -1021,14 +1021,14 @@ namespace WineCellar.Specs.Features
             await this.ScenarioCleanupAsync();
         }
         
-        [Xunit.SkippableFactAttribute(DisplayName="Wein löschen löscht das Flaschenbild")]
+        [Xunit.SkippableFactAttribute(DisplayName="Kellereintrag löschen behält das Flaschenbild des Katalogweins")]
         [Xunit.TraitAttribute("FeatureTitle", "Foto-Erfassung und Etikettenbild")]
-        [Xunit.TraitAttribute("Description", "Wein löschen löscht das Flaschenbild")]
-        public async global::System.Threading.Tasks.Task WeinLoschenLoschtDasFlaschenbild()
+        [Xunit.TraitAttribute("Description", "Kellereintrag löschen behält das Flaschenbild des Katalogweins")]
+        public async global::System.Threading.Tasks.Task KellereintragLoschenBehaltDasFlaschenbildDesKatalogweins()
         {
             string[] tagsOfScenario = ((string[])(null));
             global::System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new global::System.Collections.Specialized.OrderedDictionary();
-            global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Wein löschen löscht das Flaschenbild", null, tagsOfScenario, argumentsOfScenario, featureTags);
+            global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Kellereintrag löschen behält das Flaschenbild des Katalogweins", null, tagsOfScenario, argumentsOfScenario, featureTags);
 #line 180
   this.ScenarioInitialize(scenarioInfo);
 #line hidden
@@ -1069,7 +1069,7 @@ namespace WineCellar.Specs.Features
     await testRunner.AndAsync("ich den Wein \"Sassicaia\" lösche", ((string)(null)), ((global::Reqnroll.Table)(null)), "Und ");
 #line hidden
 #line 189
-    await testRunner.ThenAsync("es sind keine Bilder mehr gespeichert", ((string)(null)), ((global::Reqnroll.Table)(null)), "Dann ");
+    await testRunner.ThenAsync("die Bilder des Katalogweins \"Sassicaia\" sind weiterhin gespeichert", ((string)(null)), ((global::Reqnroll.Table)(null)), "Dann ");
 #line hidden
             }
             await this.ScenarioCleanupAsync();
@@ -1984,14 +1984,14 @@ namespace WineCellar.Specs.Features
             await this.ScenarioCleanupAsync();
         }
         
-        [Xunit.SkippableFactAttribute(DisplayName="Wein löschen löscht das Etikettenbild")]
+        [Xunit.SkippableFactAttribute(DisplayName="Kellereintrag löschen behält das Etikettenbild des Katalogweins")]
         [Xunit.TraitAttribute("FeatureTitle", "Foto-Erfassung und Etikettenbild")]
-        [Xunit.TraitAttribute("Description", "Wein löschen löscht das Etikettenbild")]
-        public async global::System.Threading.Tasks.Task WeinLoschenLoschtDasEtikettenbild()
+        [Xunit.TraitAttribute("Description", "Kellereintrag löschen behält das Etikettenbild des Katalogweins")]
+        public async global::System.Threading.Tasks.Task KellereintragLoschenBehaltDasEtikettenbildDesKatalogweins()
         {
             string[] tagsOfScenario = ((string[])(null));
             global::System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new global::System.Collections.Specialized.OrderedDictionary();
-            global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Wein löschen löscht das Etikettenbild", null, tagsOfScenario, argumentsOfScenario, featureTags);
+            global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Kellereintrag löschen behält das Etikettenbild des Katalogweins", null, tagsOfScenario, argumentsOfScenario, featureTags);
 #line 364
   this.ScenarioInitialize(scenarioInfo);
 #line hidden
@@ -2015,7 +2015,7 @@ namespace WineCellar.Specs.Features
     await testRunner.WhenAsync("ich den Wein \"Sassicaia\" lösche", ((string)(null)), ((global::Reqnroll.Table)(null)), "Wenn ");
 #line hidden
 #line 368
-    await testRunner.ThenAsync("es sind keine Bilder mehr gespeichert", ((string)(null)), ((global::Reqnroll.Table)(null)), "Dann ");
+    await testRunner.ThenAsync("die Bilder des Katalogweins \"Sassicaia\" sind weiterhin gespeichert", ((string)(null)), ((global::Reqnroll.Table)(null)), "Dann ");
 #line hidden
             }
             await this.ScenarioCleanupAsync();

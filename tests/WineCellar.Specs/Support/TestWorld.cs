@@ -30,6 +30,7 @@ public sealed class TestWorld : IDisposable
     public FriendCellarService FriendCellars { get; }
     public AccountCleanupService Cleanup { get; }
     public WineService Wines { get; }
+    public CatalogService Catalog { get; }
     public ArchiveService Archive { get; }
     public TastingService Tastings { get; }
     public IReadOnlyList<TastingSuggestionDto> LastSuggestions { get; set; } = [];
@@ -91,7 +92,7 @@ public sealed class TestWorld : IDisposable
         Db.Database.EnsureCreated();
 
         Feeds = new FeedPublisher(Db);
-        Wines = new WineService(Db, User, ExternalBarcodes, TimeProvider.System, Feeds);
+        Wines = new WineService(Db, User, ExternalBarcodes, TimeProvider.System, Feeds, Catalog = new CatalogService(Db, User, TimeProvider.System, Feeds));
         Archive = new ArchiveService(Db, User, Feeds);
         Origins = new OriginService(Db, User);
         Grapes = new GrapeService(Db, User);

@@ -19,7 +19,7 @@ public class RackWineMappingTests
 
         var labelId = Guid.NewGuid();
         var entity = await world.Db.Wines.SingleAsync(w => w.Id == withLabel.Id);
-        entity.LabelImageId = labelId;
+        entity.Catalog.LabelImageId = labelId;
         await world.Db.SaveChangesAsync();
 
         var slots = (await world.Racks.GetAsync(rack.Id)).Slots;

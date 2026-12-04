@@ -16,12 +16,12 @@ public class OriginService(IAppDbContext db, ICurrentUser user)
 
         // Counts include wines that are only left in the archive (quantity 0): they still reference the origin.
         var ownWines = db.Wines.Where(w => w.OwnerId == user.UserId);
-        var winesPerCountry = await ownWines.Where(w => w.CountryId != null)
-            .GroupBy(w => w.CountryId!.Value)
+        var winesPerCountry = await ownWines.Where(w => w.Catalog.CountryId != null)
+            .GroupBy(w => w.Catalog.CountryId!.Value)
             .Select(g => new { Id = g.Key, Count = g.Count() })
             .ToDictionaryAsync(x => x.Id, x => x.Count, ct);
-        var directPerRegion = await ownWines.Where(w => w.RegionId != null)
-            .GroupBy(w => w.RegionId!.Value)
+        var directPerRegion = await ownWines.Where(w => w.Catalog.RegionId != null)
+            .GroupBy(w => w.Catalog.RegionId!.Value)
             .Select(g => new { Id = g.Key, Count = g.Count() })
             .ToDictionaryAsync(x => x.Id, x => x.Count, ct);
 
@@ -85,7 +85,7 @@ public class OriginService(IAppDbContext db, ICurrentUser user)
     public async Task DeleteCountryAsync(Guid id, CancellationToken ct = default)
     {
         var country = await FindCountryAsync(id, ct);
-        var used = await db.Wines.CountAsync(w => w.OwnerId == user.UserId && w.CountryId == id, ct);
+        var used = await db.Wines.CountAsync(w => w.OwnerId == user.UserId && w.Catalog.CountryId == id, ct);
         if (used > 0)
             throw new ConflictException($"Das Land „{country.Name}“ wird noch von {used} Wein(en) verwendet.");
 
@@ -113,7 +113,7 @@ public class OriginService(IAppDbContext db, ICurrentUser user)
         var target = await FindCountryAsync(targetId, ct, withRegions: true);
 
         var wines = await db.Wines
-            .Where(w => w.OwnerId == user.UserId && w.CountryId == sourceId)
+            .Where(w => w.OwnerId == user.UserId && w.Catalog.CountryId == sourceId)
             .ToListAsync(ct);
         var aliases = await db.OriginAliases.Where(a => a.CountryId == sourceId).ToListAsync(ct);
 
@@ -129,8 +129,8 @@ public class OriginService(IAppDbContext db, ICurrentUser user)
         {
             if (replaced.TryGetValue(region.Id, out var twin))
             {
-                foreach (var wine in wines.Where(w => w.RegionId == region.Id))
-                    wine.RegionId = twin.Id;
+                foreach (var wine in wines.Where(w => w.Catalog.RegionId == region.Id))
+                    wine.Catalog.RegionId = twin.Id;
                 foreach (var alias in aliases.Where(a => a.RegionId == region.Id))
                     alias.RegionId = twin.Id;
                 continue;
@@ -147,7 +147,7 @@ public class OriginService(IAppDbContext db, ICurrentUser user)
             }
         }
         foreach (var wine in wines)
-            wine.CountryId = target.Id;
+            wine.Catalog.CountryId = target.Id;
         foreach (var alias in aliases)
             alias.CountryId = target.Id;
 
@@ -236,7 +236,7 @@ public class OriginService(IAppDbContext db, ICurrentUser user)
         var subtree = Subtree(all, id);
         var ids = subtree.Select(r => r.Id).ToList();
 
-        var used = await db.Wines.CountAsync(w => w.OwnerId == user.UserId && w.RegionId != null && ids.Contains(w.RegionId.Value), ct);
+        var used = await db.Wines.CountAsync(w => w.OwnerId == user.UserId && w.Catalog.RegionId != null && ids.Contains(w.Catalog.RegionId.Value), ct);
         if (used > 0)
             throw new ConflictException($"Die Region „{region.Name}“ wird noch von {used} Wein(en) verwendet.");
 
@@ -268,10 +268,10 @@ public class OriginService(IAppDbContext db, ICurrentUser user)
             throw new DomainException("Eine Region kann nicht in eine ihrer eigenen Unterregionen zusammengeführt werden.");
 
         var wines = await db.Wines
-            .Where(w => w.OwnerId == user.UserId && w.RegionId == sourceId)
+            .Where(w => w.OwnerId == user.UserId && w.Catalog.RegionId == sourceId)
             .ToListAsync(ct);
         foreach (var wine in wines)
-            wine.RegionId = target.Id;
+            wine.Catalog.RegionId = target.Id;
 
         var children = await db.Regions.Where(r => r.ParentRegionId == sourceId).ToListAsync(ct);
         foreach (var child in children)

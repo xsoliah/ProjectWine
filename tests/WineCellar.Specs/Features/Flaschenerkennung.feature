@@ -66,12 +66,12 @@ Funktionalität: Flaschenerkennung und Flaschenmaß eines Weins
     Und der Agent wurde nicht aufgerufen
     Und ich habe heute 0 Recherchen verbraucht
 
-  Szenario: Wein löschen löscht Flaschenmaß und Flaschenbild
+  Szenario: Kellereintrag löschen behält Flaschenmaß und Flaschenbild des Katalogweins
     Angenommen mein Keller enthält 1 Flasche "Sassicaia"
     Und "Sassicaia" hat ein Originalfoto einer Flasche
     Und "Sassicaia" hat ein Flaschenmaß
     Wenn ich den Wein "Sassicaia" lösche
-    Dann es sind keine Bilder mehr gespeichert
+    Dann die Bilder des Katalogweins "Sassicaia" sind weiterhin gespeichert
 
   Szenario: Fremdes Flaschenbild
     Angenommen mein Keller enthält 1 Flasche "Sassicaia"

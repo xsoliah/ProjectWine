@@ -20,12 +20,12 @@ public class LabelImageService(IAppDbContext db, ICurrentUser user, ImageService
         var label = images.AddGenerated(extractor.Extract(photo, labelCorners), LabelImageFormat.ContentType, user.UserId);
 
         // The bottle measurements belong to the old photo.
-        await images.RemoveAsync([wine.LabelImageId, wine.LabelSourceImageId, wine.BottleImageId], ct);
-        wine.BottleImageId = null;
-        wine.BottleShapeJson = null;
-        wine.LabelImageId = label.Id;
-        wine.LabelSourceImageId = source.Id;
-        wine.LabelCornersJson = LabelCornersJson.Serialize(labelCorners);
+        await images.RemoveAsync([wine.Catalog.LabelImageId, wine.Catalog.LabelSourceImageId, wine.Catalog.BottleImageId], ct);
+        wine.Catalog.BottleImageId = null;
+        wine.Catalog.BottleShapeJson = null;
+        wine.Catalog.LabelImageId = label.Id;
+        wine.Catalog.LabelSourceImageId = source.Id;
+        wine.Catalog.LabelCornersJson = LabelCornersJson.Serialize(labelCorners);
         await db.SaveChangesAsync(ct);
         return wine.ToDto();
     }
@@ -34,15 +34,15 @@ public class LabelImageService(IAppDbContext db, ICurrentUser user, ImageService
     public async Task<WineDto> SetCornersAsync(Guid wineId, IReadOnlyList<LabelPointDto>? corners, CancellationToken ct = default)
     {
         var wine = await FindWineAsync(wineId, ct);
-        if (wine.LabelSourceImageId is not { } sourceId)
+        if (wine.Catalog.LabelSourceImageId is not { } sourceId)
             throw new DomainException("Für diesen Wein ist kein Originalfoto gespeichert. Bitte ein neues Foto wählen.");
         var labelCorners = LabelCornersJson.FromDto(corners);
         var source = await images.GetAsync(sourceId, ct);
         var label = images.AddGenerated(extractor.Extract(source.Data, labelCorners), LabelImageFormat.ContentType, user.UserId);
 
-        await images.RemoveAsync([wine.LabelImageId], ct);
-        wine.LabelImageId = label.Id;
-        wine.LabelCornersJson = LabelCornersJson.Serialize(labelCorners);
+        await images.RemoveAsync([wine.Catalog.LabelImageId], ct);
+        wine.Catalog.LabelImageId = label.Id;
+        wine.Catalog.LabelCornersJson = LabelCornersJson.Serialize(labelCorners);
         await db.SaveChangesAsync(ct);
         return wine.ToDto();
     }
@@ -51,19 +51,19 @@ public class LabelImageService(IAppDbContext db, ICurrentUser user, ImageService
     public async Task<WineDto> RemoveAsync(Guid wineId, CancellationToken ct = default)
     {
         var wine = await FindWineAsync(wineId, ct);
-        await images.RemoveAsync([wine.LabelImageId, wine.LabelSourceImageId, wine.BottleImageId], ct);
-        wine.BottleImageId = null;
-        wine.BottleShapeJson = null;
-        wine.LabelImageId = null;
-        wine.LabelSourceImageId = null;
-        wine.LabelCornersJson = null;
+        await images.RemoveAsync([wine.Catalog.LabelImageId, wine.Catalog.LabelSourceImageId, wine.Catalog.BottleImageId], ct);
+        wine.Catalog.BottleImageId = null;
+        wine.Catalog.BottleShapeJson = null;
+        wine.Catalog.LabelImageId = null;
+        wine.Catalog.LabelSourceImageId = null;
+        wine.Catalog.LabelCornersJson = null;
         await db.SaveChangesAsync(ct);
         return wine.ToDto();
     }
 
     private async Task<Wine> FindWineAsync(Guid id, CancellationToken ct) =>
         await db.Wines
-            .Include(w => w.Country).Include(w => w.Region).Include(w => w.Slots).ThenInclude(s => s.Rack)
+            .Include(w => w.Slots).ThenInclude(s => s.Rack)
             .FirstOrDefaultAsync(w => w.Id == id && w.OwnerId == user.UserId, ct)
         ?? throw new NotFoundException("Wein nicht gefunden.");
 }

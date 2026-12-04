@@ -54,7 +54,7 @@ public class RackService(IAppDbContext db, ICurrentUser user, TimeProvider time,
             .ToList();
         if (outside.Count > 0)
         {
-            var list = string.Join("; ", outside.Select(s => $"Reihe {s.Row}, Spalte {s.Column} ({s.Wine.Name})"));
+            var list = string.Join("; ", outside.Select(s => $"Reihe {s.Row}, Spalte {s.Column} ({s.Wine.Catalog.Name})"));
             throw new DomainException(
                 $"Das Regal kann nicht verkleinert werden, weil Flaschen außerhalb liegen würden: {list}. " +
                 "Bitte diese Flaschen zuerst umlagern oder herausnehmen.");
@@ -129,10 +129,10 @@ public class RackService(IAppDbContext db, ICurrentUser user, TimeProvider time,
         if (wine.Slots.Count + additional <= wine.Quantity) return;
         var unplaced = Math.Max(0, wine.Quantity - wine.Slots.Count);
         throw new DomainException(wine.Quantity == 0
-            ? $"Von „{wine.Name}“ ist keine Flasche mehr im Keller."
+            ? $"Von „{wine.Catalog.Name}“ ist keine Flasche mehr im Keller."
             : unplaced == 0
-                ? $"Alle {wine.Quantity} Flasche(n) von „{wine.Name}“ sind bereits eingelagert."
-                : $"Von „{wine.Name}“ sind nur noch {unplaced} Flasche(n) nicht eingelagert, nicht {additional}.");
+                ? $"Alle {wine.Quantity} Flasche(n) von „{wine.Catalog.Name}“ sind bereits eingelagert."
+                : $"Von „{wine.Catalog.Name}“ sind nur noch {unplaced} Flasche(n) nicht eingelagert, nicht {additional}.");
     }
 
     private RackSlot AddSlot(Rack rack, Wine wine, int row, int column)
@@ -213,7 +213,7 @@ public class RackService(IAppDbContext db, ICurrentUser user, TimeProvider time,
         var occupant = rack.Slots.FirstOrDefault(s => s.Row == row && s.Column == column && s.Id != exceptSlotId);
         if (occupant is not null)
             throw new ConflictException(
-                $"Das Fach {rack.DescribeSlot(row, column)} im Regal „{rack.Name}“ ist bereits mit „{occupant.Wine.Name}“ belegt.");
+                $"Das Fach {rack.DescribeSlot(row, column)} im Regal „{rack.Name}“ ist bereits mit „{occupant.Wine.Catalog.Name}“ belegt.");
     }
 
     private async Task EnsureNameFreeAsync(Rack rack, Guid? exceptId, CancellationToken ct)
@@ -248,8 +248,8 @@ public class RackService(IAppDbContext db, ICurrentUser user, TimeProvider time,
 
     private async Task<RackSlot> FindSlotAsync(Guid id, CancellationToken ct) =>
         await db.RackSlots
-            .Include(s => s.Wine).ThenInclude(w => w.Country)
-            .Include(s => s.Wine).ThenInclude(w => w.Region)
+            .Include(s => s.Wine)
+            .Include(s => s.Wine)
             .Include(s => s.Rack)
             .FirstOrDefaultAsync(s => s.Id == id && s.OwnerId == user.UserId, ct)
         ?? throw new NotFoundException("Fach nicht gefunden.");

@@ -68,12 +68,12 @@ public class GrapeService(IAppDbContext db, ICurrentUser user)
         var target = await FindAsync(targetId, ct);
 
         var wines = await db.Wines
-            .Where(w => w.OwnerId == user.UserId && w.Grapes.Any(g => g.GrapeVarietyId == sourceId))
+            .Where(w => w.OwnerId == user.UserId && w.Catalog.Grapes.Any(g => g.GrapeVarietyId == sourceId))
             .ToListAsync(ct);
 
         foreach (var wine in wines)
         {
-            wine.SetGrapes(MergeShares(wine.Grapes.Select(g => (g.GrapeVarietyId, g.Position, g.Percent)), sourceId, targetId));
+            wine.Catalog.SetGrapes(MergeShares(wine.Catalog.Grapes.Select(g => (g.GrapeVarietyId, g.Position, g.Percent)), sourceId, targetId));
         }
 
         var tastings = await db.Tastings

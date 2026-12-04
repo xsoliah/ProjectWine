@@ -1,15 +1,16 @@
 namespace WineCellar.Domain;
 
-/// <summary>A grape variety in a user's own list (master data, like countries and regions).</summary>
+/// <summary>A grape variety in the shared list (all users) (master data, like countries and regions).</summary>
 public class GrapeVariety
 {
     public const int MaxNameLength = 100;
 
     public Guid Id { get; set; } = Guid.NewGuid();
+    /// <summary>Who created the variety (informational; the list is shared).</summary>
     public string OwnerId { get; set; } = string.Empty;
     public string Name { get; private set; } = string.Empty;
 
-    /// <summary>Trimmed, upper-case name; unique per owner (case-insensitive uniqueness).</summary>
+    /// <summary>Trimmed, upper-case name; unique over the shared list.</summary>
     public string NormalizedName { get; private set; } = string.Empty;
 
     public void Rename(string? name)
@@ -26,7 +27,7 @@ public class GrapeVariety
 /// <summary>One grape variety of a wine, in a fixed order, with an optional share in percent.</summary>
 public class WineGrape
 {
-    public Guid WineId { get; set; }
+    public Guid CatalogWineId { get; set; }
     public Guid GrapeVarietyId { get; set; }
     public GrapeVariety GrapeVariety { get; set; } = null!;
 

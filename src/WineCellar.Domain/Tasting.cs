@@ -16,6 +16,9 @@ public class Tasting
     public Guid Id { get; set; } = Guid.NewGuid();
     public string OwnerId { get; set; } = string.Empty;
 
+    /// <summary>The catalog wine this entry refers to (optional); the text fields keep a snapshot.</summary>
+    public Guid? CatalogWineId { get; set; }
+
     public string? Producer { get; private set; }
     public string? Name { get; private set; }
     public int? Vintage { get; private set; }

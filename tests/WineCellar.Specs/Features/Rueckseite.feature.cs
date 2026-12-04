@@ -473,14 +473,14 @@ namespace WineCellar.Specs.Features
             await this.ScenarioCleanupAsync();
         }
         
-        [Xunit.SkippableFactAttribute(DisplayName="Wein löschen löscht Rückseitenbild und Originalfoto")]
+        [Xunit.SkippableFactAttribute(DisplayName="Kellereintrag löschen behält Rückseitenbild und Originalfoto")]
         [Xunit.TraitAttribute("FeatureTitle", "Rückseitenbild eines Weins")]
-        [Xunit.TraitAttribute("Description", "Wein löschen löscht Rückseitenbild und Originalfoto")]
-        public async global::System.Threading.Tasks.Task WeinLoschenLoschtRuckseitenbildUndOriginalfoto()
+        [Xunit.TraitAttribute("Description", "Kellereintrag löschen behält Rückseitenbild und Originalfoto")]
+        public async global::System.Threading.Tasks.Task KellereintragLoschenBehaltRuckseitenbildUndOriginalfoto()
         {
             string[] tagsOfScenario = ((string[])(null));
             global::System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new global::System.Collections.Specialized.OrderedDictionary();
-            global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Wein löschen löscht Rückseitenbild und Originalfoto", null, tagsOfScenario, argumentsOfScenario, featureTags);
+            global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Kellereintrag löschen behält Rückseitenbild und Originalfoto", null, tagsOfScenario, argumentsOfScenario, featureTags);
 #line 67
   this.ScenarioInitialize(scenarioInfo);
 #line hidden
@@ -501,7 +501,7 @@ namespace WineCellar.Specs.Features
     await testRunner.WhenAsync("ich den Wein \"Sassicaia\" lösche", ((string)(null)), ((global::Reqnroll.Table)(null)), "Wenn ");
 #line hidden
 #line 70
-    await testRunner.ThenAsync("es sind keine Bilder mehr gespeichert", ((string)(null)), ((global::Reqnroll.Table)(null)), "Dann ");
+    await testRunner.ThenAsync("die Bilder des Katalogweins \"Sassicaia\" sind weiterhin gespeichert", ((string)(null)), ((global::Reqnroll.Table)(null)), "Dann ");
 #line hidden
             }
             await this.ScenarioCleanupAsync();

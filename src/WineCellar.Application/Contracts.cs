@@ -33,7 +33,8 @@ public record WineDto(
     int? DrinkPeak = null,
     double? DrinkSpread = null,
     string? CountryName = null,
-    string? RegionName = null);
+    string? RegionName = null,
+    Guid? CatalogWineId = null);
 
 /// <summary>Used for create and update (update replaces all fields, including the bottle count).</summary>
 public record SaveWineRequest(
@@ -108,6 +109,8 @@ public enum LookupSource
 {
     /// <summary>The user already owns a wine with this barcode.</summary>
     Cellar,
+    /// <summary>Not in the own cellar, but in the shared catalog; <c>CatalogWine</c> can be taken over.</summary>
+    Catalog,
     /// <summary>Found in the external database; use <c>Draft</c> to prefill the form.</summary>
     External,
     /// <summary>Unknown barcode: enter the data manually.</summary>
@@ -121,7 +124,8 @@ public record BarcodeLookupResult(
     WineDto? ExistingWine,
     WineDraft? Draft,
     Guid? DraftCountryId = null,
-    IReadOnlyList<DraftGrapeDto>? DraftGrapes = null);
+    IReadOnlyList<DraftGrapeDto>? DraftGrapes = null,
+    CatalogWineDto? CatalogWine = null);
 
 // ----- Origins (countries and regions) -----
 
@@ -370,7 +374,9 @@ public record TastingDto(
     double? Rating,
     string? Note,
     DateTime TastedAt,
-    DateTime CreatedAt);
+    DateTime CreatedAt,
+    Guid? CatalogWineId = null,
+    Guid? LabelImageId = null);
 
 /// <summary>
 /// Create and update (update replaces all fields). <c>TastedAt</c> is a UTC instant, null = now.
@@ -386,9 +392,10 @@ public record SaveTastingRequest(
     double? Rating = null,
     string? Note = null,
     DateTime? TastedAt = null,
-    Guid? FromCaptureId = null);
+    Guid? FromCaptureId = null,
+    Guid? CatalogWineId = null);
 
-public enum TastingSuggestionSource { Tasting, Cellar, Archive }
+public enum TastingSuggestionSource { Tasting, Cellar, Archive, Catalog }
 
 /// <summary>A known wine matching the typed text; the fields prefill the tasting form.</summary>
 public record TastingSuggestionDto(
@@ -399,7 +406,9 @@ public record TastingSuggestionDto(
     WineType? Type,
     IReadOnlyList<TastingGrapeDto> Grapes,
     TastingSuggestionSource Source,
-    double Score);
+    double Score,
+    Guid? CatalogWineId = null,
+    Guid? LabelImageId = null);
 
 /// <summary>A grape named by the AI search, with its share when known.</summary>
 public record TastingLookupGrape(string Name, int? Percent);
@@ -416,3 +425,34 @@ public record TastingLookupDto(
     WineType? Type,
     IReadOnlyList<TastingLookupGrape> Grapes,
     string? Summary);
+
+// ----- Shared wine catalog -----
+
+/// <summary>
+/// A wine of the shared catalog (master data only). <c>OwnWineId</c>/<c>OwnQuantity</c> describe the caller's own
+/// cellar entry, if any; <c>Score</c> is the similarity to the search (1 = exact).
+/// </summary>
+public record CatalogWineDto(
+    Guid Id,
+    string? Barcode,
+    string Name,
+    string? Producer,
+    int? Vintage,
+    WineType Type,
+    OriginRefDto? Country,
+    OriginRefDto? Region,
+    IReadOnlyList<WineGrapeDto> Grapes,
+    int BottleSizeMl,
+    BottleForm? BottleForm,
+    int? DrinkFrom,
+    int? DrinkUntil,
+    Guid? LabelImageId,
+    Guid? OwnWineId,
+    int OwnQuantity,
+    double Score = 1);
+
+/// <summary>Takes a catalog wine into the own cellar (or adds bottles when it is already there).</summary>
+public record AddToCellarRequest(int Quantity = 1, decimal? PurchasePrice = null, string? Notes = null);
+
+/// <summary>Result of submitting a label: whether it is now the catalog's label, and the scores compared.</summary>
+public record LabelSubmissionDto(bool Accepted, int? Score, int? PreviousScore, string Message);

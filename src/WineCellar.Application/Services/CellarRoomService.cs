@@ -119,7 +119,7 @@ public class CellarRoomService(IAppDbContext db, ICurrentUser user)
                     r.Id, r.Name, r.Height, r.Width, r.Slots.Count, r.Capacity - r.Slots.Count,
                     r.IsPlaced ? new RackPlacementDto(r.PosX!.Value, r.PosZ!.Value, r.Rotation!.Value, r.ElevationCm) : null,
                     r.Slots.OrderBy(s => s.Row).ThenBy(s => s.Column)
-                        .Select(s => new RoomSlotDto(s.Row, s.Column, s.Wine.Type)).ToList(),
+                        .Select(s => new RoomSlotDto(s.Row, s.Column, s.Wine.Catalog.Type)).ToList(),
                     r.Type, r.BarrelSize))
                 .ToList(),
             room.HasDoor ? new RoomDoorDto(room.DoorWall!.Value, room.DoorOffsetCm!.Value) : null);

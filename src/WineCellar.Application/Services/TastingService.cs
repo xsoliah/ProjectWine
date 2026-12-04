@@ -64,8 +64,8 @@ public class TastingService(
             .Where(w => w.OwnerId == user.UserId)
             .Select(w => new
             {
-                w.Producer, w.Name, w.Vintage, w.Type, w.Quantity, w.CreatedAt,
-                Grapes = w.Grapes.OrderBy(g => g.Position).Select(g => new TastingGrapeDto(g.GrapeVarietyId, g.GrapeVariety.Name, g.Percent)).ToList()
+                w.Catalog.Producer, w.Catalog.Name, w.Catalog.Vintage, w.Catalog.Type, w.Quantity, w.CreatedAt,
+                Grapes = w.Catalog.Grapes.OrderBy(g => g.Position).Select(g => new TastingGrapeDto(g.GrapeVarietyId, g.GrapeVariety.Name, g.Percent)).ToList()
             })
             .ToListAsync(ct);
         var tastings = await db.Tastings.AsNoTracking()

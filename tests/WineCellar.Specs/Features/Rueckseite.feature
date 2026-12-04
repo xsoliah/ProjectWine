@@ -64,10 +64,10 @@ Funktionalität: Rückseitenbild eines Weins
     Dann wird die Aktion abgelehnt mit "Ecken"
     Und das bisherige Rückseitenbild von "Sassicaia" bleibt erhalten
 
-  Szenario: Wein löschen löscht Rückseitenbild und Originalfoto
+  Szenario: Kellereintrag löschen behält Rückseitenbild und Originalfoto
     Angenommen "Sassicaia" hat ein Rückseitenbild
     Wenn ich den Wein "Sassicaia" lösche
-    Dann es sind keine Bilder mehr gespeichert
+    Dann die Bilder des Katalogweins "Sassicaia" sind weiterhin gespeichert
 
   Szenario: Fremdes Originalfoto
     Angenommen "Sassicaia" hat ein Rückseitenbild
