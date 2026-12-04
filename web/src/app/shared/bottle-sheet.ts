@@ -2,8 +2,29 @@ import { ChangeDetectionStrategy, Component, ElementRef, input, output, viewChil
 import { RouterLink } from '@angular/router';
 import { wineTitle } from '../core/format';
 import { RackSlot, Wine } from '../core/models';
+import { FriendWine } from '../core/social';
 import { Icon } from './icon';
 import { TypeBadge } from './type-badge';
+
+/** The longer details of the sheet (origin, grapes, drinking window, note), for own and for friends' wines. */
+export interface SheetDetails {
+  wineId: string;
+  origin: string | null;
+  grapes: { id: string; name: string; percent: number | null }[];
+  drinkFrom: number | null;
+  drinkUntil: number | null;
+  notes: string | null;
+}
+
+export function wineDetails(wine: Wine): SheetDetails {
+  const origin = [wine.country?.name, wine.region?.name].filter(Boolean).join(' / ');
+  return { wineId: wine.id, origin: origin || null, grapes: wine.grapes, drinkFrom: wine.drinkFrom, drinkUntil: wine.drinkUntil, notes: wine.notes };
+}
+
+export function friendWineDetails(wine: FriendWine): SheetDetails {
+  const origin = [wine.country, wine.region].filter(Boolean).join(' / ');
+  return { wineId: wine.id, origin: origin || null, grapes: wine.grapes, drinkFrom: wine.drinkFrom, drinkUntil: wine.drinkUntil, notes: null };
+}
 
 /**
  * Description of the bottle a 3D view is zoomed onto: a low sheet at the bottom of the 3D area with the wine, its
@@ -36,9 +57,9 @@ import { TypeBadge } from './type-badge';
         }
         @if (wine(); as w) {
           <dl class="sheet-facts">
-            @if (w.country || w.region) {
+            @if (w.origin) {
               <dt>Herkunft</dt>
-              <dd>{{ w.country?.name }}@if (w.country && w.region) { / }{{ w.region?.name }}</dd>
+              <dd>{{ w.origin }}</dd>
             }
             @if (w.grapes.length) {
               <dt>Rebsorten</dt>
@@ -65,6 +86,8 @@ import { TypeBadge } from './type-badge';
         }
         @if (wineLink(); as link) {
           <a class="btn btn-small" [routerLink]="link">Zum Wein</a>
+        } @else {
+          <button type="button" class="btn btn-small" (click)="wineRequested.emit(f.wine.id)">Zum Wein</button>
         }
         <button type="button" class="btn btn-small" (click)="closed.emit()">Zurück zur Reihe</button>
       </div>
@@ -161,8 +184,8 @@ import { TypeBadge } from './type-badge';
 })
 export class BottleSheet {
   readonly slot = input.required<RackSlot>();
-  /** Full wine (origin, grapes, drinking window, note); null while loading or when it failed. */
-  readonly wine = input<Wine | null>(null);
+  /** Longer details (origin, grapes, drinking window, note); null while loading or when it failed. */
+  readonly wine = input<SheetDetails | null>(null);
   readonly rackWidth = input.required<number>();
   /** Shown before the position when the rack is not obvious from the page (cellar room). */
   readonly rackName = input<string | null>(null);
@@ -172,12 +195,13 @@ export class BottleSheet {
   readonly hasNext = input(false);
   /** Somebody else's cellar: no slot actions. */
   readonly readonly = input(false);
-  /** Router link of "Zum Wein"; null hides it. */
+  /** Router link of "Zum Wein"; without one the button asks the parent (`wineRequested`). */
   readonly wineLink = input<unknown[] | string | null>(null);
 
   readonly step = output<'prev' | 'next'>();
   readonly slotActions = output<RackSlot>();
   readonly closed = output<void>();
+  readonly wineRequested = output<string>();
 
   private readonly title = viewChild.required<ElementRef<HTMLElement>>('title');
 

@@ -98,7 +98,7 @@
               }
 
               @if (focusedSlot(); as f) {
-                <app-bottle-sheet #sheet [slot]="f" [wine]="focusedWine()" [rackWidth]="r.width" [position]="focusedPosition()"
+                <app-bottle-sheet #sheet [slot]="f" [wine]="focusedDetails()" [rackWidth]="r.width" [position]="focusedPosition()"
                   [hasPrev]="hasPrev()" [hasNext]="hasNext()" [wineLink]="['/wines', f.wine.id]"
                   (step)="step($event)" (slotActions)="onCell($event.row, $event.column)" (closed)="clearFocus()" />
               }

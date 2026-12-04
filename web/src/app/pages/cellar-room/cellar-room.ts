@@ -17,8 +17,13 @@ import {
   rotateAround,
 } from '../../core/cellar-room';
 import { errorMessage } from '../../core/errors';
+import { Rack } from '../../core/models';
 import { hasWebGl } from '../../core/webgl';
-import { CellarRoom3d } from '../../shared/cellar-room-3d';
+import { SheetDetails, wineDetails } from '../../shared/bottle-sheet';
+import { CellarRoom3d, RoomSlotAction, RoomView } from '../../shared/cellar-room-3d';
+import { ConsumeDialog } from '../../shared/consume-dialog';
+import { Modal } from '../../shared/modal';
+import { TypeBadge } from '../../shared/type-badge';
 
 const STEP = 10;
 const FINE_STEP = 1;
@@ -26,7 +31,7 @@ const FINE_STEP = 1;
 /** The cellar as a 3D room: set the room size and place, turn and remove the racks. */
 @Component({
   selector: 'app-cellar-room',
-  imports: [FormsModule, RouterLink, CellarRoom3d],
+  imports: [FormsModule, RouterLink, CellarRoom3d, Modal, ConsumeDialog, TypeBadge],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrl: './cellar-room.css',
   template: `
@@ -104,11 +109,13 @@ const FINE_STEP = 1;
 
         <div class="layout">
           @if (can3d()) {
-            <div class="stage" tabindex="0" role="group" aria-label="Kellerraum in 3D" aria-describedby="room-desc" (keydown)="onKey($event)">
+            <div class="stage" (keydown)="onKey($event)">
               @defer (on immediate) {
-                <app-cellar-room-3d [room]="r" [selectedId]="selectedId()" [arrange]="arrange()"
+                <app-cellar-room-3d aria-describedby="room-desc" [room]="r" [selectedId]="selectedId()" [arrange]="arrange()"
+                  [(view)]="view" [rackLoader]="loadRack" [detailsLoader]="loadDetails" [wineLink]="wineLink"
+                  [dialogOpen]="actions() !== null || consuming() !== null"
                   (rackTapped)="select($event)" (rackMoved)="applyPlacement($event.id, $event.placement)"
-                  (doorMoved)="moveDoor($event)"
+                  (doorMoved)="moveDoor($event)" (slotActions)="actions.set($event)" (escaped)="select(null)"
                   (dragChange)="onDrag($event)" (contextLost)="can3d.set(false)" />
               } @loading (minimum 200ms) {
                 <p class="muted loading" role="status">3D-Ansicht wird geladen …</p>
@@ -194,8 +201,37 @@ const FINE_STEP = 1;
         </div>
       }
     </div>
+
+    @if (actions(); as a) {
+      <app-modal [label]="a.rack.name + ', Reihe ' + a.slot.row + ', Spalte ' + a.slot.column" (closed)="actions.set(null)">
+        <h2>{{ a.rack.name }} – Reihe {{ a.slot.row }}, Spalte {{ a.slot.column }}</h2>
+        <div class="stack">
+          <div class="slot-wine" [attr.data-type]="a.slot.wine.type">
+            <strong>{{ a.slot.wine.name }}@if (a.slot.wine.vintage !== null) { {{ ' ' + a.slot.wine.vintage }} }</strong>
+            @if (a.slot.wine.producer) { <span class="muted">{{ a.slot.wine.producer }}</span> }
+            <app-type-badge [type]="a.slot.wine.type" />
+          </div>
+          <div class="slot-actions">
+            <button type="button" class="btn btn-primary" [disabled]="busy()" (click)="startConsume(a)">
+              Trinken / Verkaufen / Verschenken
+            </button>
+            <button type="button" class="btn" [disabled]="busy()" (click)="takeOut(a)">Aus dem Fach nehmen</button>
+            <a class="btn" [routerLink]="['/racks', a.rack.id]" [queryParams]="{ view: '3d' }">Im Regal öffnen (umlagern)</a>
+            <a class="btn" [routerLink]="['/wines', a.slot.wine.id]">Zum Wein</a>
+          </div>
+        </div>
+        <div class="actions">
+          <button type="button" class="btn" (click)="actions.set(null)">Schließen</button>
+        </div>
+      </app-modal>
+    }
+
+    @if (consuming(); as c) {
+      <app-consume-dialog [wine]="c.slot.wine" [slotId]="c.slot.id" [slotLabel]="c.rack.name + ' – Reihe ' + c.slot.row + ', Spalte ' + c.slot.column"
+        (consumed)="onConsumed()" (closed)="consuming.set(null)" />
+    }
   `,
-  host: { '(document:keydown.escape)': 'select(null)' },
+  host: { '(document:keydown.escape)': 'onEscape()' },
 })
 export class CellarRoomPage {
   private readonly api = inject(ApiService);
@@ -209,6 +245,15 @@ export class CellarRoomPage {
   protected readonly arrange = signal(false);
   protected readonly selectedId = signal<string | null>(null);
   protected readonly can3d = signal(hasWebGl());
+  /** Overview or walking through the room (switched in the 3D view). */
+  protected readonly view = signal<RoomView>('overview');
+  /** Slot whose actions were asked for from the description sheet in the room. */
+  protected readonly actions = signal<RoomSlotAction | null>(null);
+  protected readonly consuming = signal<RoomSlotAction | null>(null);
+
+  protected readonly loadRack = (id: string): Promise<Rack> => this.api.getRack(id);
+  protected readonly loadDetails = async (wineId: string): Promise<SheetDetails> => wineDetails(await this.api.getWine(wineId));
+  protected readonly wineLink = (wineId: string): unknown[] => ['/wines', wineId];
 
   protected readonly wallNames = ['Hinten', 'Rechts', 'Vorne', 'Links'];
   protected readonly doorText = computed(() => {
@@ -270,6 +315,7 @@ export class CellarRoomPage {
 
   protected setArrange(on: boolean): void {
     this.arrange.set(on);
+    if (on) this.view.set('overview');
     this.status.set(on ? 'Anordnen: Regal wählen, ziehen oder mit Pfeiltasten verschieben, R dreht.' : '');
   }
 
@@ -387,6 +433,39 @@ export class CellarRoomPage {
       this.apply(await this.api.removeRackPlacement(rack.id));
       this.status.set(`„${rack.name}“ steht nicht mehr im Raum.`);
     });
+  }
+
+  /** Without the 3D view Escape clears the selection; with it, the view decides (zoom, row, then selection). */
+  protected onEscape(): void {
+    if (!this.can3d()) this.select(null);
+  }
+
+  protected startConsume(action: RoomSlotAction): void {
+    this.actions.set(null);
+    this.consuming.set(action);
+  }
+
+  protected async onConsumed(): Promise<void> {
+    this.consuming.set(null);
+    await this.reloadQuietly();
+  }
+
+  protected async takeOut(action: RoomSlotAction): Promise<void> {
+    await this.run(async () => {
+      await this.api.removeBottle(action.slot.id);
+      this.actions.set(null);
+      this.status.set(`„${action.slot.wine.name}“ aus dem Fach genommen – die Flasche bleibt im Keller.`);
+      await this.reloadQuietly();
+    });
+  }
+
+  /** Loads the room again without the loading state (the 3D view stays). */
+  private async reloadQuietly(): Promise<void> {
+    try {
+      this.apply(await this.api.getCellarRoom());
+    } catch (e) {
+      this.error.set(errorMessage(e));
+    }
   }
 
   protected onKey(event: KeyboardEvent): void {

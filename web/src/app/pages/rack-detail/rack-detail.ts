@@ -17,7 +17,7 @@ import { ToastService } from '../../core/toast.service';
 import { ConsumeDialog } from '../../shared/consume-dialog';
 import { Icon } from '../../shared/icon';
 import { Modal } from '../../shared/modal';
-import { BottleSheet } from '../../shared/bottle-sheet';
+import { BottleSheet, wineDetails } from '../../shared/bottle-sheet';
 import { Rack3d } from '../../shared/rack-3d';
 import { focusKeyAction, neighborSlot, rowPosition } from '../../shared/rack-3d-look';
 import { TypeBadge } from '../../shared/type-badge';
@@ -79,6 +79,10 @@ export class RackDetail {
   });
   /** Full wine of the focused bottle (origin, grapes, drinking window, note); loaded after the zoom starts. */
   protected readonly focusedWine = signal<Wine | null>(null);
+  protected readonly focusedDetails = computed(() => {
+    const wine = this.focusedWine();
+    return wine ? wineDetails(wine) : null;
+  });
   protected readonly focusedPosition = computed(() => {
     const rack = this.rack();
     const slot = this.focusedSlot();
