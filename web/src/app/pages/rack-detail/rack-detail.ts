@@ -161,7 +161,8 @@ export class RackDetail {
 
   protected readonly sizeText = computed(() => {
     const rack = this.rack();
-    return rack ? `${rackTypeLabel(rack.type)} · ${sizeText(rack)}` : '';
+    if (!rack) return '';
+    return isBarrel(rack) ? sizeText(rack) : `${rackTypeLabel(rack.type)} · ${sizeText(rack)}`;
   });
 
   /** Barrel layers as rows of their own length; `shelfBefore` marks the first layer under the shelf board. */

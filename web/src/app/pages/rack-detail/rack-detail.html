@@ -119,7 +119,7 @@
 
               @if (selectedRow() !== null && !focusedSlot()) {
                 <button type="button" class="btn btn-small retract" (click)="selectedRow.set(null)">
-                  <app-icon name="close" /> Reihe einfahren
+                  <app-icon name="close" /> {{ barrel() ? 'Lage einfahren' : 'Reihe einfahren' }}
                 </button>
               }
 
