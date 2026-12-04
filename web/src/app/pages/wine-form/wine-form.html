@@ -1,4 +1,5 @@
 <form class="stack" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+  <p class="muted shared-hint">Stammdaten wie Name, Jahrgang, Herkunft, Flaschengröße und Trinkfenster gelten im Weinkatalog für alle Besitzer dieses Weins. Kaufpreis und Notizen bleiben privat.</p>
   <div class="field">
     <label for="f-barcode">Barcode<app-source-mark [source]="marks().barcode" /></label>
     <input id="f-barcode" formControlName="barcode" inputmode="numeric" autocomplete="off" />
@@ -145,14 +146,14 @@
       </div>
     }
     <div class="field">
-      <label for="f-price">Kaufpreis (€)</label>
+      <label for="f-price">Kaufpreis (€) <small class="muted">· privat</small></label>
       <input id="f-price" type="number" inputmode="decimal" step="0.01" formControlName="purchasePrice"
         [attr.aria-invalid]="invalid('purchasePrice')" />
     </div>
   </div>
 
   <div class="field">
-    <label for="f-notes">Notizen<app-source-mark [source]="marks().notes" /></label>
+    <label for="f-notes">Notizen<app-source-mark [source]="marks().notes" /> <small class="muted">· privat</small></label>
     <textarea id="f-notes" rows="3" formControlName="notes"></textarea>
   </div>
 

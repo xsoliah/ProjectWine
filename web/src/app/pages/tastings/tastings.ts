@@ -6,6 +6,7 @@ import { distinctOptions } from '../../core/list-options';
 import { ListViewState } from '../../core/list-view-state';
 import { Tasting } from '../../core/models';
 import { alcoholText, formatTastedAt, grapeText, tastingTitle } from '../../core/tasting';
+import { AuthImage } from '../../core/images';
 import { Icon } from '../../shared/icon';
 import { ListFilter } from '../../shared/list-filter';
 import { ListTable } from '../../shared/list-table';
@@ -17,7 +18,7 @@ import { TastingsStats } from './tastings-stats';
 /** Das Verkostungsbuch: Liste (Kacheln oder Tabelle) und Statistik der verkosteten Weine. */
 @Component({
   selector: 'app-tastings',
-  imports: [RouterLink, Icon, ViewSwitch, ListFilter, ListTable, TastingsStats, StarRating],
+  imports: [RouterLink, Icon, ViewSwitch, ListFilter, ListTable, TastingsStats, StarRating, AuthImage],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: `
     .tastings { display: grid; gap: var(--space-3); margin: 0; padding: 0; list-style: none; }
@@ -26,6 +27,8 @@ import { TastingsStats } from './tastings-stats';
     .meta { margin: 0; color: var(--ink-soft); font-size: 0.9375rem; }
     .when { color: var(--ink-soft); font-size: 0.8125rem; font-variant-numeric: tabular-nums; }
     .note { grid-column: 1 / -1; margin: 0; }
+    .main { display: flex; gap: var(--space-3); align-items: start; min-width: 0; }
+    .label { width: 3rem; height: 4rem; object-fit: cover; border-radius: var(--radius-s); flex: none; }
     .side { display: grid; justify-items: end; gap: var(--space-2); }
     .head-actions { display: flex; flex-wrap: wrap; gap: var(--space-2); }
   `,
@@ -102,10 +105,15 @@ import { TastingsStats } from './tastings-stats';
         <ul class="tastings">
           @for (t of entries(); track t.id) {
             <li class="panel tasting">
-              <div>
+              <div class="main">
+                @if (t.labelImageId) {
+                  <img class="label" [appAuthImage]="t.labelImageId" [alt]="'Etikett von ' + title(t)" loading="lazy" />
+                }
+                <div>
                 <h2>{{ title(t) }}</h2>
                 <p class="meta">{{ meta(t) }}</p>
                 @if (t.grapes.length > 0) { <p class="meta">{{ grapeNames(t) }}</p> }
+                </div>
               </div>
               <div class="side">
                 <app-star-rating [value]="t.rating" [readonly]="true" />

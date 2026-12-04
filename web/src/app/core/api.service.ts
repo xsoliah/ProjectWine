@@ -3,6 +3,8 @@ import { Injectable, inject } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
 import {
   AcceptCaptureRequest,
+  AddToCellarRequest,
+  CatalogWine,
   ArchiveEntry,
   BarcodeLookupResult,
   BottleForm,
@@ -64,6 +66,17 @@ export class ApiService {
     if (query.search) params = params.set('search', query.search);
     if (query.type) params = params.set('type', query.type);
     return firstValueFrom(this.http.get<Wine[]>('/api/wines', { params }));
+  }
+
+  searchCatalog(query: { text?: string; barcode?: string }): Promise<CatalogWine[]> {
+    let params = new HttpParams();
+    if (query.text) params = params.set('q', query.text);
+    if (query.barcode) params = params.set('barcode', query.barcode);
+    return firstValueFrom(this.http.get<CatalogWine[]>('/api/catalog/search', { params }));
+  }
+
+  addCatalogWineToCellar(catalogWineId: string, request: AddToCellarRequest): Promise<Wine> {
+    return firstValueFrom(this.http.post<Wine>(`/api/catalog/${catalogWineId}/cellar`, request));
   }
 
   lookupBarcode(barcode: string): Promise<BarcodeLookupResult> {

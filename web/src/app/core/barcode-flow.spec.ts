@@ -13,6 +13,12 @@ describe('decideLookupOutcome', () => {
     expect(decideLookupOutcome(result)).toEqual({ step: 'existing', wine });
   });
 
+  it('offers a wine of the shared catalog for taking over', () => {
+    const catalogWine = { id: 'c1', name: 'Riesling', type: 'White' } as BarcodeLookupResult['catalogWine'];
+    const result: BarcodeLookupResult = { barcode: '4001', source: 'Catalog', existingWine: null, catalogWine, draft: null };
+    expect(decideLookupOutcome(result)).toEqual({ step: 'catalog', catalogWine });
+  });
+
   it('prefills the form from an external draft', () => {
     const result: BarcodeLookupResult = {
       barcode: '4002', source: 'External', existingWine: null,
