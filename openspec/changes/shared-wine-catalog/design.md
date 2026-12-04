@@ -33,7 +33,10 @@
 
 6. **Bildzugriff.** Ein Bild ist für alle angemeldeten Benutzer abrufbar, wenn es als Label-, Back- oder Flaschenbild eines Katalogweins referenziert ist. Alle anderen Bilder bleiben auf den Besitzer beschränkt.
 
-7. **Verkostung.** `Tasting` bekommt das optionale Feld `CatalogWineId`. Die Freitextfelder bleiben als Momentaufnahme erhalten, damit die Statistik weiter funktioniert. Wird ein Katalogwein gewählt, werden sie aus ihm vorbefüllt.
+7. **Gemeinsame Stammlisten.** `Country`, `Region`, `RegionAlias` und `GrapeVariety` verlieren die Bedeutung von `OwnerId`: Die Spalte bleibt als „angelegt von“ erhalten, wird aber nicht mehr gefiltert. Die Eindeutigkeitsindizes wechseln von (Owner, Name) auf (Name) bzw. (Parent, Name). Die Zusammenführung nutzt die vorhandene Merge-Logik von `OriginService` und `GrapeService` (Verweise umhängen, Aliase übernehmen) und läuft vor der Zusammenführung der Weine, damit gleiche Weine auch gleiche Herkunft haben.
+   *Alternative:* Namen als Text am Katalogwein. Verworfen, weil dann Regionshierarchie, Filter und Zusammenführen auf Weinen nicht mehr wirken.
+
+8. **Verkostung.** `Tasting` bekommt das optionale Feld `CatalogWineId`. Die Freitextfelder bleiben als Momentaufnahme erhalten, damit die Statistik weiter funktioniert. Wird ein Katalogwein gewählt, werden sie aus ihm vorbefüllt.
 
 ## Risks / Trade-offs
 
@@ -46,7 +49,7 @@
 ## Migration Plan
 
 1. EF-Migration: Tabelle `CatalogWines` anlegen, `Wines.CatalogWineId` (vorerst nullable) und `Tastings.CatalogWineId` hinzufügen.
-2. Ein Datenschritt im Code (wie beim `OriginRenormalizer`, idempotent) gruppiert alle `Wines` nach `NormalizedKey`. Je Gruppe entsteht ein Katalogwein. Je Feld gewinnt der Wert aus dem zuletzt geänderten Datensatz, der es gesetzt hat. Rebsorten und Bilder kommen aus demselben gewinnenden Datensatz. Bei mehreren Etiketten werden diese nachträglich bewertet; das beste bleibt. Hat ein Benutzer mehrere Datensätze mit demselben Schlüssel, werden sie zu einem Kellereintrag zusammengelegt (Anzahlen addiert, Slots, Records und Feed umgehängt).
+2. Ein Datenschritt führt zuerst Länder, Regionen (je Ebene) und Rebsorten aller Benutzer nach normalisiertem Namen zusammen. Danach gruppiert ein idempotenter Datenschritt im Code (wie beim `OriginRenormalizer`) alle `Wines` nach `NormalizedKey`. Je Gruppe entsteht ein Katalogwein. Je Feld gewinnt der Wert aus dem zuletzt geänderten Datensatz, der es gesetzt hat. Rebsorten und Bilder kommen aus demselben gewinnenden Datensatz. Bei mehreren Etiketten werden diese nachträglich bewertet; das beste bleibt. Hat ein Benutzer mehrere Datensätze mit demselben Schlüssel, werden sie zu einem Kellereintrag zusammengelegt (Anzahlen addiert, Slots, Records und Feed umgehängt).
 3. Verkostungen werden verknüpft, wo der Schlüssel ohne Flaschengröße genau einen Katalogwein trifft.
 4. Zweite Migration: Stammdatenspalten aus `Wines` entfernen und `CatalogWineId` auf NOT NULL setzen.
 5. Rückweg: die vor dem Deploy gesicherte Datenbank zurückspielen.

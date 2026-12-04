@@ -9,6 +9,8 @@
 
 ## 2. Migration bestehender Daten
 
+- [ ] 2.0 Länder, Regionen, Aliase und Rebsorten global machen (Besitzerfilter aus OriginService, OriginResolver, GrapeService, Capture, Statistik und Tasting entfernen; neue Unique-Indizes) und vorhandene gleichnamige Einträge zusammenführen; Gherkin-Szenarien für „Herkunft ist gemeinsam“, „Rebsorten sind gemeinsam“ und das Zusammenführen grün
+
 - [ ] 2.1 Idempotenten Zusammenführungsschritt umsetzen (Gruppieren, Gewinner je Feld, Kellereinträge je Benutzer zusammenlegen, Slots, Records und Feed umhängen); Integrationstest mit zwei Benutzern und doppelten Weinen prüft Anzahlen, Slots und Archiv
 - [ ] 2.2 Verkostungen eindeutig verknüpfen; Test für die Fälle eindeutig, kein Treffer und mehrdeutig
 - [ ] 2.3 Zweite Migration entfernt die alten Spalten und setzt `CatalogWineId` auf NOT NULL; Lauf gegen eine Kopie der Entwicklungsdatenbank ist erfolgreich und die App startet
