@@ -52,3 +52,52 @@
 .empty app-icon {
   font-size: 2.5rem;
 }
+
+fieldset.field {
+  border: 0;
+  margin: 0;
+  padding: 0;
+}
+
+.type-choice {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr));
+  gap: var(--space-2);
+}
+
+.type-option {
+  display: grid;
+  justify-items: center;
+  gap: 0.15rem;
+  padding: var(--space-2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-s);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+}
+
+.type-option[aria-checked='true'] {
+  border-color: var(--accent, var(--gold));
+  outline: 2px solid var(--accent, var(--gold));
+}
+
+.type-option:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.type-icon {
+  width: 3rem;
+  height: 2.25rem;
+}
+
+.type-name {
+  font-weight: 600;
+}
+
+.type-hint {
+  font-size: 0.75rem;
+  text-align: center;
+}

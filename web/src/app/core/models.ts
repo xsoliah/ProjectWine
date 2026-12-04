@@ -1,3 +1,4 @@
+import { BarrelSize, RackType } from './rack-types';
 export type WineType = 'Red' | 'White' | 'Rose' | 'Sparkling' | 'Dessert' | 'Fortified' | 'Other';
 export type BottleForm = 'Bordeaux' | 'Burgundy' | 'Champagne' | 'Flute' | 'Port' | 'Bocksbeutel';
 export type ConsumptionKind = 'Drunk' | 'Sold' | 'Gifted';
@@ -235,6 +236,10 @@ export interface RackSummary {
   name: string;
   height: number;
   width: number;
+  /** How the rack is built; missing = Closed. */
+  type?: RackType;
+  /** Size of a barrel (type Barrel only). */
+  barrelSize?: BarrelSize | null;
   capacity: number;
   occupied: number;
   free: number;
@@ -290,6 +295,8 @@ export interface SaveRackRequest {
   name: string;
   height: number;
   width: number;
+  type?: RackType;
+  barrelSize?: BarrelSize | null;
 }
 
 // ----- Photo capture and label images -----

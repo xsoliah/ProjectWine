@@ -1,3 +1,4 @@
+import { rackDepthCm, rackWidthCm, sizeText } from '../../core/rack-types';
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, RouterLink } from '@angular/router';
@@ -153,7 +154,7 @@ const FINE_STEP = 1;
                   <li [class.selected]="rack.id === selectedId()">
                     <button type="button" class="pick" [attr.aria-pressed]="rack.id === selectedId()" (click)="select(rack.id === selectedId() ? null : rack.id)">
                       <span class="name">{{ rack.name }}</span>
-                      <span class="muted small">{{ rack.height }} × {{ rack.width }}, {{ rack.occupied }} belegt · {{ describe(rack.placement) }}</span>
+                      <span class="muted small">{{ sizeText(rack) }}, {{ rack.occupied }} belegt · {{ describe(rack.placement) }}</span>
                     </button>
                     @if (arrange() && rack.id === selectedId()) {
                       <div class="edit">
@@ -185,7 +186,7 @@ const FINE_STEP = 1;
                   <li>
                     <span class="pick static">
                       <span class="name">{{ rack.name }}</span>
-                      <span class="muted small">{{ rack.height }} × {{ rack.width }} ({{ rack.width * 12 }} × 38 cm)</span>
+                      <span class="muted small">{{ sizeText(rack) }} ({{ widthCm(rack) }} × {{ depthCm(rack) }} cm)</span>
                     </span>
                     @if (arrange()) {
                       <button type="button" class="btn btn-small" (click)="place(rack)" [disabled]="busy()">Platzieren</button>
@@ -234,6 +235,9 @@ const FINE_STEP = 1;
   host: { '(document:keydown.escape)': 'onEscape()' },
 })
 export class CellarRoomPage {
+  protected readonly sizeText = sizeText;
+  protected readonly widthCm = rackWidthCm;
+  protected readonly depthCm = rackDepthCm;
   private readonly api = inject(ApiService);
   private readonly route = inject(ActivatedRoute);
 

@@ -42,7 +42,7 @@ describe('cellIndex / cellFromIndex', () => {
 
 describe('rowEntries', () => {
   it('lists every column of the row, free slots included (scenario "Reihe 2 antippen")', () => {
-    const rack = { width: 6, slots: [slot(2, 3, 'Sassicaia'), slot(2, 5, 'Zweigelt'), slot(1, 1, 'Merlot')] };
+    const rack = { height: 5, width: 6, slots: [slot(2, 3, 'Sassicaia'), slot(2, 5, 'Zweigelt'), slot(1, 1, 'Merlot')] };
     expect(rowEntries(rack, 2).map((e) => e.slot?.wine.name ?? 'frei')).toEqual([
       'frei', 'frei', 'Sassicaia', 'frei', 'Zweigelt', 'frei',
     ]);
@@ -83,5 +83,13 @@ describe('webglAvailable', () => {
     } finally {
       HTMLCanvasElement.prototype.getContext = original;
     }
+  });
+});
+
+describe('rowEntries in a barrel', () => {
+  it('lists only the places of the layer', () => {
+    const rack = { height: 6, width: 5, type: 'Barrel' as const, barrelSize: 'Small' as const, slots: [] };
+    expect(rowEntries(rack, 1).length).toBe(3);
+    expect(rowEntries(rack, 3).length).toBe(5);
   });
 });

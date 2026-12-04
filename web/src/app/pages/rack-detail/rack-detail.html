@@ -23,7 +23,7 @@
   } @else if (rack(); as r) {
     <div class="page-head">
       <h1>{{ r.name }}</h1>
-      <span class="muted">{{ r.height }} × {{ r.width }} · {{ r.occupied }} belegt · {{ r.free }} frei</span>
+      <span class="muted">{{ sizeText() }} · {{ r.occupied }} belegt · {{ r.free }} frei</span>
       <a class="btn btn-small" routerLink="/cellar-room" [queryParams]="{ rack: r.id }"><app-icon name="cube" /> Im Kellerraum</a>
     </div>
 
@@ -44,7 +44,7 @@
 
     @if (moving(); as m) {
       <div class="banner" role="status">
-        <strong>Umlagern:</strong> {{ wineLabel(m.slot) }} aus {{ m.fromRack }}, Reihe {{ m.slot.row }}, Spalte {{ m.slot.column }}.
+        <strong>Umlagern:</strong> {{ wineLabel(m.slot) }} aus {{ m.fromRack }}, Reihe {{ m.slot.row }}, Platz {{ m.slot.column }}.
         Tippe auf ein freies Fach – auch in einem anderen Regal.
         <button type="button" class="btn btn-small" (click)="moving.set(null)">Abbrechen</button>
       </div>
@@ -57,7 +57,33 @@
       </div>
     }
 
-    @if (mode() === 'grid') {
+    @if (mode() === 'grid' && barrel()) {
+      <div class="barrel-grid" role="grid" [attr.aria-label]="'Weinfass ' + r.name">
+        @for (layer of barrelRows(); track layer.row) {
+          @if (layer.shelfBefore) {
+            <div class="barrel-shelf" aria-hidden="true">Fachboden</div>
+          }
+          <div class="barrel-row" role="row">
+            <span class="barrel-rowname" aria-hidden="true">{{ layer.name }}</span>
+            <div class="barrel-cells">
+              @for (c of layer.columns; track c) {
+                @let slot = slotAt(layer.row, c);
+                <button type="button" class="cell" role="gridcell" [class.free]="!slot"
+                  [attr.data-type]="slot?.wine?.type" [attr.aria-label]="cellLabel(layer.row, c)"
+                  [class.source]="!!slot && moving()?.slot?.id === slot.id" (click)="onCell(layer.row, c)">
+                  @if (slot) {
+                    <span class="cell-name">{{ slot.wine.name }}</span>
+                    @if (slot.wine.vintage !== null) { <span class="cell-year">{{ slot.wine.vintage }}</span> }
+                  } @else {
+                    <span class="cell-free">frei</span>
+                  }
+                </button>
+              }
+            </div>
+          </div>
+        }
+      </div>
+    } @else if (mode() === 'grid') {
       <div class="grid-scroll">
         <div class="grid" role="grid" [attr.aria-label]="'Regal ' + r.name" [style.--cols]="r.width">
           <div class="corner" aria-hidden="true"></div>
@@ -98,7 +124,7 @@
               }
 
               @if (focusedSlot(); as f) {
-                <app-bottle-sheet #sheet [slot]="f" [wine]="focusedDetails()" [rackWidth]="r.width" [position]="focusedPosition()"
+                <app-bottle-sheet #sheet [slot]="f" [wine]="focusedDetails()" [rackWidth]="rowWidth(f.row)" [columnWord]="barrel() ? 'Position' : 'Spalte'" [position]="focusedPosition()"
                   [hasPrev]="hasPrev()" [hasNext]="hasNext()" [wineLink]="['/wines', f.wine.id]"
                   (step)="step($event)" (slotActions)="onCell($event.row, $event.column)" (closed)="clearFocus()" />
               }
@@ -109,13 +135,13 @@
             <p class="banner error" role="alert">Die 3D-Ansicht konnte nicht geladen werden.</p>
           }
 
-          <nav class="row-list" aria-label="Reihe wählen">
-            <span class="label">Reihe</span>
+          <nav class="row-list" [attr.aria-label]="barrel() ? 'Lage wählen' : 'Reihe wählen'">
+            <span class="label">{{ barrel() ? 'Lage' : 'Reihe' }}</span>
             @for (row of rows(); track row.row) {
               <button type="button" class="chip" [attr.aria-pressed]="selectedRow() === row.row"
-                [attr.aria-label]="'Reihe ' + row.row + ', ' + row.occupied + ' von ' + r.width + ' Fächern belegt'"
+                [attr.aria-label]="rowName(row.row) + ', ' + row.occupied + ' von ' + rowWidth(row.row) + ' Fächern belegt'"
                 (click)="selectRow(row.row)">
-                {{ row.row }}
+                {{ barrel() ? rowName(row.row) : row.row }}
               </button>
             }
           </nav>
@@ -123,9 +149,9 @@
 
         @if (selectedRow(); as row) {
           @if (!focusedSlot()) {
-          <aside class="row-panel panel" [attr.aria-label]="'Fächer in Reihe ' + row">
+          <aside class="row-panel panel" [attr.aria-label]="'Fächer in ' + rowName(row)">
             <div class="row-head">
-              <h2>Reihe {{ row }}</h2>
+              <h2>{{ rowName(row) }}</h2>
               <button type="button" class="btn btn-icon" aria-label="Reihe schließen" (click)="selectedRow.set(null)">
                 <app-icon name="close" />
               </button>
@@ -135,7 +161,7 @@
                 <li class="entry-line">
                   <button type="button" class="entry" [class.free]="!entry.slot" [attr.data-type]="entry.slot?.wine?.type"
                     (click)="onCell(row, entry.column)">
-                    <span class="col">Spalte {{ entry.column }}</span>
+                    <span class="col">{{ barrel() ? 'Position' : 'Spalte' }} {{ entry.column }}</span>
                     @if (entry.slot; as s) {
                       <span class="what">
                         <strong>{{ wineLabel(s) }}</strong>
@@ -164,8 +190,8 @@
 </div>
 
 @if (active(); as cell) {
-  <app-modal [label]="'Reihe ' + cell.row + ', Spalte ' + cell.column" (closed)="active.set(null)">
-    <h2>Reihe {{ cell.row }}, Spalte {{ cell.column }}</h2>
+  <app-modal [label]="slotName(cell.row, cell.column)" (closed)="active.set(null)">
+    <h2>{{ slotName(cell.row, cell.column) }}</h2>
     @if (activeSlot(); as s) {
       <div class="stack">
         <div class="slot-wine" [attr.data-type]="s.wine.type">

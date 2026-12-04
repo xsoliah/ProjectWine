@@ -1,4 +1,5 @@
-import { CELL_CM, CellarRoom, Rect, footprint } from '../core/cellar-room';
+import { rackHeightCm, rackWidthCm } from '../core/rack-types';
+import { CellarRoom, Rect, footprint } from '../core/cellar-room';
 
 /**
  * Walking through the cellar room (first person): the camera position on the floor plan in cm, with walls and racks as
@@ -192,7 +193,7 @@ export function standInFront(room: CellarRoom, rackId: string): WalkPose | null 
   const center = rackCenter(rack, rect);
   const front = rackFront(rack.placement.rotation);
   const halfDepth = Math.abs(front.x) > 0.5 ? rect.w / 2 : rect.d / 2;
-  const size = Math.max(rack.height, rack.width) * CELL_CM;
+  const size = Math.max(rackHeightCm(rack), rackWidthCm(rack));
   const distance = Math.min(Math.max(size * 0.9, 90), 250);
   const near = { x: center.x + front.x * (halfDepth + WALK_MARGIN_CM + 1), z: center.z + front.z * (halfDepth + WALK_MARGIN_CM + 1) };
   const far = { x: center.x + front.x * (halfDepth + distance), z: center.z + front.z * (halfDepth + distance) };
@@ -243,6 +244,6 @@ export function pitchToRack(room: CellarRoom, rackId: string, p: WalkPoint): num
   if (!rack?.placement) return 0;
   const rect = footprint(rack, rack.placement);
   const center = rackCenter(rack, rect);
-  const middle = (rack.placement.elevationCm ?? 0) + (rack.height * CELL_CM) / 2;
+  const middle = (rack.placement.elevationCm ?? 0) + rackHeightCm(rack) / 2;
   return -Math.atan2(EYE_HEIGHT_CM - middle, Math.max(1, Math.hypot(center.x - p.x, center.z - p.z)));
 }

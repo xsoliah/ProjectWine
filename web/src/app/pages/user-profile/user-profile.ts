@@ -1,3 +1,4 @@
+import { RackShape, isBarrel, sizeText } from '../../core/rack-types';
 import { ChangeDetectionStrategy, Component, computed, effect, inject, input, signal, untracked } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { ApiService } from '../../core/api.service';
@@ -188,7 +189,7 @@ import { TypeBadge } from '../../shared/type-badge';
                     <li>
                       <button type="button" class="pick" [attr.aria-pressed]="openRackId() === r.id" (click)="openRack(r.id)">
                         <strong>{{ r.name }}</strong>
-                        <span class="small">{{ r.height }} × {{ r.width }} Fächer, {{ r.occupied }} belegt</span>
+                        <span class="small">{{ sizeText(r) }}, {{ r.occupied }} belegt</span>
                       </button>
                     </li>
                   }
@@ -270,6 +271,7 @@ import { TypeBadge } from '../../shared/type-badge';
   `,
 })
 export class UserProfile {
+  protected readonly sizeText = (r: RackShape) => `${sizeText(r)}${isBarrel(r) ? "" : " Fächer"}`;
   private readonly api = inject(ApiService);
   private readonly toast = inject(ToastService);
 

@@ -37,6 +37,8 @@ import { GlassTint } from '../core/glass-tint';
 import { ImageCache } from '../core/images';
 import { BottleForm, Rack, RackSlot } from '../core/models';
 import { cellFromIndex, cellIndex } from '../core/racks';
+import { containsSlot, isBarrel, rowWidth, slotCenter, slotSize } from '../core/rack-types';
+import { FrameMaterials, buildRackFrame, frameDepth } from './rack-frame';
 import {
   ATLAS_SIZE,
   CAPSULE_BY_TYPE,
@@ -167,6 +169,8 @@ export class RackKit {
   readonly backWood = new MeshStandardMaterial({ color: '#5c3b21', roughness: 0.9 });
   readonly hitMaterial = new MeshBasicMaterial({ colorWrite: false, depthWrite: false });
   readonly highlightMaterial = new MeshBasicMaterial({ color: '#e8c255' });
+  /** Materials of the rack frames (wood, metal, barrel). */
+  readonly frame = new FrameMaterials();
   private readonly atlasCanvas = document.createElement('canvas');
   private readonly atlas = new LabelAtlas();
   private readonly atlasTexture = new CanvasTexture(this.atlasCanvas);
@@ -242,6 +246,7 @@ export class RackKit {
       geometries.wire?.dispose();
       geometries.cork?.dispose();
     }
+    this.frame.dispose();
     for (const item of [this.glass, this.clearGlass, this.wineMaterial, this.foil, this.wireMaterial, this.corkMaterial, this.labelMaterial, this.atlasTexture, this.wood, this.backWood, this.hitMaterial, this.highlightMaterial]) {
       item.dispose();
     }
@@ -278,7 +283,7 @@ interface Placement {
  * the animation with `step()` and renders.
  */
 export class RackModel extends Group {
-  private built: { key: string; forms: Map<BottleForm, FormMeshes>; hits: InstancedMesh; highlight: Mesh; disposables: (BufferGeometry | Material)[]; objects: Mesh[] } | null = null;
+  private built: { key: string; forms: Map<BottleForm, FormMeshes>; hits: InstancedMesh; highlight: InstancedMesh; disposables: (BufferGeometry | Material)[]; objects: Mesh[] } | null = null;
   /** Pull-out progress (0 = in the shelf, 1 = fully out) of every row that is not at rest. */
   private readonly pull = new Map<number, number>();
   private pullTarget: number | null = null;
@@ -325,7 +330,7 @@ export class RackModel extends Group {
    * rows at their end position without sliding (reduced motion). Returns true when the frame was rebuilt.
    */
   sync(rack: Rack, selectedRow: number | null, tint: GlassTint, instant: boolean): boolean {
-    const key = `${rack.id}:${rack.height}x${rack.width}`;
+    const key = `${rack.id}:${rack.height}x${rack.width}:${rack.type ?? 'Closed'}:${rack.barrelSize ?? ''}`;
     const rebuilt = this.built?.key !== key;
     if (rebuilt) {
       this.build(rack, key);
@@ -373,9 +378,7 @@ export class RackModel extends Group {
     }
 
     built.highlight.visible = selectedRow !== null;
-    if (selectedRow !== null) {
-      built.highlight.position.set(0, this.cellCenter(selectedRow, 1).y, RACK_DEPTH / 2 + 0.04);
-    }
+    if (selectedRow !== null) this.placeHighlight(rack, built.highlight, selectedRow);
     this.applyPull();
     return rebuilt;
   }
@@ -392,11 +395,30 @@ export class RackModel extends Group {
 
   /** Centre of a slot in rack units. */
   cellCenter(row: number, column: number): { x: number; y: number } {
-    const rack = this.current!;
-    return {
-      x: (column - 1 - (rack.width - 1) / 2) * RACK_CELL,
-      y: ((rack.height - 1) / 2 - (row - 1)) * RACK_CELL,
-    };
+    return slotCenter(this.current!, row, column);
+  }
+
+  /** How far the bottles sit in front of the middle of the frame (a barrel is deeper than a rack). */
+  get frontShift(): number {
+    return this.current ? (frameDepth(this.current) - RACK_DEPTH) / 2 : 0;
+  }
+
+  /** Gold frame around the front of the selected row (or barrel layer). */
+  private placeHighlight(rack: Rack, highlight: InstancedMesh, row: number): void {
+    const size = slotSize(rack);
+    const width = rowWidth(rack, row) * size;
+    const y = this.cellCenter(row, 1).y;
+    const z = frameDepth(rack) / 2 + 0.04;
+    const bar = 0.07;
+    const parts: [number, number, number, number][] = [
+      [0, y + size / 2, width + 2 * bar, bar],
+      [0, y - size / 2, width + 2 * bar, bar],
+      [-width / 2, y, bar, size],
+      [width / 2, y, bar, size],
+    ];
+    const m = new Matrix4();
+    parts.forEach(([x, py, sx, sy], i) => highlight.setMatrixAt(i, m.makeTranslation(x, py, z).multiply(new Matrix4().makeScale(sx, sy, bar))));
+    highlight.instanceMatrix.needsUpdate = true;
   }
 
   /** Row of the slot under the ray (also free slots), or null. */
@@ -434,8 +456,9 @@ export class RackModel extends Group {
       const halfWidth = (BOTTLE_HIT_WIDTH * scale) / 2;
       const halfHeight = (BOTTLE_LENGTH * scale) / 2;
       const centerY = y + UPRIGHT_LIFT * scale;
-      box.min.set(x - halfWidth, centerY - halfHeight, PULL_DISTANCE - halfWidth);
-      box.max.set(x + halfWidth, centerY + halfHeight, PULL_DISTANCE + halfWidth);
+      const front = PULL_DISTANCE + this.frontShift;
+      box.min.set(x - halfWidth, centerY - halfHeight, front - halfWidth);
+      box.max.set(x + halfWidth, centerY + halfHeight, front + halfWidth);
       if (!local.intersectBox(box, point)) continue;
       const distance = point.distanceToSquared(local.origin);
       if (distance < bestDistance) {
@@ -454,10 +477,12 @@ export class RackModel extends Group {
     const pose = slidePose(progress);
     const { form, index, scale } = this.placements[i];
     // The bottle is scaled around its middle: it rests on the board with its own (scaled) radius.
-    const lyingY = y - RACK_CELL / 2 + RACK_BOARD / 2 + formBodyRadius(form) * scale;
+    const lyingY = isBarrel(rack)
+      ? y - slotSize(rack) / 2 + formBodyRadius(form) * scale
+      : y - RACK_CELL / 2 + RACK_BOARD / 2 + formBodyRadius(form) * scale;
     const standingY = y + UPRIGHT_LIFT * scale;
     const stood = pose.pitch / PULL_PITCH;
-    this.position0.set(x, lyingY + (standingY - lyingY) * stood, pose.z);
+    this.position0.set(x, lyingY + (standingY - lyingY) * stood, pose.z + this.frontShift);
     // First roll around the long axis (label from top to bottom), then stand up: Rx(-pitch) · Rz(roll).
     this.rollRotation.setFromAxisAngle(this.axisZ, pose.roll);
     this.rotation0.setFromAxisAngle(this.axisX, -pose.pitch).multiply(this.rollRotation);
@@ -493,35 +518,28 @@ export class RackModel extends Group {
     this.clearBuilt();
     const kit = this.kit;
     const capacity = rack.height * rack.width;
-    const width = rack.width * RACK_CELL;
-    const height = rack.height * RACK_CELL;
     const matrix = new Matrix4();
     const disposables: (BufferGeometry | Material)[] = [];
     const objects: Mesh[] = [];
     this.current = rack;
 
-    // Shelf boards (one above and below every row) and side walls/dividers between columns.
-    const shelfGeometry = new BoxGeometry(width + RACK_BOARD, RACK_BOARD, RACK_DEPTH);
-    const shelves = new InstancedMesh(shelfGeometry, kit.wood, rack.height + 1);
-    for (let i = 0; i <= rack.height; i++) {
-      shelves.setMatrixAt(i, matrix.makeTranslation(0, height / 2 - i * RACK_CELL, 0));
-    }
-    const dividerGeometry = new BoxGeometry(RACK_BOARD, height + RACK_BOARD, RACK_DEPTH);
-    const dividers = new InstancedMesh(dividerGeometry, kit.wood, rack.width + 1);
-    for (let i = 0; i <= rack.width; i++) {
-      dividers.setMatrixAt(i, matrix.makeTranslation(-width / 2 + i * RACK_CELL, 0, 0));
-    }
-    const backGeometry = new BoxGeometry(width + RACK_BOARD, height + RACK_BOARD, 0.04);
-    const back = new Mesh(backGeometry, kit.backWood);
-    back.position.z = -RACK_DEPTH / 2;
+    // The frame depends on the rack type (closed, open, metal, barrel).
+    const frame = buildRackFrame(rack, kit.frame);
 
-    // Invisible box per slot: the tap target, also for free slots. Instance index = cellIndex(row, column).
-    const hitGeometry = new BoxGeometry(RACK_CELL, RACK_CELL, RACK_DEPTH);
+    // Invisible box per slot: the tap target, also for free slots. Instance index = cellIndex(row, column);
+    // places that do not exist (outside a barrel layer) get an empty box.
+    const size = slotSize(rack);
+    const hitGeometry = new BoxGeometry(size, size, RACK_DEPTH);
     const hits = new InstancedMesh(hitGeometry, kit.hitMaterial, capacity);
     for (let row = 1; row <= rack.height; row++) {
       for (let column = 1; column <= rack.width; column++) {
+        const index = cellIndex(row, column, rack.width);
+        if (!containsSlot(rack, row, column)) {
+          hits.setMatrixAt(index, this.emptyMatrix);
+          continue;
+        }
         const { x, y } = this.cellCenter(row, column);
-        hits.setMatrixAt(cellIndex(row, column, rack.width), matrix.makeTranslation(x, y, 0));
+        hits.setMatrixAt(index, matrix.makeTranslation(x, y, this.frontShift));
       }
     }
     hits.computeBoundingSphere();
@@ -561,26 +579,17 @@ export class RackModel extends Group {
     }
 
     // Row highlight: a gold frame around the front of the row (does not tint the bottles).
-    const bar = 0.07;
     const highlightGeometry = new BoxGeometry(1, 1, 1);
     const highlight = new InstancedMesh(highlightGeometry, kit.highlightMaterial, 4);
-    const frame: [number, number, number, number][] = [
-      [0, RACK_CELL / 2, width + 2 * bar, bar],
-      [0, -RACK_CELL / 2, width + 2 * bar, bar],
-      [-width / 2, 0, bar, RACK_CELL],
-      [width / 2, 0, bar, RACK_CELL],
-    ];
-    frame.forEach(([x, y, sx, sy], i) =>
-      highlight.setMatrixAt(i, new Matrix4().makeTranslation(x, y, 0).multiply(new Matrix4().makeScale(sx, sy, bar))),
-    );
+    highlight.frustumCulled = false;
     highlight.visible = false;
 
-    for (const object of [shelves, dividers, back, hits, ...bottleMeshes, highlight]) {
+    for (const object of [...frame.objects, hits, ...bottleMeshes, highlight] as Mesh[]) {
       this.add(object);
       objects.push(object);
     }
     // Only the per-rack label geometry object is disposed (its buffers belong to the kit).
-    disposables.push(shelfGeometry, dividerGeometry, backGeometry, hitGeometry, highlightGeometry);
+    disposables.push(...frame.disposables, hitGeometry, highlightGeometry);
     this.built = { key, forms, hits, highlight, disposables, objects };
   }
 
