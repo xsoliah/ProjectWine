@@ -185,6 +185,8 @@ interface CameraState {
   position: Vector3;
   quaternion: Quaternion;
   inset: number;
+  /** Vertical field of view; kept as it is when missing. */
+  fov?: number;
 }
 
 /** Full rack data of a placed rack, loaded for the detailed bottles. */
@@ -468,7 +470,7 @@ export class CellarRoom3d {
   private autoWalk: { target: WalkPoint; yaw: number } | null = null;
   /** Pointer used to look around (dragging) in the walk view. */
   private look: { id: number; startX: number; startY: number; lastX: number; lastY: number; time: number; moved: boolean } | null = null;
-  private cameraMove: { from: CameraState; to: CameraState; start: number; duration: number; done?: () => void } | null = null;
+  private cameraMove: { from: CameraState; to: CameraState; start: number; last?: number; duration: number; done?: () => void } | null = null;
   private inset = 0;
   /** Camera before zooming onto a bottle (back there with "Zurück zur Reihe"). */
   private savedCamera: CameraState | null = null;
@@ -1035,7 +1037,7 @@ export class CellarRoom3d {
   private fitCamera(move: boolean): void {
     const { widthCm, depthCm, heightCm } = this.roomSize;
     const radius = 0.5 * Math.hypot(widthCm * CM, depthCm * CM, Math.min(heightCm * CM, 2.5));
-    const halfFov = ((this.camera.fov / 2) * Math.PI) / 180;
+    const halfFov = ((OVERVIEW_FOV / 2) * Math.PI) / 180;
     const byHeight = radius / Math.sin(halfFov);
     const byWidth = radius / Math.sin(Math.atan(Math.tan(halfFov) * Math.max(this.camera.aspect, 0.2)));
     this.startDistance = Math.max(byHeight, byWidth) * 0.95;
@@ -1059,7 +1061,7 @@ export class CellarRoom3d {
   private flyToOverview(): void {
     const { position, target } = this.overviewPose();
     this.controls.enabled = false;
-    this.moveCamera({ position, quaternion: lookRotation(position, target), inset: 0 }, FLY_MS, () => {
+    this.moveCamera({ position, quaternion: lookRotation(position, target), inset: 0, fov: OVERVIEW_FOV }, FLY_MS, () => {
       this.controls.target.copy(target);
       this.controls.enabled = true;
       this.controls.update();
@@ -1078,13 +1080,12 @@ export class CellarRoom3d {
       this.walk = { ...pose };
       this.pitch = this.nextPitch ?? WALK_PITCH;
       this.nextPitch = null;
-      this.setFov(WALK_FOV);
       this.moveCamera(this.walkCamera(), first ? 0 : WALK_FLY_MS);
       this.announcement.set('Begehen: Mit W, A, S, D oder den Pfeiltasten gehen, durch Ziehen umsehen.');
       this.host.nativeElement.focus({ preventScroll: true });
     } else {
       if (!first) this.lastWalk = { ...this.walk };
-      this.setFov(OVERVIEW_FOV);
+      if (first) this.setFov(OVERVIEW_FOV);
       this.focusedRef.set(null);
       this.focusedDetails.set(null);
       this.savedCamera = null;
@@ -1108,7 +1109,7 @@ export class CellarRoom3d {
   private walkCamera(): CameraState {
     const position = new Vector3(this.walk.x * CM, EYE_HEIGHT_CM * CM, this.walk.z * CM);
     const quaternion = new Quaternion().setFromEuler(new Object3D().rotation.set(this.pitch, this.walk.yaw, 0, 'YXZ'));
-    return { position, quaternion, inset: 0 };
+    return { position, quaternion, inset: 0, fov: WALK_FOV };
   }
 
   /** Moves smoothly (or at once) to a walking pose, e.g. in front of a rack. */
@@ -1121,7 +1122,7 @@ export class CellarRoom3d {
   }
 
   private cameraState(): CameraState {
-    return { position: this.camera.position.clone(), quaternion: this.camera.quaternion.clone(), inset: this.inset };
+    return { position: this.camera.position.clone(), quaternion: this.camera.quaternion.clone(), inset: this.inset, fov: this.camera.fov };
   }
 
   /** Moves the camera to a state, smoothly (or at once with reduced motion or a duration of 0). */
@@ -1140,6 +1141,7 @@ export class CellarRoom3d {
     this.camera.position.copy(state.position);
     this.camera.quaternion.copy(state.quaternion);
     this.inset = state.inset;
+    if (state.fov !== undefined) this.setFov(state.fov);
     this.updateViewOffset();
     this.updateWalls();
     this.requestRender();
@@ -1158,12 +1160,17 @@ export class CellarRoom3d {
   private stepCamera(now: number): void {
     const move = this.cameraMove;
     if (!move) return;
+    // A slow frame (e.g. while racks are built) must not make the flight jump: count at most 1/30 s per frame.
+    const gap = now - (move.last ?? move.start);
+    if (gap > 34) move.start += gap - 34;
+    move.last = now;
     const t = Math.min(1, (now - move.start) / move.duration);
     const e = t * t * (3 - 2 * t);
     this.applyCamera({
       position: move.from.position.clone().lerp(move.to.position, e),
       quaternion: move.from.quaternion.clone().slerp(move.to.quaternion, e),
       inset: move.from.inset + (move.to.inset - move.from.inset) * e,
+      fov: move.to.fov === undefined ? undefined : move.from.fov! + (move.to.fov - move.from.fov!) * e,
     });
     if (t >= 1) {
       this.cameraMove = null;
