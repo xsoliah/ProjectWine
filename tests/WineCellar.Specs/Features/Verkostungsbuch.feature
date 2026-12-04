@@ -224,11 +224,25 @@ Funktionalität: Verkostungsbuch
     Wenn ich nach "Zweigelt Rubin Carnuntum" suche
     Dann gibt es keinen Vorschlag
 
-  Szenario: Nur eigene Daten
+  Szenario: Weine anderer kommen aus dem Katalog, ihre Verkostungen bleiben privat
     Angenommen ich habe im Keller "Sassicaia" von "Tenuta San Guido"
+    Und ich habe eine Verkostung:
+      | Feld        | Wert          |
+      | Name        | Tignanello    |
+      | Bewertung   | 4             |
     Und ich bin als "ben" angemeldet
     Wenn ich nach "Sassicaia" suche
+    Dann wird "Sassicaia" aus dem Katalog vorgeschlagen
+    Wenn ich nach "Tignanello" suche
     Dann gibt es keinen Vorschlag
+
+  Szenario: Verkostung mit Katalogwein verknüpfen
+    Angenommen ich habe im Keller "Sassicaia" von "Tenuta San Guido"
+    Und "Sassicaia" hat ein Etikettenbild
+    Und ich bin als "ben" angemeldet
+    Wenn ich nach "Sassicaia" suche
+    Und ich den Vorschlag "Sassicaia" als Verkostung mit der Bewertung "5" speichere
+    Dann verweist der Eintrag "Sassicaia" auf den Katalogwein und zeigt dessen Etikett
 
   # ----- Foto -----
 

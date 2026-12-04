@@ -187,6 +187,32 @@ public class TastingSteps(TestWorld world)
     public void ThenSuggested(string name) =>
         Assert.Contains(world.LastSuggestions, s => s.Name == name);
 
+    [Then(@"wird ""([^""]*)"" aus dem Katalog vorgeschlagen")]
+    public void ThenSuggestedFromCatalog(string name)
+    {
+        var s = Assert.Single(world.LastSuggestions, s => s.Name == name);
+        Assert.Equal(TastingSuggestionSource.Catalog, s.Source);
+        Assert.NotNull(s.CatalogWineId);
+    }
+
+    [When(@"ich den Vorschlag ""([^""]*)"" als Verkostung mit der Bewertung ""([^""]*)"" speichere")]
+    public async Task WhenSaveSuggestion(string name, string rating)
+    {
+        var s = world.LastSuggestions.First(x => x.Name == name);
+        await world.Tastings.CreateAsync(new SaveTastingRequest(s.Producer, s.Name, s.Vintage, s.AlcoholPercent, s.Type,
+            Rating: CommonSteps.ParseStars(rating), CatalogWineId: s.CatalogWineId));
+    }
+
+    [Then(@"verweist der Eintrag ""([^""]*)"" auf den Katalogwein und zeigt dessen Etikett")]
+    public async Task ThenLinked(string name)
+    {
+        var t = (await world.Tastings.ListAsync()).Single(x => x.Name == name);
+        var catalog = await world.Db.CatalogWines.AsNoTracking().SingleAsync(c => c.Name == name);
+        Assert.Equal(catalog.Id, t.CatalogWineId);
+        Assert.NotNull(t.LabelImageId);
+        Assert.Equal(catalog.LabelImageId, t.LabelImageId);
+    }
+
     [Then(@"gibt es keinen Vorschlag")]
     public void ThenNoSuggestion() => Assert.Empty(world.LastSuggestions);
 
