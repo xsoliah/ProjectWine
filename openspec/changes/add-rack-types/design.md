@@ -33,3 +33,7 @@
 ## Migration Plan
 
 EF-Migration `AddRackType` (`Type` int, not null, default 0; `BarrelSize` int, nullable). Rollback: Spalte entfernen; Frontend behandelt fehlendes Feld als `closed`.
+
+## Umsetzungsnotiz
+
+Die Lagenbreiten sind fest hinterlegt (klein 3/4/5 | 5/4/3 = 24, groß 4/5/6/7 | 7/6/5/4 = 44) statt aus dem Durchmesser berechnet; der Innendurchmesser ergibt sich umgekehrt aus den Flaschenpositionen (klein außen 57 cm, groß 73 cm). Meldungen über automatisch freigegebene Fächer (Entnahme ohne Fachangabe) nennen beim Fass weiterhin „Reihe/Spalte“.
