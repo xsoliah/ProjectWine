@@ -13,7 +13,7 @@
 
 - [x] 2.1 Idempotenten Zusammenführungsschritt umsetzen (Gruppieren, Gewinner je Feld, Kellereinträge je Benutzer zusammenlegen, Slots, Records und Feed umhängen); Integrationstest mit zwei Benutzern und doppelten Weinen prüft Anzahlen, Slots und Archiv
 - [x] 2.2 Verkostungen eindeutig verknüpfen; Test für die Fälle eindeutig, kein Treffer und mehrdeutig
-- [ ] 2.3 Zweite Migration entfernt die alten Spalten und setzt `CatalogWineId` auf NOT NULL; Lauf gegen eine Kopie der Entwicklungsdatenbank ist erfolgreich und die App startet
+- [x] 2.3 Zweite Migration entfernt die alten Spalten und setzt `CatalogWineId` auf NOT NULL; Lauf gegen eine Kopie der Entwicklungsdatenbank ist erfolgreich und die App startet
 
 ## 3. Application und API
 
@@ -31,7 +31,7 @@
 
 ## 5. Web-Frontend
 
-- [ ] 5.1 Wein hinzufügen: Katalogsuche (Text, Barcode, Foto) vor der Recherche, „In den Keller übernehmen“ ohne Foto, Hinweis auf ähnliche Weine vor dem Neuanlegen; im Browser durchgespielt
+- [x] 5.1 Wein hinzufügen: Katalogsuche (Text, Barcode, Foto) vor der Recherche, „In den Keller übernehmen“ ohne Foto, Hinweis auf ähnliche Weine vor dem Neuanlegen; im Browser durchgespielt
 - [ ] 5.2 Weinformular: Stammdaten gelten für alle Besitzer (Hinweis im Formular), persönliche Felder getrennt; Meldung bei Dublette; im Browser geprüft
 - [ ] 5.3 Etikett einreichen: Meldung „besseres Etikett vorhanden“ bzw. „dein Etikett wird jetzt verwendet“; im Browser geprüft
 - [ ] 5.4 Verkostung: Katalogweine in der Suche, Verweis speichern, Etikett im Eintrag anzeigen; im Browser geprüft
