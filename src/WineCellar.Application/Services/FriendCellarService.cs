@@ -47,7 +47,7 @@ public class FriendCellarService(IAppDbContext db, ICurrentUser user, IFriendAcc
 
         var summaries = racks
             .OrderBy(r => r.Name, StringComparer.CurrentCultureIgnoreCase)
-            .Select(r => new RackSummaryDto(r.Id, r.Name, r.Height, r.Width, r.Capacity, r.Slots.Count, r.Capacity - r.Slots.Count))
+            .Select(r => new RackSummaryDto(r.Id, r.Name, r.Height, r.Width, r.Capacity, r.Slots.Count, r.Capacity - r.Slots.Count, r.Type, r.BarrelSize))
             .ToList();
         // A room is shown when racks are placed in it (a room never touched has the default size).
         var roomDto = racks.Any(r => r.IsPlaced) ? CellarRoomService.ToDto(room ?? new CellarRoom(), racks) : null;
@@ -67,7 +67,7 @@ public class FriendCellarService(IAppDbContext db, ICurrentUser user, IFriendAcc
                 s.Wine.Id, s.Wine.Name, s.Wine.Producer, s.Wine.Vintage, s.Wine.Type,
                 s.Wine.LabelImageId is not null, s.Wine.BottleSizeMl, s.Wine.BottleForm)))
             .ToList();
-        return new FriendRackDto(rack.Id, rack.Name, rack.Height, rack.Width, slots.Count, rack.Capacity - slots.Count, slots);
+        return new FriendRackDto(rack.Id, rack.Name, rack.Height, rack.Width, slots.Count, rack.Capacity - slots.Count, slots, rack.Type, rack.BarrelSize);
     }
 
     /// <summary>Wines with at least one bottle in stock.</summary>

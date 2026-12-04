@@ -72,7 +72,7 @@ public class CellarRoom
 
     /// <summary>A rack with an elevation must fit under the ceiling (elevation + rows x cell size); no check at elevation 0.</summary>
     public static string? CheckHeight(int roomHeightCm, Rack rack, int elevationCm) =>
-        elevationCm > 0 && elevationCm + rack.Height * CellCm > roomHeightCm
+        elevationCm > 0 && elevationCm + rack.HeightCm > roomHeightCm
             ? $"Das Regal „{rack.Name}“ passt auf {elevationCm} cm Höhe nicht unter die Decke ({roomHeightCm} cm)."
             : null;
 

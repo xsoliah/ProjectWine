@@ -78,7 +78,8 @@ public record FriendRackWineDto(Guid Id, string Name, string? Producer, int? Vin
 
 public record FriendRackSlotDto(int Row, int Column, FriendRackWineDto Wine);
 
-public record FriendRackDto(Guid Id, string Name, int Height, int Width, int Occupied, int Free, IReadOnlyList<FriendRackSlotDto> Slots);
+public record FriendRackDto(Guid Id, string Name, int Height, int Width, int Occupied, int Free, IReadOnlyList<FriendRackSlotDto> Slots,
+    RackType Type = RackType.Closed, BarrelSize? BarrelSize = null);
 
 /// <summary>A wine of a friend: master data and stock only - no price, notes or archive.</summary>
 public record FriendWineDto(

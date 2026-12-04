@@ -17,7 +17,7 @@ public class RackService(IAppDbContext db, ICurrentUser user, TimeProvider time,
         return racks
             .OrderBy(x => x.Rack.Name, StringComparer.CurrentCultureIgnoreCase)
             .Select(x => new RackSummaryDto(x.Rack.Id, x.Rack.Name, x.Rack.Height, x.Rack.Width,
-                x.Rack.Capacity, x.Occupied, x.Rack.Capacity - x.Occupied))
+                x.Rack.Capacity, x.Occupied, x.Rack.Capacity - x.Occupied, x.Rack.Type, x.Rack.BarrelSize))
             .ToList();
     }
 
@@ -27,7 +27,7 @@ public class RackService(IAppDbContext db, ICurrentUser user, TimeProvider time,
     public async Task<RackDto> CreateAsync(SaveRackRequest request, CancellationToken ct = default)
     {
         var rack = new Rack { OwnerId = user.UserId };
-        rack.Set(request.Name, request.Height, request.Width);
+        rack.Set(request.Name, request.Height, request.Width, request.Type ?? RackType.Closed, request.BarrelSize);
         await EnsureNameFreeAsync(rack, exceptId: null, ct);
 
         db.Racks.Add(rack);
@@ -39,7 +39,14 @@ public class RackService(IAppDbContext db, ICurrentUser user, TimeProvider time,
     public async Task<RackDto> UpdateAsync(Guid id, SaveRackRequest request, CancellationToken ct = default)
     {
         var rack = await FindRackAsync(id, track: true, ct);
-        rack.Set(request.Name, request.Height, request.Width);
+        var type = request.Type ?? rack.Type;
+        var barrelSize = type == RackType.Barrel ? request.BarrelSize ?? rack.BarrelSize : null;
+        var layoutChanges = (type == RackType.Barrel) != rack.IsBarrel || (rack.IsBarrel && barrelSize != rack.BarrelSize);
+        if (layoutChanges && rack.Slots.Count > 0)
+            throw new DomainException(
+                "Zwischen Weinfass und anderen Regaltypen (oder zwischen Fassgrößen) kann nur gewechselt werden, " +
+                "wenn das Regal leer ist. Bitte die Flaschen zuerst umlagern oder herausnehmen.");
+        rack.Set(request.Name, request.Height, request.Width, type, barrelSize);
 
         var outside = rack.Slots
             .Where(s => !rack.Contains(s.Row, s.Column))
@@ -198,7 +205,7 @@ public class RackService(IAppDbContext db, ICurrentUser user, TimeProvider time,
             .Select(s => new RackSlotDto(s.Id, s.Row, s.Column, s.Wine.ToRackWine()))
             .ToList();
         return new RackDto(rack.Id, rack.Name, rack.Height, rack.Width, rack.Capacity,
-            slots.Count, rack.Capacity - slots.Count, slots);
+            slots.Count, rack.Capacity - slots.Count, slots, rack.Type, rack.BarrelSize);
     }
 
     private static void EnsureSlotFree(Rack rack, int row, int column, Guid? exceptSlotId)
@@ -206,7 +213,7 @@ public class RackService(IAppDbContext db, ICurrentUser user, TimeProvider time,
         var occupant = rack.Slots.FirstOrDefault(s => s.Row == row && s.Column == column && s.Id != exceptSlotId);
         if (occupant is not null)
             throw new ConflictException(
-                $"Das Fach Reihe {row}, Spalte {column} im Regal „{rack.Name}“ ist bereits mit „{occupant.Wine.Name}“ belegt.");
+                $"Das Fach {rack.DescribeSlot(row, column)} im Regal „{rack.Name}“ ist bereits mit „{occupant.Wine.Name}“ belegt.");
     }
 
     private async Task EnsureNameFreeAsync(Rack rack, Guid? exceptId, CancellationToken ct)

@@ -173,7 +173,7 @@ public class RackSteps(TestWorld world)
     private static (int Row, int Column) FirstFree(RackDto rack)
     {
         for (var row = 1; row <= rack.Height; row++)
-        for (var column = 1; column <= rack.Width; column++)
+        for (var column = 1; column <= (rack.BarrelSize is { } size ? WineCellar.Domain.BarrelLayout.RowWidths(size)[row - 1] : rack.Width); column++)
             if (!rack.Slots.Any(s => s.Row == row && s.Column == column))
                 return (row, column);
         throw new InvalidOperationException($"Das Regal {rack.Name} ist voll.");

@@ -210,7 +210,8 @@ public record GrapeVarietyDto(Guid Id, string Name, int WineCount);
 /// <summary>Where one bottle lies: rack, row (1 = top) and column (1 = left).</summary>
 public record SlotLocationDto(Guid SlotId, Guid RackId, string RackName, int Row, int Column);
 
-public record RackSummaryDto(Guid Id, string Name, int Height, int Width, int Capacity, int Occupied, int Free);
+public record RackSummaryDto(Guid Id, string Name, int Height, int Width, int Capacity, int Occupied, int Free,
+    RackType Type = RackType.Closed, BarrelSize? BarrelSize = null);
 
 /// <summary>Short info about the wine in a slot.</summary>
 /// <summary>Chooses the bottle form of a wine; null = automatic (follows the wine type).</summary>
@@ -229,9 +230,12 @@ public record RackDto(
     int Capacity,
     int Occupied,
     int Free,
-    IReadOnlyList<RackSlotDto> Slots);
+    IReadOnlyList<RackSlotDto> Slots,
+    RackType Type = RackType.Closed,
+    BarrelSize? BarrelSize = null);
 
-public record SaveRackRequest(string Name, int Height, int Width);
+/// <summary>Type missing = closed; for a barrel the size replaces height and width.</summary>
+public record SaveRackRequest(string Name, int Height, int Width, RackType? Type = null, BarrelSize? BarrelSize = null);
 
 public record PlaceBottleRequest(Guid WineId, int Row, int Column);
 
@@ -337,7 +341,9 @@ public record RoomRackDto(
     int Occupied,
     int Free,
     RackPlacementDto? Placement,
-    IReadOnlyList<RoomSlotDto> Slots);
+    IReadOnlyList<RoomSlotDto> Slots,
+    RackType Type = RackType.Closed,
+    BarrelSize? BarrelSize = null);
 
 public record RoomDoorDto(int Wall, int OffsetCm);
 
