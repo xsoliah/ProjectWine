@@ -39,3 +39,10 @@ public interface IBarcodeLookup
     /// <summary>Returns null when the barcode is unknown or the service is unavailable.</summary>
     Task<WineDraft?> LookupAsync(string barcode, CancellationToken cancellationToken);
 }
+
+/// <summary>Rates how well a cut-out label image suits the catalog (sharpness, resolution, crop, glare), 0..100.</summary>
+public interface ILabelQualityRater
+{
+    /// <summary>The model's score, or null when the rating service is not available.</summary>
+    Task<int?> RateAsync(byte[] image, string contentType, CancellationToken cancellationToken);
+}

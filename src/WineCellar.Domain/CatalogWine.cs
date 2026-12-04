@@ -86,6 +86,9 @@ public class CatalogWine
     }
 
     /// <summary>Only for the one-off migration: a unique placeholder until the merge computes the real key.</summary>
+    /// <summary>Marks the wine for the one-off merge (unique placeholder key; see CatalogMerger).</summary>
+    public void MarkForMerge() => NormalizedKey = CatalogKey.PlaceholderPrefix + Id.ToString("N");
+
     public bool HasPlaceholderKey => NormalizedKey.StartsWith(CatalogKey.PlaceholderPrefix, StringComparison.Ordinal);
 
     public void RecomputeKey() => NormalizedKey = CatalogKey.Of(Producer, Name, Vintage, BottleSizeMl);

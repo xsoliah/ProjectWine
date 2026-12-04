@@ -31,6 +31,7 @@ public sealed class TestWorld : IDisposable
     public AccountCleanupService Cleanup { get; }
     public WineService Wines { get; }
     public CatalogService Catalog { get; }
+    public FakeLabelRater LabelRater { get; } = new();
     public ArchiveService Archive { get; }
     public TastingService Tastings { get; }
     public IReadOnlyList<TastingSuggestionDto> LastSuggestions { get; set; } = [];

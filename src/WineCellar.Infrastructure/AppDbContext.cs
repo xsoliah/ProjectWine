@@ -125,7 +125,9 @@ public class AppDbContext(DbContextOptions<AppDbContext> options)
             e.Property(x => x.OwnerId).IsRequired().HasMaxLength(450);
             e.Property(x => x.Name).IsRequired().HasMaxLength(Region.MaxNameLength);
             e.Property(x => x.NormalizedName).IsRequired().HasMaxLength(Region.MaxNameLength);
-            e.HasIndex(x => new { x.CountryId, x.NormalizedName }).IsUnique();
+            // Not unique in the database: formerly private lists are merged after the migration (CatalogMerger);
+            // the service keeps names unique per country.
+            e.HasIndex(x => new { x.CountryId, x.NormalizedName });
             // A parent cannot be deleted while children exist (the service deletes bottom-up).
             e.HasOne(x => x.Parent).WithMany().HasForeignKey(x => x.ParentRegionId).OnDelete(DeleteBehavior.Restrict);
         });

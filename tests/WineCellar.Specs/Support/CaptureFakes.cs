@@ -1,4 +1,5 @@
 using SkiaSharp;
+using WineCellar.Application;
 using WineCellar.Application.Capture;
 using WineCellar.Domain;
 
@@ -156,4 +157,23 @@ public static class TestImages
 
     /// <summary>Whether a pixel looks like the green background (allowing for JPEG noise).</summary>
     public static bool IsBackground(SKColor c) => c.Green > 110 && c.Red < 110 && c.Blue < 120;
+}
+
+/// <summary>Label rater with fixed scores per image content; unknown images get <see cref="DefaultScore"/>.</summary>
+public sealed class FakeLabelRater : ILabelQualityRater
+{
+    private readonly Dictionary<string, int> _scores = new();
+
+    public int? DefaultScore { get; set; } = 50;
+    public bool Unavailable { get; set; }
+    public int Calls { get; private set; }
+
+    public void Set(byte[] image, int score) => _scores[Convert.ToBase64String(image)] = score;
+
+    public Task<int?> RateAsync(byte[] image, string contentType, CancellationToken cancellationToken)
+    {
+        Calls++;
+        if (Unavailable) return Task.FromResult<int?>(null);
+        return Task.FromResult(_scores.TryGetValue(Convert.ToBase64String(image), out var s) ? s : DefaultScore);
+    }
 }
