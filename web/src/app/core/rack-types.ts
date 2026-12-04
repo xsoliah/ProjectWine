@@ -34,6 +34,10 @@ export const RACK_DEPTH_CM = 38;
 export const BOTTLE_CM = 8;
 export const SHELF_CM = 2;
 export const STAVE_CM = 3;
+/** How much wider the barrel is in the middle than at its ends (per side). */
+export const BULGE_CM = 4;
+/** Distance between pulled-out bottles of a barrel layer (rack units), so that upright bottles do not touch. */
+export const BARREL_PULL_SPACING = 1.05;
 export const BARREL_DEPTH_CM = 90;
 const BARREL_ROWS: Record<BarrelSize, number[]> = {
   Small: [3, 4, 5, 5, 4, 3],
@@ -109,7 +113,7 @@ export function barrelInnerDiameterCm(size: BarrelSize): number {
 }
 
 export function barrelOuterDiameterCm(size: BarrelSize): number {
-  return Math.ceil(barrelInnerDiameterCm(size) + 2 * STAVE_CM);
+  return Math.ceil(barrelInnerDiameterCm(size) + 2 * (STAVE_CM + BULGE_CM));
 }
 
 export function rackWidthCm(rack: RackShape): number {
@@ -131,6 +135,18 @@ export function slotCenter(rack: RackShape, row: number, column: number): { x: n
     return { x: c.x / CELL_CM, y: c.y / CELL_CM };
   }
   return { x: column - 1 - ((rack.width ?? 0) - 1) / 2, y: ((rack.height ?? 0) - 1) / 2 - (row - 1) };
+}
+
+/** x of a pulled-out bottle (rack units): barrel layers spread out so the standing bottles get room; racks keep their slot. */
+export function pulledX(rack: RackShape, row: number, column: number): number {
+  if (!isBarrel(rack)) return slotCenter(rack, row, column).x;
+  return (column - (rowWidth(rack, row) + 1) / 2) * BARREL_PULL_SPACING;
+}
+
+/** Widest a pulled-out row gets (rack units). */
+export function pulledRowSpan(rack: RackShape): number {
+  if (!isBarrel(rack)) return rack.width ?? 0;
+  return Math.max(...barrelRowWidths(barrelSizeOf(rack))) * BARREL_PULL_SPACING;
 }
 
 /** Size of one slot in rack units (a barrel place is one bottle wide). */

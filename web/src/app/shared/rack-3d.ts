@@ -44,7 +44,7 @@ import {
 } from './rack-3d-look';
 import { PULL_OVERHANG, RACK_BOARD, RACK_CELL, RACK_DEPTH, RackKit, RackModel } from './rack-model';
 import { frameDepth, frameHeight } from './rack-frame';
-import { CELL_CM, rackWidthCm } from '../core/rack-types';
+import { CELL_CM, pulledRowSpan, rackWidthCm } from '../core/rack-types';
 
 /** Pointer movement (px) up to which a press counts as a tap, not as rotating. */
 const TAP_TOLERANCE = 6;
@@ -218,9 +218,10 @@ export class Rack3d {
     this.focusedId = slot.id;
     this.controls.enableRotate = false;
     this.controls.minDistance = 1.5;
-    const { x, y } = this.model.cellCenter(slot.row, slot.column);
+    const { x, y, zShift } = this.model.pulledCenter(slot.row, slot.column);
     const scale = rackBottleScale(slot.wine.bottleSizeMl);
     const target = focusTarget(x, y, scale);
+    target.z += zShift;
     this.moveCamera(
       {
         target: new Vector3(target.x, target.y, target.z),
@@ -416,7 +417,7 @@ export class Rack3d {
     const halfFov = ((this.camera.fov / 2) * Math.PI) / 180;
     // Room above and below: bottles of the top/bottom row stand up beyond the rack when their row is selected.
     const height = frameHeight(rack) + 2 * PULL_OVERHANG;
-    const width = rackWidthCm(rack) / CELL_CM + RACK_BOARD;
+    const width = Math.max(rackWidthCm(rack) / CELL_CM, pulledRowSpan(rack)) + RACK_BOARD;
     const byHeight = height / 2 / Math.tan(halfFov);
     const byWidth = width / 2 / (Math.tan(halfFov) * this.camera.aspect);
     this.startDistance = Math.max(byHeight, byWidth) * 1.1 + frameDepth(rack) / 2;

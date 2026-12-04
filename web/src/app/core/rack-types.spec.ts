@@ -31,9 +31,9 @@ describe('rack types', () => {
   });
 
   it('has the same outer size as the backend', () => {
-    expect(barrelOuterDiameterCm('Small')).toBe(57);
-    expect(barrelOuterDiameterCm('Large')).toBe(73);
-    expect(rackWidthCm(small)).toBe(57);
+    expect(barrelOuterDiameterCm('Small')).toBe(65);
+    expect(barrelOuterDiameterCm('Large')).toBe(81);
+    expect(rackWidthCm(small)).toBe(65);
     expect(rackDepthCm(small)).toBe(90);
     expect(rackWidthCm(grid)).toBe(72);
     expect(rackDepthCm(grid)).toBe(38);

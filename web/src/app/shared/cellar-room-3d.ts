@@ -987,9 +987,10 @@ export class CellarRoom3d {
     this.autoWalk = null;
     void this.loadDetails(slot.wine.id);
 
-    const { x, y } = rackModel.cellCenter(slot.row, slot.column);
+    const { x, y, zShift } = rackModel.pulledCenter(slot.row, slot.column);
     const scale = rackBottleScale(slot.wine.bottleSizeMl);
     const t = focusTarget(x, y, scale);
+    t.z += zShift;
     const target = rackModel.localToWorld(new Vector3(t.x, t.y, t.z));
     const direction = new Vector3(0, 0, 1).applyQuaternion(rackModel.quaternion);
     const distance = focusDistance(this.camera.fov, scale, FOCUS_INSET) * CELL;

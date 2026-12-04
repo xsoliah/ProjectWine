@@ -533,7 +533,7 @@ namespace WineCellar.Specs.Features
     await testRunner.WhenAsync("ich das Regal \"Fass\" an Position 0 / 0 mit Drehung 0 setze", ((string)(null)), ((global::Reqnroll.Table)(null)), "Wenn ");
 #line hidden
 #line 71
-    await testRunner.ThenAsync("belegt das Regal \"Fass\" 57 x 90 cm", ((string)(null)), ((global::Reqnroll.Table)(null)), "Dann ");
+    await testRunner.ThenAsync("belegt das Regal \"Fass\" 65 x 90 cm", ((string)(null)), ((global::Reqnroll.Table)(null)), "Dann ");
 #line hidden
             }
             await this.ScenarioCleanupAsync();

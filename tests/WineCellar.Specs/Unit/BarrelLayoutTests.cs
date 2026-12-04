@@ -51,8 +51,8 @@ public class BarrelLayoutTests
     [Fact]
     public void OuterDiameters()
     {
-        Assert.Equal(57, BarrelLayout.OuterDiameterCm(BarrelSize.Small));
-        Assert.Equal(73, BarrelLayout.OuterDiameterCm(BarrelSize.Large));
+        Assert.Equal(65, BarrelLayout.OuterDiameterCm(BarrelSize.Small));
+        Assert.Equal(81, BarrelLayout.OuterDiameterCm(BarrelSize.Large));
     }
 
     [Fact]

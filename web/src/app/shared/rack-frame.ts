@@ -2,7 +2,6 @@ import {
   BoxGeometry,
   BufferGeometry,
   CircleGeometry,
-  CylinderGeometry,
   DoubleSide,
   InstancedMesh,
   LatheGeometry,
@@ -150,21 +149,29 @@ function barrelFrame(rack: RackShape, mat: FrameMaterials): RackFrame {
   const inner = barrelInnerDiameterCm(rack.barrelSize ?? 'Small') / 2 / CELL_CM;
   const outer = rackWidthCm(rack) / 2 / CELL_CM;
   const length = BARREL_DEPTH_CM / CELL_CM;
-  const bulge = Math.max(0, outer - inner - STAVE_CM / CELL_CM);
+  const stave = STAVE_CM / CELL_CM;
+  // Radius of the staves' inside along the barrel: `inner` at the open ends, widest in the middle.
+  const bulge = Math.max(0, outer - inner - stave);
+  const insideAt = (t: number) => {
+    const s = 2 * t - 1;
+    return inner + bulge * (1 - s * s);
+  };
 
   // Staves: the outer skin bulges in the middle; 28 segments with flat shading read as separate staves.
   const profile: Vector2[] = [];
   const steps = 12;
   for (let i = 0; i <= steps; i++) {
     const t = i / steps;
-    const s = 2 * t - 1;
-    profile.push(new Vector2(inner + STAVE_CM / CELL_CM + bulge * (1 - s * s), t * length - length / 2));
+    profile.push(new Vector2(insideAt(t) + stave, t * length - length / 2));
   }
   const skin = new LatheGeometry(profile, 28);
   skin.rotateX(Math.PI / 2);
   const skinMesh = new Mesh(skin, mat.barrel);
   // Inside wall (the staves seen from the opening).
-  const wall = new CylinderGeometry(inner, inner, length, 28, 1, true);
+  const wall = new LatheGeometry(
+    Array.from({ length: steps + 1 }, (_, i) => new Vector2(insideAt(i / steps), (i / steps) * length - length / 2)),
+    28,
+  );
   wall.rotateX(Math.PI / 2);
   const wallMesh = new Mesh(wall, mat.barrel);
   // Front rim: a ring that closes the gap between inside and outside.
@@ -180,8 +187,7 @@ function barrelFrame(rack: RackShape, mat: FrameMaterials): RackFrame {
   const hoops: Mesh[] = [];
   const hoopGeometries: BufferGeometry[] = [];
   for (const t of [0.06, 0.2, 0.8, 0.94]) {
-    const s = 2 * t - 1;
-    const radius = inner + STAVE_CM / CELL_CM + bulge * (1 - s * s) + 0.015;
+    const radius = insideAt(t) + stave + 0.015;
     const g = new TorusGeometry(radius, 0.035, 6, 32);
     const hoop = new Mesh(g, mat.hoop);
     hoop.position.z = t * length - length / 2;

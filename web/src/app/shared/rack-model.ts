@@ -37,7 +37,7 @@ import { GlassTint } from '../core/glass-tint';
 import { ImageCache } from '../core/images';
 import { BottleForm, Rack, RackSlot } from '../core/models';
 import { cellFromIndex, cellIndex } from '../core/racks';
-import { containsSlot, isBarrel, rowWidth, slotCenter, slotSize } from '../core/rack-types';
+import { containsSlot, isBarrel, pulledX, rowWidth, slotCenter, slotSize } from '../core/rack-types';
 import { FrameMaterials, buildRackFrame, frameDepth } from './rack-frame';
 import {
   ATLAS_SIZE,
@@ -398,6 +398,12 @@ export class RackModel extends Group {
     return slotCenter(this.current!, row, column);
   }
 
+  /** Where a pulled-out, standing bottle is (rack units): x spread out in a barrel, z shifted to the barrel's front. */
+  pulledCenter(row: number, column: number): { x: number; y: number; zShift: number } {
+    const rack = this.current!;
+    return { x: pulledX(rack, row, column), y: this.cellCenter(row, column).y, zShift: this.frontShift };
+  }
+
   /** How far the bottles sit in front of the middle of the frame (a barrel is deeper than a rack). */
   get frontShift(): number {
     return this.current ? (frameDepth(this.current) - RACK_DEPTH) / 2 : 0;
@@ -451,7 +457,8 @@ export class RackModel extends Group {
     let bestDistance = Infinity;
     for (const slot of rack.slots) {
       if (slot.row !== row) continue;
-      const { x, y } = this.cellCenter(slot.row, slot.column);
+      const { y } = this.cellCenter(slot.row, slot.column);
+      const x = pulledX(rack, slot.row, slot.column);
       const scale = rackBottleScale(slot.wine.bottleSizeMl);
       const halfWidth = (BOTTLE_HIT_WIDTH * scale) / 2;
       const halfHeight = (BOTTLE_LENGTH * scale) / 2;
@@ -482,7 +489,9 @@ export class RackModel extends Group {
       : y - RACK_CELL / 2 + RACK_BOARD / 2 + formBodyRadius(form) * scale;
     const standingY = y + UPRIGHT_LIFT * scale;
     const stood = pose.pitch / PULL_PITCH;
-    this.position0.set(x, lyingY + (standingY - lyingY) * stood, pose.z + this.frontShift);
+    // Barrel bottles lie close together; once out and standing they move apart so they do not touch.
+    const outX = x + (pulledX(rack, slot.row, slot.column) - x) * Math.min(1, progress * 1.5);
+    this.position0.set(outX, lyingY + (standingY - lyingY) * stood, pose.z + this.frontShift);
     // First roll around the long axis (label from top to bottom), then stand up: Rx(-pitch) · Rz(roll).
     this.rollRotation.setFromAxisAngle(this.axisZ, pose.roll);
     this.rotation0.setFromAxisAngle(this.axisX, -pose.pitch).multiply(this.rollRotation);

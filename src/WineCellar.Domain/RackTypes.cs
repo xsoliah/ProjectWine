@@ -26,6 +26,9 @@ public static class BarrelLayout
     public const double BottleCm = 8;
     public const double ShelfCm = 2;
     public const double StaveCm = 3;
+
+    /// <summary>How much wider the barrel is in the middle than at its ends (per side).</summary>
+    public const double BulgeCm = 4;
     public const int DepthCm = 90;
 
     private static readonly int[] Small = [3, 4, 5, 5, 4, 3];
@@ -80,8 +83,8 @@ public static class BarrelLayout
         return 2 * r;
     }
 
-    /// <summary>Outer diameter in whole cm (staves included): width and height of the barrel in the room.</summary>
-    public static int OuterDiameterCm(BarrelSize size) => (int)Math.Ceiling(InnerDiameterCm(size) + 2 * StaveCm);
+    /// <summary>Outer diameter at the belly in whole cm (staves and bulge included): width and height of the barrel in the room.</summary>
+    public static int OuterDiameterCm(BarrelSize size) => (int)Math.Ceiling(InnerDiameterCm(size) + 2 * (StaveCm + BulgeCm));
 
     /// <summary>"oben, Lage 2, Position 3".</summary>
     public static string Describe(BarrelSize size, int row, int column) =>
