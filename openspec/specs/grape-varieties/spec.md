@@ -22,15 +22,6 @@ Das System SHALL einem angemeldeten Benutzer erlauben, eine Rebsorte mit einem N
 - **WHEN** ich eine Rebsorte ohne Namen anlege
 - **THEN** lehnt das System die Aktion ab
 
-### Requirement: Rebsorten sind privat
-Ein Benutzer SHALL nur seine eigenen Rebsorten sehen, verwenden und ändern können.
-
-#### Scenario: Fremde Rebsorte
-- **GIVEN** Benutzerin „anna“ hat die Rebsorte „Furmint“
-- **WHEN** Benutzer „ben“ seine Rebsorten auflistet oder einem Wein Annas „Furmint“ zuweist
-- **THEN** erscheint „Furmint“ nicht in seiner Liste
-- **AND** die Zuweisung wird mit „nicht gefunden“ abgelehnt
-
 ### Requirement: Rebsortenliste
 Das System SHALL alle Rebsorten des Benutzers alphabetisch sortiert mit der Anzahl der Weine liefern, die sie verwenden (auch Weine, die nur noch im Archiv stehen).
 
@@ -172,3 +163,19 @@ Beim Eingeben einer Rebsorte (Wein-Formular und Verkostung) SHALL die Auswahl pa
 #### Scenario: Kein Vorschlag
 - **WHEN** zur Eingabe nichts Ähnliches bekannt ist
 - **THEN** kann ich meine Eingabe über „als Rebsorte anlegen“ unverändert anlegen
+
+### Requirement: Rebsorten sind gemeinsam
+Rebsorten SHALL eine gemeinsame Liste aller Benutzer sein. Jeder angemeldete Benutzer MUST alle Rebsorten sehen, Weinen zuweisen, anlegen, umbenennen, zusammenführen und löschen können.
+
+#### Scenario: Rebsorte eines anderen Benutzers verwenden
+- **GIVEN** Benutzerin „anna“ hat die Rebsorte „Furmint“ angelegt
+- **WHEN** Benutzer „ben“ die Rebsorten auflistet und einem Wein „Furmint“ zuweist
+- **THEN** erscheint „Furmint“ in seiner Liste und die Zuweisung gelingt
+
+### Requirement: Private Rebsortenlisten zusammenführen
+Bei der Umstellung SHALL das System gleichnamige Rebsorten aller Benutzer zu je einem Eintrag zusammenführen. Jeder Wein und jede Verkostung MUST danach auf den zusammengeführten Eintrag verweisen.
+
+#### Scenario: Zwei Benutzer mit „Merlot“
+- **GIVEN** „anna“ und „ben“ haben je eine Rebsorte „Merlot“
+- **WHEN** die Umstellung läuft
+- **THEN** gibt es eine Rebsorte „Merlot“, auf die alle Weine und Verkostungen beider verweisen

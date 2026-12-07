@@ -92,12 +92,12 @@ Der Benutzer SHALL in der Detailansicht über „Zuschnitt anpassen“ die vier 
 - **AND** das Rohfoto bleibt als Originalfoto erhalten
 
 ### Requirement: Originalfoto der Rückseite löschen und schützen
-Beim Löschen eines Weins MUST dessen Rückseitenbild samt Originalfoto gelöscht werden. Rückseitenbild und Originalfoto SHALL nur für ihren Besitzer abrufbar sein; jeder Abruf MUST eine gültige Anmeldung erfordern.
+Das Rückseitenbild gehört zum Katalogwein: Beim Löschen eines Kellereintrags MUST es samt Originalfoto erhalten bleiben. Das Rückseitenbild SHALL für alle angemeldeten Benutzer abrufbar sein, das Originalfoto nur für den Benutzer, der es aufgenommen hat; jeder Abruf MUST eine gültige Anmeldung erfordern.
 
 #### Scenario: Wein löschen
 - **GIVEN** „Sassicaia“ hat ein zugeschnittenes Rückseitenbild
-- **WHEN** ich den Wein lösche
-- **THEN** sind Rückseitenbild und Originalfoto gelöscht
+- **WHEN** ich den Wein aus meinem Keller lösche
+- **THEN** bleiben Rückseitenbild und Originalfoto am Katalogwein erhalten
 
 #### Scenario: Fremdes Originalfoto
 - **GIVEN** Benutzerin „anna“ hat ein Rückseitenbild mit Originalfoto

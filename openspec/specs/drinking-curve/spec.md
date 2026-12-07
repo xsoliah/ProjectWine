@@ -63,12 +63,13 @@ Hat ein Wein ein vollständiges Trinkfenster (von und bis), aber keine gespeiche
 - **THEN** zeigt das Diagramm einen Höhepunkt bei 2028 mit Streuung 2 und dem Hinweis „aus dem Trinkfenster abgeleitet“
 
 ### Requirement: Von Hand pflegen
-Das System SHALL im Wein-Formular Trinkzeitpunkt und Streuung bearbeitbar machen und die Kurve dort zur Kontrolle anzeigen. Das Leeren beider Felder MUST die Kurve entfernen.
+Das System SHALL im Wein-Formular Trinkzeitpunkt und Streuung bearbeitbar machen und die Kurve dort zur Kontrolle anzeigen. Die Werte gehören zum Katalogwein und MUST für alle Besitzer gelten. Das Leeren beider Felder MUST die Kurve entfernen.
 
 #### Scenario: Werte korrigieren
 - **GIVEN** ein Wein mit geschätztem Trinkzeitpunkt 2031
 - **WHEN** ich ihn im Formular auf 2029 ändere und speichere
 - **THEN** zeigt die Einzelansicht den Höhepunkt bei 2029
+- **AND** auch andere Besitzer dieses Weins sehen den Höhepunkt bei 2029
 
 ### Requirement: Kurve nachschätzen
 Das System SHALL in der Einzelansicht eines Weins anbieten, Trinkzeitpunkt und Streuung per Webrecherche schätzen zu lassen. Die Aktion MUST vor dem Start bestätigt werden, weil sie ein Recherche-Kontingent des Tageslimits verbraucht, und MUST bei erreichtem Limit oder fehlendem Schlüssel für den KI-Dienst mit verständlicher Meldung scheitern. Hat der Wein bereits eine Kurve, MUST das Überschreiben ausdrücklich bestätigt werden. Liefert die Recherche nichts Belastbares, MUST der Wein unverändert bleiben und der Benutzer dies erfahren.

@@ -45,15 +45,6 @@ Das System SHALL erlauben, eine Region mit Namen unter einem bestehenden eigenen
 - **WHEN** ich unter „Frankreich“ eine Region „Piemont“ anlege
 - **THEN** existieren beide Regionen
 
-### Requirement: Herkunft ist privat
-Ein Benutzer SHALL nur seine eigenen Länder und Regionen sehen, verwenden und ändern können.
-
-#### Scenario: Fremde Länder
-- **GIVEN** Benutzerin „anna“ hat das Land „Spanien“
-- **WHEN** Benutzer „ben“ seine Länder auflistet oder einem Wein Annas Land „Spanien“ zuweist
-- **THEN** erscheint „Spanien“ nicht in seiner Liste
-- **AND** die Zuweisung wird mit „nicht gefunden“ abgelehnt
-
 ### Requirement: Herkunftsliste
 Das System SHALL alle Länder des Benutzers alphabetisch sortiert mit ihren Regionen als Baum (je Ebene alphabetisch), den Aliasen und der jeweiligen Anzahl verwendender Weine liefern. Die Anzahl einer Region MUST die Weine ihrer Unterregionen mitzählen und zusätzlich die direkt zugeordneten ausweisen.
 
@@ -307,3 +298,24 @@ Das System SHALL zu Ländern und Regionen alternative Namen (Aliase) führen. Be
 - **GIVEN** „Frankreich“ hat „Côtes du Rhône“
 - **WHEN** ich „Rhone-Tal“ als Alias von „Côtes du Rhône“ hinzufüge
 - **THEN** verwendet ein Wein mit Region „Rhone-Tal“ die Region „Côtes du Rhône“
+
+### Requirement: Herkunft ist gemeinsam
+Länder und Regionen SHALL eine gemeinsame Liste aller Benutzer sein. Jeder angemeldete Benutzer MUST alle Länder und Regionen sehen, Weinen zuweisen, anlegen, umbenennen, zusammenführen und löschen können.
+
+#### Scenario: Land eines anderen Benutzers verwenden
+- **GIVEN** Benutzerin „anna“ hat das Land „Spanien“ angelegt
+- **WHEN** Benutzer „ben“ die Länder auflistet und einem Wein „Spanien“ zuweist
+- **THEN** erscheint „Spanien“ in seiner Liste und die Zuweisung gelingt
+
+#### Scenario: Kein zweites gleiches Land
+- **GIVEN** es gibt das Land „Österreich“
+- **WHEN** ein anderer Benutzer „österreich“ anlegen will
+- **THEN** wird das vorhandene Land verwendet und kein zweites angelegt
+
+### Requirement: Private Herkunftslisten zusammenführen
+Bei der Umstellung SHALL das System gleichnamige Länder (und je Land gleichnamige Regionen am selben Platz der Hierarchie) aller Benutzer zu je einem Eintrag zusammenführen. Aliase MUST erhalten bleiben, und jeder Wein MUST danach auf den zusammengeführten Eintrag verweisen.
+
+#### Scenario: Zwei Benutzer mit „Italien“
+- **GIVEN** „anna“ und „ben“ haben je ein Land „Italien“ mit der Region „Toskana“
+- **WHEN** die Umstellung läuft
+- **THEN** gibt es ein Land „Italien“ mit einer Region „Toskana“, und alle Weine beider verweisen darauf
