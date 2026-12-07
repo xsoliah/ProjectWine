@@ -16,4 +16,4 @@
 ## 3. Prüfen
 
 - [x] 3.1 `ng test` und Build grün
-- [ ] 3.2 Im Browser prüfen: Pfeil links/rechts dreht, A/D strafen, Bodenklick springt (auch nahe Regal/Wand), Ziehen springt nicht, Regal-Klick wählt, „Anordnen“ springt nicht, Keller eines Freundes funktioniert
+- [x] 3.2 Im Browser prüfen: Pfeil links/rechts dreht, A/D strafen, Bodenklick springt (auch nahe Regal/Wand), Ziehen springt nicht, Regal-Klick wählt, „Anordnen“ springt nicht, Keller eines Freundes funktioniert
