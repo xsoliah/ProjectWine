@@ -7,7 +7,7 @@ Benutzer bilden ihre physischen Weinregale mit Reihen und Spalten in der App ab 
 ## Requirements
 
 ### Requirement: Weinregal anlegen
-Das System SHALL einem angemeldeten Benutzer erlauben, ein Weinregal mit Name, Höhe (Anzahl Reihen) und Breite (Anzahl Spalten) anzulegen. Die Kapazität eines Regals MUST Höhe × Breite Fächer betragen, jedes Fach fasst genau eine Flasche.
+Das System SHALL einem angemeldeten Benutzer erlauben, ein Weinregal mit Name, Höhe (Anzahl Reihen), Breite (Anzahl Spalten) und Regaltyp (siehe `rack-types`) anzulegen. Bei den Gestell-Typen MUST die Kapazität Höhe × Breite Fächer betragen; beim Weinfass ergibt sie sich aus der Fassgröße (siehe `rack-types`). Jedes Fach bzw. jeder Platz fasst genau eine Flasche.
 
 #### Scenario: Regal mit 5 Reihen und 6 Spalten
 - **WHEN** der Benutzer ein Regal „Keller links“ mit Höhe 5 und Breite 6 anlegt
@@ -41,12 +41,12 @@ Ein Benutzer SHALL ausschließlich seine eigenen Regale und deren Belegung sehen
 - **AND** Zugriffe darauf werden mit „nicht gefunden“ beantwortet
 
 ### Requirement: Regalübersicht
-Das System SHALL für jedes Regal des Benutzers Name, Höhe, Breite, Kapazität, Anzahl belegter und Anzahl freier Fächer liefern, sortiert nach Name.
+Das System SHALL für jedes Regal des Benutzers Name, Regaltyp, Höhe, Breite, Kapazität, Anzahl belegter und Anzahl freier Fächer liefern, sortiert nach Name.
 
 #### Scenario: Belegung in der Übersicht
-- **GIVEN** ein Regal mit Höhe 5 und Breite 6, in dem 4 Flaschen liegen
+- **GIVEN** ein geschlossenes Regal mit Höhe 5 und Breite 6, in dem 4 Flaschen liegen
 - **WHEN** der Benutzer seine Regale auflistet
-- **THEN** zeigt das Regal Kapazität 30, 4 belegte und 26 freie Fächer
+- **THEN** zeigt das Regal Typ „Geschlossen“, Kapazität 30, 4 belegte und 26 freie Fächer
 
 ### Requirement: Regalraster anzeigen
 Das System SHALL ein Regal beim Öffnen als zweidimensionales Raster aus Reihen und Spalten darstellen (Ansicht „Raster“, Standard). Reihen MUST von oben beginnend ab 1 und Spalten von links beginnend ab 1 nummeriert sein. Für jedes belegte Fach MUST der Wein (Name, Erzeuger, Jahrgang, Typ) erkennbar sein.
