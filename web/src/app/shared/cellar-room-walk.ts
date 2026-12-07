@@ -107,6 +107,11 @@ export function yawToward(from: WalkPoint, to: WalkPoint): number {
   return Math.atan2(-(to.x - from.x), -(to.z - from.z));
 }
 
+/** Yaw of a horizontal view direction (dx, dz). */
+export function yawFromDirection(dx: number, dz: number): number {
+  return Math.atan2(-dx, -dz);
+}
+
 /** Unit vector (on the floor) of the view direction `yaw`. */
 export function forward(yaw: number): WalkPoint {
   return { x: -Math.sin(yaw), z: -Math.cos(yaw) };

@@ -16,6 +16,7 @@ import {
   startPose,
   walkDelta,
   walkObstacles,
+  yawFromDirection,
   yawToward,
 } from './cellar-room-walk';
 
@@ -166,6 +167,21 @@ describe('walkDelta', () => {
     const yaw = yawToward({ x: 0, z: 0 }, { x: 3, z: 4 });
     expect(forward(yaw).x).toBeCloseTo(0.6);
     expect(forward(yaw).z).toBeCloseTo(0.8);
+  });
+});
+
+describe('yawFromDirection', () => {
+  it('gives the yaw for the four compass directions', () => {
+    expect(yawFromDirection(0, -1)).toBeCloseTo(0);
+    expect(yawFromDirection(-1, 0)).toBeCloseTo(Math.PI / 2);
+    expect(yawFromDirection(1, 0)).toBeCloseTo(-Math.PI / 2);
+    expect(Math.abs(yawFromDirection(0, 1))).toBeCloseTo(Math.PI);
+  });
+
+  it('round-trips with forward', () => {
+    const f = forward(yawFromDirection(3, -4));
+    expect(f.x).toBeCloseTo(0.6);
+    expect(f.z).toBeCloseTo(-0.8);
   });
 });
 

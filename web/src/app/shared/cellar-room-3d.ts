@@ -77,6 +77,7 @@ import {
   WalkPose,
   detailedRacks,
   lastFreePoint,
+  nearestFree,
   pitchToRack,
   rackAhead,
   rackDistance,
@@ -86,6 +87,7 @@ import {
   startPose,
   walkDelta,
   walkObstacles,
+  yawFromDirection,
   yawToward,
 } from './cellar-room-walk';
 import { Icon } from './icon';
@@ -161,11 +163,13 @@ const WALK_KEYS: Record<string, [number, number]> = {
   ArrowDown: [-1, 0],
   a: [0, -1],
   A: [0, -1],
-  ArrowLeft: [0, -1],
   d: [0, 1],
   D: [0, 1],
-  ArrowRight: [0, 1],
 };
+/** Turn keys: direction of the yaw change (positive yaw turns left). */
+const TURN_KEYS: Record<string, number> = { ArrowLeft: 1, ArrowRight: -1 };
+/** Turning speed of the arrow keys: a quarter turn per second. */
+const TURN_SPEED_RAD_PER_S = Math.PI / 2;
 
 interface RackNode {
   key: string;
@@ -411,9 +415,9 @@ export class CellarRoom3d {
     if (this.view() === 'walk') {
       return this.coarse
         ? 'Joystick zum Gehen, Wischen zum Umsehen, Tippen auf den Boden geht dorthin, Tippen auf ein Regal fährt eine Reihe aus.'
-        : 'W/A/S/D oder Pfeiltasten zum Gehen, Ziehen zum Umsehen, Klick auf den Boden geht dorthin, Klick auf ein Regal fährt eine Reihe aus.';
+        : 'W/S oder Pfeil hoch/runter zum Gehen, A/D seitwärts, Pfeil links/rechts zum Drehen, Ziehen zum Umsehen, Klick auf den Boden geht dorthin, Klick auf ein Regal fährt eine Reihe aus.';
     }
-    return 'Ziehen zum Drehen, Mausrad oder Zwei-Finger-Geste zum Zoomen, Tippen wählt ein Regal.';
+    return 'Ziehen zum Drehen, Mausrad oder Zwei-Finger-Geste zum Zoomen, Tippen wählt ein Regal, Klick auf den Boden springt in den Raum.';
   });
 
   private renderer!: WebGLRenderer;
@@ -1133,7 +1137,7 @@ export class CellarRoom3d {
       this.pitch = this.nextPitch ?? WALK_PITCH;
       this.nextPitch = null;
       this.moveCamera(this.walkCamera(), first ? 0 : WALK_FLY_MS);
-      this.announcement.set('Begehen: Mit W, A, S, D oder den Pfeiltasten gehen, durch Ziehen umsehen.');
+      this.announcement.set('Begehen: Mit W/S oder Pfeil hoch/runter gehen, A/D seitwärts, Pfeil links/rechts drehen, durch Ziehen umsehen.');
       this.host.nativeElement.focus({ preventScroll: true });
     } else {
       if (!first) this.lastWalk = { ...this.walk };
@@ -1272,6 +1276,14 @@ export class CellarRoom3d {
     const room = this.room();
     const input = this.walkInput();
     const amount = Math.min(1, Math.hypot(input.forward, input.strafe));
+    let turned = false;
+    let turnDirection = 0;
+    for (const key of this.keys) turnDirection += TURN_KEYS[key] ?? 0;
+    if (turnDirection !== 0) {
+      this.autoWalk = null;
+      this.walk.yaw += Math.sign(turnDirection) * TURN_SPEED_RAD_PER_S * dt;
+      turned = true;
+    }
     if (amount > 0) {
       this.autoWalk = null;
       this.lastDirection = input;
@@ -1317,7 +1329,7 @@ export class CellarRoom3d {
         this.speed = 0;
       }
     }
-    if (moved) {
+    if (moved || turned) {
       this.applyCamera(this.walkCamera());
       this.updateDetailSet();
     }
@@ -1352,7 +1364,7 @@ export class CellarRoom3d {
 
   protected onKeyDown(event: KeyboardEvent): void {
     if (!this.walkKeyAllowed(event)) return;
-    if (!(event.key in WALK_KEYS)) return;
+    if (!(event.key in WALK_KEYS) && !(event.key in TURN_KEYS)) return;
     event.preventDefault();
     this.keys.add(event.key);
     this.startLoop();
@@ -1614,8 +1626,29 @@ export class CellarRoom3d {
       return;
     }
     if (!start || Math.hypot(event.clientX - start.x, event.clientY - start.y) > TAP_TOLERANCE) return;
-    this.rackTapped.emit(this.rackAt(event));
+    const rackId = this.rackAt(event);
+    if (rackId || this.canArrange()) {
+      this.rackTapped.emit(rackId);
+      return;
+    }
+    this.jumpToFloor(event);
   };
+
+  /** A tap on the free floor in the overview: stand there (nearest free spot) at eye level, looking the way the overview looked. */
+  private jumpToFloor(event: PointerEvent): void {
+    const room = this.room();
+    const floor = this.floorPoint(event);
+    if (!floor || floor.x < 0 || floor.x > room.widthCm || floor.z < 0 || floor.z > room.depthCm) {
+      this.rackTapped.emit(null);
+      return;
+    }
+    const spot = nearestFree(floor, room, walkObstacles(room));
+    const dir = this.camera.getWorldDirection(new Vector3());
+    this.lastWalk = { ...spot, yaw: yawFromDirection(dir.x, dir.z) };
+    this.nextPitch = WALK_PITCH;
+    this.rackTapped.emit(null);
+    this.view.set('walk');
+  }
 
   /** A tap in the walk view: a pulled-out bottle zooms, a near rack's row slides out, a far rack is walked to, the floor walked onto. */
   private walkTap(event: PointerEvent): void {
