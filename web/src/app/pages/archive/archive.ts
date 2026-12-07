@@ -1,4 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, inject, resource } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+import { map } from 'rxjs';
 import { ApiService } from '../../core/api.service';
 import { errorMessage } from '../../core/errors';
 import { distinctOptions } from '../../core/list-options';
@@ -13,7 +16,7 @@ import { ARCHIVE_LEGACY, archiveFields } from './archive.views';
 
 @Component({
   selector: 'app-archive',
-  imports: [ArchiveEntryItem, ViewSwitch, ListFilter, ListTable, ArchiveStats],
+  imports: [ArchiveEntryItem, ViewSwitch, ListFilter, ListTable, ArchiveStats, RouterLink],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="page page-wide stack">
@@ -39,8 +42,24 @@ import { ARCHIVE_LEGACY, archiveFields } from './archive.views';
         </div>
       }
 
+      @if (focusId()) {
+        <div class="banner" role="status">
+          Eintrag aus dem Verkostungsbuch
+          <a class="btn-link" routerLink="/tastings">Zurück zu den Verkostungen</a>
+          <button type="button" class="btn-link" (click)="showAll()">Alle Einträge zeigen</button>
+        </div>
+      }
+
       @if (loading()) {
         <p class="muted" role="status">Archiv wird geladen …</p>
+      } @else if (focusId()) {
+        <div class="stack">
+          @for (entry of focused(); track entry.id) {
+            <app-archive-entry-item [entry]="entry" (changed)="list.reload()" />
+          } @empty {
+            <div class="empty"><h2>Eintrag nicht mehr vorhanden</h2></div>
+          }
+        </div>
       } @else if (view.view() === 'stats') {
         @if (entries().length === 0 && view.filtered()) {
           <div class="empty">
@@ -104,4 +123,16 @@ export class Archive {
   });
 
   protected link = (entry: ArchiveEntry): unknown[] => ['/wines', entry.wineId];
+
+  private readonly router = inject(Router);
+
+  /** `?entry=<id>`: nur dieser Eintrag (Sprung aus dem Verkostungsbuch zum Bearbeiten einer Kellerflasche). */
+  protected readonly focusId = toSignal(inject(ActivatedRoute).queryParamMap.pipe(map((p) => p.get('entry'))), {
+    initialValue: null,
+  });
+  protected readonly focused = computed(() => this.allEntries().filter((e) => e.id === this.focusId()));
+
+  protected showAll(): void {
+    this.router.navigate([], { queryParams: { entry: null }, queryParamsHandling: 'merge' });
+  }
 }

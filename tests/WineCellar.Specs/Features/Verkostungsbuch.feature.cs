@@ -1874,6 +1874,306 @@ namespace WineCellar.Specs.Features
             await this.ScenarioCleanupAsync();
         }
         
+        [Xunit.SkippableFactAttribute(DisplayName="Getrunkene Kellerflasche erscheint im Verkostungsbuch")]
+        [Xunit.TraitAttribute("FeatureTitle", "Verkostungsbuch")]
+        [Xunit.TraitAttribute("Description", "Getrunkene Kellerflasche erscheint im Verkostungsbuch")]
+        public async global::System.Threading.Tasks.Task GetrunkeneKellerflascheErscheintImVerkostungsbuch()
+        {
+            string[] tagsOfScenario = ((string[])(null));
+            global::System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new global::System.Collections.Specialized.OrderedDictionary();
+            global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Getrunkene Kellerflasche erscheint im Verkostungsbuch", null, tagsOfScenario, argumentsOfScenario, featureTags);
+#line 360
+  this.ScenarioInitialize(scenarioInfo);
+#line hidden
+            if ((global::Reqnroll.TagHelper.ContainsIgnoreTag(scenarioInfo.CombinedTags) || global::Reqnroll.TagHelper.ContainsIgnoreTag(featureTags)))
+            {
+                testRunner.SkipScenario();
+            }
+            else
+            {
+                await this.ScenarioStartAsync();
+#line 6
+  await this.FeatureBackgroundAsync();
+#line hidden
+#line 361
+    await testRunner.GivenAsync("mein Keller enthält 3 Flaschen \"Blaufränkisch\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Angenommen ");
+#line hidden
+#line 362
+    await testRunner.WhenAsync("ich 1 Flasche \"Blaufränkisch\" trinke und mit \"Top\" bewerte", ((string)(null)), ((global::Reqnroll.Table)(null)), "Wenn ");
+#line hidden
+#line 363
+    await testRunner.ThenAsync("enthält mein Verkostungsbuch 1 Eintrag", ((string)(null)), ((global::Reqnroll.Table)(null)), "Dann ");
+#line hidden
+#line 364
+    await testRunner.AndAsync("der Eintrag \"Blaufränkisch\" stammt aus dem Keller und hat die Bewertung \"Top\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Und ");
+#line hidden
+            }
+            await this.ScenarioCleanupAsync();
+        }
+        
+        [Xunit.SkippableFactAttribute(DisplayName="Bewertung im Archiv geändert")]
+        [Xunit.TraitAttribute("FeatureTitle", "Verkostungsbuch")]
+        [Xunit.TraitAttribute("Description", "Bewertung im Archiv geändert")]
+        public async global::System.Threading.Tasks.Task BewertungImArchivGeandert()
+        {
+            string[] tagsOfScenario = ((string[])(null));
+            global::System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new global::System.Collections.Specialized.OrderedDictionary();
+            global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Bewertung im Archiv geändert", null, tagsOfScenario, argumentsOfScenario, featureTags);
+#line 366
+  this.ScenarioInitialize(scenarioInfo);
+#line hidden
+            if ((global::Reqnroll.TagHelper.ContainsIgnoreTag(scenarioInfo.CombinedTags) || global::Reqnroll.TagHelper.ContainsIgnoreTag(featureTags)))
+            {
+                testRunner.SkipScenario();
+            }
+            else
+            {
+                await this.ScenarioStartAsync();
+#line 6
+  await this.FeatureBackgroundAsync();
+#line hidden
+#line 367
+    await testRunner.GivenAsync("mein Keller enthält 3 Flaschen \"Blaufränkisch\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Angenommen ");
+#line hidden
+#line 368
+    await testRunner.WhenAsync("ich 1 Flasche \"Blaufränkisch\" trinke und mit 4 Sternen bewerte und anmerke \"fein\"" +
+                        "", ((string)(null)), ((global::Reqnroll.Table)(null)), "Wenn ");
+#line hidden
+#line 369
+    await testRunner.AndAsync("ich den Archiveintrag für \"Blaufränkisch\" nachträglich mit \"Hammer\" bewerte", ((string)(null)), ((global::Reqnroll.Table)(null)), "Und ");
+#line hidden
+#line 370
+    await testRunner.ThenAsync("der Eintrag \"Blaufränkisch\" stammt aus dem Keller und hat die Bewertung \"Hammer\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Dann ");
+#line hidden
+            }
+            await this.ScenarioCleanupAsync();
+        }
+        
+        [Xunit.SkippableFactAttribute(DisplayName="Archiveintrag gelöscht")]
+        [Xunit.TraitAttribute("FeatureTitle", "Verkostungsbuch")]
+        [Xunit.TraitAttribute("Description", "Archiveintrag gelöscht")]
+        public async global::System.Threading.Tasks.Task ArchiveintragGeloscht()
+        {
+            string[] tagsOfScenario = ((string[])(null));
+            global::System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new global::System.Collections.Specialized.OrderedDictionary();
+            global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Archiveintrag gelöscht", null, tagsOfScenario, argumentsOfScenario, featureTags);
+#line 372
+  this.ScenarioInitialize(scenarioInfo);
+#line hidden
+            if ((global::Reqnroll.TagHelper.ContainsIgnoreTag(scenarioInfo.CombinedTags) || global::Reqnroll.TagHelper.ContainsIgnoreTag(featureTags)))
+            {
+                testRunner.SkipScenario();
+            }
+            else
+            {
+                await this.ScenarioStartAsync();
+#line 6
+  await this.FeatureBackgroundAsync();
+#line hidden
+#line 373
+    await testRunner.GivenAsync("mein Keller enthält 3 Flaschen \"Blaufränkisch\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Angenommen ");
+#line hidden
+#line 374
+    await testRunner.WhenAsync("ich 1 Flasche \"Blaufränkisch\" trinke", ((string)(null)), ((global::Reqnroll.Table)(null)), "Wenn ");
+#line hidden
+#line 375
+    await testRunner.AndAsync("ich den Archiveintrag für \"Blaufränkisch\" rückgängig mache", ((string)(null)), ((global::Reqnroll.Table)(null)), "Und ");
+#line hidden
+#line 376
+    await testRunner.ThenAsync("enthält mein Verkostungsbuch 0 Einträge", ((string)(null)), ((global::Reqnroll.Table)(null)), "Dann ");
+#line hidden
+            }
+            await this.ScenarioCleanupAsync();
+        }
+        
+        [Xunit.SkippableFactAttribute(DisplayName="Verschenkte und verkaufte Flaschen erscheinen nicht")]
+        [Xunit.TraitAttribute("FeatureTitle", "Verkostungsbuch")]
+        [Xunit.TraitAttribute("Description", "Verschenkte und verkaufte Flaschen erscheinen nicht")]
+        public async global::System.Threading.Tasks.Task VerschenkteUndVerkaufteFlaschenErscheinenNicht()
+        {
+            string[] tagsOfScenario = ((string[])(null));
+            global::System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new global::System.Collections.Specialized.OrderedDictionary();
+            global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Verschenkte und verkaufte Flaschen erscheinen nicht", null, tagsOfScenario, argumentsOfScenario, featureTags);
+#line 378
+  this.ScenarioInitialize(scenarioInfo);
+#line hidden
+            if ((global::Reqnroll.TagHelper.ContainsIgnoreTag(scenarioInfo.CombinedTags) || global::Reqnroll.TagHelper.ContainsIgnoreTag(featureTags)))
+            {
+                testRunner.SkipScenario();
+            }
+            else
+            {
+                await this.ScenarioStartAsync();
+#line 6
+  await this.FeatureBackgroundAsync();
+#line hidden
+#line 379
+    await testRunner.GivenAsync("mein Keller enthält 3 Flaschen \"Sekt Rosé\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Angenommen ");
+#line hidden
+#line 380
+    await testRunner.WhenAsync("ich 1 Flasche \"Sekt Rosé\" an \"Ben\" verschenke", ((string)(null)), ((global::Reqnroll.Table)(null)), "Wenn ");
+#line hidden
+#line 381
+    await testRunner.AndAsync("ich 1 Flasche \"Sekt Rosé\" für 20 € an \"Ben\" verkaufe", ((string)(null)), ((global::Reqnroll.Table)(null)), "Und ");
+#line hidden
+#line 382
+    await testRunner.ThenAsync("enthält mein Verkostungsbuch 0 Einträge", ((string)(null)), ((global::Reqnroll.Table)(null)), "Dann ");
+#line hidden
+            }
+            await this.ScenarioCleanupAsync();
+        }
+        
+        [Xunit.SkippableFactAttribute(DisplayName="Mehrere Flaschen auf einmal ergeben einen Eintrag")]
+        [Xunit.TraitAttribute("FeatureTitle", "Verkostungsbuch")]
+        [Xunit.TraitAttribute("Description", "Mehrere Flaschen auf einmal ergeben einen Eintrag")]
+        public async global::System.Threading.Tasks.Task MehrereFlaschenAufEinmalErgebenEinenEintrag()
+        {
+            string[] tagsOfScenario = ((string[])(null));
+            global::System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new global::System.Collections.Specialized.OrderedDictionary();
+            global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Mehrere Flaschen auf einmal ergeben einen Eintrag", null, tagsOfScenario, argumentsOfScenario, featureTags);
+#line 384
+  this.ScenarioInitialize(scenarioInfo);
+#line hidden
+            if ((global::Reqnroll.TagHelper.ContainsIgnoreTag(scenarioInfo.CombinedTags) || global::Reqnroll.TagHelper.ContainsIgnoreTag(featureTags)))
+            {
+                testRunner.SkipScenario();
+            }
+            else
+            {
+                await this.ScenarioStartAsync();
+#line 6
+  await this.FeatureBackgroundAsync();
+#line hidden
+#line 385
+    await testRunner.GivenAsync("mein Keller enthält 3 Flaschen \"Blaufränkisch\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Angenommen ");
+#line hidden
+#line 386
+    await testRunner.WhenAsync("ich 2 Flaschen \"Blaufränkisch\" trinke", ((string)(null)), ((global::Reqnroll.Table)(null)), "Wenn ");
+#line hidden
+#line 387
+    await testRunner.ThenAsync("enthält mein Verkostungsbuch 1 Eintrag", ((string)(null)), ((global::Reqnroll.Table)(null)), "Dann ");
+#line hidden
+            }
+            await this.ScenarioCleanupAsync();
+        }
+        
+        [Xunit.SkippableFactAttribute(DisplayName="Kellereinträge lassen sich nicht als Verkostung ändern")]
+        [Xunit.TraitAttribute("FeatureTitle", "Verkostungsbuch")]
+        [Xunit.TraitAttribute("Description", "Kellereinträge lassen sich nicht als Verkostung ändern")]
+        public async global::System.Threading.Tasks.Task KellereintrageLassenSichNichtAlsVerkostungAndern()
+        {
+            string[] tagsOfScenario = ((string[])(null));
+            global::System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new global::System.Collections.Specialized.OrderedDictionary();
+            global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Kellereinträge lassen sich nicht als Verkostung ändern", null, tagsOfScenario, argumentsOfScenario, featureTags);
+#line 389
+  this.ScenarioInitialize(scenarioInfo);
+#line hidden
+            if ((global::Reqnroll.TagHelper.ContainsIgnoreTag(scenarioInfo.CombinedTags) || global::Reqnroll.TagHelper.ContainsIgnoreTag(featureTags)))
+            {
+                testRunner.SkipScenario();
+            }
+            else
+            {
+                await this.ScenarioStartAsync();
+#line 6
+  await this.FeatureBackgroundAsync();
+#line hidden
+#line 390
+    await testRunner.GivenAsync("mein Keller enthält 3 Flaschen \"Blaufränkisch\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Angenommen ");
+#line hidden
+#line 391
+    await testRunner.WhenAsync("ich 1 Flasche \"Blaufränkisch\" trinke", ((string)(null)), ((global::Reqnroll.Table)(null)), "Wenn ");
+#line hidden
+#line 392
+    await testRunner.AndAsync("ich den Eintrag \"Blaufränkisch\" lösche", ((string)(null)), ((global::Reqnroll.Table)(null)), "Und ");
+#line hidden
+#line 393
+    await testRunner.ThenAsync("wird die Aktion abgelehnt mit \"nicht gefunden\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Dann ");
+#line hidden
+#line 394
+    await testRunner.AndAsync("das Archiv enthält 1 Eintrag", ((string)(null)), ((global::Reqnroll.Table)(null)), "Und ");
+#line hidden
+            }
+            await this.ScenarioCleanupAsync();
+        }
+        
+        [Xunit.SkippableFactAttribute(DisplayName="Fremde Kellerflaschen erscheinen nicht")]
+        [Xunit.TraitAttribute("FeatureTitle", "Verkostungsbuch")]
+        [Xunit.TraitAttribute("Description", "Fremde Kellerflaschen erscheinen nicht")]
+        public async global::System.Threading.Tasks.Task FremdeKellerflaschenErscheinenNicht()
+        {
+            string[] tagsOfScenario = ((string[])(null));
+            global::System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new global::System.Collections.Specialized.OrderedDictionary();
+            global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Fremde Kellerflaschen erscheinen nicht", null, tagsOfScenario, argumentsOfScenario, featureTags);
+#line 396
+  this.ScenarioInitialize(scenarioInfo);
+#line hidden
+            if ((global::Reqnroll.TagHelper.ContainsIgnoreTag(scenarioInfo.CombinedTags) || global::Reqnroll.TagHelper.ContainsIgnoreTag(featureTags)))
+            {
+                testRunner.SkipScenario();
+            }
+            else
+            {
+                await this.ScenarioStartAsync();
+#line 6
+  await this.FeatureBackgroundAsync();
+#line hidden
+#line 397
+    await testRunner.GivenAsync("mein Keller enthält 3 Flaschen \"Blaufränkisch\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Angenommen ");
+#line hidden
+#line 398
+    await testRunner.WhenAsync("ich 1 Flasche \"Blaufränkisch\" trinke", ((string)(null)), ((global::Reqnroll.Table)(null)), "Wenn ");
+#line hidden
+#line 399
+    await testRunner.AndAsync("ich bin als \"ben\" angemeldet", ((string)(null)), ((global::Reqnroll.Table)(null)), "Und ");
+#line hidden
+#line 400
+    await testRunner.ThenAsync("enthält mein Verkostungsbuch 0 Einträge", ((string)(null)), ((global::Reqnroll.Table)(null)), "Dann ");
+#line hidden
+            }
+            await this.ScenarioCleanupAsync();
+        }
+        
+        [Xunit.SkippableFactAttribute(DisplayName="Messeverkostung bleibt außerhalb des Archivs")]
+        [Xunit.TraitAttribute("FeatureTitle", "Verkostungsbuch")]
+        [Xunit.TraitAttribute("Description", "Messeverkostung bleibt außerhalb des Archivs")]
+        public async global::System.Threading.Tasks.Task MesseverkostungBleibtAuBerhalbDesArchivs()
+        {
+            string[] tagsOfScenario = ((string[])(null));
+            global::System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new global::System.Collections.Specialized.OrderedDictionary();
+            global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Messeverkostung bleibt außerhalb des Archivs", null, tagsOfScenario, argumentsOfScenario, featureTags);
+#line 402
+  this.ScenarioInitialize(scenarioInfo);
+#line hidden
+            if ((global::Reqnroll.TagHelper.ContainsIgnoreTag(scenarioInfo.CombinedTags) || global::Reqnroll.TagHelper.ContainsIgnoreTag(featureTags)))
+            {
+                testRunner.SkipScenario();
+            }
+            else
+            {
+                await this.ScenarioStartAsync();
+#line 6
+  await this.FeatureBackgroundAsync();
+#line hidden
+                global::Reqnroll.Table table123 = new global::Reqnroll.Table(new string[] {
+                            "Feld",
+                            "Wert"});
+                table123.AddRow(new string[] {
+                            "Name",
+                            "Sassicaia"});
+#line 403
+    await testRunner.WhenAsync("ich eine Verkostung speichere:", ((string)(null)), table123, "Wenn ");
+#line hidden
+#line 406
+    await testRunner.ThenAsync("das Archiv enthält 0 Einträge", ((string)(null)), ((global::Reqnroll.Table)(null)), "Dann ");
+#line hidden
+#line 407
+    await testRunner.AndAsync("der Eintrag \"Sassicaia\" stammt nicht aus dem Keller", ((string)(null)), ((global::Reqnroll.Table)(null)), "Und ");
+#line hidden
+            }
+            await this.ScenarioCleanupAsync();
+        }
+        
         [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Reqnroll", "2.0.0.0")]
         [global::System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
         public class FixtureData : object, Xunit.IAsyncLifetime

@@ -5,7 +5,7 @@ import { errorMessage } from '../../core/errors';
 import { distinctOptions } from '../../core/list-options';
 import { ListViewState } from '../../core/list-view-state';
 import { Tasting } from '../../core/models';
-import { alcoholText, formatTastedAt, grapeText, tastingTitle } from '../../core/tasting';
+import { SOURCE_CELLAR, alcoholText, formatTastedAt, grapeText, isFromCellar, tastingTitle } from '../../core/tasting';
 import { AuthImage } from '../../core/images';
 import { Icon } from '../../shared/icon';
 import { ListFilter } from '../../shared/list-filter';
@@ -30,6 +30,7 @@ import { TastingsStats } from './tastings-stats';
     .main { display: flex; gap: var(--space-3); align-items: start; min-width: 0; }
     .label { width: 3rem; height: 4rem; object-fit: cover; border-radius: var(--radius-s); flex: none; }
     .side { display: grid; justify-items: end; gap: var(--space-2); }
+    .source { padding: 0 var(--space-2); border: 1px solid currentColor; border-radius: var(--radius-s); color: var(--ink-soft); font-size: 0.75rem; }
     .head-actions { display: flex; flex-wrap: wrap; gap: var(--space-2); }
   `,
   template: `
@@ -70,7 +71,7 @@ import { TastingsStats } from './tastings-stats';
         <div class="empty">
           <app-icon name="glass" />
           <h2>Noch keine Verkostung</h2>
-          <p>Halte hier die Weine fest, die du auf Verkostungen probierst – mit Bewertung und Zeitpunkt.</p>
+          <p>Halte hier die Weine fest, die du auf Verkostungen probierst – mit Bewertung und Zeitpunkt. Getrunkene Flaschen aus deinem Keller erscheinen hier automatisch.</p>
           <div class="head-actions">
             @if (photoEnabled()) {
               <a class="btn" routerLink="/tastings/photo"><app-icon name="camera" /> Per Foto</a>
@@ -117,10 +118,18 @@ import { TastingsStats } from './tastings-stats';
               </div>
               <div class="side">
                 <app-star-rating [value]="t.rating" [readonly]="true" />
+                @if (fromCellar(t)) { <span class="source">{{ cellarLabel }}</span> }
                 <span class="when">{{ when(t) }}</span>
-                <a class="btn btn-small" [routerLink]="['/tastings', t.id, 'edit']" [attr.aria-label]="title(t) + ' bearbeiten'">
-                  <app-icon name="edit" /> Bearbeiten
-                </a>
+                @if (fromCellar(t)) {
+                  <a class="btn btn-small" routerLink="/archive" [queryParams]="{ entry: t.archiveEntryId ?? t.id }"
+                    [attr.aria-label]="title(t) + ' im Archiv bearbeiten'">
+                    <app-icon name="edit" /> Im Archiv bearbeiten
+                  </a>
+                } @else {
+                  <a class="btn btn-small" [routerLink]="['/tastings', t.id, 'edit']" [attr.aria-label]="title(t) + ' bearbeiten'">
+                    <app-icon name="edit" /> Bearbeiten
+                  </a>
+                }
               </div>
               @if (t.note) { <p class="note">{{ t.note }}</p> }
             </li>
@@ -156,7 +165,13 @@ export class Tastings {
     this.api.getCaptureQuota().then((q) => this.photoEnabled.set(q.enabled)).catch(() => this.photoEnabled.set(false));
   }
 
-  protected link = (t: Tasting): unknown[] => ['/tastings', t.id, 'edit'];
+  /** Tabelle: Kellerflaschen führen ins Archiv (dort bearbeiten), eigene Verkostungen ins Formular. */
+  protected link = (t: Tasting): unknown[] => (isFromCellar(t) ? ['/archive'] : ['/tastings', t.id, 'edit']);
+  protected readonly cellarLabel = SOURCE_CELLAR;
+
+  protected fromCellar(t: Tasting): boolean {
+    return isFromCellar(t);
+  }
 
   protected title(t: Tasting): string {
     return tastingTitle(t);
@@ -174,6 +189,6 @@ export class Tastings {
   }
 
   protected when(t: Tasting): string {
-    return formatTastedAt(t.tastedAt);
+    return formatTastedAt(t.tastedAt, isFromCellar(t));
   }
 }
