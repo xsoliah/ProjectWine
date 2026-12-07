@@ -4,14 +4,17 @@ import { wineTypeLabel } from '../../core/labels';
 import { Tasting } from '../../core/models';
 import { StatRow, StatTile, averageOf, compareRows, percent, tile } from '../../core/stats';
 import { ratingText } from '../../shared/star-rating.logic';
+import { SOURCE_CELLAR, SOURCE_TASTING, sourceLabel } from '../../core/tasting';
 import { localDay } from './tastings.views';
 
 export const NO_RATING = 'Ohne Bewertung';
 export const NO_VALUE = 'Ohne Angabe';
+const SOURCES = [SOURCE_TASTING, SOURCE_CELLAR];
 
 export interface TastingStats {
   tiles: StatTile[];
   byYear: StatRow[];
+  bySource: StatRow[];
   byType: StatRow[];
   byGrape: StatRow[];
   byRating: StatRow[];
@@ -58,6 +61,13 @@ export function tastingStats(tastings: readonly Tasting[]): TastingStats {
         return range ? [['date', '>=', range[0]], 'and', ['date', '<=', range[1]]] : null;
       },
       (a, b) => Number(b.label) - Number(a.label),
+    ),
+    bySource: split(
+      tastings,
+      (t) => [sourceLabel(t)],
+      text,
+      eq('source'),
+      (a, b) => SOURCES.indexOf(a.label) - SOURCES.indexOf(b.label),
     ),
     byType: split(tastings, (t) => [t.type === null ? null : wineTypeLabel(t.type)], text, eq('type'), byCount),
     byGrape: split(

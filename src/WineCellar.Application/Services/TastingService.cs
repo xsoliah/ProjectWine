@@ -19,7 +19,13 @@ public class TastingService(
         var tastings = await db.Tastings.AsNoTracking()
             .Where(t => t.OwnerId == user.UserId)
             .ToListAsync(ct);
-        return tastings.OrderByDescending(t => t.TastedAt).ThenByDescending(t => t.CreatedAt).Select(ToDto).ToList();
+        // Bottles drunk from the cellar count as tastings too (read-only, derived from the archive); never the other way round.
+        var drunk = await db.ConsumptionRecords.AsNoTracking()
+            .Include(r => r.Wine).ThenInclude(w => w.Catalog).ThenInclude(c => c.Grapes).ThenInclude(g => g.GrapeVariety)
+            .Where(r => r.OwnerId == user.UserId && r.Kind == ConsumptionKind.Drunk)
+            .ToListAsync(ct);
+        return tastings.Select(ToDto).Concat(drunk.Select(ToCellarDto))
+            .OrderByDescending(t => t.TastedAt).ThenByDescending(t => t.CreatedAt).ToList();
     }
 
     public async Task<TastingDto> GetAsync(Guid id, CancellationToken ct = default) => ToDto(await FindAsync(id, ct));
@@ -186,6 +192,18 @@ public class TastingService(
 
     private static IReadOnlyList<TastingGrapeDto> ToGrapes(Tasting t) =>
         t.Grapes.OrderBy(g => g.Position).Select(g => new TastingGrapeDto(g.GrapeVarietyId, g.GrapeVariety.Name, g.Percent)).ToList();
+
+    /// <summary>A bottle drunk from the cellar as tasting book entry; dated at noon UTC so the local day stays the same.</summary>
+    private static TastingDto ToCellarDto(ConsumptionRecord r)
+    {
+        var c = r.Wine.Catalog;
+        var grapes = c.Grapes.OrderBy(g => g.Position)
+            .Select(g => new TastingGrapeDto(g.GrapeVarietyId, g.GrapeVariety.Name, g.Percent)).ToList();
+        var tastedAt = DateTime.SpecifyKind(r.Date.ToDateTime(new TimeOnly(12, 0)), DateTimeKind.Utc);
+        return new TastingDto(
+            r.Id, c.Producer, c.Name, c.Vintage, AlcoholPercent: null, c.Type, grapes, r.Rating, r.TastingNote,
+            tastedAt, tastedAt, c.Id, c.LabelImageId, TastingEntrySource.Cellar, r.Id);
+    }
 
     private TastingDto ToDto(Tasting t) => new(
         t.Id, t.Producer, t.Name, t.Vintage, t.AlcoholPercent, t.Type, ToGrapes(t), t.Rating, t.Note,

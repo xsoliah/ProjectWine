@@ -26,6 +26,7 @@ import { tastingStats } from './tastings.stats';
       <app-stat-tiles [tiles]="stats().tiles" />
       <div class="lists">
         <app-stat-list title="Nach Jahr" unit="Verkostungen" [rows]="stats().byYear" (open)="drill.emit($event)" />
+        <app-stat-list title="Nach Herkunft" unit="Verkostungen" [rows]="stats().bySource" (open)="drill.emit($event)" />
         <app-stat-list title="Nach Weinart" unit="Verkostungen" [rows]="stats().byType" (open)="drill.emit($event)" />
         <app-stat-list title="Nach Rebsorte" unit="Verkostungen" [rows]="stats().byGrape" (open)="drill.emit($event)" />
         <app-stat-list title="Nach Bewertung" unit="Verkostungen" [rows]="stats().byRating" (open)="drill.emit($event)" />

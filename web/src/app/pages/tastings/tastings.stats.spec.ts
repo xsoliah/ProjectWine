@@ -18,6 +18,20 @@ const tasting = (o: Partial<Tasting> = {}): Tasting => ({
 });
 
 describe('tastingStats', () => {
+  it('teilt nach Herkunft: Verkostung vor Kellerflaschen, mit Filter auf die Herkunft', () => {
+    const s = tastingStats([tasting(), tasting(), tasting({ source: 'Cellar', archiveEntryId: 't' })]);
+    expect(s.bySource.map((r) => [r.label, r.bottles, r.share])).toEqual([
+      ['Verkostung', 2, 67],
+      ['Aus dem Keller', 1, 33],
+    ]);
+    expect(s.bySource[1].filter).toEqual([['source', '=', 'Aus dem Keller']]);
+  });
+
+  it('zählt Kellerflaschen in Kennzahlen mit', () => {
+    const s = tastingStats([tasting({ rating: 4 }), tasting({ source: 'Cellar', rating: 6 })]);
+    expect(s.tiles[0].text).toBe('2');
+  });
+
   it('zählt Verkostungen und mittelt Bewertung und Alkohol ohne fehlende Werte', () => {
     const s = tastingStats([
       tasting({ rating: 4, alcoholPercent: 12 }),

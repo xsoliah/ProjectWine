@@ -1,7 +1,7 @@
 import { WINE_TYPES, wineTypeLabel } from '../../core/labels';
 import { ListField } from '../../core/list-model';
 import { Tasting } from '../../core/models';
-import { formatTastedAt } from '../../core/tasting';
+import { SOURCE_CELLAR, SOURCE_TASTING, formatTastedAt, isFromCellar, sourceLabel } from '../../core/tasting';
 import { RATING_LEVELS, ratingText } from '../../shared/star-rating.logic';
 
 /** Lokaler Kalendertag eines Zeitpunkts (Mitternacht), für Datumsfilter und -statistik. */
@@ -47,8 +47,16 @@ export function tastingFields(): ListField<Tasting>[] {
       title: 'Verkostet am',
       type: 'date',
       value: (t) => localDay(t.tastedAt),
-      display: (t) => formatTastedAt(t.tastedAt),
+      display: (t) => formatTastedAt(t.tastedAt, isFromCellar(t)),
       column: 'default',
+    },
+    {
+      key: 'source',
+      title: 'Herkunft',
+      type: 'string',
+      value: (t) => sourceLabel(t),
+      order: [SOURCE_TASTING, SOURCE_CELLAR],
+      column: 'optional',
     },
     { key: 'note', title: 'Notiz', type: 'string', value: (t) => t.note, column: 'optional' },
   ];

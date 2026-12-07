@@ -354,3 +354,54 @@ Funktionalität: Verkostungsbuch
     Wenn ich mit KI nach "bela rex" suche
     Dann wird die Aktion abgelehnt mit "nicht verfügbar"
     Und die KI wurde nicht befragt
+
+  # ----- Getrunkene Kellerflaschen -----
+
+  Szenario: Getrunkene Kellerflasche erscheint im Verkostungsbuch
+    Angenommen mein Keller enthält 3 Flaschen "Blaufränkisch"
+    Wenn ich 1 Flasche "Blaufränkisch" trinke und mit "Top" bewerte
+    Dann enthält mein Verkostungsbuch 1 Eintrag
+    Und der Eintrag "Blaufränkisch" stammt aus dem Keller und hat die Bewertung "Top"
+
+  Szenario: Bewertung im Archiv geändert
+    Angenommen mein Keller enthält 3 Flaschen "Blaufränkisch"
+    Wenn ich 1 Flasche "Blaufränkisch" trinke und mit 4 Sternen bewerte und anmerke "fein"
+    Und ich den Archiveintrag für "Blaufränkisch" nachträglich mit "Hammer" bewerte
+    Dann der Eintrag "Blaufränkisch" stammt aus dem Keller und hat die Bewertung "Hammer"
+
+  Szenario: Archiveintrag gelöscht
+    Angenommen mein Keller enthält 3 Flaschen "Blaufränkisch"
+    Wenn ich 1 Flasche "Blaufränkisch" trinke
+    Und ich den Archiveintrag für "Blaufränkisch" rückgängig mache
+    Dann enthält mein Verkostungsbuch 0 Einträge
+
+  Szenario: Verschenkte und verkaufte Flaschen erscheinen nicht
+    Angenommen mein Keller enthält 3 Flaschen "Sekt Rosé"
+    Wenn ich 1 Flasche "Sekt Rosé" an "Ben" verschenke
+    Und ich 1 Flasche "Sekt Rosé" für 20 € an "Ben" verkaufe
+    Dann enthält mein Verkostungsbuch 0 Einträge
+
+  Szenario: Mehrere Flaschen auf einmal ergeben einen Eintrag
+    Angenommen mein Keller enthält 3 Flaschen "Blaufränkisch"
+    Wenn ich 2 Flaschen "Blaufränkisch" trinke
+    Dann enthält mein Verkostungsbuch 1 Eintrag
+
+  Szenario: Kellereinträge lassen sich nicht als Verkostung ändern
+    Angenommen mein Keller enthält 3 Flaschen "Blaufränkisch"
+    Wenn ich 1 Flasche "Blaufränkisch" trinke
+    Und ich den Eintrag "Blaufränkisch" lösche
+    Dann wird die Aktion abgelehnt mit "nicht gefunden"
+    Und das Archiv enthält 1 Eintrag
+
+  Szenario: Fremde Kellerflaschen erscheinen nicht
+    Angenommen mein Keller enthält 3 Flaschen "Blaufränkisch"
+    Wenn ich 1 Flasche "Blaufränkisch" trinke
+    Und ich bin als "ben" angemeldet
+    Dann enthält mein Verkostungsbuch 0 Einträge
+
+  Szenario: Messeverkostung bleibt außerhalb des Archivs
+    Wenn ich eine Verkostung speichere:
+      | Feld | Wert      |
+      | Name | Sassicaia |
+    Dann das Archiv enthält 0 Einträge
+    Und der Eintrag "Sassicaia" stammt nicht aus dem Keller

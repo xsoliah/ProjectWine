@@ -46,8 +46,21 @@ export function fromLocalInput(value: string): string | null {
 }
 
 /** Display of a tasting time: "29.11.2026, 19:30". */
-export function formatTastedAt(iso: string): string {
-  return new Date(iso).toLocaleString('de-DE', { dateStyle: 'medium', timeStyle: 'short' });
+export function formatTastedAt(iso: string, dateOnly = false): string {
+  return new Date(iso).toLocaleString('de-DE', dateOnly ? { dateStyle: 'medium' } : { dateStyle: 'medium', timeStyle: 'short' });
+}
+
+export const SOURCE_CELLAR = 'Aus dem Keller';
+export const SOURCE_TASTING = 'Verkostung';
+
+/** Getrunkene Kellerflasche (nur lesend im Verkostungsbuch, bearbeitet wird der Archiveintrag). */
+export function isFromCellar(t: { source?: string | null }): boolean {
+  return t.source === 'Cellar';
+}
+
+/** Herkunft eines Eintrags im Verkostungsbuch: „Verkostung“ oder „Aus dem Keller“. */
+export function sourceLabel(t: { source?: string | null }): string {
+  return isFromCellar(t) ? SOURCE_CELLAR : SOURCE_TASTING;
 }
 
 /** „Blaufränkisch 60 %, Zweigelt 25 %, St. Laurent“ (Anteil nur, wenn bekannt). */

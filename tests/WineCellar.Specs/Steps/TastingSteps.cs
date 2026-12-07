@@ -161,6 +161,18 @@ public class TastingSteps(TestWorld world)
     [Then(@"hat der Eintrag ""([^""]*)"" die Bewertung (\d+)")]
     public async Task ThenRating(string name, double rating) => Assert.Equal(rating, (await FindAsync(name)).Rating);
 
+    [Then(@"der Eintrag ""([^""]*)"" stammt aus dem Keller und hat die Bewertung ""([^""]*)""")]
+    public async Task ThenFromCellar(string name, string rating)
+    {
+        var t = await FindAsync(name);
+        Assert.Equal(TastingEntrySource.Cellar, t.Source);
+        Assert.Equal(t.Id, t.ArchiveEntryId);
+        Assert.Equal(CommonSteps.ParseStars(rating), t.Rating);
+    }
+
+    [Then(@"der Eintrag ""([^""]*)"" stammt nicht aus dem Keller")]
+    public async Task ThenNotFromCellar(string name) => Assert.Equal(TastingEntrySource.Tasting, (await FindAsync(name)).Source);
+
     [Then(@"mein Keller und mein Archiv sind unverändert leer")]
     public async Task ThenCellarUntouched()
     {

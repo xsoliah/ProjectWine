@@ -378,7 +378,15 @@ public record TastingDto(
     DateTime TastedAt,
     DateTime CreatedAt,
     Guid? CatalogWineId = null,
-    Guid? LabelImageId = null);
+    Guid? LabelImageId = null,
+    TastingEntrySource Source = TastingEntrySource.Tasting,
+    Guid? ArchiveEntryId = null);
+
+/// <summary>
+/// Where a tasting book entry comes from: recorded directly, or derived (read-only) from a bottle drunk from the cellar.
+/// For <see cref="TastingEntrySource.Cellar"/> the <c>Id</c> is the archive entry's id; it is edited through the archive.
+/// </summary>
+public enum TastingEntrySource { Tasting, Cellar }
 
 /// <summary>
 /// Create and update (update replaces all fields). <c>TastedAt</c> is a UTC instant, null = now.

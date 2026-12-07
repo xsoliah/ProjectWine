@@ -505,7 +505,12 @@ export interface Tasting {
   catalogWineId?: string | null;
   /** Label of the linked catalog wine; load with appAuthImage. */
   labelImageId?: string | null;
+  /** 'Cellar': read-only entry derived from a bottle drunk from the cellar; edited via the archive. */
+  source?: TastingSource;
+  archiveEntryId?: string | null;
 }
+
+export type TastingSource = 'Tasting' | 'Cellar';
 
 export interface SaveTastingRequest {
   producer: string | null;
