@@ -1,12 +1,11 @@
 .entries { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-3); }
 .entries li { display: grid; gap: var(--space-2); border-left: 6px solid var(--type-color, var(--line)); }
 .head { display: flex; gap: var(--space-3); align-items: flex-start; }
-.text { display: grid; gap: var(--space-1); min-width: 0; }
+.text { display: grid; gap: var(--space-1); min-width: 0; justify-items: start; }
 .label { width: 3rem; height: 4rem; object-fit: cover; border-radius: 3px; flex: none; }
 .label.empty { display: grid; place-items: center; background: var(--surface-2); color: var(--ink-soft); }
 .own { color: var(--accent); font-size: 0.875rem; }
 .note { margin: 0; font-style: italic; }
-.note-edit input { flex: 1; min-width: 10rem; }
 .tools { flex-wrap: wrap; }
 .grow { flex: 1; min-width: 0; }
 .empty p { margin: 0 0 var(--space-1); }

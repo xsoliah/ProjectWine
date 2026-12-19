@@ -37,5 +37,5 @@
 ## 6. Prüfung
 
 - [x] 6.1 `dotnet test`, `ng build` und `ng test` grün
-- [ ] 6.2 Browser 375 px: Barcode-Treffer → je Zweck einmal durchspielen; Textsuche ohne Treffer → Merken von Hand; Merkliste: Notiz, Einlagern, Verkosten, Entfernen
-- [ ] 6.3 Browser 1440 px: Seitenleiste mit „Merkliste“, `/wines/new` und Verkostungsmaske unverändert nutzbar
+- [x] 6.2 Browser 375 px: Barcode-Treffer → je Zweck einmal durchspielen; Textsuche ohne Treffer → Merken von Hand; Merkliste: Notiz, Einlagern, Verkosten, Entfernen
+- [x] 6.3 Browser 1440 px: Seitenleiste mit „Merkliste“, `/wines/new` und Verkostungsmaske unverändert nutzbar

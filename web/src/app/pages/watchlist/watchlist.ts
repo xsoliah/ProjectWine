@@ -89,11 +89,15 @@ import { watchlistWine } from '../add-wine/add-wine.logic';
                 </div>
               </div>
               @if (editing() === e.id) {
-                <form class="row note-edit" (ngSubmit)="saveNote(e)">
-                  <label class="sr-only" [for]="'note-' + e.id">Notiz</label>
-                  <input [id]="'note-' + e.id" name="note" maxlength="500" [(ngModel)]="noteText" placeholder="z. B. beim Händler um die Ecke" />
-                  <button type="submit" class="btn btn-small btn-primary" [disabled]="busy()">Speichern</button>
-                  <button type="button" class="btn-link" (click)="editing.set(null)">Abbrechen</button>
+                <form class="stack note-edit" (ngSubmit)="saveNote(e)">
+                  <div class="field">
+                    <label [for]="'note-' + e.id">Notiz</label>
+                    <input [id]="'note-' + e.id" name="note" maxlength="500" autofocus [(ngModel)]="noteText" placeholder="z. B. beim Händler um die Ecke" />
+                  </div>
+                  <div class="row">
+                    <button type="submit" class="btn btn-small btn-primary" [disabled]="busy()">Speichern</button>
+                    <button type="button" class="btn-link" (click)="editing.set(null)">Abbrechen</button>
+                  </div>
                 </form>
               } @else if (e.note) {
                 <p class="note">{{ e.note }}</p>
