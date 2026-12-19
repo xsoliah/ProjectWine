@@ -54,7 +54,7 @@ const REFRESH_MS = 5000;
                 <span class="status">
                   @if (running(d)) { <span class="spinner" aria-hidden="true"></span> }
                   {{ label(d) }} ·
-                  @if (d.target === 'Tasting') { Verkostung } @else { {{ d.bottleCount }} {{ d.bottleCount === 1 ? 'Flasche' : 'Flaschen' }} }
+                  @if (d.target === 'Tasting') { Verkostung } @else if (d.target === 'Watchlist') { Merkliste } @else { {{ d.bottleCount }} {{ d.bottleCount === 1 ? 'Flasche' : 'Flaschen' }} }
                 </span>
                 @if (d.error) { <span class="err">{{ d.error }}</span> }
               </div>
@@ -62,6 +62,8 @@ const REFRESH_MS = 5000;
                 @if (d.status === 'Ready') {
                   @if (d.target === 'Tasting') {
                     <a class="btn btn-small btn-primary" routerLink="/tastings/new" [queryParams]="{ draft: d.id }">Prüfen</a>
+                  } @else if (d.target === 'Watchlist') {
+                    <a class="btn btn-small btn-primary" routerLink="/watchlist" [queryParams]="{ draft: d.id }">Prüfen</a>
                   } @else {
                     <a class="btn btn-small btn-primary" [routerLink]="['/drafts', d.id]">Prüfen</a>
                   }

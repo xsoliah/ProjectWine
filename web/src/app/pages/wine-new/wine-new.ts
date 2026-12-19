@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, effect, inject, input, signal, untracked } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { ApiService } from '../../core/api.service';
@@ -35,7 +35,14 @@ export class WineNew {
   /** The user chose to look up only a barcode (no photo). */
   protected readonly barcodeOnly = signal(false);
 
+  /** Query parameter `?barcode=` (from the add flow): looks the barcode up right away. */
+  readonly barcode = input<string>();
+
   constructor() {
+    effect(() => {
+      const code = cleanBarcode(this.barcode() ?? '');
+      if (code) untracked(() => void this.lookup(code));
+    });
     this.api.getCaptureQuota().then((q) => this.quota.set(q)).catch(() => this.quota.set(null));
   }
 

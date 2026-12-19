@@ -116,6 +116,7 @@ export class More {
     {
       title: 'Keller',
       entries: [
+        { label: 'Merkliste', hint: 'Weine, die du dir merken möchtest', route: '/watchlist', icon: 'list' },
         { label: 'Archiv', hint: 'Getrunkene und entfernte Flaschen', route: '/archive', icon: 'archive' },
       ],
     },
