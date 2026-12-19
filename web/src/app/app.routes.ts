@@ -79,6 +79,16 @@ export const routes: Routes = [
         loadComponent: () => import('./pages/draft-review/draft-review').then((m) => m.DraftReview),
       },
       {
+        path: 'shelf-capture',
+        title: 'Regal fotografieren – Weinkeller',
+        loadComponent: () => import('./pages/shelf-capture/shelf-capture').then((m) => m.ShelfCapture),
+      },
+      {
+        path: 'shelf-photos',
+        title: 'Regalfotos – Weinkeller',
+        loadComponent: () => import('./pages/shelf-photos/shelf-photos').then((m) => m.ShelfPhotos),
+      },
+      {
         path: 'cellar-room',
         title: 'Kellerraum – Weinkeller',
         loadComponent: () => import('./pages/cellar-room/cellar-room').then((m) => m.CellarRoomPage),

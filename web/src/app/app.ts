@@ -5,6 +5,7 @@ import { filter, map } from 'rxjs';
 import { AuthService } from './core/auth.service';
 import { BarcodeScannerService } from './core/barcode-scanner.service';
 import { CaptureCountsService } from './core/capture-counts.service';
+import { ShelfSyncService } from './core/shelf-sync.service';
 import { ConfirmHost } from './shared/confirm-host';
 import { Icon } from './shared/icon';
 import { ScannerOverlay } from './shared/scanner-overlay';
@@ -21,6 +22,7 @@ export class App {
   protected readonly auth = inject(AuthService);
   protected readonly scanner = inject(BarcodeScannerService);
   protected readonly captureCounts = inject(CaptureCountsService);
+  protected readonly shelfSync = inject(ShelfSyncService);
   private readonly router = inject(Router);
 
   private readonly url = toSignal(
@@ -41,6 +43,10 @@ export class App {
       if (this.auth.isAuthenticated()) void this.captureCounts.refresh();
     }, 60_000);
     inject(DestroyRef).onDestroy(() => clearInterval(timer));
+    // Quick captures from the cellar: upload what is still on the device as soon as there is a connection.
+    effect(() => {
+      if (this.auth.isAuthenticated()) void this.shelfSync.start();
+    });
   }
 
   protected section(): 'overview' | 'cellar' | 'racks' | 'cellar-room' | 'food' | 'drafts' | 'archive' | 'watchlist' | 'tastings' | 'feed' | 'friends' | 'settings' {

@@ -22,7 +22,10 @@ const REFRESH_MS = 5000;
     <div class="page stack">
       <div class="page-head">
         <h1>Entwürfe</h1>
-        <a class="btn btn-primary" routerLink="/wines/new"><app-icon name="camera" /> Neues Foto</a>
+        <div class="row">
+          <a class="btn" routerLink="/shelf-photos"><app-icon name="rack" /> Regalfotos</a>
+          <a class="btn btn-primary" routerLink="/wines/new"><app-icon name="camera" /> Neues Foto</a>
+        </div>
       </div>
 
       @if (error(); as text) {

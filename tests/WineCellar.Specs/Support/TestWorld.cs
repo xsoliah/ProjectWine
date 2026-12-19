@@ -48,6 +48,7 @@ public sealed class TestWorld : IDisposable
     public LabelImageService LabelImages { get; private set; }
     public BackImageService BackImages { get; private set; }
     public CaptureService Captures { get; private set; }
+    public ShelfPhotoService ShelfPhotos => new(Db, User, Images, Captures, Catalog, Queue, TimeProvider.System);
 
     private Microsoft.Extensions.Options.IOptions<WineCellar.Application.Capture.PhotoCaptureOptions> _captureOptions = null!;
 

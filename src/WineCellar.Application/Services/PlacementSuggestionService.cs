@@ -26,11 +26,14 @@ public class PlacementSuggestionService(IAppDbContext db, ICurrentUser user)
             .Where(r => r.OwnerId == user.UserId)
             .Include(r => r.Slots).ThenInclude(s => s.Wine)
             .ToListAsync(ct);
+        // Slots with an open shelf photo are reserved for the photographed wine.
+        var reserved = await ShelfPhotoService.ReservedSlotsAsync(db, user.UserId, ct);
 
         var planned = racks
             .Select(r => new PlacementRack(r.Id, r.Name, r.Height, r.Width,
                 r.Slots.ToDictionary(s => (s.Row, s.Column), s => PlacementWine.From(s.Wine)),
-                r.IsBarrel ? Enumerable.Range(1, r.Height).Select(r.RowWidth).ToList() : null))
+                r.IsBarrel ? Enumerable.Range(1, r.Height).Select(r.RowWidth).ToList() : null,
+                reserved.TryGetValue(r.Id, out var taken) ? taken : null))
             .ToList();
 
         return PlacementPlanner.Plan(PlacementWine.From(wine), planned, requested);
@@ -62,7 +65,8 @@ public sealed record PlacementRack(
     int Height,
     int Width,
     IReadOnlyDictionary<(int Row, int Column), PlacementWine> Occupied,
-    IReadOnlyList<int>? RowWidths = null)
+    IReadOnlyList<int>? RowWidths = null,
+    IReadOnlySet<(int Row, int Column)>? Reserved = null)
 {
     /// <summary>Slots in a row: Width, or the width of that layer in a barrel.</summary>
     public int RowWidth(int row) => RowWidths is null ? Width : row >= 1 && row <= RowWidths.Count ? RowWidths[row - 1] : 0;
@@ -132,7 +136,9 @@ public static class PlacementPlanner
     {
         public PlacementRack Rack { get; } = rack;
         public Dictionary<(int Row, int Column), PlacementWine> Cells { get; } = new(rack.Occupied);
-        public int Free => Rack.Capacity - Cells.Count;
+        public IReadOnlySet<(int Row, int Column)> Reserved { get; } = rack.Reserved ?? new HashSet<(int Row, int Column)>();
+        public int Free => Rack.Capacity - Cells.Count - Reserved.Count(r => !Cells.ContainsKey(r));
+        public bool IsTaken(int row, int column) => Cells.ContainsKey((row, column)) || Reserved.Contains((row, column));
     }
 
     /// <summary>Value of one free slot from its neighbours; also names the wine that mattered most.</summary>
@@ -243,7 +249,7 @@ public static class PlacementPlanner
     private static bool IsFree(Grid grid, int row, int start, int length)
     {
         for (var c = start; c < start + length; c++)
-            if (grid.Cells.ContainsKey((row, c))) return false;
+            if (grid.IsTaken(row, c)) return false;
         return true;
     }
 
@@ -255,7 +261,7 @@ public static class PlacementPlanner
             var run = 0;
             for (var column = 1; column <= grid.Rack.RowWidth(row); column++)
             {
-                run = grid.Cells.ContainsKey((row, column)) ? 0 : run + 1;
+                run = grid.IsTaken(row, column) ? 0 : run + 1;
                 longest = Math.Max(longest, run);
             }
         }

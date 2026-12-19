@@ -35,7 +35,10 @@ public record WineDto(
     string? CountryName = null,
     string? RegionName = null,
     Guid? CatalogWineId = null,
-    LabelSubmissionDto? Submission = null);
+    LabelSubmissionDto? Submission = null,
+    // After accepting a draft from a shelf photo: bottles that went into the photographed slots / that did not fit.
+    int? ShelfPlaced = null,
+    int? ShelfNotPlaced = null);
 
 /// <summary>Used for create and update (update replaces all fields, including the bottle count).</summary>
 public record SaveWineRequest(
@@ -273,7 +276,8 @@ public record SetLabelCornersRequest(IReadOnlyList<LabelPointDto> Corners);
 
 public record CaptureQuotaDto(int Limit, int Used, int Remaining, bool Enabled);
 
-public record CaptureCountsDto(int Ready, int Total);
+/// <param name="ShelfPhotos">Shelf photos on the server not yet turned into a wine.</param>
+public record CaptureCountsDto(int Ready, int Total, int ShelfPhotos = 0);
 
 public record CaptureSummaryDto(
     Guid Id,
@@ -331,6 +335,42 @@ public record SetBottleShapeRequest(IReadOnlyList<LabelPointDto>? Outline, Bottl
 
 /// <summary>Either <c>WineId</c> (the wine just created from the form) or <c>AddToWineId</c> (+ optional count).</summary>
 public record AcceptCaptureRequest(Guid? WineId = null, Guid? AddToWineId = null, int? Count = null);
+
+// ----- Shelf photos (quick capture in the cellar) -----
+
+public record ShelfSlotDto(int Row, int Column);
+
+/// <summary>Status for the list: Open (nothing started) or the state of the research draft.</summary>
+public enum ShelfPhotoState { Open, Researching, Ready, Failed }
+
+public record ShelfPhotoDto(
+    Guid Id,
+    Guid ClientId,
+    Guid? RackId,
+    string? RackName,
+    IReadOnlyList<ShelfSlotDto> Slots,
+    int BottleCount,
+    Guid FrontImageId,
+    Guid? BackImageId,
+    string? Barcode,
+    DateTime CapturedAt,
+    ShelfPhotoState State,
+    Guid? DraftId,
+    string? Name,
+    int? Vintage,
+    string? Error);
+
+public record StartShelfResearchRequest(IReadOnlyList<Guid>? Ids);
+
+/// <param name="Started">Shelf photos whose research was started.</param>
+/// <param name="NotStarted">Selected shelf photos left open (daily limit).</param>
+public record StartShelfResearchResultDto(IReadOnlyList<ShelfPhotoDto> Started, int NotStarted, string? Message);
+
+/// <summary>The wine (catalog entry; own wines have one too) the photographed bottles belong to.</summary>
+public record AssignShelfPhotoRequest(Guid CatalogWineId);
+
+/// <param name="NotPlaced">Bottles whose recorded slot was taken meanwhile; they stay not placed.</param>
+public record ShelfPlacementResultDto(WineDto Wine, int Placed, int NotPlaced);
 
 // ----- Cellar room -----
 

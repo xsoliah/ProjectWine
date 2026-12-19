@@ -92,7 +92,8 @@ public class CaptureService(
     public async Task<CaptureCountsDto> CountAsync(CancellationToken ct = default)
     {
         var statuses = await db.CaptureDrafts.Where(d => d.OwnerId == user.UserId).Select(d => d.Status).ToListAsync(ct);
-        return new CaptureCountsDto(statuses.Count(s => s == CaptureStatus.Ready), statuses.Count);
+        var shelfPhotos = await db.ShelfPhotos.CountAsync(p => p.OwnerId == user.UserId && p.DraftId == null, ct);
+        return new CaptureCountsDto(statuses.Count(s => s == CaptureStatus.Ready), statuses.Count, shelfPhotos);
     }
 
     public async Task<CaptureDetailDto> GetAsync(Guid id, CancellationToken ct = default)
@@ -282,18 +283,38 @@ public class CaptureService(
         var drop = new[] { draft.FrontImageId, draft.BackImageId, draft.LabelPreviewImageId, draft.BottleImageId }
             .Where(i => i is not null && !keep.Contains(i.Value));
         await images.RemoveAsync(drop, ct);
+
+        // Made from a shelf photo: the bottles go straight into the photographed slots that are still free.
+        int? shelfPlaced = null, shelfNotPlaced = null;
+        if (draft.ShelfPhotoId is { } shelfId &&
+            await db.ShelfPhotos.FirstOrDefaultAsync(p => p.Id == shelfId && p.OwnerId == user.UserId, ct) is { } shelf)
+        {
+            var count = request.AddToWineId is not null ? request.Count ?? draft.BottleCount : draft.BottleCount;
+            (shelfPlaced, shelfNotPlaced) = await ShelfPhotoService.PlaceIntoRecordedSlotsAsync(db, user.UserId, shelf, wine, count, ct);
+            db.ShelfPhotos.Remove(shelf);
+        }
         db.CaptureDrafts.Remove(draft);
         // New wine: its "stored" activity was written when the wine was created, before the label existed.
         if (request.WineId is not null) await feed.AttachLabelAsync(wine, ct);
         await db.SaveChangesAsync(ct);
-        return wine.ToDto() with { Submission = submission };
+        return wine.ToDto() with { Submission = submission, ShelfPlaced = shelfPlaced, ShelfNotPlaced = shelfNotPlaced };
     }
 
     /// <summary>Deletes the draft with its photos in any state; a running research result is thrown away.</summary>
     public async Task DiscardAsync(Guid id, CancellationToken ct = default)
     {
         var draft = await FindAsync(id, ct);
-        await images.RemoveAsync([draft.FrontImageId, draft.BackImageId, draft.LabelPreviewImageId, draft.BottleImageId], ct);
+        // From a shelf photo: the photos stay with it and it is open again (it is discarded on its own).
+        var shelf = draft.ShelfPhotoId is { } shelfId
+            ? await db.ShelfPhotos.FirstOrDefaultAsync(p => p.Id == shelfId && p.OwnerId == user.UserId, ct)
+            : null;
+        if (shelf is not null)
+        {
+            shelf.DraftId = null;
+            await images.RemoveAsync([draft.LabelPreviewImageId, draft.BottleImageId], ct);
+        }
+        else
+            await images.RemoveAsync([draft.FrontImageId, draft.BackImageId, draft.LabelPreviewImageId, draft.BottleImageId], ct);
         db.CaptureDrafts.Remove(draft);
         await db.SaveChangesAsync(ct);
     }

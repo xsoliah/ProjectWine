@@ -25,6 +25,7 @@ public interface IAppDbContext
     DbSet<StoredImage> StoredImages { get; }
     DbSet<CaptureDraft> CaptureDrafts { get; }
     DbSet<CaptureUsage> CaptureUsages { get; }
+    DbSet<ShelfPhoto> ShelfPhotos { get; }
     DbSet<Tasting> Tastings { get; }
     DbSet<WatchlistEntry> WatchlistEntries { get; }
     DbSet<TastingGrape> TastingGrapes { get; }

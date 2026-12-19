@@ -208,6 +208,9 @@ namespace WineCellar.Infrastructure.Migrations
                     b.Property<string>("ResultJson")
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<Guid?>("ShelfPhotoId")
+                        .HasColumnType("uniqueidentifier");
+
                     b.Property<string>("SourcesJson")
                         .HasColumnType("nvarchar(max)");
 
@@ -781,6 +784,59 @@ namespace WineCellar.Infrastructure.Migrations
                     b.ToTable("regions", (string)null);
                 });
 
+            modelBuilder.Entity("WineCellar.Domain.ShelfPhoto", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid?>("BackImageId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("Barcode")
+                        .HasMaxLength(14)
+                        .HasColumnType("nvarchar(14)");
+
+                    b.Property<int>("BottleCount")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("CapturedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<Guid>("ClientId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid?>("DraftId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("FrontImageId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("OwnerId")
+                        .IsRequired()
+                        .HasMaxLength(450)
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<Guid?>("RackId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("SlotsJson")
+                        .IsRequired()
+                        .HasMaxLength(4000)
+                        .HasColumnType("nvarchar(4000)");
+
+                    b.Property<DateTime>("UploadedAt")
+                        .HasColumnType("datetime2");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("RackId");
+
+                    b.HasIndex("OwnerId", "ClientId")
+                        .IsUnique();
+
+                    b.ToTable("shelf_photos", (string)null);
+                });
+
             modelBuilder.Entity("WineCellar.Domain.StoredImage", b =>
                 {
                     b.Property<Guid>("Id")
@@ -1259,6 +1315,19 @@ namespace WineCellar.Infrastructure.Migrations
                     b.Navigation("Country");
 
                     b.Navigation("Parent");
+                });
+
+            modelBuilder.Entity("WineCellar.Domain.ShelfPhoto", b =>
+                {
+                    b.HasOne("WineCellar.Infrastructure.AppUser", null)
+                        .WithMany()
+                        .HasForeignKey("OwnerId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("WineCellar.Domain.Rack", null)
+                        .WithMany()
+                        .HasForeignKey("RackId");
                 });
 
             modelBuilder.Entity("WineCellar.Domain.StoredImage", b =>

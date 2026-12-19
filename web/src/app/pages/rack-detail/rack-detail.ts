@@ -3,7 +3,8 @@ import { Router, RouterLink } from '@angular/router';
 import { ApiService } from '../../core/api.service';
 import { errorMessage } from '../../core/errors';
 import { wineTitle } from '../../core/format';
-import { Rack, RackSlot, RackSummary, Wine } from '../../core/models';
+import { Rack, RackSlot, RackSummary, ShelfPhoto, Wine } from '../../core/models';
+import { AuthImage } from '../../core/images';
 import {
   Cell,
   LAST_RACK_KEY,
@@ -32,7 +33,7 @@ type View = 'grid' | '3d';
  */
 @Component({
   selector: 'app-rack-detail',
-  imports: [RouterLink, Icon, Modal, TypeBadge, ConsumeDialog, Rack3d, BottleSheet],
+  imports: [RouterLink, Icon, Modal, TypeBadge, ConsumeDialog, Rack3d, BottleSheet, AuthImage],
   host: { '(document:keydown)': 'onKey($event)' },
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './rack-detail.html',
@@ -131,6 +132,23 @@ export class RackDetail {
       void this.loadPlacing(wineId ?? null);
     });
     void this.loadRacks();
+    void this.loadShelfPhotos();
+  }
+
+  /** Open shelf photos: their slots show "Foto, noch nicht erfasst". */
+  protected readonly shelfPhotos = signal<ShelfPhoto[]>([]);
+
+  private async loadShelfPhotos(): Promise<void> {
+    try {
+      this.shelfPhotos.set(await this.api.listShelfPhotos());
+    } catch {
+      // Optional marker; the rack works without it.
+    }
+  }
+
+  protected photoAt(row: number, column: number): ShelfPhoto | null {
+    const id = this.rack()?.id;
+    return this.shelfPhotos().find((p) => p.rackId === id && p.slots.some((s) => s.row === row && s.column === column)) ?? null;
   }
 
   protected slotAt(row: number, column: number): RackSlot | null {

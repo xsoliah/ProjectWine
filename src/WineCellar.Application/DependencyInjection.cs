@@ -32,6 +32,7 @@ public static class DependencyInjection
         services.AddScoped<LabelImageService>();
         services.AddScoped<BackImageService>();
         services.AddScoped<CaptureService>();
+        services.AddScoped<ShelfPhotoService>();
         services.AddScoped<BottleShapeService>();
         services.AddScoped<DrinkingCurveService>();
         services.AddScoped<PairingService>();

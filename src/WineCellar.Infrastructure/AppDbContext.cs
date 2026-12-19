@@ -22,6 +22,7 @@ public class AppDbContext(DbContextOptions<AppDbContext> options)
     public DbSet<StoredImage> StoredImages => Set<StoredImage>();
     public DbSet<CaptureDraft> CaptureDrafts => Set<CaptureDraft>();
     public DbSet<CaptureUsage> CaptureUsages => Set<CaptureUsage>();
+    public DbSet<ShelfPhoto> ShelfPhotos => Set<ShelfPhoto>();
     public DbSet<Tasting> Tastings => Set<Tasting>();
     public DbSet<WatchlistEntry> WatchlistEntries => Set<WatchlistEntry>();
     public DbSet<TastingGrape> TastingGrapes => Set<TastingGrape>();
@@ -218,6 +219,20 @@ public class AppDbContext(DbContextOptions<AppDbContext> options)
             e.HasIndex(x => new { x.Status, x.CreatedAt });
             e.HasIndex(x => new { x.OwnerId, x.CreatedAt });
             e.HasOne<AppUser>().WithMany().HasForeignKey(x => x.OwnerId).OnDelete(DeleteBehavior.Cascade);
+        });
+
+        builder.Entity<ShelfPhoto>(e =>
+        {
+            e.ToTable("shelf_photos");
+            e.HasKey(x => x.Id);
+            e.Property(x => x.Id).ValueGeneratedNever();
+            e.Property(x => x.OwnerId).IsRequired().HasMaxLength(450);
+            e.Property(x => x.SlotsJson).IsRequired().HasMaxLength(4000);
+            e.Property(x => x.Barcode).HasMaxLength(14);
+            // Idempotent upload: one entry per device id and owner.
+            e.HasIndex(x => new { x.OwnerId, x.ClientId }).IsUnique();
+            e.HasOne<AppUser>().WithMany().HasForeignKey(x => x.OwnerId).OnDelete(DeleteBehavior.Cascade);
+            e.HasOne<Rack>().WithMany().HasForeignKey(x => x.RackId).OnDelete(DeleteBehavior.ClientSetNull); // SQL Server: no second cascade path; RackService clears it
         });
 
         builder.Entity<CaptureUsage>(e =>

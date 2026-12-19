@@ -82,6 +82,7 @@ app.MapStatisticsEndpoints();
 app.MapRackEndpoints();
 app.MapCellarRoomEndpoints();
 app.MapCaptureEndpoints();
+app.MapShelfPhotoEndpoints();
 app.MapPairingEndpoints();
 app.MapSocialEndpoints();
 

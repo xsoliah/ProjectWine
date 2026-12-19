@@ -123,6 +123,12 @@ type Found =
           </div>
         </section>
       } @else {
+        <a class="panel shelf-entry" routerLink="/shelf-capture">
+          <app-icon name="rack" />
+          <span><strong>Regal fotografieren</strong><br />
+            <span class="muted small">Im Keller ohne Netz: nur Etiketten je Fach fotografieren, später in Ruhe erfassen.</span></span>
+        </a>
+
         <app-catalog-search mode="pick" (picked)="pickCatalog($event)" (notFound)="notFoundText($event)" />
 
         <section class="panel stack" aria-label="Barcode oder Etikett">
