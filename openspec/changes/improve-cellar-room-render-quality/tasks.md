@@ -8,6 +8,7 @@
 - [x] 2.1 In `cellar-room-3d.ts` (`buildNode`) die Länge der einfachen Flaschen per Instanz-Skalierung auf die Regaltiefe begrenzen, vorne bündig
 - [x] 2.2 In `rack-model.ts` die Detailflaschen gegen die Regaltiefe prüfen und ggf. begrenzen/verschieben
 - [x] 2.4 Offenes Regal: hintere Auflageleiste unter den Flaschenboden gesetzt (`rack-frame.ts`)
+- [x] 2.5 Ausgefahrene Flaschen der untersten Reihe stehen auf dem Boden statt darin (`uprightCenterY`, auch Zoom-Ziel)
 - [x] 2.3 Unit-Test für die Berechnung der begrenzten Flaschenlänge/-position
 
 ## 3. Scharfe Etiketten

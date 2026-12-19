@@ -38,7 +38,7 @@ import { ImageCache } from '../core/images';
 import { BottleForm, Rack, RackSlot } from '../core/models';
 import { cellFromIndex, cellIndex } from '../core/racks';
 import { containsSlot, isBarrel, pulledX, rowWidth, slotCenter, slotSize } from '../core/rack-types';
-import { FrameMaterials, buildRackFrame, frameDepth } from './rack-frame';
+import { FrameMaterials, buildRackFrame, frameDepth, frameHeight } from './rack-frame';
 import {
   ATLAS_SIZE,
   backClearShift,
@@ -49,7 +49,7 @@ import {
   PULL_PITCH,
   TILE_COUNT,
   TINTED_GLASS,
-  UPRIGHT_LIFT,
+  uprightCenterY,
   glassColor,
   isClearGlass,
   slidePose,
@@ -405,9 +405,9 @@ export class RackModel extends Group {
   }
 
   /** Where a pulled-out, standing bottle is (rack units): x spread out in a barrel, z shifted to the barrel's front. */
-  pulledCenter(row: number, column: number): { x: number; y: number; zShift: number } {
+  pulledCenter(row: number, column: number): { x: number; y: number; zShift: number; floorY: number } {
     const rack = this.current!;
-    return { x: pulledX(rack, row, column), y: this.cellCenter(row, column).y, zShift: this.frontShift };
+    return { x: pulledX(rack, row, column), y: this.cellCenter(row, column).y, zShift: this.frontShift, floorY: -frameHeight(rack) / 2 };
   }
 
   /** How far the bottles sit in front of the middle of the frame (a barrel is deeper than a rack). */
@@ -468,7 +468,7 @@ export class RackModel extends Group {
       const scale = rackBottleScale(slot.wine.bottleSizeMl);
       const halfWidth = (BOTTLE_HIT_WIDTH * scale) / 2;
       const halfHeight = (BOTTLE_LENGTH * scale) / 2;
-      const centerY = y + UPRIGHT_LIFT * scale;
+      const centerY = uprightCenterY(y, scale, -frameHeight(rack) / 2);
       const front = PULL_DISTANCE + this.frontShift + backClearShift(scale, frameDepth(rack), this.frontShift);
       box.min.set(x - halfWidth, centerY - halfHeight, front - halfWidth);
       box.max.set(x + halfWidth, centerY + halfHeight, front + halfWidth);
@@ -493,7 +493,7 @@ export class RackModel extends Group {
     const lyingY = isBarrel(rack)
       ? y - slotSize(rack) / 2 + formBodyRadius(form) * scale
       : y - RACK_CELL / 2 + RACK_BOARD / 2 + formBodyRadius(form) * scale;
-    const standingY = y + UPRIGHT_LIFT * scale;
+    const standingY = uprightCenterY(y, scale, -frameHeight(rack) / 2);
     const stood = pose.pitch / PULL_PITCH;
     // Barrel bottles lie close together; once out and standing they move apart so they do not touch.
     const outX = x + (pulledX(rack, slot.row, slot.column) - x) * Math.min(1, progress * 1.5);

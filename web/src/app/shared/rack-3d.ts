@@ -218,9 +218,9 @@ export class Rack3d {
     this.focusedId = slot.id;
     this.controls.enableRotate = false;
     this.controls.minDistance = 1.5;
-    const { x, y, zShift } = this.model.pulledCenter(slot.row, slot.column);
+    const { x, y, zShift, floorY } = this.model.pulledCenter(slot.row, slot.column);
     const scale = rackBottleScale(slot.wine.bottleSizeMl);
-    const target = focusTarget(x, y, scale);
+    const target = focusTarget(x, y, scale, floorY);
     target.z += zShift;
     this.moveCamera(
       {

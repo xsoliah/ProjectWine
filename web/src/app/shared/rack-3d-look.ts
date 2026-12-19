@@ -186,6 +186,14 @@ export function slidePose(progress: number): { z: number; roll: number; pitch: n
 
 /** Height of an upright bottle's middle above its row centre: the label sits a little below the middle, so the bottle reaches about equally far up and down. */
 export const UPRIGHT_LIFT = 0.2;
+
+/**
+ * Middle of an upright pulled-out bottle of `scale` in a row centred at `rowY`: lifted by `UPRIGHT_LIFT`, and never
+ * so low that its base would sink below `floorY` (the underside of the rack, where the floor is).
+ */
+export function uprightCenterY(rowY: number, scale: number, floorY: number): number {
+  return Math.max(rowY + UPRIGHT_LIFT * scale, floorY + (BOTTLE_LENGTH * scale) / 2);
+}
 /** Share of the free view height that a focused bottle fills (it must be fully visible). */
 export const FOCUS_FILL = 0.9;
 /** Share of the 3D area's height the description sheet covers at the bottom while a bottle is focused. */
@@ -200,8 +208,8 @@ export function frameDistance(fovDegrees: number, height: number, fill: number):
 }
 
 /** Point the camera looks at to focus a pulled-out bottle: its middle, `scale` being the bottle's size factor. */
-export function focusTarget(x: number, rowY: number, scale: number): { x: number; y: number; z: number } {
-  return { x, y: rowY + UPRIGHT_LIFT * scale, z: PULL_DISTANCE };
+export function focusTarget(x: number, rowY: number, scale: number, floorY = -Infinity): { x: number; y: number; z: number } {
+  return { x, y: uprightCenterY(rowY, scale, floorY), z: PULL_DISTANCE };
 }
 
 /** Camera distance that frames the whole bottle in the part of the view not covered by the sheet (`inset` = covered share). */

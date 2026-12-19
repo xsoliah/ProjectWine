@@ -19,6 +19,8 @@ import {
   ATLAS_SIZE,
   BACK_CLEARANCE,
   backClearShift,
+  uprightCenterY,
+  UPRIGHT_LIFT,
   LabelAtlas,
   TILE_GUTTER,
   wineColor,
@@ -222,6 +224,17 @@ describe('backClearShift', () => {
 
   it('measures from the back of the frame, wherever the bottle centre is', () => {
     expect(backClearShift(1.1, 3.4, -0.1)).toBeCloseTo(backClearShift(1.1, 3.2, 0));
+  });
+});
+
+describe('uprightCenterY', () => {
+  it('lifts a bottle in a high row only by UPRIGHT_LIFT', () => {
+    expect(uprightCenterY(1, 1, -3)).toBeCloseTo(1 + UPRIGHT_LIFT);
+  });
+
+  it('keeps the base of a bottle in the lowest row on the floor', () => {
+    const y = uprightCenterY(-2, 1.1, -2.53);
+    expect(y - (BOTTLE_LENGTH * 1.1) / 2).toBeCloseTo(-2.53);
   });
 });
 
