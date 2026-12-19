@@ -2,19 +2,19 @@
 
 ## 1. Backend: Domäne und Datenbank
 
-- [ ] 1.1 Entität `ShelfPhoto` (inkl. ClientId, Fächer, Status, Barcode?, DraftId?) in `WineCellar.Domain` anlegen
-- [ ] 1.2 `CaptureDraft.ShelfPhotoId` ergänzen
-- [ ] 1.3 DbContext-Konfiguration (eindeutiger Index OwnerId+ClientId) und EF-Migration erstellen
+- [x] 1.1 Entität `ShelfPhoto` (inkl. ClientId, Fächer, Status, Barcode?, DraftId?) in `WineCellar.Domain` anlegen
+- [x] 1.2 `CaptureDraft.ShelfPhotoId` ergänzen
+- [x] 1.3 DbContext-Konfiguration (eindeutiger Index OwnerId+ClientId) und EF-Migration erstellen
 
 ## 2. Backend: Services und Endpunkte
 
-- [ ] 2.1 `ShelfPhotoService`: Hochladen (idempotent über ClientId, kein Kontingent), Auflisten, Verwerfen (Bilder löschen, Fächer frei)
-- [ ] 2.2 Recherche starten für mehrere Regalfotos bis zum Tageslimit; Entwurf mit Fotos, Anzahl, Barcode und ShelfPhotoId erzeugen; Status nachführen
-- [ ] 2.3 Zuordnen zu eigenem Wein oder Katalogwein ohne Recherche, inkl. Einlagern in die Fächer
-- [ ] 2.4 Entwurf übernehmen: Fächer des Regalfotos verwenden, belegte Fächer melden, Regalfoto auf erledigt setzen
-- [ ] 2.5 Rack-Belegung und Einlagerungsvorschlag berücksichtigen offene Regalfotos als reserviert
-- [ ] 2.6 Minimal-API-Endpunkte unter `/api/shelf-photos` und Zähler in den Capture-Counts
-- [ ] 2.7 Reqnroll-Features (Deutsch) für Upload-Idempotenz, Kontingent, Tageslimit-Teilstart, Zuordnen, Übernehmen ins Fach, belegtes Fach, Verwerfen, Privatsphäre, Vorschlag meidet reservierte Fächer
+- [x] 2.1 `ShelfPhotoService`: Hochladen (idempotent über ClientId, kein Kontingent), Auflisten, Verwerfen (Bilder löschen, Fächer frei)
+- [x] 2.2 Recherche starten für mehrere Regalfotos bis zum Tageslimit; Entwurf mit Fotos, Anzahl, Barcode und ShelfPhotoId erzeugen; Status nachführen
+- [x] 2.3 Zuordnen zu eigenem Wein oder Katalogwein ohne Recherche, inkl. Einlagern in die Fächer
+- [x] 2.4 Entwurf übernehmen: Fächer des Regalfotos verwenden, belegte Fächer melden, Regalfoto auf erledigt setzen
+- [x] 2.5 Rack-Belegung und Einlagerungsvorschlag berücksichtigen offene Regalfotos als reserviert
+- [x] 2.6 Minimal-API-Endpunkte unter `/api/shelf-photos` und Zähler in den Capture-Counts
+- [x] 2.7 Reqnroll-Features (Deutsch) für Upload-Idempotenz, Kontingent, Tageslimit-Teilstart, Zuordnen, Übernehmen ins Fach, belegtes Fach, Verwerfen, Privatsphäre, Vorschlag meidet reservierte Fächer
 
 ## 3. Frontend: Offline-Grundlagen
 

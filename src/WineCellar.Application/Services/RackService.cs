@@ -71,6 +71,12 @@ public class RackService(IAppDbContext db, ICurrentUser user, TimeProvider time,
     {
         var rack = await FindRackAsync(id, track: true, ct);
         db.RackSlots.RemoveRange(rack.Slots);
+        // Shelf photos of this rack keep their photos but lose the slots.
+        foreach (var photo in await db.ShelfPhotos.Where(p => p.RackId == id && p.OwnerId == user.UserId).ToListAsync(ct))
+        {
+            photo.RackId = null;
+            photo.SlotsJson = "[]";
+        }
         db.Racks.Remove(rack);
         await db.SaveChangesAsync(ct);
     }

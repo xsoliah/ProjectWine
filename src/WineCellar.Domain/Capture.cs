@@ -51,6 +51,9 @@ public class CaptureDraft
     /// <summary>Barcode entered, scanned or decoded from a photo on the user's device; takes precedence over the research.</summary>
     public string? Barcode { get; set; }
 
+    /// <summary>The shelf photo this draft was made from; its slots receive the bottles on accept.</summary>
+    public Guid? ShelfPhotoId { get; set; }
+
     /// <summary>Validated research result (JSON of the application's result type).</summary>
     public string? ResultJson { get; set; }
 
