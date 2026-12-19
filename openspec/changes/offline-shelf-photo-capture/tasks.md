@@ -18,27 +18,27 @@
 
 ## 3. Frontend: Offline-Grundlagen
 
-- [ ] 3.1 IndexedDB-Ablage für Aufnahmen (Blobs + Metadaten) mit `navigator.storage.persist()`
-- [ ] 3.2 Regal-Cache: beim Online-Laden der Regale speichern, mit Zeitstempel lesen
-- [ ] 3.3 Verbindungserkennung und Upload-Warteschlange (sequentiell, Backoff, Löschen erst nach 2xx, manuelles Wiederholen)
-- [ ] 3.4 Unit-Tests für Warteschlange und Ablage
+- [x] 3.1 IndexedDB-Ablage für Aufnahmen (Blobs + Metadaten) mit `navigator.storage.persist()`
+- [x] 3.2 Regal-Cache: beim Online-Laden der Regale speichern, mit Zeitstempel lesen
+- [x] 3.3 Verbindungserkennung und Upload-Warteschlange (sequentiell, Backoff, Löschen erst nach 2xx, manuelles Wiederholen)
+- [x] 3.4 Unit-Tests für Warteschlange und Ablage
 
 ## 4. Frontend: Schnellerfassung
 
-- [ ] 4.1 Seite „Regal fotografieren“ mit Regal-/Fachwahl (Kennzeichnung belegt/Foto vorhanden, Hinweis), Foto vorne/hinten, Anzahl, Speichern
-- [ ] 4.2 Nächstes freies Fach vorauswählen; Belegung mehrerer Fächer bei Anzahl > 1
-- [ ] 4.3 Lokale Barcode-Erkennung auf den Fotos wiederverwenden und mitspeichern
-- [ ] 4.4 Hinweis, wenn offline noch keine Regaldaten vorhanden sind; Anzeige „Stand von …“
-- [ ] 4.5 Einstieg unter „Hinzufügen“
+- [x] 4.1 Seite „Regal fotografieren“ mit Regal-/Fachwahl (Kennzeichnung belegt/Foto vorhanden, Hinweis), Foto vorne/hinten, Anzahl, Speichern
+- [x] 4.2 Nächstes freies Fach vorauswählen; Belegung mehrerer Fächer bei Anzahl > 1
+- [x] 4.3 Lokale Barcode-Erkennung auf den Fotos wiederverwenden und mitspeichern
+- [x] 4.4 Hinweis, wenn offline noch keine Regaldaten vorhanden sind; Anzeige „Stand von …“
+- [x] 4.5 Einstieg unter „Hinzufügen“
 
 ## 5. Frontend: Nachbearbeitung
 
-- [ ] 5.1 Liste „Regalfotos“ im Keller neben den Entwürfen mit Zähler, Status und lokalen Einträgen
-- [ ] 5.2 Aktionen: Recherche starten (einzeln/Mehrfachauswahl), Wein zuordnen, Verwerfen mit Rückfrage
-- [ ] 5.3 Entwurfsübernahme: Einlagern ins Fach bzw. Meldung und Schritt „Einlagern“ bei belegtem Fach
-- [ ] 5.4 Regalraster: Fächer „Foto, noch nicht erfasst“ markieren, Antippen zeigt Foto und öffnet Eintrag
+- [x] 5.1 Liste „Regalfotos“ im Keller neben den Entwürfen mit Zähler, Status und lokalen Einträgen
+- [x] 5.2 Aktionen: Recherche starten (einzeln/Mehrfachauswahl), Wein zuordnen, Verwerfen mit Rückfrage
+- [x] 5.3 Entwurfsübernahme: Einlagern ins Fach bzw. Meldung und Schritt „Einlagern“ bei belegtem Fach
+- [x] 5.4 Regalraster: Fächer „Foto, noch nicht erfasst“ markieren, Antippen zeigt Foto und öffnet Eintrag
 
 ## 6. Verifikation
 
-- [ ] 6.1 `dotnet test` und `npm test` grün
+- [x] 6.1 `dotnet test` und `npm test` grün
 - [ ] 6.2 Im Browser mit DevTools-Offline: Aufnahmen offline machen, Reload, online gehen, Upload und Nachbearbeitung prüfen

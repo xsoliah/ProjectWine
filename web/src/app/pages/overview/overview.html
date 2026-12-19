@@ -18,6 +18,20 @@
     </a>
   }
 
+  @if ((captureCounts.counts().shelfPhotos ?? 0) + shelfSync.pendingCount() > 0) {
+    <a class="drafts-card panel" routerLink="/shelf-photos">
+      <span class="drafts-icon"><app-icon name="rack" /></span>
+      <span class="drafts-text">
+        <strong>Regalfotos</strong>
+        <span class="muted">
+          {{ captureCounts.counts().shelfPhotos ?? 0 }} offen@if (shelfSync.pendingCount() > 0) {, {{ shelfSync.pendingCount() }} noch nicht hochgeladen}
+        </span>
+      </span>
+      <span class="drafts-count" aria-hidden="true">{{ (captureCounts.counts().shelfPhotos ?? 0) + shelfSync.pendingCount() }}</span>
+      <span class="drafts-chevron" aria-hidden="true">›</span>
+    </a>
+  }
+
   @if (error(); as text) {
     <div class="banner error" role="alert">
       {{ text }} <button type="button" class="btn-link" (click)="load()">Erneut laden</button>

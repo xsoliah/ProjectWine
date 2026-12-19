@@ -590,3 +590,9 @@ a {
     transition: none !important;
   }
 }
+
+/* Rack detail: slots with an open shelf photo (kept here because of the component style budget). */
+app-rack-detail .cell.photo { background: repeating-linear-gradient(45deg, var(--surface-2), var(--surface-2) 5px, var(--line) 5px, var(--line) 10px); }
+app-rack-detail .cell-photo { font-size: 0.75rem; font-weight: 600; }
+app-rack-detail .shelf-photo { display: flex; gap: var(--space-3); align-items: flex-start; margin-bottom: var(--space-3); }
+app-rack-detail .shelf-photo img { width: 5rem; aspect-ratio: 3 / 4; object-fit: cover; border-radius: var(--radius-s); background: var(--surface-2); }

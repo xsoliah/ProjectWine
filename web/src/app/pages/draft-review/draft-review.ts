@@ -115,7 +115,7 @@ export class DraftReview {
       this.toast.info(accepted.submission && !accepted.submission.accepted
         ? `Wein zum Keller hinzugefügt. ${accepted.submission.message}`
         : 'Wein zum Keller hinzugefügt.');
-      await this.afterSaved(wine, wine.quantity);
+      await this.afterSaved(accepted, accepted.quantity);
     } catch (error) {
       this.toast.error(errorMessage(error));
     } finally {
@@ -162,6 +162,17 @@ export class DraftReview {
 
   /** Offers placing the new bottles (only with a free slot), otherwise goes straight to the wine. */
   private async afterSaved(wine: Wine, added: number): Promise<void> {
+    // From a shelf photo: the bottles went straight into the photographed slots; only the rest needs "Einlagern".
+    if (wine.shelfPlaced != null) {
+      const notPlaced = wine.shelfNotPlaced ?? 0;
+      if (wine.shelfPlaced > 0) this.toast.info(`${wine.shelfPlaced} ${wine.shelfPlaced === 1 ? 'Flasche' : 'Flaschen'} ins fotografierte Fach gelegt.`);
+      if (notPlaced === 0) {
+        await this.router.navigate(['/wines', wine.id]);
+        return;
+      }
+      this.toast.error(`${notPlaced} ${notPlaced === 1 ? 'Fach ist' : 'Fächer sind'} inzwischen belegt – bitte neu einlagern.`);
+      added = notPlaced;
+    }
     const decision = await decidePlacement(() => this.api.listRacks(), wine, added);
     if (decision.request) {
       this.placing.set(decision.request);

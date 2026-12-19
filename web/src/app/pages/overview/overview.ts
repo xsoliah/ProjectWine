@@ -6,6 +6,7 @@ import { formatPrice } from '../../core/format';
 import { OriginRef, Statistics, StatisticsGrouping } from '../../core/models';
 import { DonutChart, DonutSlice } from '../../shared/donut-chart';
 import { Icon } from '../../shared/icon';
+import { ShelfSyncService } from '../../core/shelf-sync.service';
 import { CaptureCountsService } from '../../core/capture-counts.service';
 import { CELLAR_SWITCH, SectionSwitch } from '../../shared/section-switch';
 import { CellarBreakdown } from './cellar-breakdown';
@@ -40,6 +41,7 @@ function storedGrouping(): StatisticsGrouping {
 export class Overview {
   protected readonly sectionSwitch = CELLAR_SWITCH;
   protected readonly captureCounts = inject(CaptureCountsService);
+  protected readonly shelfSync = inject(ShelfSyncService);
   private readonly api = inject(ApiService);
 
   protected readonly groupings = GROUPINGS;

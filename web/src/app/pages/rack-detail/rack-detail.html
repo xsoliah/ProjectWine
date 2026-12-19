@@ -68,14 +68,14 @@
             <div class="barrel-cells">
               @for (c of layer.columns; track c) {
                 @let slot = slotAt(layer.row, c);
-                <button type="button" class="cell" role="gridcell" [class.free]="!slot"
+                <button type="button" class="cell" role="gridcell" [class.free]="!slot" [class.photo]="!slot && !!photoAt(layer.row, c)"
                   [attr.data-type]="slot?.wine?.type" [attr.aria-label]="cellLabel(layer.row, c)"
                   [class.source]="!!slot && moving()?.slot?.id === slot.id" (click)="onCell(layer.row, c)">
                   @if (slot) {
                     <span class="cell-name">{{ slot.wine.name }}</span>
                     @if (slot.wine.vintage !== null) { <span class="cell-year">{{ slot.wine.vintage }}</span> }
                   } @else {
-                    <span class="cell-free">frei</span>
+                    @if (photoAt(layer.row, c)) { <span class="cell-photo">Foto</span> } @else { <span class="cell-free">frei</span> }
                   }
                 </button>
               }
@@ -94,14 +94,14 @@
             <div class="rownum" aria-hidden="true">{{ row.row }}</div>
             @for (c of columns(); track c) {
               @let slot = slotAt(row.row, c);
-              <button type="button" class="cell" role="gridcell" [class.free]="!slot"
+              <button type="button" class="cell" role="gridcell" [class.free]="!slot" [class.photo]="!slot && !!photoAt(row.row, c)"
                 [attr.data-type]="slot?.wine?.type" [attr.aria-label]="cellLabel(row.row, c)"
                 [class.source]="!!slot && moving()?.slot?.id === slot.id" (click)="onCell(row.row, c)">
                 @if (slot) {
                   <span class="cell-name">{{ slot.wine.name }}</span>
                   @if (slot.wine.vintage !== null) { <span class="cell-year">{{ slot.wine.vintage }}</span> }
                 } @else {
-                  <span class="cell-free">frei</span>
+                  @if (photoAt(row.row, c)) { <span class="cell-photo">Foto</span> } @else { <span class="cell-free">frei</span> }
                 }
               </button>
             }
@@ -209,6 +209,16 @@
         </div>
       </div>
     } @else {
+      @if (photoAt(cell.row, cell.column); as photo) {
+        <div class="shelf-photo">
+          <img [appAuthImage]="photo.frontImageId" alt="Foto des Etiketts" />
+          <div class="stack">
+            <strong>Foto, noch nicht erfasst</strong>
+            <span class="muted">{{ photo.bottleCount }} {{ photo.bottleCount === 1 ? 'Flasche' : 'Flaschen' }} im Keller fotografiert.</span>
+            <a class="btn btn-small btn-primary" routerLink="/shelf-photos">Regalfoto öffnen</a>
+          </div>
+        </div>
+      }
       <div class="stack">
         <p class="muted">Dieses Fach ist frei. Welche Flasche soll hinein?</p>
         @if (unplacedWines().length === 0) {

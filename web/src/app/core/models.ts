@@ -49,6 +49,9 @@ export interface Wine {
   catalogWineId?: string | null;
   /** Only after submitting a label: whether it replaced the catalog label, with a message for the user. */
   submission?: LabelSubmission | null;
+  /** After accepting a draft made from a shelf photo: bottles placed into the photographed slots / not placed. */
+  shelfPlaced?: number | null;
+  shelfNotPlaced?: number | null;
 }
 
 export interface LabelSubmission {
@@ -393,6 +396,47 @@ export interface CaptureQuota {
 export interface CaptureCounts {
   ready: number;
   total: number;
+  /** Shelf photos on the server not turned into a wine yet. */
+  shelfPhotos?: number;
+}
+
+// ----- Shelf photos (quick capture in the cellar) -----
+
+export interface ShelfSlot {
+  row: number;
+  column: number;
+}
+
+export type ShelfPhotoState = 'Open' | 'Researching' | 'Ready' | 'Failed';
+
+export interface ShelfPhoto {
+  id: string;
+  clientId: string;
+  rackId: string | null;
+  rackName: string | null;
+  slots: ShelfSlot[];
+  bottleCount: number;
+  frontImageId: string;
+  backImageId: string | null;
+  barcode: string | null;
+  capturedAt: string;
+  state: ShelfPhotoState;
+  draftId: string | null;
+  name: string | null;
+  vintage: number | null;
+  error: string | null;
+}
+
+export interface StartShelfResearchResult {
+  started: ShelfPhoto[];
+  notStarted: number;
+  message: string | null;
+}
+
+export interface ShelfPlacementResult {
+  wine: Wine;
+  placed: number;
+  notPlaced: number;
 }
 
 export interface CaptureSummary {

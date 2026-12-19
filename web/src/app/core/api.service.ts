@@ -3,6 +3,10 @@ import { Injectable, inject } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
 import {
   AcceptCaptureRequest,
+  ShelfPhoto,
+  ShelfPlacementResult,
+  ShelfSlot,
+  StartShelfResearchResult,
   AddToCellarRequest,
   CatalogWine,
   WatchlistEntry,
@@ -541,5 +545,46 @@ export class ApiService {
 
   getFriendWine(userId: string, wineId: string): Promise<FriendWine> {
     return firstValueFrom(this.http.get<FriendWine>(`/api/friends/${encodeURIComponent(userId)}/wines/${wineId}`));
+  }
+
+  // ----- Shelf photos -----
+
+  listShelfPhotos(): Promise<ShelfPhoto[]> {
+    return firstValueFrom(this.http.get<ShelfPhoto[]>('/api/shelf-photos'));
+  }
+
+  /** Idempotent: the same clientId returns the existing entry. */
+  uploadShelfPhoto(upload: {
+    clientId: string;
+    rackId: string;
+    slots: ShelfSlot[];
+    bottleCount: number;
+    capturedAt: string;
+    barcode: string | null;
+    front: Blob;
+    back: Blob | null;
+  }): Promise<ShelfPhoto> {
+    const form = new FormData();
+    form.append('clientId', upload.clientId);
+    form.append('rackId', upload.rackId);
+    form.append('slots', JSON.stringify(upload.slots));
+    form.append('bottleCount', String(upload.bottleCount));
+    form.append('capturedAt', upload.capturedAt);
+    if (upload.barcode) form.append('barcode', upload.barcode);
+    form.append('front', upload.front, 'front.jpg');
+    if (upload.back) form.append('back', upload.back, 'back.jpg');
+    return firstValueFrom(this.http.post<ShelfPhoto>('/api/shelf-photos', form));
+  }
+
+  startShelfResearch(ids: string[]): Promise<StartShelfResearchResult> {
+    return firstValueFrom(this.http.post<StartShelfResearchResult>('/api/shelf-photos/research', { ids }));
+  }
+
+  assignShelfPhoto(id: string, catalogWineId: string): Promise<ShelfPlacementResult> {
+    return firstValueFrom(this.http.post<ShelfPlacementResult>(`/api/shelf-photos/${id}/assign`, { catalogWineId }));
+  }
+
+  discardShelfPhoto(id: string): Promise<void> {
+    return firstValueFrom(this.http.delete<void>(`/api/shelf-photos/${id}`));
   }
 }
