@@ -77,9 +77,12 @@ export const CAPSULE_BY_TYPE: Record<WineType, string> = {
 
 // ----- Label atlas -----
 
-export const ATLAS_SIZE = 2048;
-export const TILE_WIDTH = 128;
-export const TILE_HEIGHT = 171;
+/** 3072² keeps labels sharp from a few metres away (WebGL 2 guarantees textures of at least 4096²). */
+export const ATLAS_SIZE = 3072;
+export const TILE_WIDTH = 192;
+export const TILE_HEIGHT = 256;
+/** Border inside every tile filled with the label's edge colours, so mipmaps never mix neighbouring labels. */
+export const TILE_GUTTER = 8;
 const COLUMNS = Math.floor(ATLAS_SIZE / TILE_WIDTH);
 const ROWS = Math.floor(ATLAS_SIZE / TILE_HEIGHT);
 /** Tile 0 is the neutral label, the rest belongs to label images. */
@@ -117,9 +120,15 @@ export class LabelAtlas {
     };
   }
 
-  /** UV rectangle (u0, v0, du, dv) of a tile, inset by half a texel so neighbours do not bleed in. */
-  static uvRect(tile: number): [number, number, number, number] {
+  /** Pixel rectangle the label itself is drawn into: the tile without its gutter. */
+  static inner(tile: number): TileRect {
     const r = LabelAtlas.rect(tile);
+    return { x: r.x + TILE_GUTTER, y: r.y + TILE_GUTTER, width: r.width - 2 * TILE_GUTTER, height: r.height - 2 * TILE_GUTTER };
+  }
+
+  /** UV rectangle (u0, v0, du, dv) of a tile's label (inside the gutter, inset by half a texel). */
+  static uvRect(tile: number): [number, number, number, number] {
+    const r = LabelAtlas.inner(tile);
     const inset = 0.5;
     const u0 = (r.x + inset) / ATLAS_SIZE;
     const du = (r.width - 2 * inset) / ATLAS_SIZE;
@@ -140,6 +149,18 @@ export const PULL_DURATION_MS = 450;
 export function easeOutCubic(t: number): number {
   const c = Math.min(1, Math.max(0, t));
   return 1 - Math.pow(1 - c, 3);
+}
+
+/** Room a lying bottle keeps to the back of the rack (rack units), so its base never shows through the back. */
+export const BACK_CLEARANCE = 0.15;
+
+/**
+ * How far a lying bottle of `scale`, centred `center` in front of the middle of a frame `depth` deep, must move
+ * toward the front so its base stays `BACK_CLEARANCE` inside the back (0 when it already fits).
+ */
+export function backClearShift(scale: number, depth: number, center: number): number {
+  const base = center - (BOTTLE_LENGTH * scale) / 2;
+  return Math.max(0, -depth / 2 + BACK_CLEARANCE - base);
 }
 
 /** Smooth 0…1 ramp of `progress` between `from` and `to`. */

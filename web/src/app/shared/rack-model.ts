@@ -41,6 +41,7 @@ import { containsSlot, isBarrel, pulledX, rowWidth, slotCenter, slotSize } from 
 import { FrameMaterials, buildRackFrame, frameDepth } from './rack-frame';
 import {
   ATLAS_SIZE,
+  backClearShift,
   CAPSULE_BY_TYPE,
   CLEAR_GLASS,
   LabelAtlas,
@@ -183,7 +184,7 @@ export class RackKit {
   ) {
     this.atlasCanvas.width = this.atlasCanvas.height = ATLAS_SIZE;
     this.atlasTexture.colorSpace = SRGBColorSpace;
-    this.atlasTexture.anisotropy = 4;
+    this.atlasTexture.anisotropy = 16; // three.js caps it at what the GPU supports
     this.paintNeutralLabel();
     this.patchLabelShader();
   }
@@ -201,8 +202,9 @@ export class RackKit {
     g.fillStyle = '#efe6d2';
     g.fillRect(r.x, r.y, r.width, r.height);
     g.strokeStyle = '#b9a77f';
-    g.lineWidth = 3;
-    g.strokeRect(r.x + 8, r.y + 8, r.width - 16, r.height - 16);
+    const inner = LabelAtlas.inner(0);
+    g.lineWidth = 4;
+    g.strokeRect(inner.x + 10, inner.y + 10, inner.width - 20, inner.height - 20);
     // Every other tile starts out as the neutral label until its image has loaded.
     for (let tile = 1; tile < TILE_COUNT; tile++) {
       const t = LabelAtlas.rect(tile);
@@ -218,8 +220,12 @@ export class RackKit {
       image.src = url;
       await image.decode();
       if (this.disposed) return;
+      const g = this.atlasCanvas.getContext('2d')!;
+      // Stretched over the whole tile first (fills the gutter with the label's edge colours), then into its place.
       const r = LabelAtlas.rect(tile);
-      this.atlasCanvas.getContext('2d')!.drawImage(image, r.x, r.y, r.width, r.height);
+      g.drawImage(image, r.x, r.y, r.width, r.height);
+      const inner = LabelAtlas.inner(tile);
+      g.drawImage(image, inner.x, inner.y, inner.width, inner.height);
       this.atlasTexture.needsUpdate = true;
       this.onChange();
     } catch {
@@ -463,7 +469,7 @@ export class RackModel extends Group {
       const halfWidth = (BOTTLE_HIT_WIDTH * scale) / 2;
       const halfHeight = (BOTTLE_LENGTH * scale) / 2;
       const centerY = y + UPRIGHT_LIFT * scale;
-      const front = PULL_DISTANCE + this.frontShift;
+      const front = PULL_DISTANCE + this.frontShift + backClearShift(scale, frameDepth(rack), this.frontShift);
       box.min.set(x - halfWidth, centerY - halfHeight, front - halfWidth);
       box.max.set(x + halfWidth, centerY + halfHeight, front + halfWidth);
       if (!local.intersectBox(box, point)) continue;
@@ -491,7 +497,8 @@ export class RackModel extends Group {
     const stood = pose.pitch / PULL_PITCH;
     // Barrel bottles lie close together; once out and standing they move apart so they do not touch.
     const outX = x + (pulledX(rack, slot.row, slot.column) - x) * Math.min(1, progress * 1.5);
-    this.position0.set(outX, lyingY + (standingY - lyingY) * stood, pose.z + this.frontShift);
+    const back = backClearShift(scale, frameDepth(rack), this.frontShift);
+    this.position0.set(outX, lyingY + (standingY - lyingY) * stood, pose.z + this.frontShift + back);
     // First roll around the long axis (label from top to bottom), then stand up: Rx(-pitch) · Rz(roll).
     this.rollRotation.setFromAxisAngle(this.axisZ, pose.roll);
     this.rotation0.setFromAxisAngle(this.axisX, -pose.pitch).multiply(this.rollRotation);

@@ -792,13 +792,15 @@ export class CellarRoom3d {
     group.add(frameGroup);
 
     if (rack.slots.length > 0) {
+      // Front-flush and never longer than the rack is deep, so no base shows behind it.
+      const length = Math.min(BOTTLE_LENGTH, d - 0.015 - 0.02);
       const bottles = new InstancedMesh(this.bottleGeometry, this.glass, rack.slots.length);
       const color = new Color();
       rack.slots.forEach((slot, i) => {
         const center = slotCenter(rack, slot.row, slot.column);
         const x = center.x * CELL;
         const y = middle + center.y * CELL;
-        matrix.compose(position.set(x, y, d / 2 - BOTTLE_LENGTH / 2 - 0.015), IDENTITY, scale.set(1, 1, 1));
+        matrix.compose(position.set(x, y, d / 2 - length / 2 - 0.015), IDENTITY, scale.set(1, 1, length / BOTTLE_LENGTH));
         bottles.setMatrixAt(i, matrix);
         bottles.setColorAt(i, color.set(glassColor(slot.type, tint)));
       });

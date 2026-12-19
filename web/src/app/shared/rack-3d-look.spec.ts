@@ -1,3 +1,4 @@
+import { BOTTLE_LENGTH } from '../core/bottle';
 import { RackSlot, WineType } from '../core/models';
 import {
   focusKeyAction,
@@ -15,7 +16,11 @@ import {
   WINE_COLORS,
   glassColor,
   isClearGlass,
+  ATLAS_SIZE,
+  BACK_CLEARANCE,
+  backClearShift,
   LabelAtlas,
+  TILE_GUTTER,
   wineColor,
   PULL_DISTANCE,
   PULL_PITCH,
@@ -185,11 +190,38 @@ describe('LabelAtlas', () => {
     const seen = new Set<string>();
     for (let tile = 0; tile < TILE_COUNT; tile++) {
       const r = LabelAtlas.rect(tile);
-      expect(r.x + r.width).toBeLessThanOrEqual(2048);
-      expect(r.y + r.height).toBeLessThanOrEqual(2048);
+      expect(r.x + r.width).toBeLessThanOrEqual(ATLAS_SIZE);
+      expect(r.y + r.height).toBeLessThanOrEqual(ATLAS_SIZE);
       seen.add(`${r.x},${r.y}`);
     }
     expect(seen.size).toBe(TILE_COUNT);
+  });
+
+  it('keeps the label UVs inside its tile, clear of the gutter', () => {
+    for (const tile of [0, 1, TILE_COUNT - 1]) {
+      const r = LabelAtlas.rect(tile);
+      const [u0, v0, du, dv] = LabelAtlas.uvRect(tile);
+      expect(u0 * ATLAS_SIZE).toBeGreaterThanOrEqual(r.x + TILE_GUTTER);
+      expect((u0 + du) * ATLAS_SIZE).toBeLessThanOrEqual(r.x + r.width - TILE_GUTTER + 1e-6);
+      expect((1 - v0 - dv) * ATLAS_SIZE).toBeGreaterThanOrEqual(r.y + TILE_GUTTER - 1e-6);
+      expect((1 - v0) * ATLAS_SIZE).toBeLessThanOrEqual(r.y + r.height - TILE_GUTTER + 1e-6);
+    }
+  });
+});
+
+describe('backClearShift', () => {
+  it('leaves a bottle that fits where it is', () => {
+    expect(backClearShift(0.8, 3.2, 0)).toBe(0);
+  });
+
+  it('moves a large bottle forward until its base is inside the back', () => {
+    const shift = backClearShift(1.1, 3.2, 0);
+    expect(shift).toBeGreaterThan(0);
+    expect(shift - (BOTTLE_LENGTH * 1.1) / 2).toBeCloseTo(-3.2 / 2 + BACK_CLEARANCE);
+  });
+
+  it('measures from the back of the frame, wherever the bottle centre is', () => {
+    expect(backClearShift(1.1, 3.4, -0.1)).toBeCloseTo(backClearShift(1.1, 3.2, 0));
   });
 });
 
