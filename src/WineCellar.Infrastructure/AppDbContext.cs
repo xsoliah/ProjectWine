@@ -23,6 +23,7 @@ public class AppDbContext(DbContextOptions<AppDbContext> options)
     public DbSet<CaptureDraft> CaptureDrafts => Set<CaptureDraft>();
     public DbSet<CaptureUsage> CaptureUsages => Set<CaptureUsage>();
     public DbSet<Tasting> Tastings => Set<Tasting>();
+    public DbSet<WatchlistEntry> WatchlistEntries => Set<WatchlistEntry>();
     public DbSet<TastingGrape> TastingGrapes => Set<TastingGrape>();
     public DbSet<UserProfile> UserProfiles => Set<UserProfile>();
     public DbSet<Friendship> Friendships => Set<Friendship>();
@@ -244,6 +245,18 @@ public class AppDbContext(DbContextOptions<AppDbContext> options)
             e.HasOne<AppUser>().WithMany().HasForeignKey(x => x.OwnerId).OnDelete(DeleteBehavior.Cascade);
             e.HasMany(x => x.Grapes).WithOne().HasForeignKey(x => x.TastingId).OnDelete(DeleteBehavior.Cascade);
             e.Navigation(x => x.Grapes).AutoInclude();
+        });
+
+        builder.Entity<WatchlistEntry>(e =>
+        {
+            e.ToTable("watchlist_entries");
+            e.HasKey(x => x.Id);
+            e.Property(x => x.Id).ValueGeneratedNever();
+            e.Property(x => x.OwnerId).IsRequired().HasMaxLength(450);
+            e.Property(x => x.Note).HasMaxLength(WatchlistEntry.MaxNoteLength);
+            e.HasIndex(x => new { x.OwnerId, x.CatalogWineId }).IsUnique();
+            e.HasOne(x => x.Catalog).WithMany().HasForeignKey(x => x.CatalogWineId).OnDelete(DeleteBehavior.Cascade);
+            e.HasOne<AppUser>().WithMany().HasForeignKey(x => x.OwnerId).OnDelete(DeleteBehavior.Cascade);
         });
 
         builder.Entity<TastingGrape>(e =>

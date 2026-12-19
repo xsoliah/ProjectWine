@@ -380,7 +380,7 @@ export interface SetBottleShapeRequest {
 }
 
 export type CaptureStatus ='Pending' | 'Researching' | 'Ready' | 'Failed';
-export type CaptureTarget = 'Cellar' | 'Tasting';
+export type CaptureTarget = 'Cellar' | 'Tasting' | 'Watchlist';
 export type FieldSource = 'Label' | 'Web' | 'Estimate' | 'Derived';
 
 export interface CaptureQuota {
@@ -551,4 +551,20 @@ export interface TastingSuggestion {
   score: number;
   catalogWineId?: string | null;
   labelImageId?: string | null;
+}
+
+/** An entry on the watchlist ("Merkliste") with the catalog wine it names. */
+export interface WatchlistEntry {
+  id: string;
+  wine: CatalogWine;
+  note: string | null;
+  createdAt: string;
+}
+
+/** Either an existing catalog wine or new master data; fromCaptureId takes over a photo draft with target "Watchlist". */
+export interface AddToWatchlistRequest {
+  catalogWineId?: string | null;
+  wine?: SaveWineRequest | null;
+  note?: string | null;
+  fromCaptureId?: string | null;
 }

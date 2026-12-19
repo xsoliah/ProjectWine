@@ -1,4 +1,4 @@
-import { CaptureDetail, Field, GrapeEntry, Tasting, TastingLookup, TastingSuggestion, WineType } from './models';
+import { CaptureDetail, CatalogWine, Field, GrapeEntry, Tasting, TastingLookup, TastingSuggestion, WineType } from './models';
 
 /** Values of the tasting form as the form holds them. */
 export interface TastingInitial {
@@ -95,6 +95,19 @@ export function suggestionToInitial(s: TastingSuggestion): TastingInitial {
     type: s.type,
     grapes: s.grapes.map((g) => ({ name: g.name, percent: g.percent })),
     catalogWineId: s.catalogWineId ?? null,
+  };
+}
+
+/** Prefill from a wine of the shared catalog (linked, so the entry shows its label). */
+export function catalogToTastingInitial(c: CatalogWine): TastingInitial {
+  return {
+    producer: c.producer ?? '',
+    name: c.name,
+    vintage: c.vintage,
+    alcohol: '',
+    type: c.type,
+    grapes: c.grapes.map((g) => ({ name: g.name, percent: g.percent })),
+    catalogWineId: c.id,
   };
 }
 

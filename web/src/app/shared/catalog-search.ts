@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, inject, output, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, input, output, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ApiService } from '../core/api.service';
 import { CATALOG_SEARCH_DELAY, catalogActionLabel, catalogSubtitle, shouldSearchCatalog } from '../core/catalog';
@@ -24,10 +24,13 @@ import { TypeBadge } from './type-badge';
         <label for="catalog-q">Im Weinkatalog suchen</label>
         <input id="catalog-q" name="catalog-q" type="search" autocomplete="off"
           placeholder="Weingut, Wein oder Jahrgang" [ngModel]="text()" (ngModelChange)="type($event)" />
-        <p class="muted hint">Alle Weine, die schon jemand erfasst hat – ohne Foto übernehmen.</p>
+        <p class="muted hint">{{ mode() === 'pick' ? 'Alle Weine, die schon jemand erfasst hat.' : 'Alle Weine, die schon jemand erfasst hat – ohne Foto übernehmen.' }}</p>
       </div>
       @if (searched() && hits().length === 0) {
         <p class="muted" role="status">Kein Wein im Katalog gefunden.</p>
+        @if (mode() === 'pick') {
+          <button type="button" class="btn" (click)="notFound.emit(text().trim())">Trotzdem weiter mit „{{ text().trim() }}“</button>
+        }
       }
       @if (hits().length > 0) {
         <ul class="hits" aria-label="Katalogtreffer">
@@ -46,7 +49,7 @@ import { TypeBadge } from './type-badge';
                 </span>
                 <app-type-badge [type]="hit.type" />
               </button>
-              @if (chosen()?.id === hit.id) {
+              @if (mode() === 'take' && chosen()?.id === hit.id) {
                 <div class="row take">
                   <app-stepper [(value)]="bottles" label="Anzahl Flaschen" />
                   <button type="button" class="btn btn-primary" [disabled]="busy()" (click)="take(hit)">{{ action(hit) }}</button>
@@ -79,6 +82,12 @@ export class CatalogSearch {
 
   /** The cellar entry after taking a catalog wine (or adding bottles to the own entry). */
   readonly taken = output<{ wine: Wine; added: number }>();
+  /** 'take' adds a hit to the cellar right here; 'pick' only reports the chosen catalog wine. */
+  readonly mode = input<'take' | 'pick'>('take');
+  /** Pick mode: the chosen catalog wine. */
+  readonly picked = output<CatalogWine>();
+  /** Pick mode: nothing found, the user continues with the typed text. */
+  readonly notFound = output<string>();
 
   protected readonly text = signal('');
   protected readonly hits = signal<CatalogWine[]>([]);
@@ -109,6 +118,10 @@ export class CatalogSearch {
   }
 
   protected choose(hit: CatalogWine): void {
+    if (this.mode() === 'pick') {
+      this.picked.emit(hit);
+      return;
+    }
     this.chosen.set(this.chosen()?.id === hit.id ? null : hit);
     this.bottles.set(1);
   }

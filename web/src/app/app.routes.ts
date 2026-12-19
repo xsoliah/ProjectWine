@@ -44,6 +44,16 @@ export const routes: Routes = [
         loadComponent: () => import('./pages/origins/origins').then((m) => m.Origins),
       },
       {
+        path: 'add',
+        title: 'Hinzufügen – Weinkeller',
+        loadComponent: () => import('./pages/add-wine/add-wine').then((m) => m.AddWine),
+      },
+      {
+        path: 'watchlist',
+        title: 'Merkliste – Weinkeller',
+        loadComponent: () => import('./pages/watchlist/watchlist').then((m) => m.Watchlist),
+      },
+      {
         path: 'wines/new',
         title: 'Wein hinzufügen – Weinkeller',
         loadComponent: () => import('./pages/wine-new/wine-new').then((m) => m.WineNew),

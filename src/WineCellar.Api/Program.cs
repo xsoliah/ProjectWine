@@ -74,6 +74,7 @@ app.MapGroup("/api/auth").MapIdentityApi<AppUser>().WithTags("Auth");
 app.MapWineEndpoints();
 app.MapArchiveEndpoints();
 app.MapTastingEndpoints();
+app.MapWatchlistEndpoints();
 app.MapOriginEndpoints();
 app.MapGrapeEndpoints();
 app.MapCatalogEndpoints();

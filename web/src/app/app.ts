@@ -43,7 +43,7 @@ export class App {
     inject(DestroyRef).onDestroy(() => clearInterval(timer));
   }
 
-  protected section(): 'overview' | 'cellar' | 'racks' | 'cellar-room' | 'food' | 'drafts' | 'archive' | 'tastings' | 'feed' | 'friends' | 'settings' {
+  protected section(): 'overview' | 'cellar' | 'racks' | 'cellar-room' | 'food' | 'drafts' | 'archive' | 'watchlist' | 'tastings' | 'feed' | 'friends' | 'settings' {
     const url = this.url();
     if (url.startsWith('/feed')) return 'feed';
     if (url.startsWith('/friends') || url.startsWith('/users')) return 'friends';
@@ -52,6 +52,7 @@ export class App {
     if (url.startsWith('/cellar-room')) return 'cellar-room';
     if (url.startsWith('/racks')) return 'racks';
     if (url.startsWith('/archive')) return 'archive';
+    if (url.startsWith('/watchlist')) return 'watchlist';
     if (url.startsWith('/tastings')) return 'tastings';
     if (url.startsWith('/settings') || url.startsWith('/origins') || url.startsWith('/grapes')) return 'settings';
     if (url.startsWith('/cellar') || url.startsWith('/wines')) return 'cellar';
@@ -61,10 +62,10 @@ export class App {
   /** Active tab of the five-tab bar on phones (several pages share one tab). */
   protected mobileTab(): 'cellar' | 'tastings' | 'add' | 'feed' | 'more' {
     const url = this.url();
-    if (url.startsWith('/wines/new')) return 'add';
+    if (url.startsWith('/add') || url.startsWith('/wines/new')) return 'add';
     if (url.startsWith('/tastings') || url.startsWith('/food')) return 'tastings';
     if (['/feed', '/friends', '/users'].some((p) => url.startsWith(p))) return 'feed';
-    if (['/more', '/archive', '/settings', '/origins', '/grapes'].some((p) => url.startsWith(p))) return 'more';
+    if (['/more', '/archive', '/watchlist', '/settings', '/origins', '/grapes'].some((p) => url.startsWith(p))) return 'more';
     return 'cellar';
   }
 }

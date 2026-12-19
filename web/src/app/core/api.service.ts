@@ -5,6 +5,8 @@ import {
   AcceptCaptureRequest,
   AddToCellarRequest,
   CatalogWine,
+  WatchlistEntry,
+  AddToWatchlistRequest,
   ArchiveEntry,
   BarcodeLookupResult,
   BottleForm,
@@ -73,6 +75,27 @@ export class ApiService {
     if (query.text) params = params.set('q', query.text);
     if (query.barcode) params = params.set('barcode', query.barcode);
     return firstValueFrom(this.http.get<CatalogWine[]>('/api/catalog/search', { params }));
+  }
+
+  getCatalogWine(id: string): Promise<CatalogWine> {
+    return firstValueFrom(this.http.get<CatalogWine>(`/api/catalog/${id}`));
+  }
+
+  listWatchlist(): Promise<WatchlistEntry[]> {
+    return firstValueFrom(this.http.get<WatchlistEntry[]>('/api/watchlist'));
+  }
+
+  /** 409 when the wine is already on the watchlist. */
+  addToWatchlist(request: AddToWatchlistRequest): Promise<WatchlistEntry> {
+    return firstValueFrom(this.http.post<WatchlistEntry>('/api/watchlist', request));
+  }
+
+  updateWatchlistNote(id: string, note: string | null): Promise<WatchlistEntry> {
+    return firstValueFrom(this.http.patch<WatchlistEntry>(`/api/watchlist/${id}`, { note }));
+  }
+
+  removeFromWatchlist(id: string): Promise<void> {
+    return firstValueFrom(this.http.delete<void>(`/api/watchlist/${id}`));
   }
 
   addCatalogWineToCellar(catalogWineId: string, request: AddToCellarRequest): Promise<Wine> {

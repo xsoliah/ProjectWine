@@ -34,6 +34,7 @@ public sealed class TestWorld : IDisposable
     public FakeLabelRater LabelRater { get; } = new();
     public ArchiveService Archive { get; }
     public TastingService Tastings { get; }
+    public WatchlistService Watchlist { get; }
     public IReadOnlyList<TastingSuggestionDto> LastSuggestions { get; set; } = [];
     public TastingLookupDto? LastAiLookup { get; set; }
     public OriginService Origins { get; }
@@ -124,6 +125,7 @@ public sealed class TestWorld : IDisposable
         DrinkingCurves = new DrinkingCurveService(Db, User, Agent, Captures, TimeProvider.System);
         Processor = new CaptureProcessor(Db, Agent, Extractor, Bottles, captureOptions, TimeProvider.System);
         Tastings = new TastingService(Db, User, Images, Captures, Agent, TimeProvider.System, Feeds);
+        Watchlist = new WatchlistService(Db, User, Images, Wines, Catalog, TimeProvider.System);
         Profiles = new ProfileService(Db, User, TimeProvider.System);
         Friends = new FriendService(Db, User, TimeProvider.System);
         Access = new FriendAccess(Db, User);

@@ -60,7 +60,7 @@ public class CaptureService(
             FrontImageId = frontImage.Id,
             BackImageId = backImage?.Id,
             Target = target,
-            BottleCount = target == CaptureTarget.Tasting ? 1 : bottleCount,
+            BottleCount = target == CaptureTarget.Cellar ? bottleCount : 1,
             UserNote = cleanNote,
             Barcode = cleanBarcode,
             CreatedAt = time.GetUtcNow().UtcDateTime
@@ -224,6 +224,8 @@ public class CaptureService(
             throw new ConflictException("Nur fertig recherchierte Entwürfe können übernommen werden.");
         if (draft.Target == CaptureTarget.Tasting)
             throw new ConflictException("Dieser Entwurf ist für eine Verkostung bestimmt und wird über das Verkostungsbuch übernommen.");
+        if (draft.Target == CaptureTarget.Watchlist)
+            throw new ConflictException("Dieser Entwurf ist für die Merkliste bestimmt und wird über die Merkliste übernommen.");
         if ((request.WineId is null) == (request.AddToWineId is null))
             throw new DomainException("Bitte entweder den neuen Wein oder den Wein angeben, zu dem Flaschen hinzukommen.");
 

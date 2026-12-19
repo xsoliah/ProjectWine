@@ -39,6 +39,10 @@
       <app-icon name="archive" />
       <span>Archiv</span>
     </a>
+    <a class="desktop-only" routerLink="/watchlist" [attr.aria-current]="section() === 'watchlist' ? 'page' : null">
+      <app-icon name="list" />
+      <span>Merkliste</span>
+    </a>
     <a class="desktop-only" routerLink="/tastings" [attr.aria-current]="section() === 'tastings' ? 'page' : null">
       <app-icon name="glass" />
       <span>Verkostungen</span>
@@ -69,7 +73,7 @@
       <app-icon name="glass" />
       <span>Proben</span>
     </a>
-    <a class="mobile-only add-tab" routerLink="/wines/new" aria-label="Wein hinzufügen" [attr.aria-current]="mobileTab() === 'add' ? 'page' : null">
+    <a class="mobile-only add-tab" routerLink="/add" aria-label="Wein hinzufügen" [attr.aria-current]="mobileTab() === 'add' ? 'page' : null">
       <span class="add-circle"><app-icon name="plus" /></span>
       <span aria-hidden="true">Hinzufügen</span>
     </a>

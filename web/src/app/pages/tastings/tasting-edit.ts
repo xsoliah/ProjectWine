@@ -14,6 +14,7 @@ import {
   TastingInitial,
   captureOrigins,
   captureToTastingInitial,
+  catalogToTastingInitial,
   fromLocalInput,
   grapeText,
   lookupToSuggestion,
@@ -200,6 +201,8 @@ export class TastingEdit {
   readonly id = input<string>();
   /** Query parameter `?draft=`: a finished photo draft with the target "tasting". */
   readonly draft = input<string>();
+  /** Query parameter `?catalogWine=`: prefill with this catalog wine (from the add flow or the watchlist). */
+  readonly catalogWine = input<string>();
 
   private readonly api = inject(ApiService);
   private readonly router = inject(Router);
@@ -254,7 +257,8 @@ export class TastingEdit {
     effect(() => {
       const id = this.id();
       const draft = this.draft();
-      untracked(() => void this.load(id, draft));
+      const catalogWine = this.catalogWine();
+      untracked(() => void this.load(id, draft, catalogWine));
     });
   }
 
@@ -432,11 +436,11 @@ export class TastingEdit {
     this.catalogWineId.set(initial.catalogWineId ?? null);
   }
 
-  private async load(id: string | undefined, draft: string | undefined): Promise<void> {
+  private async load(id: string | undefined, draft: string | undefined, catalogWine?: string): Promise<void> {
     this.loading.set(true);
     this.loadError.set(null);
     this.editing.set(!!id);
-    this.showFields.set(!!id || !!draft);
+    this.showFields.set(!!id || !!draft || !!catalogWine);
     this.detail.set(null);
     this.origins.set(null);
     try {
@@ -456,6 +460,8 @@ export class TastingEdit {
         this.detail.set(d);
         this.origins.set(captureOrigins(d));
         this.apply(captureToTastingInitial(d));
+      } else if (catalogWine) {
+        this.apply(catalogToTastingInitial(await this.api.getCatalogWine(catalogWine)));
       }
     } catch (error) {
       this.loadError.set(errorMessage(error));
