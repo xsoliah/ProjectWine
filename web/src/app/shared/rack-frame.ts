@@ -118,8 +118,9 @@ function openFrame(rack: RackShape, mat: FrameMaterials): RackFrame {
   }
   for (let i = 0; i <= h; i++) {
     const y = h / 2 - i;
-    // Front and back rail carry the bottle (neck rests on the front one, the base on the back one).
-    for (const z of [d / 2 - 0.35, -d / 2 + 0.35]) items.push([0, y, z, w + post, rail, rail * 1.4]);
+    // Front and back rail carry the bottle (neck rests on the front one, the base on the back one): the back rail
+    // sits at the very back, under the base, so no base hangs out behind it.
+    for (const z of [d / 2 - 0.35, -d / 2 + 0.2]) items.push([0, y, z, w + post, rail, rail * 1.4]);
   }
   // Side braces along the depth at the bottom and the top.
   for (const x of postXs) for (const y of [-h / 2, h / 2]) items.push([x, y, 0, post * 0.8, rail, d]);
