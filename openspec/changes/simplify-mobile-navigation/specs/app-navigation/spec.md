@@ -1,11 +1,11 @@
 ## ADDED Requirements
 
 ### Requirement: Mobile Navigation zeigt höchstens fünf Einträge
-Das System SHALL auf dem Handy (Breite unter 960 px) in der unteren Navigationsleiste genau fünf Einträge anzeigen, in dieser Reihenfolge: „Übersicht“, „Keller“, „Proben“, „Feed“, „Mehr“. Die Einträge MUST ohne horizontales Scrollen nebeneinander stehen und jeweils mindestens 2,75 rem hoch antippbar sein. Die Leiste MUST nie mehr als fünf Einträge enthalten, auch wenn Entwürfe vorhanden sind.
+Das System SHALL auf dem Handy (Breite unter 960 px) in der unteren Navigationsleiste genau fünf Einträge anzeigen, in dieser Reihenfolge: „Keller“, „Proben“, „Hinzufügen“, „Feed“, „Mehr“. „Hinzufügen“ MUST als hervorgehobener runder Knopf in der Mitte erscheinen. Die Einträge MUST ohne horizontales Scrollen nebeneinander stehen und jeweils mindestens 2,75 rem hoch antippbar sein. Die Leiste MUST nie mehr als fünf Einträge enthalten, auch wenn Entwürfe vorhanden sind.
 
 #### Scenario: Fünf Einträge auf einem schmalen Handy
 - **WHEN** ein angemeldeter Benutzer die Anwendung auf einem Handy mit 375 px Breite öffnet
-- **THEN** zeigt die untere Leiste genau die Einträge „Übersicht“, „Keller“, „Proben“, „Feed“ und „Mehr“
+- **THEN** zeigt die untere Leiste genau die Einträge „Keller“, „Proben“, „Hinzufügen“, „Feed“ und „Mehr“
 - **AND** es gibt kein horizontales Scrollen
 - **AND** jeder Eintrag ist mindestens 2,75 rem hoch antippbar
 
@@ -20,13 +20,38 @@ Das System SHALL auf dem Handy auf jeder Seite, die sich einen Tab mit anderen S
 - **WHEN** ein angemeldeter Benutzer die Seite „Regale“ bei 1440 px Breite öffnet
 - **THEN** wird kein Umschalter angezeigt
 
-### Requirement: Keller, Regale und Kellerraum teilen sich einen mobilen Tab
-Das System SHALL auf dem Handy die Seiten „Keller“, Wein-Detail, Wein anlegen und bearbeiten, „Regale“, „Regal-Detail“ und „Kellerraum“ dem Tab „Keller“ zuordnen. Auf den Seiten „Keller“, „Regale“ und „Kellerraum“ MUST oben der Umschalter „Keller | Regale | Kellerraum“ stehen. Der Knopf „Kellerraum“ im Kopf der Seite „Regale“ MUST auf dem Handy entfallen, da der Umschalter ihn ersetzt.
+### Requirement: Übersicht, Weine, Regale, Kellerraum und Entwürfe teilen sich den mobilen Tab „Keller“
+Das System SHALL auf dem Handy die Seiten „Übersicht“, „Keller“ (Weinliste), Wein-Detail, Wein bearbeiten, „Regale“, „Regal-Detail“, „Kellerraum“, „Entwürfe“ und „Entwurf prüfen“ dem Tab „Keller“ zuordnen. Der Tab „Keller“ MUST die Übersicht öffnen. Auf den Seiten „Übersicht“, „Keller“, „Regale“ und „Kellerraum“ MUST oben der Umschalter „Übersicht | Weine | Regale | Raum“ stehen. Der Knopf „Kellerraum“ im Kopf der Seite „Regale“ MUST auf dem Handy entfallen, da der Umschalter ihn ersetzt.
 
-#### Scenario: Wechsel vom Keller zu den Regalen
-- **WHEN** ein angemeldeter Benutzer auf dem Handy die Seite „Keller“ geöffnet hat und im Umschalter „Regale“ antippt
+#### Scenario: Keller-Tab öffnet die Übersicht
+- **WHEN** ein angemeldeter Benutzer auf dem Handy den Tab „Keller“ antippt
+- **THEN** wird die Übersicht geöffnet
+- **AND** der Umschalter markiert „Übersicht“
+
+#### Scenario: Wechsel von der Übersicht zu den Regalen
+- **WHEN** ein angemeldeter Benutzer auf dem Handy die Übersicht geöffnet hat und im Umschalter „Regale“ antippt
 - **THEN** wird die Seite „Regale“ geöffnet
 - **AND** der Tab „Keller“ bleibt als aktueller Eintrag markiert
+
+### Requirement: Entwürfe sind auf dem Handy über die Übersicht erreichbar
+Das System SHALL auf dem Handy auf der Übersicht eine Karte „Entwürfe“ anzeigen, solange es Entwürfe gibt. Die Karte MUST die Anzahl der Entwürfe und, wenn vorhanden, die Anzahl fertiger Entwürfe nennen und die Seite „Entwürfe“ öffnen. Der Tab „Keller“ MUST ein Abzeichen mit der Anzahl fertiger Entwürfe tragen, solange es welche gibt. Auf dem Desktop MUST die Karte nicht erscheinen.
+
+#### Scenario: Fertige Entwürfe sichtbar machen
+- **WHEN** ein angemeldeter Benutzer auf dem Handy zwei fertige Entwürfe hat
+- **THEN** trägt der Tab „Keller“ ein Abzeichen „2“
+- **AND** die Übersicht zeigt die Karte „Entwürfe“ mit „2 fertig“
+
+#### Scenario: Keine Entwürfe
+- **WHEN** ein angemeldeter Benutzer auf dem Handy keine Entwürfe hat
+- **THEN** zeigt die Übersicht keine Karte „Entwürfe“ und der Tab „Keller“ kein Abzeichen
+
+### Requirement: Tab „Hinzufügen“ öffnet das Erfassen eines Weins
+Das System SHALL auf dem Handy mit dem Tab „Hinzufügen“ die Seite „Wein hinzufügen“ öffnen und den Tab auf dieser Seite als aktuell markieren.
+
+#### Scenario: Wein hinzufügen
+- **WHEN** ein angemeldeter Benutzer auf dem Handy den Tab „Hinzufügen“ antippt
+- **THEN** wird die Seite „Wein hinzufügen“ geöffnet
+- **AND** der Tab „Hinzufügen“ ist als aktueller Eintrag markiert
 
 ### Requirement: Verkostungen und Wein zum Essen teilen sich einen mobilen Tab
 Das System SHALL auf dem Handy die Seiten „Verkostungen“ (inklusive Erfassen, Erfassen per Foto und Bearbeiten) und „Wein zum Essen“ dem Tab „Proben“ zuordnen. Auf den Seiten „Verkostungen“ und „Wein zum Essen“ MUST oben der Umschalter „Verkostungen | Essen“ stehen.
@@ -45,19 +70,11 @@ Das System SHALL auf dem Handy die Seiten „Feed“, „Freunde“ und Profil e
 - **AND** der Tab „Feed“ bleibt als aktueller Eintrag markiert
 
 ### Requirement: Mehr-Seite sammelt die übrigen Bereiche
-Das System SHALL eine Seite „Mehr“ bereitstellen, die die Bereiche in Gruppen mit kurzer Beschreibung anbietet: „Keller“ mit „Entwürfe“ und „Archiv“, „App“ mit „Einstellungen“. Jeder Eintrag MUST die zugehörige Seite öffnen. Der Eintrag „Entwürfe“ MUST die Anzahl fertiger Entwürfe anzeigen, wenn es welche gibt.
+Das System SHALL eine Seite „Mehr“ bereitstellen, die die Bereiche in Gruppen mit kurzer Beschreibung anbietet: „Keller“ mit „Archiv“, „App“ mit „Einstellungen“. Jeder Eintrag MUST die zugehörige Seite öffnen. Der Tab „Mehr“ SHALL auf der Mehr-Seite und auf den Seiten Archiv, Einstellungen, Länder & Regionen und Rebsorten als aktuell markiert sein.
 
 #### Scenario: Mehr öffnen
 - **WHEN** ein angemeldeter Benutzer auf dem Handy den Tab „Mehr“ antippt
-- **THEN** zeigt die Seite die Einträge „Entwürfe“, „Archiv“ und „Einstellungen“
-
-### Requirement: Tab „Mehr“ markiert zugeordnete Seiten und zeigt fertige Entwürfe
-Das System SHALL auf dem Handy den Tab „Mehr“ auf der Mehr-Seite und auf den Seiten Entwürfe, Entwurf prüfen, Archiv, Einstellungen, Länder & Regionen und Rebsorten als aktuell markieren. Solange es fertige Entwürfe gibt, MUST der Tab ein Abzeichen mit deren Anzahl tragen.
-
-#### Scenario: Fertige Entwürfe sichtbar machen
-- **WHEN** ein angemeldeter Benutzer auf dem Handy zwei fertige Entwürfe hat
-- **THEN** trägt der Tab „Mehr“ ein Abzeichen „2“
-- **AND** der Listeneintrag „Entwürfe“ auf der Mehr-Seite zeigt ebenfalls „2“
+- **THEN** zeigt die Seite die Einträge „Archiv“ und „Einstellungen“
 
 #### Scenario: Bereich über Mehr erreichen
 - **WHEN** ein angemeldeter Benutzer in „Mehr“ den Eintrag „Archiv“ antippt
@@ -76,11 +93,11 @@ Das System SHALL auf Bildschirmen ab 960 px die Seitenleiste mit allen bisherige
 
 ### Requirement: Kellerraum ist in der mobilen Navigation immer sichtbar
 **Reason**: Die mobile Leiste hat nur noch fünf Einträge; der Kellerraum ist über den Tab „Keller“ und dessen Umschalter erreichbar.
-**Migration**: Siehe „Keller, Regale und Kellerraum teilen sich einen mobilen Tab“.
+**Migration**: Siehe „Übersicht, Weine, Regale, Kellerraum und Entwürfe teilen sich den mobilen Tab „Keller““.
 
 ### Requirement: Entwürfe-Eintrag bleibt nur bei vorhandenen Entwürfen sichtbar
-**Reason**: Entwürfe stehen nicht mehr in der Leiste, sondern immer unter „Mehr“ (mit Abzeichen für fertige Entwürfe).
-**Migration**: Siehe „Mehr-Seite sammelt die übrigen Bereiche“.
+**Reason**: Entwürfe stehen nicht mehr in der Leiste, sondern als Karte auf der Übersicht im Tab „Keller“ (mit Abzeichen für fertige Entwürfe).
+**Migration**: Siehe „Entwürfe sind auf dem Handy über die Übersicht erreichbar“.
 
 ### Requirement: Navigation bleibt auf dem Handy in einer Leiste bedienbar
 **Reason**: Ersetzt durch die Vorgabe von höchstens fünf Einträgen.
