@@ -116,7 +116,6 @@ export class More {
     {
       title: 'Keller',
       entries: [
-        { label: 'Entwürfe', hint: 'Erfasste Flaschen prüfen und einlagern', route: '/drafts', icon: 'inbox' },
         { label: 'Archiv', hint: 'Getrunkene und entfernte Flaschen', route: '/archive', icon: 'archive' },
       ],
     },

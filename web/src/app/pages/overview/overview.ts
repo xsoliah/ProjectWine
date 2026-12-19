@@ -6,6 +6,8 @@ import { formatPrice } from '../../core/format';
 import { OriginRef, Statistics, StatisticsGrouping } from '../../core/models';
 import { DonutChart, DonutSlice } from '../../shared/donut-chart';
 import { Icon } from '../../shared/icon';
+import { CaptureCountsService } from '../../core/capture-counts.service';
+import { CELLAR_SWITCH, SectionSwitch } from '../../shared/section-switch';
 import { CellarBreakdown } from './cellar-breakdown';
 import { toLegend } from './overview.logic';
 
@@ -30,12 +32,14 @@ function storedGrouping(): StatisticsGrouping {
 
 @Component({
   selector: 'app-overview',
-  imports: [RouterLink, DonutChart, Icon, CellarBreakdown],
+  imports: [SectionSwitch, RouterLink, DonutChart, Icon, CellarBreakdown],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './overview.html',
   styleUrl: './overview.css',
 })
 export class Overview {
+  protected readonly sectionSwitch = CELLAR_SWITCH;
+  protected readonly captureCounts = inject(CaptureCountsService);
   private readonly api = inject(ApiService);
 
   protected readonly groupings = GROUPINGS;

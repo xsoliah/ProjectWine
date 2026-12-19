@@ -59,12 +59,12 @@ export class App {
   }
 
   /** Active tab of the five-tab bar on phones (several pages share one tab). */
-  protected mobileTab(): 'overview' | 'cellar' | 'tastings' | 'feed' | 'more' {
+  protected mobileTab(): 'cellar' | 'tastings' | 'add' | 'feed' | 'more' {
     const url = this.url();
-    if (['/cellar', '/wines', '/racks'].some((p) => url.startsWith(p))) return 'cellar';
+    if (url.startsWith('/wines/new')) return 'add';
     if (url.startsWith('/tastings') || url.startsWith('/food')) return 'tastings';
     if (['/feed', '/friends', '/users'].some((p) => url.startsWith(p))) return 'feed';
-    if (['/more', '/drafts', '/archive', '/settings', '/origins', '/grapes'].some((p) => url.startsWith(p))) return 'more';
-    return 'overview';
+    if (['/more', '/archive', '/settings', '/origins', '/grapes'].some((p) => url.startsWith(p))) return 'more';
+    return 'cellar';
   }
 }

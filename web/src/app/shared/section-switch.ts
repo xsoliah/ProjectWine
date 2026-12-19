@@ -62,9 +62,10 @@ export class SectionSwitch {
 }
 
 export const CELLAR_SWITCH = [
-  { label: 'Keller', route: '/cellar' },
+  { label: 'Übersicht', route: '/' },
+  { label: 'Weine', route: '/cellar' },
   { label: 'Regale', route: '/racks' },
-  { label: 'Kellerraum', route: '/cellar-room' },
+  { label: 'Raum', route: '/cellar-room' },
 ] as const satisfies readonly SectionSwitchItem[];
 
 export const TASTINGS_SWITCH = [

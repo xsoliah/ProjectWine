@@ -4,15 +4,15 @@
       <app-icon name="bottle" />
       <span>Weinkeller</span>
     </a>
-    <a routerLink="/" [attr.aria-current]="mobileTab() === 'overview' ? 'page' : null">
+    <a class="desktop-only" routerLink="/" [attr.aria-current]="section() === 'overview' ? 'page' : null">
       <app-icon name="chart" />
       <span>Übersicht</span>
     </a>
-    <a routerLink="/cellar" [attr.aria-current]="mobileTab() === 'cellar' ? 'page' : null">
+    <a class="desktop-only" routerLink="/cellar" [attr.aria-current]="section() === 'cellar' ? 'page' : null">
       <app-icon name="bottle" />
       <span>Keller</span>
     </a>
-    <!-- Phones: five tabs (Übersicht, Keller, Proben, Feed, Mehr). The sidebar keeps every entry. -->
+    <!-- Phones: five tabs (Keller, Proben, Hinzufügen, Feed, Mehr). The sidebar keeps every entry. -->
     <a class="desktop-only" routerLink="/racks" [attr.aria-current]="section() === 'racks' ? 'page' : null">
       <app-icon name="rack" />
       <span>Regale</span>
@@ -55,22 +55,30 @@
       <app-icon name="gear" />
       <span>Einstellungen</span>
     </a>
+    <a class="mobile-only" routerLink="/" [attr.aria-current]="mobileTab() === 'cellar' ? 'page' : null"
+      [attr.aria-label]="captureCounts.counts().ready > 0 ? 'Keller, ' + captureCounts.counts().ready + ' Entwürfe fertig' : null">
+      <span class="icon-wrap">
+        <app-icon name="bottle" />
+        @if (captureCounts.counts().ready > 0) {
+          <span class="badge" aria-hidden="true">{{ captureCounts.counts().ready }}</span>
+        }
+      </span>
+      <span>Keller</span>
+    </a>
     <a class="mobile-only" routerLink="/tastings" [attr.aria-current]="mobileTab() === 'tastings' ? 'page' : null">
       <app-icon name="glass" />
       <span>Proben</span>
+    </a>
+    <a class="mobile-only add-tab" routerLink="/wines/new" aria-label="Wein hinzufügen" [attr.aria-current]="mobileTab() === 'add' ? 'page' : null">
+      <span class="add-circle"><app-icon name="plus" /></span>
+      <span aria-hidden="true">Hinzufügen</span>
     </a>
     <a class="mobile-only" routerLink="/feed" [attr.aria-current]="mobileTab() === 'feed' ? 'page' : null">
       <app-icon name="people" />
       <span>Feed</span>
     </a>
-    <a class="mobile-only" routerLink="/more" [attr.aria-current]="mobileTab() === 'more' ? 'page' : null"
-      [attr.aria-label]="captureCounts.counts().ready > 0 ? 'Mehr, ' + captureCounts.counts().ready + ' Entwürfe fertig' : null">
-      <span class="icon-wrap">
-        <app-icon name="list" />
-        @if (captureCounts.counts().ready > 0) {
-          <span class="badge" aria-hidden="true">{{ captureCounts.counts().ready }}</span>
-        }
-      </span>
+    <a class="mobile-only" routerLink="/more" [attr.aria-current]="mobileTab() === 'more' ? 'page' : null">
+      <app-icon name="list" />
       <span>Mehr</span>
     </a>
   </nav>
