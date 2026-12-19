@@ -101,3 +101,10 @@ fieldset.field {
   font-size: 0.75rem;
   text-align: center;
 }
+
+/* Phones reach the cellar room through the switch above the heading. */
+@media (max-width: 959px) {
+  .desktop-link {
+    display: none;
+  }
+}

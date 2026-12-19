@@ -47,7 +47,7 @@ const RACK_VIEWS: readonly ListView[] = ['tiles', 'table'];
       <app-section-switch label="Regale" [items]="sectionSwitch" current="/racks" />
       <div class="page-head">
         <h1>Regale</h1>
-        <a class="btn" routerLink="/cellar-room"><app-icon name="cube" /> Kellerraum</a>
+        <a class="btn desktop-link" routerLink="/cellar-room"><app-icon name="cube" /> Kellerraum</a>
         <button type="button" class="btn btn-primary" (click)="startCreate()"><app-icon name="plus" /> Regal anlegen</button>
       </div>
 

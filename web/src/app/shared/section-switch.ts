@@ -12,23 +12,39 @@ export interface SectionSwitchItem {
   imports: [RouterLink],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <div class="segmented" role="group" [attr.aria-label]="label()">
+    <nav class="segmented" [attr.aria-label]="label()">
       @for (item of items(); track item.route) {
-        <a class="chip" [routerLink]="item.route" [attr.aria-current]="item.route === current() ? 'page' : null"
-          [attr.aria-pressed]="item.route === current()">{{ item.label }}</a>
+        <a class="segment" [routerLink]="item.route" [attr.aria-current]="item.route === current() ? 'page' : null">{{ item.label }}</a>
       }
-    </div>
+    </nav>
   `,
   styles: `
     :host {
       display: block;
     }
     .segmented {
-      display: inline-flex;
-      gap: var(--space-2);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      padding: 3px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-m);
+      background: var(--surface-2);
     }
-    .chip {
+    .segment {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 2.75rem;
+      border-radius: calc(var(--radius-m) - 3px);
+      color: var(--ink-soft);
+      font-weight: 600;
       text-decoration: none;
+      transition: background-color 0.15s, color 0.15s;
+    }
+    .segment[aria-current='page'] {
+      background: var(--burgundy);
+      color: var(--on-burgundy);
+      box-shadow: 0 1px 3px rgb(0 0 0 / 0.25);
     }
     @media (min-width: 960px) {
       :host {
