@@ -41,4 +41,4 @@
 ## 6. Verifikation
 
 - [x] 6.1 `dotnet test` und `npm test` grün
-- [ ] 6.2 Im Browser mit DevTools-Offline: Aufnahmen offline machen, Reload, online gehen, Upload und Nachbearbeitung prüfen
+- [x] 6.2 Im Browser mit DevTools-Offline: Aufnahmen offline machen, Reload, online gehen, Upload und Nachbearbeitung prüfen

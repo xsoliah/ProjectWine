@@ -109,8 +109,9 @@ export class ShelfSyncService {
         for (const entry of next) {
           attempted.add(entry.clientId);
           try {
-            await this.api.uploadShelfPhoto(entry);
+            const saved = await this.api.uploadShelfPhoto(entry);
             await this.store.deletePending(entry.clientId); // only after the server confirmed it
+            await this.remember(saved);
             this.online.set(true);
           } catch (error) {
             const updated = { ...entry, attempts: entry.attempts + 1, lastError: uploadError(error) };
@@ -130,6 +131,17 @@ export class ShelfSyncService {
       void this.counts?.refresh();
     }
     if (failed) this.retryTimer = setTimeout(() => void this.sync(), retryDelayMs(failed.attempts));
+  }
+
+  /** Shelf photos uploaded since the rack data was loaded (their slots still count as photographed). */
+  readonly uploaded = signal<ShelfPhoto[]>([]);
+
+  private async remember(photo: ShelfPhoto | null | undefined): Promise<void> {
+    if (!photo?.id) return;
+    this.uploaded.update((list) => [...list.filter((p) => p.id !== photo.id), photo]);
+    const cache = await this.store.getCache().catch(() => null);
+    if (cache && !cache.photos.some((p) => p.id === photo.id))
+      await this.store.putCache({ ...cache, photos: [...cache.photos, photo] }).catch(() => undefined);
   }
 
   // ----- rack cache for the offline slot choice -----

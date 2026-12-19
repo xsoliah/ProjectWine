@@ -166,11 +166,11 @@ export class ShelfPhotos {
   constructor() {
     void this.load();
     // When an upload finished, the entry moves from the device to the server list.
-    let before = this.sync.pendingCount();
+    let seen = this.sync.uploaded().length;
     effect(() => {
-      const now = this.sync.pendingCount();
-      if (now < before) void this.load();
-      before = now;
+      const now = this.sync.uploaded().length;
+      if (now !== seen) void this.load();
+      seen = now;
     });
     inject(DestroyRef).onDestroy(() => {
       this.stopTimer();

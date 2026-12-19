@@ -163,7 +163,7 @@ export class ShelfCapture {
   protected readonly racks = computed(() => this.cache()?.racks ?? []);
   protected readonly occupancy = computed(() => {
     const rack = this.rack();
-    return rack ? occupancyOf(rack, this.cache()?.photos ?? [], this.sync.pending()) : null;
+    return rack ? occupancyOf(rack, [...(this.cache()?.photos ?? []), ...this.sync.uploaded()], this.sync.pending()) : null;
   });
   protected readonly rows = computed(() => Array.from({ length: this.rack()?.height ?? 0 }, (_, i) => i + 1));
   protected readonly chosenSlots = computed(() => {

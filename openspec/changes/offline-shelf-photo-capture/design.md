@@ -27,11 +27,16 @@ Siehe proposal.md – Why. Heute erzeugt die Foto-Erfassung (`photo-capture`, `c
 7. **Fachbelegung.** Offene Regalfotos sind keine `Bottle`-Platzierungen; Rack-Belegung und Einlagerungsvorschlag ziehen sie als „reserviert“ zusätzlich heran. So bleibt die Flaschenzählung korrekt, bis der Wein wirklich angelegt ist.
 8. **Bildgröße.** Bilder werden vor der lokalen Ablage wie beim heutigen Upload verkleinert; die Barcode-Erkennung (vor dem Verkleinern) läuft lokal mit und speichert einen erkannten Code am Regalfoto mit.
 
+9. **Service Worker für die App-Dateien.** Ohne ihn startet die Web-App ohne Netz gar nicht. `@angular/service-worker` speichert nur die gebauten App-Dateien (keine API-Antworten), aktiv nur im Produktions-Build und nicht in der nativen App (die bringt ihre Dateien mit).
+10. **Belegung im Regal per Overlay.** `RackDto` bleibt unverändert; Regalansicht und Schnellerfassung legen die Regalfotos (`GET /api/shelf-photos`) selbst darüber. Der Einlagerungsvorschlag berücksichtigt reservierte Fächer auf dem Server.
+
 ## Risks / Trade-offs
 
 - [Browser löscht IndexedDB bei Speicherknappheit (iOS Safari)] → persistenten Speicher anfragen, Zahl nicht hochgeladener Aufnahmen prominent anzeigen, native App bevorzugen.
 - [Veralteter Regal-Cache, Fach inzwischen belegt] → Hinweis „Stand von …“, beim Übernehmen erneut prüfen (Fallback „Einlagern“).
 - [Doppelte Aufnahmen für dasselbe Fach] → Hinweis bei der Fachwahl; Verwerfen jederzeit möglich.
+- [Abmelden mit nicht hochgeladenen Aufnahmen] → Aufnahmen liegen gerätebezogen, nicht benutzerbezogen; meldet sich ein anderer Benutzer an, würden sie in dessen Konto hochgeladen. Für ein privates Gerät akzeptiert.
+- [„Einlagern“-Angebot zählt reservierte Fächer als frei] → Das Angebot im Frontend prüft nur die Regal-Zusammenfassung; ist alles außer reservierten Fächern voll, meldet der Vorschlag „nicht genug Platz“.
 - [Große Datenmengen beim Upload über Mobilfunk] → Bilder bereits verkleinert; sequentieller Upload.
 
 ## Migration Plan

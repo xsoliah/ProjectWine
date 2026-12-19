@@ -52,6 +52,15 @@ describe('ShelfSyncService', () => {
     expect(sync.pendingCount()).toBe(0);
   });
 
+  it('keeps the slots of an uploaded capture marked as photographed', async () => {
+    const { sync, store } = setup(async () => ({ id: 's1', rackId: 'r1', slots: [{ row: 1, column: 1 }] }));
+    store.cache = { savedAt: '', racks: [], photos: [] };
+    await sync.add(photo);
+    await sync.sync();
+    expect(sync.uploaded().map((p) => p.id)).toEqual(['s1']);
+    expect(store.cache.photos.map((p) => p.id)).toEqual(['s1']);
+  });
+
   it('sends the same client id again after a failed attempt (no duplicate on the server)', async () => {
     let fail = true;
     const { sync, uploads } = setup(() => (fail ? Promise.reject(offline()) : Promise.resolve({})));
