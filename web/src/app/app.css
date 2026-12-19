@@ -32,46 +32,10 @@
   display: none;
 }
 
-/* "Entwürfe" only appears on phones when there are drafts (keeps the tab bar uncluttered). */
+/* Phones show five tabs; the sidebar (from 960 px) shows every entry. */
 @media (max-width: 959px) {
-  .nav a.mobile-hidden {
-    display: none;
-  }
-
-  /* The friend list is reached from the feed tab on phones (a tab bar for ten entries would overflow). */
   .nav a.desktop-only {
     display: none;
-  }
-
-  .nav a.also-active {
-    color: var(--nav-active);
-    font-weight: 600;
-  }
-
-  /* Bis zu acht Einträge teilen sich 375 px: Schrift etwas kleiner, damit "Einstellungen" nicht überläuft. */
-  .nav a {
-    font-size: 0.625rem;
-    letter-spacing: -0.04em;
-  }
-
-  /* "Wein zum Essen" does not fit in one line of a tab: phones show the short label. */
-  .nav .label-long {
-    display: none;
-  }
-  .nav a .label-short {
-    display: inline;
-  }
-}
-
-.nav .label-short {
-  display: none;
-}
-
-/* Very narrow phones: seven tabs share the width. */
-@media (max-width: 399px) {
-  .nav a {
-    font-size: 0.5625rem;
-    letter-spacing: -0.07em;
   }
 }
 
@@ -134,6 +98,10 @@
     color: var(--nav-active);
     font-family: var(--font-display);
     font-size: 1.5rem;
+  }
+
+  .nav a.mobile-only {
+    display: none;
   }
 
   main.with-nav {

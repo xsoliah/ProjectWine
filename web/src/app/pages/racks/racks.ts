@@ -15,6 +15,7 @@ import { Icon } from '../../shared/icon';
 import { ListFilter } from '../../shared/list-filter';
 import { Modal } from '../../shared/modal';
 import { ViewSwitch } from '../../shared/view-switch';
+import { RACKS_SWITCH, SectionSwitch } from '../../shared/section-switch';
 import { RackRow, rackFields, rackRows } from './racks.views';
 
 interface RackDraft {
@@ -38,11 +39,12 @@ const RACK_VIEWS: readonly ListView[] = ['tiles', 'table'];
 /** The user's wine racks: capacity, occupied and free slots; create, edit and delete. */
 @Component({
   selector: 'app-racks',
-  imports: [FormsModule, RouterLink, Icon, Modal, ViewSwitch, ListFilter, ListTable],
+  imports: [SectionSwitch, FormsModule, RouterLink, Icon, Modal, ViewSwitch, ListFilter, ListTable],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrl: './racks.css',
   template: `
     <div class="page page-wide stack">
+      <app-section-switch label="Regale" [items]="sectionSwitch" current="/racks" />
       <div class="page-head">
         <h1>Regale</h1>
         <a class="btn" routerLink="/cellar-room"><app-icon name="cube" /> Kellerraum</a>
@@ -203,6 +205,7 @@ const RACK_VIEWS: readonly ListView[] = ['tiles', 'table'];
   `,
 })
 export class Racks {
+  protected readonly sectionSwitch = RACKS_SWITCH;
   /** `?create=1` opens the "Regal anlegen" dialog right away (e.g. from the cellar list). */
   readonly create = input<string | undefined>();
 

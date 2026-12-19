@@ -57,4 +57,14 @@ export class App {
     if (url.startsWith('/cellar') || url.startsWith('/wines')) return 'cellar';
     return 'overview';
   }
+
+  /** Active tab of the five-tab bar on phones (several pages share one tab). */
+  protected mobileTab(): 'overview' | 'cellar' | 'racks' | 'tastings' | 'more' {
+    const url = this.url();
+    if (url.startsWith('/cellar-room') || url.startsWith('/racks')) return 'racks';
+    if (url.startsWith('/tastings') || url.startsWith('/food')) return 'tastings';
+    if (['/more', '/feed', '/friends', '/users', '/drafts', '/archive', '/settings', '/origins', '/grapes'].some((p) => url.startsWith(p))) return 'more';
+    if (url.startsWith('/cellar') || url.startsWith('/wines')) return 'cellar';
+    return 'overview';
+  }
 }
