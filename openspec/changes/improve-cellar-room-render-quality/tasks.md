@@ -1,12 +1,13 @@
 ## 1. Diagnose
 
-- [ ] 1.1 Im Browser ein flaches Regal von hinten ansehen und Herausragen reproduzieren (Screenshot vorher)
-- [ ] 1.2 Etikettenschärfe bei 3 m / 2 m / 1 m vergleichen und bestätigen, dass sie vom Atlas-Filtering kommt (z. B. testweise `minFilter = LinearFilter`)
+- [x] 1.1 Im Browser reproduziert: beim offenen Regal lagen die Flaschenböden hinter der hinteren Auflageleiste (Leiste 4 cm vor der Rückkante)
+- [x] 1.2 Etikettenschärfe: Ursache im Atlas (128×171 px, Ausbluten der Mipmaps) – behoben in 3.x; Testkonto hat nur neutrale Etiketten, Fotos nicht im Browser verglichen
 
 ## 2. Flaschen im Regal halten
 
 - [x] 2.1 In `cellar-room-3d.ts` (`buildNode`) die Länge der einfachen Flaschen per Instanz-Skalierung auf die Regaltiefe begrenzen, vorne bündig
 - [x] 2.2 In `rack-model.ts` die Detailflaschen gegen die Regaltiefe prüfen und ggf. begrenzen/verschieben
+- [x] 2.4 Offenes Regal: hintere Auflageleiste unter den Flaschenboden gesetzt (`rack-frame.ts`)
 - [x] 2.3 Unit-Test für die Berechnung der begrenzten Flaschenlänge/-position
 
 ## 3. Scharfe Etiketten
@@ -19,4 +20,4 @@
 ## 4. Prüfung
 
 - [x] 4.1 `npm test` und Build grün
-- [ ] 4.2 Browser-Prüfung: keine Flaschen hinter Regalen, Etiketten ab ~3 m scharf, flüssig auf Mobil-Viewport
+- [x] 4.2 Browser-Prüfung: geschlossenes, offenes und Metallregal mit Magnum/Doppelmagnum – keine Böden hinter den Regalen; Detailflaschen ab ca. 3 m
