@@ -4,29 +4,28 @@
       <app-icon name="bottle" />
       <span>Weinkeller</span>
     </a>
-    <a routerLink="/" [attr.aria-current]="section() === 'overview' ? 'page' : null">
+    <a class="desktop-only" routerLink="/" [attr.aria-current]="section() === 'overview' ? 'page' : null">
       <app-icon name="chart" />
       <span>Übersicht</span>
     </a>
-    <a routerLink="/cellar" [attr.aria-current]="section() === 'cellar' ? 'page' : null">
+    <a class="desktop-only" routerLink="/cellar" [attr.aria-current]="section() === 'cellar' ? 'page' : null">
       <app-icon name="bottle" />
       <span>Keller</span>
     </a>
-    <a routerLink="/racks" [attr.aria-current]="section() === 'racks' ? 'page' : null">
+    <!-- Phones: five tabs (Keller, Proben, Hinzufügen, Feed, Mehr). The sidebar keeps every entry. -->
+    <a class="desktop-only" routerLink="/racks" [attr.aria-current]="section() === 'racks' ? 'page' : null">
       <app-icon name="rack" />
       <span>Regale</span>
     </a>
-    <a routerLink="/cellar-room" [attr.aria-current]="section() === 'cellar-room' ? 'page' : null">
+    <a class="desktop-only" routerLink="/cellar-room" [attr.aria-current]="section() === 'cellar-room' ? 'page' : null">
       <app-icon name="cube" />
       <span>Kellerraum</span>
     </a>
-    <a routerLink="/food" aria-label="Wein zum Essen" [attr.aria-current]="section() === 'food' ? 'page' : null">
+    <a class="desktop-only" routerLink="/food" [attr.aria-current]="section() === 'food' ? 'page' : null">
       <app-icon name="food" />
-      <span class="label-long" aria-hidden="true">Wein zum Essen</span>
-      <span class="label-short" aria-hidden="true">Essen</span>
+      <span>Wein zum Essen</span>
     </a>
-    <a routerLink="/drafts" [attr.aria-current]="section() === 'drafts' ? 'page' : null"
-      [class.mobile-hidden]="captureCounts.counts().total === 0 && section() !== 'drafts'"
+    <a class="desktop-only" routerLink="/drafts" [attr.aria-current]="section() === 'drafts' ? 'page' : null"
       [attr.aria-label]="captureCounts.counts().ready > 0 ? 'Entwürfe, ' + captureCounts.counts().ready + ' fertig' : null">
       <span class="icon-wrap">
         <app-icon name="inbox" />
@@ -36,30 +35,51 @@
       </span>
       <span>Entwürfe</span>
     </a>
-    <a routerLink="/archive" [attr.aria-current]="section() === 'archive' ? 'page' : null">
+    <a class="desktop-only" routerLink="/archive" [attr.aria-current]="section() === 'archive' ? 'page' : null">
       <app-icon name="archive" />
       <span>Archiv</span>
     </a>
-    <a routerLink="/tastings" aria-label="Verkostungen" [attr.aria-current]="section() === 'tastings' ? 'page' : null">
+    <a class="desktop-only" routerLink="/tastings" [attr.aria-current]="section() === 'tastings' ? 'page' : null">
       <app-icon name="glass" />
-      <span class="label-long" aria-hidden="true">Verkostungen</span>
-      <span class="label-short" aria-hidden="true">Proben</span>
+      <span>Verkostungen</span>
     </a>
-    <!-- Phones: one tab "Freunde" (opens the feed; the page switches to the friend list). The sidebar has both. -->
-    <a routerLink="/feed" aria-label="Feed" [attr.aria-current]="section() === 'feed' ? 'page' : null"
-      [class.also-active]="section() === 'friends'">
+    <a class="desktop-only" routerLink="/feed" [attr.aria-current]="section() === 'feed' ? 'page' : null">
       <app-icon name="people" />
-      <span class="label-long" aria-hidden="true">Feed</span>
-      <span class="label-short" aria-hidden="true">Freunde</span>
+      <span>Feed</span>
     </a>
     <a class="desktop-only" routerLink="/friends" [attr.aria-current]="section() === 'friends' ? 'page' : null">
       <app-icon name="friends" />
       <span>Freunde</span>
     </a>
-    <a routerLink="/settings" aria-label="Einstellungen" [attr.aria-current]="section() === 'settings' ? 'page' : null">
+    <a class="desktop-only" routerLink="/settings" [attr.aria-current]="section() === 'settings' ? 'page' : null">
       <app-icon name="gear" />
-      <span class="label-long" aria-hidden="true">Einstellungen</span>
-      <span class="label-short" aria-hidden="true">Mehr</span>
+      <span>Einstellungen</span>
+    </a>
+    <a class="mobile-only" routerLink="/" [attr.aria-current]="mobileTab() === 'cellar' ? 'page' : null"
+      [attr.aria-label]="captureCounts.counts().ready > 0 ? 'Keller, ' + captureCounts.counts().ready + ' Entwürfe fertig' : null">
+      <span class="icon-wrap">
+        <app-icon name="bottle" />
+        @if (captureCounts.counts().ready > 0) {
+          <span class="badge" aria-hidden="true">{{ captureCounts.counts().ready }}</span>
+        }
+      </span>
+      <span>Keller</span>
+    </a>
+    <a class="mobile-only" routerLink="/tastings" [attr.aria-current]="mobileTab() === 'tastings' ? 'page' : null">
+      <app-icon name="glass" />
+      <span>Proben</span>
+    </a>
+    <a class="mobile-only add-tab" routerLink="/wines/new" aria-label="Wein hinzufügen" [attr.aria-current]="mobileTab() === 'add' ? 'page' : null">
+      <span class="add-circle"><app-icon name="plus" /></span>
+      <span aria-hidden="true">Hinzufügen</span>
+    </a>
+    <a class="mobile-only" routerLink="/feed" [attr.aria-current]="mobileTab() === 'feed' ? 'page' : null">
+      <app-icon name="people" />
+      <span>Feed</span>
+    </a>
+    <a class="mobile-only" routerLink="/more" [attr.aria-current]="mobileTab() === 'more' ? 'page' : null">
+      <app-icon name="list" />
+      <span>Mehr</span>
     </a>
   </nav>
 }

@@ -84,6 +84,11 @@ export const routes: Routes = [
         loadComponent: () => import('./pages/rack-detail/rack-detail').then((m) => m.RackDetail),
       },
       {
+        path: 'more',
+        title: 'Mehr – Weinkeller',
+        loadComponent: () => import('./pages/more/more').then((m) => m.More),
+      },
+      {
         path: 'archive',
         title: 'Archiv – Weinkeller',
         loadComponent: () => import('./pages/archive/archive').then((m) => m.Archive),

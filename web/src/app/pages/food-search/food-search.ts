@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@a
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { errorMessage } from '../../core/errors';
+import { TASTINGS_SWITCH, SectionSwitch } from '../../shared/section-switch';
 import {
   MAX_MEAL_LENGTH,
   PairingService,
@@ -13,11 +14,12 @@ import {
 /** "Wein zum Essen": the user types a meal and gets up to three wines from their own cellar. Nothing is stored. */
 @Component({
   selector: 'app-food-search',
-  imports: [FormsModule, RouterLink],
+  imports: [SectionSwitch, FormsModule, RouterLink],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrl: './food-search.css',
   template: `
     <div class="page stack">
+      <app-section-switch label="Proben" [items]="sectionSwitch" current="/food" />
       <div class="page-head">
         <h1>Wein zum Essen</h1>
       </div>
@@ -83,6 +85,7 @@ import {
   `,
 })
 export class FoodSearch {
+  protected readonly sectionSwitch = TASTINGS_SWITCH;
   private readonly pairing = inject(PairingService);
 
   protected readonly maxLength = MAX_MEAL_LENGTH;

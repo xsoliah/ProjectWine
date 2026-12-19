@@ -24,6 +24,7 @@ import { SheetDetails, wineDetails } from '../../shared/bottle-sheet';
 import { CellarRoom3d, RoomSlotAction, RoomView } from '../../shared/cellar-room-3d';
 import { ConsumeDialog } from '../../shared/consume-dialog';
 import { Modal } from '../../shared/modal';
+import { CELLAR_SWITCH, SectionSwitch } from '../../shared/section-switch';
 import { TypeBadge } from '../../shared/type-badge';
 
 const STEP = 10;
@@ -32,11 +33,12 @@ const FINE_STEP = 1;
 /** The cellar as a 3D room: set the room size and place, turn and remove the racks. */
 @Component({
   selector: 'app-cellar-room',
-  imports: [FormsModule, RouterLink, CellarRoom3d, Modal, ConsumeDialog, TypeBadge],
+  imports: [SectionSwitch, FormsModule, RouterLink, CellarRoom3d, Modal, ConsumeDialog, TypeBadge],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrl: './cellar-room.css',
   template: `
     <div class="page page-wide stack">
+      <app-section-switch label="Keller" [items]="sectionSwitch" current="/cellar-room" />
       <div class="page-head">
         <h1>Kellerraum</h1>
         <div class="segmented" role="group" aria-label="Modus">
@@ -235,6 +237,7 @@ const FINE_STEP = 1;
   host: { '(document:keydown.escape)': 'onEscape()' },
 })
 export class CellarRoomPage {
+  protected readonly sectionSwitch = CELLAR_SWITCH;
   protected readonly sizeText = sizeText;
   protected readonly widthCm = rackWidthCm;
   protected readonly depthCm = rackDepthCm;

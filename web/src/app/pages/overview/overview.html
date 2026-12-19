@@ -1,5 +1,22 @@
 <div class="page stack">
+  <app-section-switch label="Keller" [items]="sectionSwitch" current="/" />
   <div class="page-head"><h1>Übersicht</h1></div>
+
+  @if (captureCounts.counts().total > 0) {
+    <a class="drafts-card panel" routerLink="/drafts">
+      <span class="drafts-icon"><app-icon name="inbox" /></span>
+      <span class="drafts-text">
+        <strong>Entwürfe</strong>
+        <span class="muted">
+          {{ captureCounts.counts().total }} {{ captureCounts.counts().total === 1 ? 'Entwurf' : 'Entwürfe' }}@if (captureCounts.counts().ready > 0) {, {{ captureCounts.counts().ready }} fertig zum Prüfen}
+        </span>
+      </span>
+      @if (captureCounts.counts().ready > 0) {
+        <span class="drafts-count" aria-hidden="true">{{ captureCounts.counts().ready }}</span>
+      }
+      <span class="drafts-chevron" aria-hidden="true">›</span>
+    </a>
+  }
 
   @if (error(); as text) {
     <div class="banner error" role="alert">

@@ -13,12 +13,13 @@ import { ListTable } from '../../shared/list-table';
 import { StarRating } from '../../shared/star-rating';
 import { ViewSwitch } from '../../shared/view-switch';
 import { tastingFields } from './tastings.views';
+import { TASTINGS_SWITCH, SectionSwitch } from '../../shared/section-switch';
 import { TastingsStats } from './tastings-stats';
 
 /** Das Verkostungsbuch: Liste (Kacheln oder Tabelle) und Statistik der verkosteten Weine. */
 @Component({
   selector: 'app-tastings',
-  imports: [RouterLink, Icon, ViewSwitch, ListFilter, ListTable, TastingsStats, StarRating, AuthImage],
+  imports: [SectionSwitch, RouterLink, Icon, ViewSwitch, ListFilter, ListTable, TastingsStats, StarRating, AuthImage],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: `
     .tastings { display: grid; gap: var(--space-3); margin: 0; padding: 0; list-style: none; }
@@ -35,6 +36,7 @@ import { TastingsStats } from './tastings-stats';
   `,
   template: `
     <div class="page page-wide stack">
+      <app-section-switch label="Proben" [items]="sectionSwitch" current="/tastings" />
       <div class="page-head">
         <h1>Verkostungen</h1>
         <div class="head-actions">
@@ -140,6 +142,7 @@ import { TastingsStats } from './tastings-stats';
   `,
 })
 export class Tastings {
+  protected readonly sectionSwitch = TASTINGS_SWITCH;
   private readonly api = inject(ApiService);
 
   protected readonly fields = tastingFields();
