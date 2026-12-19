@@ -466,3 +466,14 @@ public record AddToCellarRequest(int Quantity = 1, decimal? PurchasePrice = null
 
 /// <summary>Result of submitting a label: whether it is now the catalog's label, and the scores compared.</summary>
 public record LabelSubmissionDto(bool Accepted, int? Score, int? PreviousScore, string Message);
+
+/// <summary>An entry on the watchlist with the catalog wine it names.</summary>
+public record WatchlistEntryDto(Guid Id, CatalogWineDto Wine, string? Note, DateTime CreatedAt);
+
+/// <summary>
+/// Puts a wine on the watchlist: an existing catalog wine (CatalogWineId) or new master data (Wine, creates or reuses the
+/// catalog wine). With FromCaptureId a finished photo draft with target "Merkliste" is taken over and removed.
+/// </summary>
+public record AddToWatchlistRequest(Guid? CatalogWineId = null, SaveWineRequest? Wine = null, string? Note = null, Guid? FromCaptureId = null);
+
+public record UpdateWatchlistNoteRequest(string? Note);

@@ -171,7 +171,7 @@ public class TastingService(
         var draft = await db.CaptureDrafts.FirstOrDefaultAsync(d => d.Id == captureId && d.OwnerId == user.UserId, ct)
             ?? throw new NotFoundException("Entwurf nicht gefunden.");
         if (draft.Target != CaptureTarget.Tasting)
-            throw new ConflictException("Dieser Entwurf ist für den Keller bestimmt, nicht für eine Verkostung.");
+            throw new ConflictException(draft.Target == CaptureTarget.Cellar ? "Dieser Entwurf ist für den Keller bestimmt, nicht für eine Verkostung." : "Dieser Entwurf ist für die Merkliste bestimmt, nicht für eine Verkostung.");
         if (draft.Status != CaptureStatus.Ready)
             throw new ConflictException("Nur fertig recherchierte Entwürfe können übernommen werden.");
 

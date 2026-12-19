@@ -117,7 +117,7 @@ public class CatalogService(IAppDbContext db, ICurrentUser user, TimeProvider ti
                 "Diesen Wein gibt es im Katalog bereits (gleiches Weingut, gleiche Bezeichnung, gleicher Jahrgang und gleiche Flaschengröße).");
     }
 
-    private async Task<IReadOnlyList<CatalogWineDto>> ToDtosAsync(IReadOnlyList<(Guid Id, double Score)> hits, CancellationToken ct)
+    internal async Task<IReadOnlyList<CatalogWineDto>> ToDtosAsync(IReadOnlyList<(Guid Id, double Score)> hits, CancellationToken ct)
     {
         if (hits.Count == 0) return [];
         var ids = hits.Select(h => h.Id).ToList();

@@ -19,7 +19,10 @@ public enum CaptureTarget
     Cellar,
 
     /// <summary>An entry in the tasting book; no wine is created.</summary>
-    Tasting
+    Tasting,
+
+    /// <summary>An entry on the watchlist ("Merkliste"); a catalog wine but no cellar entry is created.</summary>
+    Watchlist
 }
 
 public enum CaptureStatus

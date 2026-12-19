@@ -50,22 +50,7 @@ public class WineService(
     public async Task<WineDto> CreateAsync(SaveWineRequest request, CancellationToken ct = default)
     {
         var now = time.GetUtcNow().UtcDateTime;
-        var key = CatalogKey.Of(Clean(request.Producer), request.Name, request.Vintage, request.BottleSizeMl);
-        var existing = await db.CatalogWines.FirstOrDefaultAsync(c => c.NormalizedKey == key, ct);
-
-        CatalogWine entry;
-        if (existing is null)
-        {
-            entry = new CatalogWine { CreatedAt = now };
-            await ApplyMasterDataAsync(entry, request, onlyEmpty: false, ct);
-            entry.Touch(user.UserId, now);
-            db.CatalogWines.Add(entry);
-        }
-        else
-        {
-            entry = existing;
-            await ApplyMasterDataAsync(entry, request, onlyEmpty: true, ct);
-        }
+        var entry = await EnsureCatalogWineAsync(request, ct);
 
         var wine = await WithSlots(db.Wines).FirstOrDefaultAsync(w => w.OwnerId == user.UserId && w.CatalogWineId == entry.Id, ct);
         if (wine is not null)
@@ -85,6 +70,33 @@ public class WineService(
         feed.RecordStored(wine, wine.Quantity);
         await db.SaveChangesAsync(ct);
         return wine.ToDto();
+    }
+
+    /// <summary>
+    /// The catalog wine for the master data of the request: the existing one with the same identity (empty fields are
+    /// filled in) or a new one. Not saved yet.
+    /// </summary>
+    public async Task<CatalogWine> EnsureCatalogWineAsync(SaveWineRequest request, CancellationToken ct = default)
+    {
+        var now = time.GetUtcNow().UtcDateTime;
+        var key = CatalogKey.Of(Clean(request.Producer), request.Name, request.Vintage, request.BottleSizeMl);
+        var existing = await db.CatalogWines.FirstOrDefaultAsync(c => c.NormalizedKey == key, ct);
+
+        CatalogWine entry;
+        if (existing is null)
+        {
+            entry = new CatalogWine { CreatedAt = now };
+            await ApplyMasterDataAsync(entry, request, onlyEmpty: false, ct);
+            entry.Touch(user.UserId, now);
+            db.CatalogWines.Add(entry);
+        }
+        else
+        {
+            entry = existing;
+            await ApplyMasterDataAsync(entry, request, onlyEmpty: true, ct);
+        }
+
+        return entry;
     }
 
     /// <summary>Personal fields go to the cellar entry, master data to the catalog wine (for all owners).</summary>

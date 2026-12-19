@@ -186,6 +186,15 @@ public class CatalogMerger(IAppDbContext db, ILabelQualityRater? rater = null)
             w.CatalogWineId = keeperOf[w.CatalogWineId].Id;
         foreach (var t in await db.Tastings.Where(t => t.CatalogWineId != null && loserIds.Contains(t.CatalogWineId.Value)).ToListAsync(ct))
             t.CatalogWineId = keeperOf[t.CatalogWineId!.Value].Id;
+        // Watchlist: one entry per user and catalog wine; of duplicates the oldest stays.
+        var keptWatch = (await db.WatchlistEntries.Where(e => !loserIds.Contains(e.CatalogWineId)).Select(e => new { e.OwnerId, e.CatalogWineId }).ToListAsync(ct))
+            .Select(e => (e.OwnerId, e.CatalogWineId)).ToHashSet();
+        foreach (var e in await db.WatchlistEntries.Where(e => loserIds.Contains(e.CatalogWineId)).OrderBy(e => e.CreatedAt).ToListAsync(ct))
+        {
+            var target = keeperOf[e.CatalogWineId].Id;
+            if (keptWatch.Add((e.OwnerId, target))) e.CatalogWineId = target;
+            else db.WatchlistEntries.Remove(e);
+        }
         await db.SaveChangesAsync(ct);
 
         // 3. Remove the merged catalog wines (their keys are still the duplicates' - remove before saving the keys).

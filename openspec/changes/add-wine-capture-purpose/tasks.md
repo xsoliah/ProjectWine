@@ -1,16 +1,16 @@
 ## 1. Backend: Merkliste
 
-- [ ] 1.1 Entität `WatchlistEntry` (UserId, CatalogWineId, Note, CreatedAt) mit eindeutigem Index (UserId, CatalogWineId), DbSet und EF-Migration
-- [ ] 1.2 `WatchlistService`: Liste (neueste zuerst, mit Katalogdaten und Etikett), Anlegen (Duplikat → Konflikt), Notiz ändern, Entfernen; nur eigene Einträge
-- [ ] 1.3 `WatchlistEndpoints`: `GET/POST watchlist`, `PATCH/DELETE watchlist/{id}` registrieren
-- [ ] 1.4 `CatalogMerger` hängt Merklisteneinträge um (Duplikate zusammenlegen); `AccountCleanupService` löscht die Merkliste
-- [ ] 1.5 Tests: Anlegen/Duplikat/Entfernen, fremde Einträge → nicht gefunden, Merge, Kontolöschung
+- [x] 1.1 Entität `WatchlistEntry` (UserId, CatalogWineId, Note, CreatedAt) mit eindeutigem Index (UserId, CatalogWineId), DbSet und EF-Migration
+- [x] 1.2 `WatchlistService`: Liste (neueste zuerst, mit Katalogdaten und Etikett), Anlegen (Duplikat → Konflikt), Notiz ändern, Entfernen; nur eigene Einträge
+- [x] 1.3 `WatchlistEndpoints`: `GET/POST watchlist`, `PATCH/DELETE watchlist/{id}` registrieren
+- [x] 1.4 `CatalogMerger` hängt Merklisteneinträge um (Duplikate zusammenlegen); `AccountCleanupService` löscht die Merkliste
+- [x] 1.5 Tests: Anlegen/Duplikat/Entfernen, fremde Einträge → nicht gefunden, Merge, Kontolöschung
 
 ## 2. Backend: Erfassungsziel Merkliste
 
-- [ ] 2.1 `CaptureTarget.Watchlist` ergänzen; Start ohne Flaschenanzahl wie bei Verkostung
-- [ ] 2.2 Übernehmen eines Merkliste-Entwurfs: Katalogwein finden oder anlegen, Merklisteneintrag anlegen, Entwurf als übernommen markieren, kein Kellereintrag
-- [ ] 2.3 Tests für Start und Übernehmen mit Ziel Merkliste (Kontingent wie Keller-Entwurf)
+- [x] 2.1 `CaptureTarget.Watchlist` ergänzen; Start ohne Flaschenanzahl wie bei Verkostung
+- [x] 2.2 Übernehmen eines Merkliste-Entwurfs: Katalogwein finden oder anlegen, Merklisteneintrag anlegen, Entwurf als übernommen markieren, kein Kellereintrag
+- [x] 2.3 Tests für Start und Übernehmen mit Ziel Merkliste (Kontingent wie Keller-Entwurf)
 
 ## 3. Frontend: Bausteine
 
