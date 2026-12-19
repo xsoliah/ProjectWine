@@ -6,7 +6,7 @@ export interface SectionSwitchItem {
   route: string;
 }
 
-/** Phones only: switches between two pages that share one tab of the navigation. Hidden from 960 px. */
+/** Phones only: switches between the pages that share one tab of the navigation. Hidden from 960 px. */
 @Component({
   selector: 'app-section-switch',
   imports: [RouterLink],
@@ -24,7 +24,8 @@ export interface SectionSwitchItem {
     }
     .segmented {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-auto-columns: minmax(0, 1fr);
+      grid-auto-flow: column;
       padding: 3px;
       border: 1px solid var(--line);
       border-radius: var(--radius-m);
@@ -54,18 +55,24 @@ export interface SectionSwitchItem {
   `,
 })
 export class SectionSwitch {
-  readonly items = input.required<readonly [SectionSwitchItem, SectionSwitchItem]>();
+  readonly items = input.required<readonly SectionSwitchItem[]>();
   /** Route of the page that is open. */
   readonly current = input.required<string>();
   readonly label = input('Bereich');
 }
 
-export const RACKS_SWITCH = [
+export const CELLAR_SWITCH = [
+  { label: 'Keller', route: '/cellar' },
   { label: 'Regale', route: '/racks' },
   { label: 'Kellerraum', route: '/cellar-room' },
-] as const satisfies readonly [SectionSwitchItem, SectionSwitchItem];
+] as const satisfies readonly SectionSwitchItem[];
 
 export const TASTINGS_SWITCH = [
   { label: 'Verkostungen', route: '/tastings' },
   { label: 'Essen', route: '/food' },
-] as const satisfies readonly [SectionSwitchItem, SectionSwitchItem];
+] as const satisfies readonly SectionSwitchItem[];
+
+export const FEED_SWITCH = [
+  { label: 'Feed', route: '/feed' },
+  { label: 'Freunde', route: '/friends' },
+] as const satisfies readonly SectionSwitchItem[];

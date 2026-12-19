@@ -14,14 +14,14 @@ import {
   showsQuantity,
 } from '../../core/social';
 import { eventImagePath } from '../../shared/read-only';
-import { SocialTabs } from '../../shared/social-tabs';
+import { FEED_SWITCH, SectionSwitch } from '../../shared/section-switch';
 import { StarRating } from '../../shared/star-rating';
 import { TypeBadge } from '../../shared/type-badge';
 
 /** What the friends do with their wine, newest first, loaded page by page. */
 @Component({
   selector: 'app-feed',
-  imports: [RouterLink, AuthImage, SocialTabs, StarRating, TypeBadge],
+  imports: [RouterLink, AuthImage, SectionSwitch, StarRating, TypeBadge],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: `
     .feed {
@@ -71,9 +71,9 @@ import { TypeBadge } from '../../shared/type-badge';
   `,
   template: `
     <div class="page stack">
+      <app-section-switch label="Feed" [items]="sectionSwitch" current="/feed" />
       <div class="page-head">
         <h1>Feed</h1>
-        <app-social-tabs current="feed" />
       </div>
 
       @if (error(); as text) {
@@ -127,6 +127,7 @@ import { TypeBadge } from '../../shared/type-badge';
   `,
 })
 export class Feed {
+  protected readonly sectionSwitch = FEED_SWITCH;
   private readonly api = inject(ApiService);
 
   protected readonly items = signal<FeedItem[]>([]);

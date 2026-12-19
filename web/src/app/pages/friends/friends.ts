@@ -5,7 +5,7 @@ import { ConfirmService } from '../../core/confirm.service';
 import { errorMessage } from '../../core/errors';
 import { Friend, FriendRequests, UserSearchResult, relationText } from '../../core/social';
 import { ToastService } from '../../core/toast.service';
-import { SocialTabs } from '../../shared/social-tabs';
+import { FEED_SWITCH, SectionSwitch } from '../../shared/section-switch';
 
 const DEBOUNCE_MS = 300;
 const MIN_QUERY = 2;
@@ -13,7 +13,7 @@ const MIN_QUERY = 2;
 /** Search for users, answer friend requests and manage the friend list. */
 @Component({
   selector: 'app-friends',
-  imports: [RouterLink, SocialTabs],
+  imports: [RouterLink, SectionSwitch],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: `
     .list {
@@ -50,9 +50,9 @@ const MIN_QUERY = 2;
   `,
   template: `
     <div class="page stack">
+      <app-section-switch label="Feed" [items]="sectionSwitch" current="/friends" />
       <div class="page-head">
         <h1>Freunde</h1>
-        <app-social-tabs current="friends" />
       </div>
 
       @if (error(); as text) {
@@ -164,6 +164,7 @@ const MIN_QUERY = 2;
   `,
 })
 export class Friends {
+  protected readonly sectionSwitch = FEED_SWITCH;
   private readonly api = inject(ApiService);
   private readonly confirm = inject(ConfirmService);
   private readonly toast = inject(ToastService);

@@ -18,16 +18,18 @@ import { Icon } from '../../shared/icon';
 import { ListFilter } from '../../shared/list-filter';
 import { TypeBadge } from '../../shared/type-badge';
 import { ViewSwitch } from '../../shared/view-switch';
+import { CELLAR_SWITCH, SectionSwitch } from '../../shared/section-switch';
 import { CELLAR_LEGACY, CELLAR_SEARCH_KEYS, CELLAR_VIEWS, cellarFields } from './cellar.views';
 
 @Component({
   selector: 'app-cellar',
-  imports: [FormsModule, RouterLink, Icon, TypeBadge, AuthImage, ViewSwitch, ListFilter, ListTable],
+  imports: [SectionSwitch, FormsModule, RouterLink, Icon, TypeBadge, AuthImage, ViewSwitch, ListFilter, ListTable],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './cellar.html',
   styleUrl: './cellar.css',
 })
 export class Cellar {
+  protected readonly sectionSwitch = CELLAR_SWITCH;
   private readonly api = inject(ApiService);
   private readonly router = inject(Router);
   private readonly storage = inject(StorageService);

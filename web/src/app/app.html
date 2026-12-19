@@ -12,7 +12,7 @@
       <app-icon name="bottle" />
       <span>Keller</span>
     </a>
-    <!-- Phones: five tabs (Übersicht, Keller, Regale, Proben, Mehr). The sidebar keeps every entry. -->
+    <!-- Phones: five tabs (Übersicht, Keller, Proben, Feed, Mehr). The sidebar keeps every entry. -->
     <a class="desktop-only" routerLink="/racks" [attr.aria-current]="section() === 'racks' ? 'page' : null">
       <app-icon name="rack" />
       <span>Regale</span>
@@ -55,13 +55,13 @@
       <app-icon name="gear" />
       <span>Einstellungen</span>
     </a>
-    <a class="mobile-only" routerLink="/racks" [attr.aria-current]="mobileTab() === 'racks' ? 'page' : null">
-      <app-icon name="rack" />
-      <span>Regale</span>
-    </a>
     <a class="mobile-only" routerLink="/tastings" [attr.aria-current]="mobileTab() === 'tastings' ? 'page' : null">
       <app-icon name="glass" />
       <span>Proben</span>
+    </a>
+    <a class="mobile-only" routerLink="/feed" [attr.aria-current]="mobileTab() === 'feed' ? 'page' : null">
+      <app-icon name="people" />
+      <span>Feed</span>
     </a>
     <a class="mobile-only" routerLink="/more" [attr.aria-current]="mobileTab() === 'more' ? 'page' : null"
       [attr.aria-label]="captureCounts.counts().ready > 0 ? 'Mehr, ' + captureCounts.counts().ready + ' Entwürfe fertig' : null">

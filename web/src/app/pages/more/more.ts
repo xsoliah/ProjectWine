@@ -114,13 +114,6 @@ export class More {
   protected readonly counts = inject(CaptureCountsService);
   protected readonly groups: readonly MoreGroup[] = [
     {
-      title: 'Gemeinsam',
-      entries: [
-        { label: 'Feed', hint: 'Was deine Freunde trinken', route: '/feed', icon: 'people' },
-        { label: 'Freunde', hint: 'Freunde finden und verwalten', route: '/friends', icon: 'friends' },
-      ],
-    },
-    {
       title: 'Keller',
       entries: [
         { label: 'Entwürfe', hint: 'Erfasste Flaschen prüfen und einlagern', route: '/drafts', icon: 'inbox' },
