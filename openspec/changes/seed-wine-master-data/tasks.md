@@ -12,8 +12,8 @@
 ## 3. Etiketten beschaffen
 
 - [x] 3.1 Entwicklungswerkzeug `tools/seed-labels`: je Wein Bild aus Wikimedia Commons suchen, nur freie Lizenzen akzeptieren, Urheber/Lizenz/URL erfassen
-- [ ] 3.2 Bild durch die bestehende Etikettenextraktion in 900 × 1200 JPEG bringen; Treffer prüfen und fehlerhafte Zuschnitte manuell korrigieren
-- [ ] 3.3 Bilder unter `masterdata/labels/` und Quellenangaben im Manifest ablegen; `ATTRIBUTION.md` erzeugen; Weine ohne Bild auflisten
+- [ ] 3.2 Bild durch die bestehende Etikettenextraktion in 900 × 1200 JPEG bringen; Treffer prüfen und fehlerhafte Zuschnitte manuell korrigieren — zurückgestellt: Bestand wird ohne Etiketten eingespielt, Etiketten kommen von den Benutzern
+- [ ] 3.3 Bilder unter `masterdata/labels/` und Quellenangaben im Manifest ablegen; `ATTRIBUTION.md` erzeugen; Weine ohne Bild auflisten — zurückgestellt (s. 3.2)
 - [x] 3.4 Bilder und `seed.v1.json` als Embedded Resources der Infrastruktur einbinden
 
 ## 4. Seeder
