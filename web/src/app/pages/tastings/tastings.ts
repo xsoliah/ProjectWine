@@ -33,6 +33,17 @@ import { TastingsStats } from './tastings-stats';
     .side { display: grid; justify-items: end; gap: var(--space-2); }
     .source { padding: 0 var(--space-2); border: 1px solid currentColor; border-radius: var(--radius-s); color: var(--ink-soft); font-size: 0.75rem; }
     .head-actions { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+    .tasting h2 { overflow-wrap: anywhere; }
+    @media (max-width: 599px) {
+      .stack { grid-template-columns: minmax(0, 1fr); }
+      .page-head { flex-wrap: wrap; }
+      .tasting { grid-template-columns: minmax(0, 1fr); }
+      .label { width: 4rem; height: 5.25rem; }
+      .side { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); }
+      .side .when { margin-inline-start: auto; }
+      .side .btn-small { flex: 1 0 100%; min-height: 2.75rem; justify-content: center; }
+      .note { display: -webkit-box; -webkit-line-clamp: 3; line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+    }
   `,
   template: `
     <div class="page page-wide stack">
