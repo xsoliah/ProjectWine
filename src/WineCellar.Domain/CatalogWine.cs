@@ -179,6 +179,9 @@ public static class LabelQuality
 
     public const int LowResolutionCap = 30;
 
+    /// <summary>Score of the labels shipped with the master data seed; any better user label replaces them.</summary>
+    public const int SeedLabelScore = 40;
+
     public static int Clamp(int score) => Math.Clamp(score, MinScore, MaxScore);
 
     /// <summary>Applies the resolution floor to a model score.</summary>

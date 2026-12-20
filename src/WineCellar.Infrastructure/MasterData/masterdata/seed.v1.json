@@ -1,0 +1,337 @@
+{
+  "version": 1,
+  "countries": [
+    { "key": "fr", "name": "Frankreich", "aliases": ["France"], "regions": [
+      { "key": "bordeaux", "name": "Bordeaux", "regions": [
+        { "key": "medoc", "name": "Médoc" },
+        { "key": "haut-medoc", "name": "Haut-Médoc" },
+        { "key": "pauillac", "name": "Pauillac" },
+        { "key": "margaux", "name": "Margaux" },
+        { "key": "saint-julien", "name": "Saint-Julien" },
+        { "key": "saint-estephe", "name": "Saint-Estèphe" },
+        { "key": "pessac-leognan", "name": "Pessac-Léognan" },
+        { "key": "saint-emilion", "name": "Saint-Émilion" },
+        { "key": "pomerol", "name": "Pomerol" },
+        { "key": "sauternes", "name": "Sauternes" }
+      ] },
+      { "key": "burgund", "name": "Burgund", "aliases": ["Burgundy", "Bourgogne"], "regions": [
+        { "key": "chablis", "name": "Chablis" },
+        { "key": "cote-de-nuits", "name": "Côte de Nuits", "regions": [
+          { "key": "gevrey-chambertin", "name": "Gevrey-Chambertin" },
+          { "key": "chambolle-musigny", "name": "Chambolle-Musigny" },
+          { "key": "vosne-romanee", "name": "Vosne-Romanée" }
+        ] },
+        { "key": "cote-de-beaune", "name": "Côte de Beaune", "regions": [
+          { "key": "pommard", "name": "Pommard" },
+          { "key": "meursault", "name": "Meursault" },
+          { "key": "puligny-montrachet", "name": "Puligny-Montrachet" },
+          { "key": "corton", "name": "Corton" },
+          { "key": "beaune", "name": "Beaune" }
+        ] }
+      ] },
+      { "key": "rhone", "name": "Rhône", "aliases": ["Rhône-Tal"], "regions": [
+        { "key": "cote-rotie", "name": "Côte-Rôtie" },
+        { "key": "condrieu", "name": "Condrieu" },
+        { "key": "hermitage", "name": "Hermitage" },
+        { "key": "cornas", "name": "Cornas" },
+        { "key": "chateauneuf-du-pape", "name": "Châteauneuf-du-Pape" }
+      ] },
+      { "key": "champagne", "name": "Champagne" },
+      { "key": "loire", "name": "Loire", "regions": [
+        { "key": "sancerre", "name": "Sancerre" },
+        { "key": "vouvray", "name": "Vouvray" }
+      ] },
+      { "key": "elsass", "name": "Elsass", "aliases": ["Alsace"] }
+    ] },
+    { "key": "it", "name": "Italien", "aliases": ["Italy", "Italia"], "regions": [
+      { "key": "toskana", "name": "Toskana", "aliases": ["Tuscany", "Toscana"], "regions": [
+        { "key": "bolgheri", "name": "Bolgheri" },
+        { "key": "chianti-classico", "name": "Chianti Classico" },
+        { "key": "montalcino", "name": "Montalcino" },
+        { "key": "montepulciano", "name": "Montepulciano" }
+      ] },
+      { "key": "piemont", "name": "Piemont", "aliases": ["Piedmont", "Piemonte"], "regions": [
+        { "key": "barolo", "name": "Barolo" },
+        { "key": "barbaresco", "name": "Barbaresco" }
+      ] },
+      { "key": "veneto", "name": "Veneto", "regions": [
+        { "key": "valpolicella", "name": "Valpolicella" },
+        { "key": "soave", "name": "Soave" }
+      ] },
+      { "key": "friaul", "name": "Friaul", "aliases": ["Friuli"] },
+      { "key": "kampanien", "name": "Kampanien", "aliases": ["Campania"] },
+      { "key": "sizilien", "name": "Sizilien", "aliases": ["Sicily", "Sicilia"] }
+    ] },
+    { "key": "es", "name": "Spanien", "aliases": ["Spain", "España"], "regions": [
+      { "key": "rioja", "name": "Rioja" },
+      { "key": "ribera-del-duero", "name": "Ribera del Duero" },
+      { "key": "priorat", "name": "Priorat" },
+      { "key": "rias-baixas", "name": "Rías Baixas" }
+    ] },
+    { "key": "pt", "name": "Portugal", "regions": [
+      { "key": "douro", "name": "Douro" },
+      { "key": "alentejo", "name": "Alentejo" }
+    ] },
+    { "key": "de", "name": "Deutschland", "aliases": ["Germany"], "regions": [
+      { "key": "mosel", "name": "Mosel" },
+      { "key": "rheingau", "name": "Rheingau" },
+      { "key": "rheinhessen", "name": "Rheinhessen" },
+      { "key": "nahe", "name": "Nahe" },
+      { "key": "pfalz", "name": "Pfalz" },
+      { "key": "baden", "name": "Baden" },
+      { "key": "franken", "name": "Franken" },
+      { "key": "ahr", "name": "Ahr" }
+    ] },
+    { "key": "at", "name": "Österreich", "aliases": ["Austria"], "regions": [
+      { "key": "wachau", "name": "Wachau" },
+      { "key": "kamptal", "name": "Kamptal" },
+      { "key": "burgenland", "name": "Burgenland" }
+    ] },
+    { "key": "us", "name": "USA", "aliases": ["United States", "Vereinigte Staaten"], "regions": [
+      { "key": "kalifornien", "name": "Kalifornien", "aliases": ["California"], "regions": [
+        { "key": "napa-valley", "name": "Napa Valley" },
+        { "key": "sonoma-county", "name": "Sonoma County", "regions": [
+          { "key": "russian-river-valley", "name": "Russian River Valley" }
+        ] },
+        { "key": "santa-cruz-mountains", "name": "Santa Cruz Mountains" }
+      ] },
+      { "key": "oregon", "name": "Oregon", "regions": [
+        { "key": "willamette-valley", "name": "Willamette Valley" }
+      ] },
+      { "key": "washington", "name": "Washington", "regions": [
+        { "key": "walla-walla-valley", "name": "Walla Walla Valley" },
+        { "key": "columbia-valley", "name": "Columbia Valley" }
+      ] }
+    ] },
+    { "key": "au", "name": "Australien", "aliases": ["Australia"], "regions": [
+      { "key": "barossa-valley", "name": "Barossa Valley" },
+      { "key": "eden-valley", "name": "Eden Valley" },
+      { "key": "clare-valley", "name": "Clare Valley" },
+      { "key": "margaret-river", "name": "Margaret River" }
+    ] },
+    { "key": "cl", "name": "Chile", "regions": [
+      { "key": "maipo-valley", "name": "Maipo Valley" },
+      { "key": "aconcagua-valley", "name": "Aconcagua Valley" },
+      { "key": "colchagua-valley", "name": "Colchagua Valley" }
+    ] },
+    { "key": "ar", "name": "Argentinien", "aliases": ["Argentina"], "regions": [
+      { "key": "mendoza", "name": "Mendoza" }
+    ] },
+    { "key": "za", "name": "Südafrika", "aliases": ["South Africa"], "regions": [
+      { "key": "stellenbosch", "name": "Stellenbosch" },
+      { "key": "swartland", "name": "Swartland" },
+      { "key": "constantia", "name": "Constantia" },
+      { "key": "hemel-en-aarde", "name": "Hemel-en-Aarde" }
+    ] },
+    { "key": "nz", "name": "Neuseeland", "aliases": ["New Zealand"], "regions": [
+      { "key": "marlborough", "name": "Marlborough" },
+      { "key": "hawkes-bay", "name": "Hawke's Bay" },
+      { "key": "central-otago", "name": "Central Otago" },
+      { "key": "wairarapa", "name": "Wairarapa" }
+    ] }
+  ],
+  "grapes": [
+    "Cabernet Sauvignon", "Merlot", "Cabernet Franc", "Petit Verdot", "Malbec", "Carmenère", "Pinot Noir", "Syrah",
+    "Grenache", "Mourvèdre", "Carignan", "Sangiovese", "Nebbiolo", "Barbera", "Corvina", "Rondinella", "Nero d'Avola",
+    "Aglianico", "Tempranillo", "Graciano", "Touriga Nacional", "Touriga Franca", "Tinta Roriz", "Alicante Bouschet",
+    "Zinfandel", "Blaufränkisch", "Zweigelt", "Pinotage", "Chardonnay", "Sauvignon Blanc", "Sémillon", "Chenin Blanc",
+    "Riesling", "Grüner Veltliner", "Gewürztraminer", "Pinot Gris", "Pinot Meunier", "Viognier", "Garganega",
+    "Albariño", "Muscat", "Ribolla Gialla", "Silvaner", "Verdejo"
+  ],
+  "wines": [
+    { "id": "chateau-margaux-2015", "producer": "Château Margaux", "name": "Château Margaux", "vintage": 2015, "type": "Red", "region": "margaux", "grapes": ["Cabernet Sauvignon", "Merlot", "Petit Verdot", "Cabernet Franc"], "from": 2025, "until": 2060 },
+    { "id": "lafite-rothschild-2015", "producer": "Château Lafite Rothschild", "name": "Château Lafite Rothschild", "vintage": 2015, "type": "Red", "region": "pauillac", "grapes": ["Cabernet Sauvignon", "Merlot", "Cabernet Franc", "Petit Verdot"], "from": 2030, "until": 2070 },
+    { "id": "latour-2015", "producer": "Château Latour", "name": "Château Latour", "vintage": 2015, "type": "Red", "region": "pauillac", "grapes": ["Cabernet Sauvignon", "Merlot", "Petit Verdot"], "from": 2030, "until": 2070 },
+    { "id": "mouton-rothschild-2015", "producer": "Château Mouton Rothschild", "name": "Château Mouton Rothschild", "vintage": 2015, "type": "Red", "region": "pauillac", "grapes": ["Cabernet Sauvignon", "Merlot", "Cabernet Franc", "Petit Verdot"], "from": 2028, "until": 2065 },
+    { "id": "haut-brion-2015", "producer": "Château Haut-Brion", "name": "Château Haut-Brion", "vintage": 2015, "type": "Red", "region": "pessac-leognan", "grapes": ["Merlot", "Cabernet Sauvignon", "Cabernet Franc"], "from": 2025, "until": 2060 },
+    { "id": "leoville-las-cases-2016", "producer": "Château Léoville-Las Cases", "name": "Château Léoville-Las Cases", "vintage": 2016, "type": "Red", "region": "saint-julien", "grapes": ["Cabernet Sauvignon", "Merlot", "Cabernet Franc"], "from": 2028, "until": 2060 },
+    { "id": "ducru-beaucaillou-2016", "producer": "Château Ducru-Beaucaillou", "name": "Château Ducru-Beaucaillou", "vintage": 2016, "type": "Red", "region": "saint-julien", "grapes": ["Cabernet Sauvignon", "Merlot"], "from": 2026, "until": 2055 },
+    { "id": "pichon-baron-2016", "producer": "Château Pichon Baron", "name": "Château Pichon Baron", "vintage": 2016, "type": "Red", "region": "pauillac", "grapes": ["Cabernet Sauvignon", "Merlot"], "from": 2026, "until": 2055 },
+    { "id": "pichon-comtesse-2016", "producer": "Château Pichon Comtesse de Lalande", "name": "Château Pichon Comtesse de Lalande", "vintage": 2016, "type": "Red", "region": "pauillac", "grapes": ["Cabernet Sauvignon", "Merlot", "Cabernet Franc", "Petit Verdot"], "from": 2026, "until": 2055 },
+    { "id": "palmer-2016", "producer": "Château Palmer", "name": "Château Palmer", "vintage": 2016, "type": "Red", "region": "margaux", "grapes": ["Merlot", "Cabernet Sauvignon", "Petit Verdot"], "from": 2026, "until": 2055 },
+    { "id": "cos-destournel-2016", "producer": "Château Cos d'Estournel", "name": "Château Cos d'Estournel", "vintage": 2016, "type": "Red", "region": "saint-estephe", "grapes": ["Cabernet Sauvignon", "Merlot", "Cabernet Franc", "Petit Verdot"], "from": 2026, "until": 2055 },
+    { "id": "montrose-2016", "producer": "Château Montrose", "name": "Château Montrose", "vintage": 2016, "type": "Red", "region": "saint-estephe", "grapes": ["Cabernet Sauvignon", "Merlot", "Cabernet Franc", "Petit Verdot"], "from": 2028, "until": 2060 },
+    { "id": "lynch-bages-2016", "producer": "Château Lynch-Bages", "name": "Château Lynch-Bages", "vintage": 2016, "type": "Red", "region": "pauillac", "grapes": ["Cabernet Sauvignon", "Merlot", "Cabernet Franc", "Petit Verdot"], "from": 2024, "until": 2050 },
+    { "id": "pontet-canet-2016", "producer": "Château Pontet-Canet", "name": "Château Pontet-Canet", "vintage": 2016, "type": "Red", "region": "pauillac", "grapes": ["Cabernet Sauvignon", "Merlot", "Cabernet Franc", "Petit Verdot"], "from": 2026, "until": 2055 },
+    { "id": "petrus-2016", "producer": "Château Pétrus", "name": "Pétrus", "vintage": 2016, "type": "Red", "region": "pomerol", "grapes": ["Merlot", "Cabernet Franc"], "from": 2028, "until": 2065 },
+    { "id": "cheval-blanc-2016", "producer": "Château Cheval Blanc", "name": "Château Cheval Blanc", "vintage": 2016, "type": "Red", "region": "saint-emilion", "grapes": ["Cabernet Franc", "Merlot"], "from": 2026, "until": 2060 },
+    { "id": "ausone-2016", "producer": "Château Ausone", "name": "Château Ausone", "vintage": 2016, "type": "Red", "region": "saint-emilion", "grapes": ["Cabernet Franc", "Merlot"], "from": 2028, "until": 2065 },
+    { "id": "angelus-2016", "producer": "Château Angélus", "name": "Château Angélus", "vintage": 2016, "type": "Red", "region": "saint-emilion", "grapes": ["Merlot", "Cabernet Franc"], "from": 2026, "until": 2055 },
+    { "id": "figeac-2016", "producer": "Château Figeac", "name": "Château Figeac", "vintage": 2016, "type": "Red", "region": "saint-emilion", "grapes": ["Cabernet Franc", "Cabernet Sauvignon", "Merlot"], "from": 2026, "until": 2055 },
+    { "id": "yquem-2015", "producer": "Château d'Yquem", "name": "Château d'Yquem", "vintage": 2015, "type": "Dessert", "region": "sauternes", "grapes": ["Sémillon", "Sauvignon Blanc"], "from": 2025, "until": 2080 },
+
+    { "id": "drc-la-tache-2018", "producer": "Domaine de la Romanée-Conti", "name": "La Tâche", "vintage": 2018, "type": "Red", "region": "vosne-romanee", "grapes": ["Pinot Noir"], "from": 2030, "until": 2065 },
+    { "id": "rousseau-chambertin-2018", "producer": "Domaine Armand Rousseau", "name": "Chambertin Grand Cru", "vintage": 2018, "type": "Red", "region": "gevrey-chambertin", "grapes": ["Pinot Noir"], "from": 2026, "until": 2055 },
+    { "id": "clair-gevrey-chambertin-2019", "producer": "Domaine Bruno Clair", "name": "Gevrey-Chambertin", "vintage": 2019, "type": "Red", "region": "gevrey-chambertin", "grapes": ["Pinot Noir"], "from": 2024, "until": 2040 },
+    { "id": "roumier-chambolle-musigny-2018", "producer": "Domaine Georges Roumier", "name": "Chambolle-Musigny", "vintage": 2018, "type": "Red", "region": "chambolle-musigny", "grapes": ["Pinot Noir"], "from": 2025, "until": 2045 },
+    { "id": "meo-camuzet-vosne-romanee-2018", "producer": "Domaine Méo-Camuzet", "name": "Vosne-Romanée", "vintage": 2018, "type": "Red", "region": "vosne-romanee", "grapes": ["Pinot Noir"], "from": 2024, "until": 2042 },
+    { "id": "montille-pommard-rugiens-2018", "producer": "Domaine de Montille", "name": "Pommard 1er Cru Rugiens", "vintage": 2018, "type": "Red", "region": "pommard", "grapes": ["Pinot Noir"], "from": 2026, "until": 2048 },
+    { "id": "drouhin-beaune-clos-des-mouches-2018", "producer": "Joseph Drouhin", "name": "Beaune 1er Cru Clos des Mouches", "vintage": 2018, "type": "Red", "region": "beaune", "grapes": ["Pinot Noir"], "from": 2024, "until": 2040 },
+    { "id": "leflaive-puligny-montrachet-2019", "producer": "Domaine Leflaive", "name": "Puligny-Montrachet", "vintage": 2019, "type": "White", "region": "puligny-montrachet", "grapes": ["Chardonnay"], "from": 2024, "until": 2038 },
+    { "id": "coche-dury-meursault-2018", "producer": "Domaine Coche-Dury", "name": "Meursault", "vintage": 2018, "type": "White", "region": "meursault", "grapes": ["Chardonnay"], "from": 2024, "until": 2040 },
+    { "id": "latour-corton-charlemagne-2019", "producer": "Louis Latour", "name": "Corton-Charlemagne Grand Cru", "vintage": 2019, "type": "White", "region": "corton", "grapes": ["Chardonnay"], "from": 2025, "until": 2042 },
+    { "id": "fevre-chablis-les-clos-2019", "producer": "Domaine William Fèvre", "name": "Chablis Grand Cru Les Clos", "vintage": 2019, "type": "White", "region": "chablis", "grapes": ["Chardonnay"], "from": 2024, "until": 2040 },
+    { "id": "raveneau-chablis-montee-de-tonnerre-2019", "producer": "Domaine Raveneau", "name": "Chablis 1er Cru Montée de Tonnerre", "vintage": 2019, "type": "White", "region": "chablis", "grapes": ["Chardonnay"], "from": 2025, "until": 2045 },
+
+    { "id": "guigal-cote-rotie-la-landonne-2017", "producer": "E. Guigal", "name": "Côte-Rôtie La Landonne", "vintage": 2017, "type": "Red", "region": "cote-rotie", "grapes": ["Syrah"], "from": 2027, "until": 2055 },
+    { "id": "guigal-cote-rotie-brune-et-blonde-2018", "producer": "E. Guigal", "name": "Côte-Rôtie Brune et Blonde", "vintage": 2018, "type": "Red", "region": "cote-rotie", "grapes": ["Syrah", "Viognier"], "from": 2024, "until": 2040 },
+    { "id": "chapoutier-ermitage-le-pavillon-2017", "producer": "M. Chapoutier", "name": "Ermitage Le Pavillon", "vintage": 2017, "type": "Red", "region": "hermitage", "grapes": ["Syrah"], "from": 2027, "until": 2060 },
+    { "id": "chave-hermitage-2018", "producer": "Jean-Louis Chave", "name": "Hermitage", "vintage": 2018, "type": "Red", "region": "hermitage", "grapes": ["Syrah"], "from": 2026, "until": 2055 },
+    { "id": "jaboulet-hermitage-la-chapelle-2017", "producer": "Paul Jaboulet Aîné", "name": "Hermitage La Chapelle", "vintage": 2017, "type": "Red", "region": "hermitage", "grapes": ["Syrah"], "from": 2027, "until": 2055 },
+    { "id": "clape-cornas-2018", "producer": "Domaine Auguste Clape", "name": "Cornas", "vintage": 2018, "type": "Red", "region": "cornas", "grapes": ["Syrah"], "from": 2026, "until": 2048 },
+    { "id": "cuilleron-condrieu-la-petite-cote-2020", "producer": "Yves Cuilleron", "name": "Condrieu La Petite Côte", "vintage": 2020, "type": "White", "region": "condrieu", "grapes": ["Viognier"], "from": 2022, "until": 2030 },
+    { "id": "vieux-telegraphe-cndp-2019", "producer": "Domaine du Vieux Télégraphe", "name": "Châteauneuf-du-Pape", "vintage": 2019, "type": "Red", "region": "chateauneuf-du-pape", "grapes": ["Grenache", "Syrah", "Mourvèdre"], "from": 2024, "until": 2045 },
+    { "id": "beaucastel-cndp-2018", "producer": "Château de Beaucastel", "name": "Châteauneuf-du-Pape", "vintage": 2018, "type": "Red", "region": "chateauneuf-du-pape", "grapes": ["Mourvèdre", "Grenache", "Syrah"], "from": 2026, "until": 2050 },
+    { "id": "rayas-cndp-2017", "producer": "Château Rayas", "name": "Châteauneuf-du-Pape", "vintage": 2017, "type": "Red", "region": "chateauneuf-du-pape", "grapes": ["Grenache"], "from": 2025, "until": 2050 },
+
+    { "id": "dom-perignon-2012", "producer": "Moët & Chandon", "name": "Dom Pérignon", "vintage": 2012, "type": "Sparkling", "region": "champagne", "grapes": ["Chardonnay", "Pinot Noir"], "from": 2022, "until": 2045 },
+    { "id": "roederer-cristal-2014", "producer": "Louis Roederer", "name": "Cristal", "vintage": 2014, "type": "Sparkling", "region": "champagne", "grapes": ["Chardonnay", "Pinot Noir"], "from": 2026, "until": 2050 },
+    { "id": "salon-le-mesnil-2012", "producer": "Salon", "name": "Le Mesnil Blanc de Blancs", "vintage": 2012, "type": "Sparkling", "region": "champagne", "grapes": ["Chardonnay"], "from": 2028, "until": 2060 },
+    { "id": "bollinger-la-grande-annee-2012", "producer": "Bollinger", "name": "La Grande Année", "vintage": 2012, "type": "Sparkling", "region": "champagne", "grapes": ["Pinot Noir", "Chardonnay"], "from": 2024, "until": 2045 },
+    { "id": "taittinger-comtes-de-champagne-2012", "producer": "Taittinger", "name": "Comtes de Champagne Blanc de Blancs", "vintage": 2012, "type": "Sparkling", "region": "champagne", "grapes": ["Chardonnay"], "from": 2024, "until": 2045 },
+    { "id": "veuve-clicquot-la-grande-dame-2012", "producer": "Veuve Clicquot", "name": "La Grande Dame", "vintage": 2012, "type": "Sparkling", "region": "champagne", "grapes": ["Pinot Noir", "Chardonnay"], "from": 2024, "until": 2042 },
+    { "id": "pol-roger-churchill-2012", "producer": "Pol Roger", "name": "Cuvée Sir Winston Churchill", "vintage": 2012, "type": "Sparkling", "region": "champagne", "grapes": ["Pinot Noir", "Chardonnay"], "from": 2026, "until": 2050 },
+    { "id": "billecart-nicolas-francois-2009", "producer": "Billecart-Salmon", "name": "Cuvée Nicolas François", "vintage": 2009, "type": "Sparkling", "region": "champagne", "grapes": ["Pinot Noir", "Chardonnay"], "from": 2020, "until": 2040 },
+    { "id": "krug-vintage-2008", "producer": "Krug", "name": "Vintage Brut", "vintage": 2008, "type": "Sparkling", "region": "champagne", "grapes": ["Pinot Noir", "Chardonnay", "Pinot Meunier"], "from": 2022, "until": 2050 },
+
+    { "id": "dagueneau-pur-sang-2019", "producer": "Didier Dagueneau", "name": "Pur Sang", "vintage": 2019, "type": "White", "region": "loire", "grapes": ["Sauvignon Blanc"], "from": 2022, "until": 2038 },
+    { "id": "vacheron-sancerre-2020", "producer": "Domaine Vacheron", "name": "Sancerre Blanc", "vintage": 2020, "type": "White", "region": "sancerre", "grapes": ["Sauvignon Blanc"], "from": 2022, "until": 2030 },
+    { "id": "huet-vouvray-le-haut-lieu-sec-2019", "producer": "Domaine Huet", "name": "Vouvray Le Haut-Lieu Sec", "vintage": 2019, "type": "White", "region": "vouvray", "grapes": ["Chenin Blanc"], "from": 2022, "until": 2045 },
+    { "id": "joly-coulee-de-serrant-2018", "producer": "Nicolas Joly", "name": "Coulée de Serrant", "vintage": 2018, "type": "White", "region": "loire", "grapes": ["Chenin Blanc"], "from": 2024, "until": 2045 },
+    { "id": "trimbach-clos-sainte-hune-2015", "producer": "Trimbach", "name": "Riesling Clos Sainte Hune", "vintage": 2015, "type": "White", "region": "elsass", "grapes": ["Riesling"], "from": 2025, "until": 2050 },
+    { "id": "weinbach-riesling-schlossberg-2019", "producer": "Domaine Weinbach", "name": "Riesling Schlossberg", "vintage": 2019, "type": "White", "region": "elsass", "grapes": ["Riesling"], "from": 2024, "until": 2042 },
+
+    { "id": "sassicaia-2019", "producer": "Tenuta San Guido", "name": "Sassicaia", "vintage": 2019, "type": "Red", "region": "bolgheri", "grapes": ["Cabernet Sauvignon", "Cabernet Franc"], "from": 2025, "until": 2050 },
+    { "id": "ornellaia-2019", "producer": "Tenuta dell'Ornellaia", "name": "Ornellaia", "vintage": 2019, "type": "Red", "region": "bolgheri", "grapes": ["Cabernet Sauvignon", "Merlot", "Cabernet Franc", "Petit Verdot"], "from": 2025, "until": 2050 },
+    { "id": "masseto-2018", "producer": "Tenuta dell'Ornellaia", "name": "Masseto", "vintage": 2018, "type": "Red", "region": "bolgheri", "grapes": ["Merlot"], "from": 2026, "until": 2055 },
+    { "id": "le-macchiole-paleo-rosso-2018", "producer": "Le Macchiole", "name": "Paleo Rosso", "vintage": 2018, "type": "Red", "region": "bolgheri", "grapes": ["Cabernet Franc"], "from": 2025, "until": 2045 },
+    { "id": "tignanello-2019", "producer": "Marchesi Antinori", "name": "Tignanello", "vintage": 2019, "type": "Red", "region": "toskana", "grapes": ["Sangiovese", "Cabernet Sauvignon", "Cabernet Franc"], "from": 2024, "until": 2045 },
+    { "id": "solaia-2018", "producer": "Marchesi Antinori", "name": "Solaia", "vintage": 2018, "type": "Red", "region": "toskana", "grapes": ["Cabernet Sauvignon", "Sangiovese", "Cabernet Franc"], "from": 2026, "until": 2050 },
+    { "id": "tua-rita-redigaffi-2018", "producer": "Tua Rita", "name": "Redigaffi", "vintage": 2018, "type": "Red", "region": "toskana", "grapes": ["Merlot"], "from": 2025, "until": 2045 },
+    { "id": "antinori-badia-a-passignano-2018", "producer": "Marchesi Antinori", "name": "Chianti Classico Riserva Badia a Passignano", "vintage": 2018, "type": "Red", "region": "chianti-classico", "grapes": ["Sangiovese"], "from": 2024, "until": 2040 },
+    { "id": "castello-di-ama-chianti-classico-2019", "producer": "Castello di Ama", "name": "Chianti Classico", "vintage": 2019, "type": "Red", "region": "chianti-classico", "grapes": ["Sangiovese", "Merlot"], "from": 2023, "until": 2034 },
+    { "id": "fontodi-flaccianello-2018", "producer": "Fontodi", "name": "Flaccianello della Pieve", "vintage": 2018, "type": "Red", "region": "chianti-classico", "grapes": ["Sangiovese"], "from": 2025, "until": 2045 },
+    { "id": "isole-e-olena-cepparello-2018", "producer": "Isole e Olena", "name": "Cepparello", "vintage": 2018, "type": "Red", "region": "chianti-classico", "grapes": ["Sangiovese"], "from": 2025, "until": 2045 },
+    { "id": "biondi-santi-brunello-2016", "producer": "Biondi-Santi", "name": "Brunello di Montalcino", "vintage": 2016, "type": "Red", "region": "montalcino", "grapes": ["Sangiovese"], "from": 2026, "until": 2056 },
+    { "id": "casanova-di-neri-tenuta-nuova-2016", "producer": "Casanova di Neri", "name": "Brunello di Montalcino Tenuta Nuova", "vintage": 2016, "type": "Red", "region": "montalcino", "grapes": ["Sangiovese"], "from": 2026, "until": 2050 },
+    { "id": "salvioni-brunello-2016", "producer": "Salvioni", "name": "Brunello di Montalcino", "vintage": 2016, "type": "Red", "region": "montalcino", "grapes": ["Sangiovese"], "from": 2026, "until": 2050 },
+    { "id": "poliziano-vino-nobile-2019", "producer": "Poliziano", "name": "Vino Nobile di Montepulciano", "vintage": 2019, "type": "Red", "region": "montepulciano", "grapes": ["Sangiovese"], "from": 2024, "until": 2038 },
+    { "id": "conterno-barolo-cascina-francia-2016", "producer": "Giacomo Conterno", "name": "Barolo Cascina Francia", "vintage": 2016, "type": "Red", "region": "barolo", "grapes": ["Nebbiolo"], "from": 2028, "until": 2060 },
+    { "id": "giacosa-barolo-falletto-2016", "producer": "Bruno Giacosa", "name": "Barolo Falletto", "vintage": 2016, "type": "Red", "region": "barolo", "grapes": ["Nebbiolo"], "from": 2028, "until": 2060 },
+    { "id": "mascarello-barolo-2018", "producer": "Bartolo Mascarello", "name": "Barolo", "vintage": 2018, "type": "Red", "region": "barolo", "grapes": ["Nebbiolo"], "from": 2028, "until": 2055 },
+    { "id": "rinaldi-barolo-brunate-le-coste-2018", "producer": "Giuseppe Rinaldi", "name": "Barolo Brunate-Le Coste", "vintage": 2018, "type": "Red", "region": "barolo", "grapes": ["Nebbiolo"], "from": 2028, "until": 2055 },
+    { "id": "vietti-barolo-castiglione-2019", "producer": "Vietti", "name": "Barolo Castiglione", "vintage": 2019, "type": "Red", "region": "barolo", "grapes": ["Nebbiolo"], "from": 2026, "until": 2050 },
+    { "id": "voerzio-barolo-brunate-2016", "producer": "Roberto Voerzio", "name": "Barolo Brunate", "vintage": 2016, "type": "Red", "region": "barolo", "grapes": ["Nebbiolo"], "from": 2026, "until": 2050 },
+    { "id": "scavino-barolo-bric-del-fiasc-2018", "producer": "Paolo Scavino", "name": "Barolo Bric del Fiasc", "vintage": 2018, "type": "Red", "region": "barolo", "grapes": ["Nebbiolo"], "from": 2027, "until": 2050 },
+    { "id": "gaja-barbaresco-2018", "producer": "Gaja", "name": "Barbaresco", "vintage": 2018, "type": "Red", "region": "barbaresco", "grapes": ["Nebbiolo"], "from": 2026, "until": 2050 },
+    { "id": "produttori-del-barbaresco-2019", "producer": "Produttori del Barbaresco", "name": "Barbaresco", "vintage": 2019, "type": "Red", "region": "barbaresco", "grapes": ["Nebbiolo"], "from": 2024, "until": 2042 },
+    { "id": "braida-bricco-delluccellone-2018", "producer": "Braida", "name": "Bricco dell'Uccellone Barbera d'Asti", "vintage": 2018, "type": "Red", "region": "piemont", "grapes": ["Barbera"], "from": 2023, "until": 2038 },
+    { "id": "dal-forno-amarone-2013", "producer": "Romano Dal Forno", "name": "Amarone della Valpolicella", "vintage": 2013, "type": "Red", "region": "valpolicella", "grapes": ["Corvina", "Rondinella"], "from": 2025, "until": 2050 },
+    { "id": "quintarelli-amarone-2011", "producer": "Giuseppe Quintarelli", "name": "Amarone della Valpolicella Classico", "vintage": 2011, "type": "Red", "region": "valpolicella", "grapes": ["Corvina", "Rondinella"], "from": 2024, "until": 2050 },
+    { "id": "masi-costasera-amarone-2018", "producer": "Masi", "name": "Costasera Amarone Classico", "vintage": 2018, "type": "Red", "region": "valpolicella", "grapes": ["Corvina", "Rondinella"], "from": 2024, "until": 2040 },
+    { "id": "allegrini-amarone-2018", "producer": "Allegrini", "name": "Amarone della Valpolicella Classico", "vintage": 2018, "type": "Red", "region": "valpolicella", "grapes": ["Corvina", "Rondinella"], "from": 2024, "until": 2040 },
+    { "id": "pieropan-soave-calvarino-2020", "producer": "Pieropan", "name": "Soave Classico Calvarino", "vintage": 2020, "type": "White", "region": "soave", "grapes": ["Garganega"], "from": 2022, "until": 2032 },
+    { "id": "gravner-ribolla-2012", "producer": "Gravner", "name": "Ribolla", "vintage": 2012, "type": "White", "region": "friaul", "grapes": ["Ribolla Gialla"], "from": 2022, "until": 2038 },
+    { "id": "jermann-vintage-tunina-2020", "producer": "Jermann", "name": "Vintage Tunina", "vintage": 2020, "type": "White", "region": "friaul", "grapes": ["Chardonnay", "Sauvignon Blanc"], "from": 2022, "until": 2032 },
+    { "id": "mastroberardino-taurasi-radici-2016", "producer": "Mastroberardino", "name": "Taurasi Radici", "vintage": 2016, "type": "Red", "region": "kampanien", "grapes": ["Aglianico"], "from": 2024, "until": 2042 },
+    { "id": "tasca-rosso-del-conte-2017", "producer": "Tasca d'Almerita", "name": "Rosso del Conte", "vintage": 2017, "type": "Red", "region": "sizilien", "grapes": ["Nero d'Avola"], "from": 2024, "until": 2040 },
+    { "id": "donnafugata-ben-rye-2019", "producer": "Donnafugata", "name": "Ben Ryé Passito di Pantelleria", "vintage": 2019, "type": "Dessert", "region": "sizilien", "grapes": ["Muscat"], "from": 2022, "until": 2045 },
+
+    { "id": "vega-sicilia-unico-2011", "producer": "Vega Sicilia", "name": "Único", "vintage": 2011, "type": "Red", "region": "ribera-del-duero", "grapes": ["Tempranillo", "Cabernet Sauvignon"], "from": 2024, "until": 2060 },
+    { "id": "vega-sicilia-valbuena-2018", "producer": "Vega Sicilia", "name": "Valbuena 5º", "vintage": 2018, "type": "Red", "region": "ribera-del-duero", "grapes": ["Tempranillo", "Merlot"], "from": 2025, "until": 2050 },
+    { "id": "pingus-2018", "producer": "Dominio de Pingus", "name": "Pingus", "vintage": 2018, "type": "Red", "region": "ribera-del-duero", "grapes": ["Tempranillo"], "from": 2026, "until": 2050 },
+    { "id": "pesquera-tinto-2019", "producer": "Alejandro Fernández", "name": "Tinto Pesquera", "vintage": 2019, "type": "Red", "region": "ribera-del-duero", "grapes": ["Tempranillo"], "from": 2023, "until": 2038 },
+    { "id": "emilio-moro-malleolus-2018", "producer": "Emilio Moro", "name": "Malleolus", "vintage": 2018, "type": "Red", "region": "ribera-del-duero", "grapes": ["Tempranillo"], "from": 2023, "until": 2038 },
+    { "id": "palacios-lermita-2019", "producer": "Álvaro Palacios", "name": "L'Ermita", "vintage": 2019, "type": "Red", "region": "priorat", "grapes": ["Grenache", "Carignan"], "from": 2027, "until": 2050 },
+    { "id": "clos-mogador-2018", "producer": "Clos Mogador", "name": "Clos Mogador", "vintage": 2018, "type": "Red", "region": "priorat", "grapes": ["Grenache", "Carignan", "Syrah", "Cabernet Sauvignon"], "from": 2024, "until": 2042 },
+    { "id": "la-rioja-alta-904-2011", "producer": "La Rioja Alta", "name": "Gran Reserva 904", "vintage": 2011, "type": "Red", "region": "rioja", "grapes": ["Tempranillo", "Graciano"], "from": 2023, "until": 2045 },
+    { "id": "murrieta-castillo-ygay-2010", "producer": "Marqués de Murrieta", "name": "Castillo Ygay Gran Reserva Especial", "vintage": 2010, "type": "Red", "region": "rioja", "grapes": ["Tempranillo", "Graciano", "Carignan"], "from": 2025, "until": 2060 },
+    { "id": "cvne-imperial-gran-reserva-2015", "producer": "CVNE", "name": "Imperial Gran Reserva", "vintage": 2015, "type": "Red", "region": "rioja", "grapes": ["Tempranillo", "Graciano", "Carignan"], "from": 2024, "until": 2045 },
+    { "id": "muga-prado-enea-2015", "producer": "Bodegas Muga", "name": "Prado Enea Gran Reserva", "vintage": 2015, "type": "Red", "region": "rioja", "grapes": ["Tempranillo", "Grenache", "Carignan", "Graciano"], "from": 2024, "until": 2045 },
+    { "id": "roda-i-2019", "producer": "Bodegas Roda", "name": "Roda I", "vintage": 2019, "type": "Red", "region": "rioja", "grapes": ["Tempranillo", "Graciano"], "from": 2025, "until": 2045 },
+    { "id": "contino-reserva-2018", "producer": "Viñedos del Contino", "name": "Reserva", "vintage": 2018, "type": "Red", "region": "rioja", "grapes": ["Tempranillo", "Graciano", "Carignan"], "from": 2023, "until": 2040 },
+    { "id": "pazo-senorans-albarino-2022", "producer": "Pazo Señorans", "name": "Albariño", "vintage": 2022, "type": "White", "region": "rias-baixas", "grapes": ["Albariño"], "from": 2023, "until": 2028 },
+
+    { "id": "taylors-vintage-port-2016", "producer": "Taylor's", "name": "Vintage Port", "vintage": 2016, "type": "Fortified", "region": "douro", "grapes": ["Touriga Nacional", "Touriga Franca", "Tinta Roriz"], "from": 2030, "until": 2080 },
+    { "id": "grahams-vintage-port-2016", "producer": "Graham's", "name": "Vintage Port", "vintage": 2016, "type": "Fortified", "region": "douro", "grapes": ["Touriga Nacional", "Touriga Franca", "Tinta Roriz"], "from": 2030, "until": 2080 },
+    { "id": "fonseca-vintage-port-2017", "producer": "Fonseca", "name": "Vintage Port", "vintage": 2017, "type": "Fortified", "region": "douro", "grapes": ["Touriga Nacional", "Touriga Franca", "Tinta Roriz"], "from": 2032, "until": 2080 },
+    { "id": "niepoort-batuta-2018", "producer": "Niepoort", "name": "Batuta", "vintage": 2018, "type": "Red", "region": "douro", "grapes": ["Touriga Franca", "Touriga Nacional", "Tinta Roriz"], "from": 2025, "until": 2045 },
+    { "id": "ferreirinha-barca-velha-2011", "producer": "Casa Ferreirinha", "name": "Barca Velha", "vintage": 2011, "type": "Red", "region": "douro", "grapes": ["Touriga Franca", "Touriga Nacional", "Tinta Roriz"], "from": 2024, "until": 2050 },
+    { "id": "crasto-reserva-old-vines-2019", "producer": "Quinta do Crasto", "name": "Reserva Old Vines", "vintage": 2019, "type": "Red", "region": "douro", "grapes": ["Touriga Franca", "Touriga Nacional", "Tinta Roriz"], "from": 2023, "until": 2038 },
+    { "id": "esporao-reserva-tinto-2019", "producer": "Herdade do Esporão", "name": "Reserva Tinto", "vintage": 2019, "type": "Red", "region": "alentejo", "grapes": ["Touriga Nacional", "Alicante Bouschet", "Cabernet Sauvignon"], "from": 2023, "until": 2034 },
+
+    { "id": "egon-mueller-scharzhofberger-spaetlese-2019", "producer": "Egon Müller", "name": "Scharzhofberger Riesling Spätlese", "vintage": 2019, "type": "White", "region": "mosel", "grapes": ["Riesling"], "from": 2024, "until": 2060 },
+    { "id": "pruem-wehlener-sonnenuhr-spaetlese-2019", "producer": "J.J. Prüm", "name": "Wehlener Sonnenuhr Riesling Spätlese", "vintage": 2019, "type": "White", "region": "mosel", "grapes": ["Riesling"], "from": 2024, "until": 2055 },
+    { "id": "loosen-erdener-praelat-auslese-2019", "producer": "Dr. Loosen", "name": "Erdener Prälat Riesling Auslese", "vintage": 2019, "type": "White", "region": "mosel", "grapes": ["Riesling"], "from": 2024, "until": 2055 },
+    { "id": "haag-juffer-sonnenuhr-spaetlese-2019", "producer": "Fritz Haag", "name": "Brauneberger Juffer Sonnenuhr Riesling Spätlese", "vintage": 2019, "type": "White", "region": "mosel", "grapes": ["Riesling"], "from": 2024, "until": 2050 },
+    { "id": "keller-g-max-2019", "producer": "Keller", "name": "G-Max Riesling", "vintage": 2019, "type": "White", "region": "rheinhessen", "grapes": ["Riesling"], "from": 2026, "until": 2060 },
+    { "id": "keller-abtserde-gg-2020", "producer": "Keller", "name": "Abtserde Riesling GG", "vintage": 2020, "type": "White", "region": "rheinhessen", "grapes": ["Riesling"], "from": 2024, "until": 2045 },
+    { "id": "doennhoff-hermannshoehle-gg-2020", "producer": "Dönnhoff", "name": "Hermannshöhle Riesling GG", "vintage": 2020, "type": "White", "region": "nahe", "grapes": ["Riesling"], "from": 2024, "until": 2045 },
+    { "id": "emrich-schoenleber-halenberg-gg-2020", "producer": "Emrich-Schönleber", "name": "Halenberg Riesling GG", "vintage": 2020, "type": "White", "region": "nahe", "grapes": ["Riesling"], "from": 2024, "until": 2042 },
+    { "id": "breuer-berg-schlossberg-2019", "producer": "Georg Breuer", "name": "Berg Schlossberg Riesling", "vintage": 2019, "type": "White", "region": "rheingau", "grapes": ["Riesling"], "from": 2024, "until": 2045 },
+    { "id": "weil-graefenberg-gg-2019", "producer": "Robert Weil", "name": "Gräfenberg Riesling GG", "vintage": 2019, "type": "White", "region": "rheingau", "grapes": ["Riesling"], "from": 2024, "until": 2045 },
+    { "id": "buerklin-wolf-kirchenstueck-gg-2019", "producer": "Dr. Bürklin-Wolf", "name": "Kirchenstück Riesling GG", "vintage": 2019, "type": "White", "region": "pfalz", "grapes": ["Riesling"], "from": 2024, "until": 2045 },
+    { "id": "von-winning-foerster-pechstein-gg-2020", "producer": "Von Winning", "name": "Förster Pechstein Riesling GG", "vintage": 2020, "type": "White", "region": "pfalz", "grapes": ["Riesling"], "from": 2024, "until": 2040 },
+    { "id": "huber-malterdinger-spaetburgunder-2019", "producer": "Bernhard Huber", "name": "Malterdinger Spätburgunder", "vintage": 2019, "type": "Red", "region": "baden", "grapes": ["Pinot Noir"], "from": 2024, "until": 2040 },
+    { "id": "meyer-naekel-pfarrwingert-2019", "producer": "Meyer-Näkel", "name": "Dernauer Pfarrwingert Spätburgunder", "vintage": 2019, "type": "Red", "region": "ahr", "grapes": ["Pinot Noir"], "from": 2024, "until": 2038 },
+    { "id": "fuerst-centgrafenberg-gg-2019", "producer": "Rudolf Fürst", "name": "Centgrafenberg Spätburgunder GG", "vintage": 2019, "type": "Red", "region": "franken", "grapes": ["Pinot Noir"], "from": 2024, "until": 2040 },
+
+    { "id": "knoll-loibenberg-smaragd-2020", "producer": "Emmerich Knoll", "name": "Loibenberg Riesling Smaragd", "vintage": 2020, "type": "White", "region": "wachau", "grapes": ["Riesling"], "from": 2023, "until": 2040 },
+    { "id": "pichler-unendlich-2019", "producer": "F.X. Pichler", "name": "Riesling Smaragd Unendlich", "vintage": 2019, "type": "White", "region": "wachau", "grapes": ["Riesling"], "from": 2024, "until": 2042 },
+    { "id": "hirtzberger-honivogl-smaragd-2020", "producer": "Franz Hirtzberger", "name": "Honivogl Grüner Veltliner Smaragd", "vintage": 2020, "type": "White", "region": "wachau", "grapes": ["Grüner Veltliner"], "from": 2023, "until": 2038 },
+    { "id": "bruendlmayer-heiligenstein-alte-reben-2019", "producer": "Weingut Bründlmayer", "name": "Heiligenstein Riesling Alte Reben", "vintage": 2019, "type": "White", "region": "kamptal", "grapes": ["Riesling"], "from": 2024, "until": 2042 },
+    { "id": "hirsch-heiligenstein-gruener-veltliner-2020", "producer": "Weingut Hirsch", "name": "Heiligenstein Grüner Veltliner", "vintage": 2020, "type": "White", "region": "kamptal", "grapes": ["Grüner Veltliner"], "from": 2023, "until": 2035 },
+    { "id": "weninger-hochaecker-2019", "producer": "Weingut Weninger", "name": "Blaufränkisch Hochäcker", "vintage": 2019, "type": "Red", "region": "burgenland", "grapes": ["Blaufränkisch"], "from": 2024, "until": 2040 },
+    { "id": "moric-blaufraenkisch-alte-reben-2018", "producer": "Moric", "name": "Blaufränkisch Alte Reben", "vintage": 2018, "type": "Red", "region": "burgenland", "grapes": ["Blaufränkisch"], "from": 2024, "until": 2042 },
+
+    { "id": "opus-one-2018", "producer": "Opus One", "name": "Opus One", "vintage": 2018, "type": "Red", "region": "napa-valley", "grapes": ["Cabernet Sauvignon", "Merlot", "Cabernet Franc", "Petit Verdot", "Malbec"], "from": 2025, "until": 2050 },
+    { "id": "screaming-eagle-2018", "producer": "Screaming Eagle", "name": "Cabernet Sauvignon", "vintage": 2018, "type": "Red", "region": "napa-valley", "grapes": ["Cabernet Sauvignon", "Merlot", "Cabernet Franc"], "from": 2026, "until": 2055 },
+    { "id": "harlan-estate-2017", "producer": "Harlan Estate", "name": "Harlan Estate", "vintage": 2017, "type": "Red", "region": "napa-valley", "grapes": ["Cabernet Sauvignon", "Merlot", "Cabernet Franc", "Petit Verdot"], "from": 2026, "until": 2055 },
+    { "id": "dominus-estate-2018", "producer": "Dominus Estate", "name": "Dominus", "vintage": 2018, "type": "Red", "region": "napa-valley", "grapes": ["Cabernet Sauvignon", "Cabernet Franc", "Petit Verdot", "Merlot"], "from": 2025, "until": 2050 },
+    { "id": "caymus-special-selection-2019", "producer": "Caymus Vineyards", "name": "Special Selection Cabernet Sauvignon", "vintage": 2019, "type": "Red", "region": "napa-valley", "grapes": ["Cabernet Sauvignon"], "from": 2024, "until": 2042 },
+    { "id": "phelps-insignia-2018", "producer": "Joseph Phelps", "name": "Insignia", "vintage": 2018, "type": "Red", "region": "napa-valley", "grapes": ["Cabernet Sauvignon", "Merlot", "Petit Verdot", "Malbec"], "from": 2025, "until": 2048 },
+    { "id": "stags-leap-slv-2018", "producer": "Stag's Leap Wine Cellars", "name": "S.L.V. Cabernet Sauvignon", "vintage": 2018, "type": "Red", "region": "napa-valley", "grapes": ["Cabernet Sauvignon"], "from": 2024, "until": 2045 },
+    { "id": "duckhorn-merlot-2019", "producer": "Duckhorn Vineyards", "name": "Merlot Napa Valley", "vintage": 2019, "type": "Red", "region": "napa-valley", "grapes": ["Merlot"], "from": 2022, "until": 2034 },
+    { "id": "montelena-chardonnay-2019", "producer": "Chateau Montelena", "name": "Chardonnay", "vintage": 2019, "type": "White", "region": "napa-valley", "grapes": ["Chardonnay"], "from": 2022, "until": 2032 },
+    { "id": "silver-oak-alexander-valley-2018", "producer": "Silver Oak", "name": "Alexander Valley Cabernet Sauvignon", "vintage": 2018, "type": "Red", "region": "sonoma-county", "grapes": ["Cabernet Sauvignon"], "from": 2023, "until": 2040 },
+    { "id": "ridge-lytton-springs-2020", "producer": "Ridge Vineyards", "name": "Lytton Springs", "vintage": 2020, "type": "Red", "region": "sonoma-county", "grapes": ["Zinfandel"], "from": 2023, "until": 2038 },
+    { "id": "kistler-vine-hill-chardonnay-2019", "producer": "Kistler Vineyards", "name": "Vine Hill Chardonnay", "vintage": 2019, "type": "White", "region": "russian-river-valley", "grapes": ["Chardonnay"], "from": 2022, "until": 2034 },
+    { "id": "williams-selyem-russian-river-pinot-2019", "producer": "Williams Selyem", "name": "Russian River Valley Pinot Noir", "vintage": 2019, "type": "Red", "region": "russian-river-valley", "grapes": ["Pinot Noir"], "from": 2023, "until": 2038 },
+    { "id": "ridge-monte-bello-2018", "producer": "Ridge Vineyards", "name": "Monte Bello", "vintage": 2018, "type": "Red", "region": "santa-cruz-mountains", "grapes": ["Cabernet Sauvignon", "Merlot", "Petit Verdot", "Cabernet Franc"], "from": 2026, "until": 2060 },
+    { "id": "domaine-serene-evenstad-pinot-2018", "producer": "Domaine Serene", "name": "Evenstad Reserve Pinot Noir", "vintage": 2018, "type": "Red", "region": "willamette-valley", "grapes": ["Pinot Noir"], "from": 2023, "until": 2038 },
+    { "id": "leonetti-cabernet-2018", "producer": "Leonetti Cellar", "name": "Cabernet Sauvignon", "vintage": 2018, "type": "Red", "region": "walla-walla-valley", "grapes": ["Cabernet Sauvignon", "Merlot", "Petit Verdot"], "from": 2025, "until": 2045 },
+    { "id": "quilceda-creek-cabernet-2018", "producer": "Quilceda Creek", "name": "Cabernet Sauvignon", "vintage": 2018, "type": "Red", "region": "columbia-valley", "grapes": ["Cabernet Sauvignon", "Merlot"], "from": 2026, "until": 2050 },
+
+    { "id": "penfolds-grange-2017", "producer": "Penfolds", "name": "Grange", "vintage": 2017, "type": "Red", "region": "barossa-valley", "grapes": ["Syrah", "Cabernet Sauvignon"], "from": 2027, "until": 2060 },
+    { "id": "penfolds-bin-389-2019", "producer": "Penfolds", "name": "Bin 389 Cabernet Shiraz", "vintage": 2019, "type": "Red", "region": "barossa-valley", "grapes": ["Cabernet Sauvignon", "Syrah"], "from": 2024, "until": 2045 },
+    { "id": "torbreck-runrig-2018", "producer": "Torbreck", "name": "RunRig", "vintage": 2018, "type": "Red", "region": "barossa-valley", "grapes": ["Syrah", "Viognier"], "from": 2025, "until": 2045 },
+    { "id": "henschke-hill-of-grace-2016", "producer": "Henschke", "name": "Hill of Grace", "vintage": 2016, "type": "Red", "region": "eden-valley", "grapes": ["Syrah"], "from": 2026, "until": 2055 },
+    { "id": "jim-barry-armagh-2018", "producer": "Jim Barry", "name": "The Armagh Shiraz", "vintage": 2018, "type": "Red", "region": "clare-valley", "grapes": ["Syrah"], "from": 2026, "until": 2050 },
+    { "id": "grosset-polish-hill-riesling-2022", "producer": "Grosset", "name": "Polish Hill Riesling", "vintage": 2022, "type": "White", "region": "clare-valley", "grapes": ["Riesling"], "from": 2024, "until": 2040 },
+    { "id": "leeuwin-art-series-chardonnay-2019", "producer": "Leeuwin Estate", "name": "Art Series Chardonnay", "vintage": 2019, "type": "White", "region": "margaret-river", "grapes": ["Chardonnay"], "from": 2022, "until": 2034 },
+    { "id": "cullen-diana-madeline-2019", "producer": "Cullen Wines", "name": "Diana Madeline", "vintage": 2019, "type": "Red", "region": "margaret-river", "grapes": ["Cabernet Sauvignon", "Merlot", "Cabernet Franc", "Malbec", "Petit Verdot"], "from": 2025, "until": 2045 },
+
+    { "id": "almaviva-2019", "producer": "Almaviva", "name": "Almaviva", "vintage": 2019, "type": "Red", "region": "maipo-valley", "grapes": ["Cabernet Sauvignon", "Carmenère", "Cabernet Franc"], "from": 2025, "until": 2045 },
+    { "id": "don-melchor-2019", "producer": "Concha y Toro", "name": "Don Melchor", "vintage": 2019, "type": "Red", "region": "maipo-valley", "grapes": ["Cabernet Sauvignon"], "from": 2024, "until": 2042 },
+    { "id": "sena-2019", "producer": "Viña Seña", "name": "Seña", "vintage": 2019, "type": "Red", "region": "aconcagua-valley", "grapes": ["Cabernet Sauvignon", "Carmenère", "Petit Verdot", "Malbec", "Cabernet Franc"], "from": 2025, "until": 2045 },
+    { "id": "lapostolle-clos-apalta-2018", "producer": "Lapostolle", "name": "Clos Apalta", "vintage": 2018, "type": "Red", "region": "colchagua-valley", "grapes": ["Carmenère", "Cabernet Sauvignon", "Merlot"], "from": 2025, "until": 2045 },
+
+    { "id": "catena-zapata-nicolas-2018", "producer": "Catena Zapata", "name": "Nicolás Catena Zapata", "vintage": 2018, "type": "Red", "region": "mendoza", "grapes": ["Cabernet Sauvignon", "Malbec"], "from": 2025, "until": 2045 },
+    { "id": "catena-zapata-adrianna-malbec-2019", "producer": "Catena Zapata", "name": "Adrianna Vineyard Malbec", "vintage": 2019, "type": "Red", "region": "mendoza", "grapes": ["Malbec"], "from": 2024, "until": 2042 },
+    { "id": "achaval-ferrer-finca-altamira-2018", "producer": "Achával-Ferrer", "name": "Finca Altamira", "vintage": 2018, "type": "Red", "region": "mendoza", "grapes": ["Malbec"], "from": 2024, "until": 2040 },
+    { "id": "cheval-des-andes-2018", "producer": "Cheval des Andes", "name": "Cheval des Andes", "vintage": 2018, "type": "Red", "region": "mendoza", "grapes": ["Malbec", "Cabernet Sauvignon"], "from": 2025, "until": 2045 },
+
+    { "id": "kanonkop-paul-sauer-2018", "producer": "Kanonkop", "name": "Paul Sauer", "vintage": 2018, "type": "Red", "region": "stellenbosch", "grapes": ["Cabernet Sauvignon", "Cabernet Franc", "Merlot"], "from": 2025, "until": 2045 },
+    { "id": "kanonkop-pinotage-2019", "producer": "Kanonkop", "name": "Pinotage", "vintage": 2019, "type": "Red", "region": "stellenbosch", "grapes": ["Pinotage"], "from": 2024, "until": 2040 },
+    { "id": "meerlust-rubicon-2018", "producer": "Meerlust", "name": "Rubicon", "vintage": 2018, "type": "Red", "region": "stellenbosch", "grapes": ["Cabernet Sauvignon", "Merlot", "Cabernet Franc"], "from": 2025, "until": 2045 },
+    { "id": "sadie-columella-2019", "producer": "Sadie Family Wines", "name": "Columella", "vintage": 2019, "type": "Red", "region": "swartland", "grapes": ["Syrah", "Mourvèdre"], "from": 2025, "until": 2045 },
+    { "id": "klein-constantia-vin-de-constance-2019", "producer": "Klein Constantia", "name": "Vin de Constance", "vintage": 2019, "type": "Dessert", "region": "constantia", "grapes": ["Muscat"], "from": 2024, "until": 2055 },
+    { "id": "hamilton-russell-chardonnay-2021", "producer": "Hamilton Russell Vineyards", "name": "Chardonnay", "vintage": 2021, "type": "White", "region": "hemel-en-aarde", "grapes": ["Chardonnay"], "from": 2023, "until": 2032 },
+
+    { "id": "cloudy-bay-sauvignon-blanc-2022", "producer": "Cloudy Bay", "name": "Sauvignon Blanc", "vintage": 2022, "type": "White", "region": "marlborough", "grapes": ["Sauvignon Blanc"], "from": 2023, "until": 2027 },
+    { "id": "felton-road-block-5-2020", "producer": "Felton Road", "name": "Block 5 Pinot Noir", "vintage": 2020, "type": "Red", "region": "central-otago", "grapes": ["Pinot Noir"], "from": 2025, "until": 2040 },
+    { "id": "te-mata-coleraine-2019", "producer": "Te Mata Estate", "name": "Coleraine", "vintage": 2019, "type": "Red", "region": "hawkes-bay", "grapes": ["Cabernet Sauvignon", "Merlot", "Cabernet Franc"], "from": 2025, "until": 2045 },
+    { "id": "craggy-range-le-sol-2019", "producer": "Craggy Range", "name": "Le Sol Syrah", "vintage": 2019, "type": "Red", "region": "hawkes-bay", "grapes": ["Syrah"], "from": 2024, "until": 2040 },
+    { "id": "ata-rangi-pinot-noir-2020", "producer": "Ata Rangi", "name": "Pinot Noir", "vintage": 2020, "type": "Red", "region": "wairarapa", "grapes": ["Pinot Noir"], "from": 2024, "until": 2038 }
+  ]
+}

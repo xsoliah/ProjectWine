@@ -61,6 +61,7 @@ public static class DependencyInjection
         if (db.Database.GetMigrations().Any())
         {
             await db.Database.MigrateAsync();
+            await new MasterData.MasterDataSeeder(db, MasterData.SeedPackage.LoadEmbedded()).RunAsync();
             await OriginRenormalizer.RunAsync(db);
             await new WineCellar.Application.Services.CatalogMerger(db, scope.ServiceProvider.GetService<WineCellar.Application.ILabelQualityRater>()).RunAsync();
         }

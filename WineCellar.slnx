@@ -5,6 +5,9 @@
     <Project Path="src/WineCellar.Infrastructure/WineCellar.Infrastructure.csproj" />
     <Project Path="src/WineCellar.Api/WineCellar.Api.csproj" />
   </Folder>
+  <Folder Name="/tools/">
+    <Project Path="tools/seed-labels/SeedLabels.csproj" />
+  </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/WineCellar.Specs/WineCellar.Specs.csproj" />
   </Folder>
