@@ -240,6 +240,28 @@ Die Gewichte stehen als Konstanten in `PlacementPlanner`.
 Die Abdeckung für Weine ist lückenhaft: bei unbekannten Barcodes gibst du die Daten einmal manuell ein, danach erkennt
 die App den Barcode aus deinem Keller.
 
+## Grundbestand (Stammdaten)
+
+Beim ersten Start nach dem Update spielt `InitializeDatabaseAsync` einmalig einen Grundbestand ein (`MasterDataSeeder`):
+Weinländer und -regionen mit Aliasen („Italy“, „Tuscany“), gängige Rebsorten und rund 180 bekannte Weine als
+Katalogweine (Weingut, Bezeichnung, Referenzjahrgang, Art, 0,75 l, Herkunft, Rebsorten, Trinkfenster, wo vorhanden
+ein Etikett). Der Import läuft ganz oder gar nicht in einer Transaktion, wird in der Tabelle `SeedHistory` vermerkt
+und spielt dieselbe Version nie erneut ein. Vorhandene Länder, Regionen, Rebsorten und Katalogweine werden
+wiederverwendet (nur leere Felder und ein fehlendes Etikett werden ergänzt), Kellereinträge entstehen nicht.
+Etiketten des Grundbestands haben die Wertung 40; jedes bessere Benutzeretikett ersetzt sie.
+
+Die Daten liegen als eingebettete Ressourcen in `src/WineCellar.Infrastructure/MasterData/masterdata/`
+(`seed.v1.json`, `labels/<wein-id>.jpg`). Erweiterungen kommen als neue Version (`seed.v2.json`) in einem eigenen Change.
+
+Etiketten kommen nur aus frei lizenzierten Quellen (Wikimedia Commons: CC0, CC BY, CC BY-SA, gemeinfrei) und werden
+vorab mit dem Entwicklungswerkzeug `tools/seed-labels` beschafft, nie bei der Migration:
+
+```powershell
+dotnet run --project tools/seed-labels -- search            # Kandidaten suchen und herunterladen (tools/seed-labels/work/)
+# work/candidates.json prüfen: "accepted": true für passende Bilder, bei Bedarf "corners" setzen
+dotnet run --project tools/seed-labels -- build             # 900 x 1200 JPEG, manifest.json, ATTRIBUTION.md, missing.txt
+```
+
 ## Foto-Erfassung (KI-Recherche)
 
 Unter „Wein hinzufügen“ → „Per Foto erfassen“ fotografierst du das Etikett. Ein Agent (Claude Opus 5.5 mit Websuche)

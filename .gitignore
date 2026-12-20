@@ -9,3 +9,6 @@ dist/
 .env
 src/WineCellar.Api/wwwroot/
 publish/
+
+# Arbeitsdateien des Etiketten-Werkzeugs (Kandidaten, Rohbilder)
+tools/seed-labels/work/

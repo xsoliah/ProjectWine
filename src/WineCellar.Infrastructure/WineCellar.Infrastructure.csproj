@@ -1,5 +1,10 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <ItemGroup>
+    <EmbeddedResource Include="MasterData\masterdata\seed.v1.json" />
+    <EmbeddedResource Include="MasterData\masterdata\labels\*.jpg" />
+  </ItemGroup>
+
+  <ItemGroup>
     <InternalsVisibleTo Include="WineCellar.Specs" />
   </ItemGroup>
 

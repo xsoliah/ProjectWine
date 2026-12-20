@@ -29,6 +29,7 @@ public class AppDbContext(DbContextOptions<AppDbContext> options)
     public DbSet<UserProfile> UserProfiles => Set<UserProfile>();
     public DbSet<Friendship> Friendships => Set<Friendship>();
     public DbSet<FeedEvent> FeedEvents => Set<FeedEvent>();
+    public DbSet<MasterData.SeedHistory> SeedHistory => Set<MasterData.SeedHistory>();
 
     /// <summary>Profile (up to 64 points) and outline (up to 100 points) as JSON.</summary>
     private const int BottleShapeJsonMaxLength = 8000;
@@ -36,6 +37,13 @@ public class AppDbContext(DbContextOptions<AppDbContext> options)
     protected override void OnModelCreating(ModelBuilder builder)
     {
         base.OnModelCreating(builder);
+
+        builder.Entity<MasterData.SeedHistory>(e =>
+        {
+            e.ToTable("SeedHistory");
+            e.HasKey(x => x.Name);
+            e.Property(x => x.Name).HasMaxLength(100);
+        });
 
         builder.Entity<CatalogWine>(e =>
         {
