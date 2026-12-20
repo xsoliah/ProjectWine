@@ -1,6 +1,6 @@
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
-import { firstValueFrom } from 'rxjs';
+import { firstValueFrom, timeout } from 'rxjs';
 import {
   AcceptCaptureRequest,
   ShelfPhoto,
@@ -573,7 +573,8 @@ export class ApiService {
     if (upload.barcode) form.append('barcode', upload.barcode);
     form.append('front', upload.front, 'front.jpg');
     if (upload.back) form.append('back', upload.back, 'back.jpg');
-    return firstValueFrom(this.http.post<ShelfPhoto>('/api/shelf-photos', form));
+    // A request Safari dropped during standby can hang without ever failing: give up after two minutes.
+    return firstValueFrom(this.http.post<ShelfPhoto>('/api/shelf-photos', form).pipe(timeout(120_000)));
   }
 
   startShelfResearch(ids: string[]): Promise<StartShelfResearchResult> {

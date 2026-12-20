@@ -41,6 +41,7 @@ const DB_NAME = 'weinkeller-offline';
 const PENDING = 'pending';
 const CACHE = 'cache';
 const CACHE_KEY = 'racks';
+const IDB_TIMEOUT_MS = 10_000;
 
 @Injectable()
 export class IdbShelfStore implements ShelfStore {
@@ -70,6 +71,8 @@ export class IdbShelfStore implements ShelfStore {
         resolve(db);
       };
       request.onerror = () => reject(request.error);
+      // Safari sometimes never answers an open after standby: give up so the next attempt starts fresh.
+      setTimeout(() => reject(new DOMException('Opening the device storage timed out', 'TimeoutError')), IDB_TIMEOUT_MS);
     });
     this.db.catch(() => (this.db = null));
     return this.db;
@@ -107,6 +110,8 @@ export class IdbShelfStore implements ShelfStore {
       tx.oncomplete = () => resolve(request.result as T);
       tx.onerror = () => reject(tx.error);
       tx.onabort = () => reject(tx.error ?? new DOMException('Transaction aborted', 'AbortError'));
+      // A transaction on a connection Safari silently dropped can stay pending forever.
+      setTimeout(() => reject(new DOMException('The database connection was lost (timeout)', 'TimeoutError')), IDB_TIMEOUT_MS);
     });
   }
 
@@ -163,9 +168,26 @@ type StoredPending = Omit<PendingShelfPhoto, 'front' | 'back'> & {
   back: StoredImage | Blob | null;
 };
 
+/** Reads a Blob; a Blob whose file Safari lost may never answer, so this gives up after a while. */
+export function readBytes(blob: Blob, ms = IDB_TIMEOUT_MS): Promise<ArrayBuffer> {
+  return new Promise((resolve, reject) => {
+    const timer = setTimeout(() => reject(new DOMException('Reading the image timed out', 'TimeoutError')), ms);
+    blob.arrayBuffer().then(
+      (bytes) => {
+        clearTimeout(timer);
+        resolve(bytes);
+      },
+      (error) => {
+        clearTimeout(timer);
+        reject(error);
+      },
+    );
+  });
+}
+
 async function toImage(blob: Blob): Promise<StoredImage | Blob> {
   try {
-    return { bytes: await blob.arrayBuffer(), type: blob.type || 'image/jpeg' };
+    return { bytes: await readBytes(blob), type: blob.type || 'image/jpeg' };
   } catch {
     return blob; // already unreadable: keep the entry (and its error) instead of failing the save
   }
@@ -190,7 +212,7 @@ function fromStored(row: StoredPending): PendingShelfPhoto {
 /** The browser closed the connection (e.g. during standby): it has to be opened again. */
 function isConnectionLost(error: unknown): boolean {
   if (!(error instanceof DOMException)) return false;
-  return error.name === 'InvalidStateError' || error.name === 'UnknownError' || /connection|closing|lost/i.test(error.message);
+  return error.name === 'InvalidStateError' || error.name === 'UnknownError' || error.name === 'TimeoutError' || /connection|closing|lost/i.test(error.message);
 }
 
 /** Fallback without IndexedDB (and for tests): lost when the page is closed. */

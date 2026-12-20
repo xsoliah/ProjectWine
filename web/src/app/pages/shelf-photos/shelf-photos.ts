@@ -100,7 +100,7 @@ type Entry =
               </div>
               <div class="tools">
                 @if (e.kind === 'local') {
-                  <button type="button" class="btn btn-small" [disabled]="sync.uploading()" (click)="upload()">Jetzt hochladen</button>
+                  <button type="button" class="btn btn-small" [disabled]="sync.uploading()" (click)="upload()">{{ sync.uploading() ? 'Lädt hoch …' : 'Jetzt hochladen' }}</button>
                   <button type="button" class="btn btn-small" [disabled]="busy()" (click)="discardLocal(e.photo)">Verwerfen</button>
                 } @else {
                   @if (e.photo.state === 'Open') {

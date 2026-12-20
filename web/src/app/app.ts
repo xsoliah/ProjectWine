@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component, DestroyRef, effect, inject } from '
 import { toSignal } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterLink, RouterOutlet } from '@angular/router';
 import { filter, map } from 'rxjs';
+import { AppUpdateService } from './core/app-update.service';
 import { AuthService } from './core/auth.service';
 import { BarcodeScannerService } from './core/barcode-scanner.service';
 import { CaptureCountsService } from './core/capture-counts.service';
@@ -47,6 +48,8 @@ export class App {
     effect(() => {
       if (this.auth.isAuthenticated()) void this.shelfSync.start();
     });
+    // New deployments reach the device right away instead of only after all tabs were closed.
+    inject(AppUpdateService, { optional: true })?.start();
   }
 
   protected section(): 'overview' | 'cellar' | 'racks' | 'cellar-room' | 'food' | 'drafts' | 'archive' | 'watchlist' | 'tastings' | 'feed' | 'friends' | 'settings' {

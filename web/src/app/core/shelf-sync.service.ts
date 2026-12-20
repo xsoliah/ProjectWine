@@ -5,7 +5,8 @@ import { CaptureCountsService } from './capture-counts.service';
 import { errorMessage } from './errors';
 import { Rack, ShelfPhoto, ShelfSlot } from './models';
 import { RackOccupancy, retryDelayMs, slotKey } from './shelf-slots';
-import { PendingShelfPhoto, RackCache, SHELF_STORE } from './shelf-store';
+import { TimeoutError } from 'rxjs';
+import { PendingShelfPhoto, RackCache, SHELF_STORE, readBytes } from './shelf-store';
 
 /** A new quick capture as the capture page hands it over. */
 export interface NewShelfPhoto {
@@ -194,6 +195,7 @@ export function occupancyOf(rack: Rack, serverPhotos: readonly ShelfPhoto[], loc
 
 /** No connection (or the server is unreachable): status 0 or a gateway error. */
 export function isOffline(error: unknown): boolean {
+  if (error instanceof TimeoutError) return true; // the request never came back
   return error instanceof HttpErrorResponse && (error.status === 0 || error.status === 502 || error.status === 503 || error.status === 504);
 }
 
@@ -203,8 +205,8 @@ class UnreadablePhotoError extends Error {}
 /** Reads the images once, so a lost file shows as such and not as a missing connection. */
 async function readable(entry: PendingShelfPhoto): Promise<void> {
   try {
-    await entry.front.slice(0, 1).arrayBuffer();
-    if (entry.back) await entry.back.slice(0, 1).arrayBuffer();
+    await readBytes(entry.front.slice(0, 1));
+    if (entry.back) await readBytes(entry.back.slice(0, 1));
   } catch {
     throw new UnreadablePhotoError();
   }
