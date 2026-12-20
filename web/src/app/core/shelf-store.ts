@@ -59,30 +59,83 @@ export class IdbShelfStore implements ShelfStore {
         if (!db.objectStoreNames.contains(PENDING)) db.createObjectStore(PENDING, { keyPath: 'clientId' });
         if (!db.objectStoreNames.contains(CACHE)) db.createObjectStore(CACHE);
       };
-      request.onsuccess = () => resolve(request.result);
+      request.onsuccess = () => {
+        const db = request.result;
+        // Mobile browsers close the connection while the page sleeps (standby): open a new one next time.
+        db.onclose = () => this.forget(db);
+        db.onversionchange = () => {
+          db.close();
+          this.forget(db);
+        };
+        resolve(db);
+      };
       request.onerror = () => reject(request.error);
     });
     this.db.catch(() => (this.db = null));
     return this.db;
   }
 
-  private async run<T>(store: string, mode: IDBTransactionMode, action: (s: IDBObjectStore) => IDBRequest): Promise<T> {
-    const db = await this.open();
-    return new Promise<T>((resolve, reject) => {
-      const tx = db.transaction(store, mode);
-      const request = action(tx.objectStore(store));
-      tx.oncomplete = () => resolve(request.result as T);
-      tx.onerror = () => reject(tx.error);
-      tx.onabort = () => reject(tx.error);
+  private forget(db: IDBDatabase): void {
+    const current = this.db;
+    void current?.then((open) => {
+      if (open === db && this.db === current) this.db = null;
     });
   }
 
-  listPending(): Promise<PendingShelfPhoto[]> {
-    return this.run<PendingShelfPhoto[]>(PENDING, 'readonly', (s) => s.getAll());
+  /** Runs one request; when the stored connection is dead (after standby) it reopens once and tries again. */
+  private async run<T>(store: string, mode: IDBTransactionMode, action: (s: IDBObjectStore) => IDBRequest): Promise<T> {
+    try {
+      return await this.runOnce<T>(store, mode, action);
+    } catch (error) {
+      if (!isConnectionLost(error)) throw error;
+      const db = await this.db?.catch(() => null);
+      this.db = null;
+      try {
+        db?.close();
+      } catch {
+        /* already closed */
+      }
+      return this.runOnce<T>(store, mode, action);
+    }
+  }
+
+  private async runOnce<T>(store: string, mode: IDBTransactionMode, action: (s: IDBObjectStore) => IDBRequest): Promise<T> {
+    const db = await this.open();
+    return new Promise<T>((resolve, reject) => {
+      const tx = db.transaction(store, mode); // throws InvalidStateError when the connection is closed
+      const request = action(tx.objectStore(store));
+      tx.oncomplete = () => resolve(request.result as T);
+      tx.onerror = () => reject(tx.error);
+      tx.onabort = () => reject(tx.error ?? new DOMException('Transaction aborted', 'AbortError'));
+    });
+  }
+
+  async listPending(): Promise<PendingShelfPhoto[]> {
+    const rows = await this.run<StoredPending[]>(PENDING, 'readonly', (s) => s.getAll());
+    // Captures saved before the switch to raw bytes still hold Blobs: copy them into bytes while they are
+    // readable, so a later standby cannot take the images any more. Unreadable ones stay untouched.
+    await Promise.all(rows.filter(holdsBlob).map((row) => this.migrate(row)));
+    return rows.map(fromStored);
+  }
+
+  private async migrate(row: StoredPending): Promise<void> {
+    try {
+      const stored = await toStored(fromStored(row));
+      if (holdsBlob(stored)) return; // not readable (yet): keep the original, try again next time
+      // Only replace the entry if it still exists (it may have been uploaded and removed meanwhile).
+      await this.run(PENDING, 'readwrite', (s) => {
+        const cursor = s.openCursor(row.clientId);
+        cursor.onsuccess = () => cursor.result?.update(stored);
+        return cursor;
+      });
+    } catch {
+      /* best effort: the entry stays as it was */
+    }
   }
 
   async putPending(photo: PendingShelfPhoto): Promise<void> {
-    await this.run(PENDING, 'readwrite', (s) => s.put(photo));
+    const stored = await toStored(photo); // read the images first: a transaction must not wait on anything
+    await this.run(PENDING, 'readwrite', (s) => s.put(stored));
   }
 
   async deletePending(clientId: string): Promise<void> {
@@ -96,6 +149,48 @@ export class IdbShelfStore implements ShelfStore {
   async putCache(cache: RackCache | null): Promise<void> {
     await this.run(CACHE, 'readwrite', (s) => (cache ? s.put(cache, CACHE_KEY) : s.delete(CACHE_KEY)));
   }
+}
+
+/** An image as raw bytes: Safari can lose the file behind a Blob kept in IndexedDB once the page slept. */
+interface StoredImage {
+  bytes: ArrayBuffer;
+  type: string;
+}
+
+/** As kept in IndexedDB; older entries still hold Blobs. */
+type StoredPending = Omit<PendingShelfPhoto, 'front' | 'back'> & {
+  front: StoredImage | Blob;
+  back: StoredImage | Blob | null;
+};
+
+async function toImage(blob: Blob): Promise<StoredImage | Blob> {
+  try {
+    return { bytes: await blob.arrayBuffer(), type: blob.type || 'image/jpeg' };
+  } catch {
+    return blob; // already unreadable: keep the entry (and its error) instead of failing the save
+  }
+}
+
+function holdsBlob(row: StoredPending): boolean {
+  return row.front instanceof Blob || row.back instanceof Blob;
+}
+
+function fromImage(image: StoredImage | Blob): Blob {
+  return image instanceof Blob ? image : new Blob([image.bytes], { type: image.type });
+}
+
+async function toStored(photo: PendingShelfPhoto): Promise<StoredPending> {
+  return { ...photo, front: await toImage(photo.front), back: photo.back ? await toImage(photo.back) : null };
+}
+
+function fromStored(row: StoredPending): PendingShelfPhoto {
+  return { ...row, front: fromImage(row.front), back: row.back ? fromImage(row.back) : null };
+}
+
+/** The browser closed the connection (e.g. during standby): it has to be opened again. */
+function isConnectionLost(error: unknown): boolean {
+  if (!(error instanceof DOMException)) return false;
+  return error.name === 'InvalidStateError' || error.name === 'UnknownError' || /connection|closing|lost/i.test(error.message);
 }
 
 /** Fallback without IndexedDB (and for tests): lost when the page is closed. */

@@ -68,6 +68,22 @@ Sobald eine Verbindung besteht, SHALL die App offene Aufnahmen automatisch im Hi
 - **THEN** bleibt die Aufnahme auf dem Gerät und wird später erneut gesendet
 - **AND** auf dem Server entsteht höchstens ein Regalfoto dafür
 
+#### Scenario: Gerät war im Standby
+- **GIVEN** Aufnahmen sind noch nicht hochgeladen und das Gerät war im Standby
+- **WHEN** die App wieder in den Vordergrund kommt und eine Verbindung besteht
+- **THEN** werden die Aufnahmen automatisch hochgeladen, auch wenn der Browser die Verbindung zum Gerätespeicher zwischenzeitlich geschlossen hat
+- **AND** „Jetzt hochladen“ funktioniert ohne Neuladen der Seite
+
+#### Scenario: Bilder auf dem Gerät dauerhaft lesbar
+- **WHEN** eine Aufnahme auf dem Gerät gespeichert wird
+- **THEN** werden die Bilder als Rohdaten abgelegt, damit der Browser sie nach einer Pause nicht verliert
+- **AND** bereits früher gespeicherte Aufnahmen bleiben nach einem App-Update erhalten und werden beim ersten Lesen in dieses Format übernommen
+
+#### Scenario: Bild gerade nicht lesbar
+- **WHEN** ein Bild einer Aufnahme beim Hochladen nicht gelesen werden kann
+- **THEN** bleibt die Aufnahme gespeichert und wird später erneut versucht
+- **AND** die Aufnahme zeigt diesen Grund statt „Keine Verbindung“
+
 ### Requirement: Regalfotos ansehen
 Das System SHALL eine Liste „Regalfotos“ anbieten, erreichbar im Keller neben den Entwürfen und mit Anzahl der offenen Einträge. Jeder Eintrag MUST das Vorderetikett, Regal und Fach(er), Flaschenanzahl, Aufnahmezeit und den Status zeigen (noch nicht hochgeladen, offen, Recherche läuft, Entwurf bereit, fehlgeschlagen). Regalfotos MUST privat sein.
 
