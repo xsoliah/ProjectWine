@@ -47,6 +47,14 @@ export class ShelfSyncService {
         void this.sync();
       });
       window.addEventListener('offline', () => this.online.set(false));
+      // Back from standby or another app: the 'online' event does not fire then, so try again here.
+      const resume = () => {
+        if (document.visibilityState !== 'visible') return;
+        this.online.set(navigator.onLine);
+        void this.sync();
+      };
+      document.addEventListener('visibilitychange', resume);
+      window.addEventListener('pageshow', resume);
     }
     await this.reload();
     void this.sync();
@@ -109,6 +117,7 @@ export class ShelfSyncService {
         for (const entry of next) {
           attempted.add(entry.clientId);
           try {
+            await readable(entry);
             const saved = await this.api.uploadShelfPhoto(entry);
             await this.store.deletePending(entry.clientId); // only after the server confirmed it
             await this.remember(saved);
@@ -188,6 +197,23 @@ export function isOffline(error: unknown): boolean {
   return error instanceof HttpErrorResponse && (error.status === 0 || error.status === 502 || error.status === 503 || error.status === 504);
 }
 
+/** Thrown when the images of a capture can no longer be read from the device storage. */
+class UnreadablePhotoError extends Error {}
+
+/** Reads the images once, so a lost file shows as such and not as a missing connection. */
+async function readable(entry: PendingShelfPhoto): Promise<void> {
+  try {
+    await entry.front.slice(0, 1).arrayBuffer();
+    if (entry.back) await entry.back.slice(0, 1).arrayBuffer();
+  } catch {
+    throw new UnreadablePhotoError();
+  }
+}
+
 function uploadError(error: unknown): string {
-  return isOffline(error) ? 'Keine Verbindung' : errorMessage(error);
+  if (isOffline(error)) return 'Keine Verbindung';
+  if (error instanceof UnreadablePhotoError) return 'Foto auf dem Gerät gerade nicht lesbar – bleibt gespeichert; nach dem Neuladen der Seite wird es erneut versucht.';
+  if (error instanceof HttpErrorResponse) return errorMessage(error);
+  const detail = error instanceof Error && error.message ? ` (${error.message})` : '';
+  return `Speichern auf dem Gerät fehlgeschlagen${detail} – Seite neu laden hilft meist.`;
 }
